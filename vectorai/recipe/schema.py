@@ -208,6 +208,71 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "optional": ["width", "height", "view_box", "background", "title", "description"],
         "example": {"op": "set_canvas", "background": "#020617"},
     },
+    # Spatial composition, alignment, symmetry, and arrays
+    "align": {
+        "category": "composition",
+        "summary": "Align one or more nodes horizontally and/or vertically relative to canvas, selection, or a reference node.",
+        "required": ["targets"],
+        "optional": ["target", "horizontal", "vertical", "relative_to", "margin"],
+        "example": {"op": "align", "targets": ["title", "emblem"], "horizontal": "center", "relative_to": "canvas"},
+    },
+    "distribute": {
+        "category": "composition",
+        "summary": "Evenly distribute 3+ nodes along x or y by equal gaps ('space_between') or centers ('centers').",
+        "required": ["targets"],
+        "optional": ["axis", "mode", "bounds", "margin"],
+        "example": {"op": "distribute", "targets": ["dot_1", "dot_2", "dot_3"], "axis": "x", "mode": "space_between"},
+    },
+    "fit_to_viewbox": {
+        "category": "composition",
+        "summary": "Proportionally scale and center a target node/group/layer (or 'all') inside the viewBox with padding.",
+        "required": [],
+        "optional": ["target", "padding", "allow_upscale"],
+        "example": {"op": "fit_to_viewbox", "target": "all", "padding": 32},
+    },
+    "mirror": {
+        "category": "composition",
+        "summary": "Clone (or transform in-place) a node mirrored across an x or y axis.",
+        "required": ["target"],
+        "optional": ["axis", "origin", "in_place", "id", "layer", "parent"],
+        "example": {"op": "mirror", "target": "left_wing", "axis": "x", "origin": "canvas_center", "id": "right_wing"},
+    },
+    "linear_array": {
+        "category": "composition",
+        "summary": "Repeat a target node linearly count times with [dx, dy] step.",
+        "required": ["target", "count", "step"],
+        "optional": ["id_prefix"],
+        "example": {"op": "linear_array", "target": "pillar", "count": 5, "step": [60, 0], "id_prefix": "pillar_"},
+    },
+    "grid_array": {
+        "category": "composition",
+        "summary": "Repeat a target node in a rows x cols grid with [dx, dy] spacing.",
+        "required": ["target", "rows", "cols", "spacing"],
+        "optional": ["id_prefix"],
+        "example": {"op": "grid_array", "target": "tile", "rows": 3, "cols": 4, "spacing": [48, 48]},
+    },
+    "radial_array": {
+        "category": "composition",
+        "summary": "Repeat a target node radially around a center point.",
+        "required": ["target", "count"],
+        "optional": ["center", "start_deg", "end_deg", "rotate_items", "id_prefix"],
+        "example": {"op": "radial_array", "target": "petal", "count": 8, "center": [256, 256], "rotate_items": True},
+    },
+    # Advanced geometric boolean & offset operations (optional shapely backend)
+    "boolean": {
+        "category": "geometry",
+        "summary": "Combine 2+ closed shapes via union, difference, intersection, or xor into a clean SVG path.",
+        "required": ["mode", "targets"],
+        "optional": ["keep_sources", "segments", "precision", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "boolean", "mode": "difference", "targets": ["outer_ring", "inner_hole"], "id": "donut"},
+    },
+    "offset": {
+        "category": "geometry",
+        "summary": "Expand (positive distance) or inset (negative distance) a closed shape into a new SVG path.",
+        "required": ["target", "distance"],
+        "optional": ["join_style", "keep_source", "segments", "precision", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "offset", "target": "badge", "distance": 10, "join_style": "round", "id": "badge_halo"},
+    },
 }
 
 

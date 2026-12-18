@@ -13,12 +13,11 @@ Do **not** build a chatbot, web frontend, server, human GUI editor, or mandatory
 - **Standard SVG Compatibility:** Emit clean, valid SVG 1.1/2.0 with zero external service dependencies.
 
 ## Agent Workflow
-1. Discover capabilities: `vectorai commands --json` / `vectorai schema --json`.
-2. Author or extend a recipe JSON (`schema_version: 1`).
+1. Discover capabilities: `vectorai commands --json` / `vectorai schema --json` / `vectorai doctor --json`.
+2. Author, extend, or import (`vectorai import in.svg -o scene.json`) a scene/recipe (`schema_version: 1`).
 3. Validate before exporting: `vectorai validate recipe.json --json`.
-4. Render SVG (and optional scene snapshot): `vectorai render recipe.json -o out.svg --scene-out out.scene.json --json`.
-5. Inspect geometry & bounds: `vectorai inspect out.scene.json --nodes --json`.
-6. Refine incrementally: `vectorai edit out.scene.json --patch patch.json -o out.svg --scene-out out.scene.json --json`.
+4. Render SVG and inspect structurally & visually: `vectorai render recipe.json -o out.svg --scene-out out.scene.json --json`, `vectorai inspect out.scene.json --nodes --json`, and `vectorai preview out.scene.json -o review.png --sheet --json`.
+5. Refine incrementally and verify diffs: `vectorai edit out.scene.json --patch patch.json -o out.svg --scene-out out.scene.json --json` and `vectorai preview out.scene.json --against prev.scene.json -o diff.png --json`.
 
 ## Engineering Standards
 - **SOLID / DRY / KISS:** Keep scene modeling (`vectorai.model`), SVG export (`vectorai.svg`), recipe execution (`vectorai.recipe`), diagnostics (`vectorai.inspect`), and CLI (`vectorai.cli`) strictly decoupled.

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "view_box": [0, 0, 512, 512],
+    "background": "#0f172a",
+    "title": "Precision Gear Emblem",
+    "description": "Phase 2 example combining radial_array, boolean union/difference, offset, and fit_to_viewbox."
+  },
+  "palette": {
+    "steel": "#cbd5e1",
+    "accent": "#38bdf8",
+    "dark": "#0f172a"
+  },
+  "ops": [
+    {"op": "layer", "id": "gear_layer", "name": "Gear"},
+    {"op": "circle", "id": "body", "layer": "gear_layer", "cx": 256, "cy": 256, "r": 140, "fill": "$steel"},
+    {"op": "rect", "id": "tooth", "layer": "gear_layer", "x": 238, "y": 82, "width": 36, "height": 54, "rx": 6, "fill": "$steel"},
+    {"op": "radial_array", "target": "tooth", "count": 12, "center": [256, 256], "rotate_items": true, "id_prefix": "tooth_"},
+    {
+      "op": "boolean",
+      "mode": "union",
+      "id": "gear_outer",
+      "layer": "gear_layer",
+      "targets": [
+        "body", "tooth",
+        "tooth_1", "tooth_2", "tooth_3", "tooth_4", "tooth_5",
+        "tooth_6", "tooth_7", "tooth_8", "tooth_9", "tooth_10", "tooth_11"
+      ],
+      "fill": "$steel"
+    },
+    {"op": "circle", "id": "center_bore", "layer": "gear_layer", "cx": 256, "cy": 256, "r": 52, "fill": "$dark"},
+    {
+      "op": "boolean",
+      "mode": "difference",
+      "id": "gear_final",
+      "layer": "gear_layer",
+      "targets": ["gear_outer", "center_bore"],
+      "fill": "$steel"
+    },
+    {
+      "op": "offset",
+      "target": "gear_final",
+      "distance": 12,
+      "join_style": "round",
+      "id": "gear_halo",
+      "layer": "gear_layer",
+      "fill": "none",
+      "stroke": "$accent",
+      "stroke_width": 3,
+      "opacity": 0.7
+    },
+    {"op": "fit_to_viewbox", "target": "all", "padding": 40}
+  ]
+}

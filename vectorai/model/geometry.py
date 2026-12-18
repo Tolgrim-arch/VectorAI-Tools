@@ -259,9 +259,56 @@ class Transform2D:
     def to_dict(self) -> dict[str, Any]:
         return {"matrix": [self.a, self.b, self.c, self.d, self.e, self.f]}
 
+    def inverse(self) -> Transform2D:
+        """Return the inverse 2D affine transformation, or raise ValueError if singular."""
+        det = self.a * self.d - self.b * self.c
+        if abs(det) <= 1e-12:
+            raise ValueError("Cannot invert singular Transform2D (determinant is 0)")
+        inv_det = 1.0 / det
+        a = self.d * inv_det
+        b = -self.b * inv_det
+        c = -self.c * inv_det
+        d = self.a * inv_det
+        e = -(a * self.e + c * self.f)
+        f = -(b * self.e + d * self.f)
+        return Transform2D(a, b, c, d, e, f)
+
     @classmethod
-    def from_any(cls, data: Transform2D | dict[str, Any] | Sequence[float] | None) -> Transform2D:
-        """Parse a Transform2D from a matrix list or structured transform dictionary.
+    def from_svg(cls, text: str | None) -> Transform2D:
+        """Parse a standard SVG transform attribute string into a composed Transform2D."""
+        if not text or not text.strip():
+            return cls.identity()
+        t = cls.identity()
+        for match in re.finditer(r"([a-zA-Z]+)\s*\(([^)]*)\)", text):
+            fn = match.group(1)
+            nums = [
+                float(x)
+                for x in re.findall(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?", match.group(2))
+            ]
+            if fn == "matrix" and len(nums) == 6:
+                step = cls(*nums)
+            elif fn == "translate" and len(nums) in (1, 2):
+                step = cls.translate(nums[0], nums[1] if len(nums) == 2 else 0.0)
+            elif fn == "scale" and len(nums) in (1, 2):
+                step = cls.scale(nums[0], nums[1] if len(nums) == 2 else nums[0])
+            elif fn == "rotate" and len(nums) in (1, 3):
+                step = (
+                    cls.rotate(nums[0], nums[1], nums[2])
+                    if len(nums) == 3
+                    else cls.rotate(nums[0])
+                )
+            elif fn == "skewX" and len(nums) == 1:
+                step = cls.skew_x(nums[0])
+            elif fn == "skewY" and len(nums) == 1:
+                step = cls.skew_y(nums[0])
+            else:
+                raise ValueError(f"Unsupported SVG transform function: {match.group(0)!r}")
+            t = t.compose(step)
+        return t
+
+    @classmethod
+    def from_any(cls, data: Transform2D | dict[str, Any] | Sequence[float] | str | None) -> Transform2D:
+        """Parse a Transform2D from a matrix list, SVG string, or structured transform dictionary.
 
         Supported dict keys (composed in intuitive order: translate -> pivot -> rotate -> skew -> scale):
         - matrix: [a, b, c, d, e, f]
@@ -276,6 +323,8 @@ class Transform2D:
             return cls.identity()
         if isinstance(data, Transform2D):
             return data
+        if isinstance(data, str):
+            return cls.from_svg(data)
         if isinstance(data, (list, tuple)):
             if len(data) != 6:
                 raise ValueError(f"Transform matrix must have 6 numbers, got {len(data)}")

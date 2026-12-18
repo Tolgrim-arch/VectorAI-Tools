@@ -19,9 +19,11 @@ from vectorai.cli.discovery import (
 )
 from vectorai.inspect.diagnostics import inspect_scene
 from vectorai.model.scene import Scene
+from vectorai.preview.sheet import VALID_BACKGROUNDS, render_preview_png, render_review_sheet
 from vectorai.recipe.runner import RecipeResult, run_recipe
 from vectorai.recipe.schema import RECIPE_SCHEMA_VERSION, build_recipe_schema
 from vectorai.svg.exporter import write_svg
+from vectorai.svg.importer import import_svg, import_svg_file
 
 
 def _read_json_source(source: str) -> tuple[Any, Path]:
@@ -35,6 +37,9 @@ def _read_json_source(source: str) -> tuple[Any, Path]:
 
 
 def _load_scene_or_recipe(source: str) -> RecipeResult:
+    if source != "-" and Path(source).suffix.lower() == ".svg":
+        scene = import_svg_file(source)
+        return RecipeResult(scene=scene, warnings=[], ops_executed=0, recipe_hash=scene.content_hash())
     data, base_dir = _read_json_source(source)
     if not isinstance(data, dict):
         raise ValueError(f"Expected a JSON object for recipe or scene, got {type(data).__name__}")
@@ -268,12 +273,87 @@ def _cmd_commands(args: argparse.Namespace, parser: argparse.ArgumentParser) -> 
     return 0
 
 
+def _cmd_preview(args: argparse.Namespace) -> int:
+    result = _load_scene_or_recipe(args.source)
+    previous_scene = _load_scene_or_recipe(args.against).scene if args.against else None
+    use_sheet = bool(args.sheet or previous_scene is not None)
+
+    if use_sheet:
+        info = render_review_sheet(
+            result.scene,
+            args.output,
+            previous=previous_scene,
+            width=args.width,
+            height=args.height,
+            scale=args.scale,
+            grid_step=args.grid,
+            show_bboxes=not args.no_bboxes,
+            show_ids=not args.no_ids,
+            show_rulers=not args.no_rulers,
+        )
+    else:
+        info = render_preview_png(
+            result.scene,
+            args.output,
+            width=args.width,
+            height=args.height,
+            scale=args.scale,
+            background=args.bg,
+            grid_step=args.grid,
+            show_bboxes=args.bboxes,
+            show_ids=args.ids,
+            show_rulers=args.rulers,
+        )
+
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "mode": "review_sheet" if use_sheet else "single",
+        "content_hash": result.scene.content_hash(),
+        "warnings": result.warnings,
+        **info,
+    }
+    _emit(
+        payload,
+        as_json=args.json,
+        text=f"Preview saved to {info['output']} ({info['width']}x{info['height']}, backend={info['backend']})",
+    )
+    return 0
+
+
+def _cmd_import(args: argparse.Namespace) -> int:
+    if args.source == "-":
+        scene = import_svg(sys.stdin.read())
+    else:
+        scene = import_svg_file(args.source)
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(scene.to_json(indent=2) + "\n", encoding="utf-8")
+    diag = inspect_scene(scene)
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "output": str(out),
+        "content_hash": scene.content_hash(),
+        "scene": diag["scene"],
+        "diagnostics_summary": diag["summary"],
+    }
+    _emit(
+        payload,
+        as_json=args.json,
+        text=f"Imported SVG -> {out} ({diag['scene']['visible_drawable_count']} drawable(s), {diag['scene']['layer_count']} layer(s))",
+    )
+    return 0
+
+
 def _cmd_doctor(args: argparse.Namespace) -> int:
-    backends = {
+    preview_backends = {
         "resvg_py": importlib.util.find_spec("resvg_py") is not None,
         "cairosvg": importlib.util.find_spec("cairosvg") is not None,
         "rsvg_convert": shutil.which("rsvg-convert") is not None,
     }
+    pillow_ok = importlib.util.find_spec("PIL") is not None
+    shapely_ok = importlib.util.find_spec("shapely") is not None
     payload = {
         "ok": True,
         "schema_version": 1,
@@ -281,16 +361,23 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
         "version": __version__,
         "python": sys.version.split()[0],
         "core_dependencies": [],
-        "optional_preview_backends": backends,
-        "preview_available": any(backends.values()),
+        "optional_preview_backends": preview_backends,
+        "optional_libraries": {
+            "pillow": pillow_ok,
+            "shapely": shapely_ok,
+        },
+        "preview_available": any(preview_backends.values()) and pillow_ok,
+        "boolean_available": shapely_ok,
     }
     if args.json:
         print(json.dumps(payload, indent=2, ensure_ascii=True))
     else:
-        avail = [k for k, v in backends.items() if v]
-        preview_msg = ", ".join(avail) if avail else "none (optional; install vectorai-tools[preview])"
+        avail = [k for k, v in preview_backends.items() if v]
+        preview_msg = ", ".join(avail) if avail else "none (install vectorai-tools[preview])"
+        bool_msg = "shapely" if shapely_ok else "none (install vectorai-tools[boolean])"
         print(f"vectorai {__version__} (Python {payload['python']})")
-        print(f"Preview rasterizers: {preview_msg}")
+        print(f"Preview rasterizers: {preview_msg} | Pillow: {'yes' if pillow_ok else 'no'}")
+        print(f"Boolean/offset backend: {bool_msg}")
     return 0
 
 
@@ -320,14 +407,14 @@ def build_parser() -> AgentArgumentParser:
 
     # validate
     p_val = sub.add_parser("validate", help="Validate a recipe or scene JSON and report issues.")
-    p_val.add_argument("source", help="Path to recipe/scene JSON, or '-' for stdin.")
+    p_val.add_argument("source", help="Path to recipe/scene JSON or SVG, or '-' for stdin.")
     p_val.add_argument("--strict", action="store_true", help="Fail if any warnings are present.")
     p_val.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_val.set_defaults(func=_cmd_validate)
 
     # render
     p_ren = sub.add_parser("render", help="Execute a recipe or scene JSON and export standard SVG.")
-    p_ren.add_argument("source", help="Path to recipe/scene JSON, or '-' for stdin.")
+    p_ren.add_argument("source", help="Path to recipe/scene JSON or SVG, or '-' for stdin.")
     p_ren.add_argument("-o", "--output", required=True, help="Output SVG file path.")
     p_ren.add_argument("--scene-out", default=None, help="Optional canonical scene JSON snapshot path.")
     p_ren.add_argument("--precision", type=int, default=3, help="Decimal precision for SVG numbers.")
@@ -336,9 +423,41 @@ def build_parser() -> AgentArgumentParser:
     p_ren.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_ren.set_defaults(func=_cmd_render)
 
+    # preview
+    p_prev = sub.add_parser("preview", help="Render a PNG preview or multi-panel visual review sheet.")
+    p_prev.add_argument("source", help="Path to recipe/scene JSON or SVG, or '-' for stdin.")
+    p_prev.add_argument("-o", "--output", required=True, help="Output PNG file path.")
+    p_prev.add_argument("--scale", type=float, default=1.0, help="Raster zoom scale (default: 1.0).")
+    p_prev.add_argument("--width", type=int, default=None, help="Explicit output width in pixels.")
+    p_prev.add_argument("--height", type=int, default=None, help="Explicit output height in pixels.")
+    p_prev.add_argument(
+        "--bg",
+        choices=sorted(VALID_BACKGROUNDS),
+        default="checker",
+        help="Single-preview backdrop (default: checker).",
+    )
+    p_prev.add_argument("--grid", type=float, default=None, help="Overlay coordinate grid spacing.")
+    p_prev.add_argument("--bboxes", action="store_true", help="Overlay node bounding boxes (single mode).")
+    p_prev.add_argument("--ids", action="store_true", help="Overlay node ID labels (single mode).")
+    p_prev.add_argument("--rulers", action="store_true", help="Overlay coordinate ruler ticks (single mode).")
+    p_prev.add_argument("--sheet", action="store_true", help="Render 3-panel Light/Dark/Annotated review sheet.")
+    p_prev.add_argument("--against", default=None, help="Previous recipe/scene/SVG for Before/After comparison sheet.")
+    p_prev.add_argument("--no-bboxes", action="store_true", help="Disable bounding boxes on review sheet.")
+    p_prev.add_argument("--no-ids", action="store_true", help="Disable node IDs on review sheet.")
+    p_prev.add_argument("--no-rulers", action="store_true", help="Disable grid/rulers on review sheet.")
+    p_prev.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_prev.set_defaults(func=_cmd_preview)
+
+    # import
+    p_imp = sub.add_parser("import", help="Import a standard SVG file into an editable scene JSON.")
+    p_imp.add_argument("source", help="Input SVG file path, or '-' for stdin.")
+    p_imp.add_argument("-o", "--output", required=True, help="Output scene JSON path.")
+    p_imp.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_imp.set_defaults(func=_cmd_import)
+
     # edit
     p_edit = sub.add_parser("edit", help="Apply incremental edit ops to an existing scene or recipe.")
-    p_edit.add_argument("source", help="Base scene JSON or recipe JSON path.")
+    p_edit.add_argument("source", help="Base scene JSON, recipe JSON, or SVG path.")
     p_edit.add_argument("--patch", required=True, help="Patch recipe JSON (or ops array) path, or '-' for stdin.")
     p_edit.add_argument("-o", "--output", default=None, help="Optional output SVG file path.")
     p_edit.add_argument("--scene-out", default=None, help="Optional updated scene JSON path.")
@@ -350,7 +469,7 @@ def build_parser() -> AgentArgumentParser:
 
     # inspect
     p_ins = sub.add_parser("inspect", help="Inspect geometry bounds, styles, and diagnostics of a scene.")
-    p_ins.add_argument("source", help="Path to recipe/scene JSON, or '-' for stdin.")
+    p_ins.add_argument("source", help="Path to recipe/scene JSON or SVG, or '-' for stdin.")
     p_ins.add_argument("--nodes", action="store_true", help="Include per-node bounding boxes in output.")
     p_ins.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_ins.set_defaults(func=_cmd_inspect)
