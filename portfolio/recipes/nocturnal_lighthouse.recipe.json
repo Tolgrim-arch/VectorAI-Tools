@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "view_box": [0, 0, 512, 512],
+    "title": "Nocturnal Coastal Lighthouse"
+  },
+  "palette": {
+    "sky_top": "#0b132b",
+    "sky_mid": "#1c2541",
+    "sky_low": "#3a506b",
+    "sea_top": "#162a45",
+    "sea_bot": "#091322",
+    "cliff_far": "#151d30",
+    "cliff_near": "#0e1525",
+    "tower_lit": "#f8fafc",
+    "tower_mid": "#cbd5e1",
+    "tower_shd": "#64748b",
+    "crimson": "#dc2626",
+    "crimson_dk": "#991b1b",
+    "lamp_core": "#fef08a",
+    "lamp_glow": "#f59e0b",
+    "moon": "#fef9c3"
+  },
+  "defs": [
+    {
+      "kind": "linear_gradient",
+      "id": "sky_grad",
+      "x1": 0, "y1": 0, "x2": 0, "y2": 1,
+      "stops": [
+        {"offset": 0.0, "color": "$sky_top"},
+        {"offset": 0.62, "color": "$sky_mid"},
+        {"offset": 1.0, "color": "$sky_low"}
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "sea_grad",
+      "x1": 0, "y1": 0, "x2": 0, "y2": 1,
+      "stops": [
+        {"offset": 0.0, "color": "$sea_top"},
+        {"offset": 1.0, "color": "$sea_bot"}
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "beam_right",
+      "x1": 0, "y1": 0.5, "x2": 1, "y2": 0.5,
+      "stops": [
+        {"offset": 0.0, "color": "$lamp_core", "opacity": 0.65},
+        {"offset": 0.45, "color": "$lamp_glow", "opacity": 0.22},
+        {"offset": 1.0, "color": "$lamp_glow", "opacity": 0.0}
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "beam_left",
+      "x1": 1, "y1": 0.5, "x2": 0, "y2": 0.5,
+      "stops": [
+        {"offset": 0.0, "color": "$lamp_core", "opacity": 0.55},
+        {"offset": 0.5, "color": "$lamp_glow", "opacity": 0.16},
+        {"offset": 1.0, "color": "$lamp_glow", "opacity": 0.0}
+      ]
+    },
+    {
+      "kind": "radial_gradient",
+      "id": "lantern_halo",
+      "cx": 0.5, "cy": 0.5, "r": 0.5,
+      "stops": [
+        {"offset": 0.0, "color": "$lamp_core", "opacity": 0.95},
+        {"offset": 0.4, "color": "$lamp_glow", "opacity": 0.35},
+        {"offset": 1.0, "color": "$lamp_glow", "opacity": 0.0}
+      ]
+    }
+  ],
+  "ops": [
+    {"op": "layer", "id": "sky", "name": "Sky"},
+    {"op": "rect", "id": "sky_bg", "x": 0, "y": 0, "width": 512, "height": 348, "style": {"fill": "url(#sky_grad)"}},
+    {"op": "path", "id": "moon_crescent", "d": "M 416 68 A 26 26 0 1 0 426 112 A 21 21 0 1 1 416 68 Z", "style": {"fill": "$moon", "opacity": 0.96}},
+    {"op": "circle", "id": "star_1", "cx": 72, "cy": 64, "r": 2.0, "style": {"fill": "#f8fafc", "opacity": 0.85}},
+    {"op": "circle", "id": "star_2", "cx": 134, "cy": 42, "r": 1.5, "style": {"fill": "#e2e8f0", "opacity": 0.7}},
+    {"op": "circle", "id": "star_3", "cx": 292, "cy": 54, "r": 1.8, "style": {"fill": "#fef9c3", "opacity": 0.8}},
+    {"op": "circle", "id": "star_4", "cx": 462, "cy": 146, "r": 1.6, "style": {"fill": "#e2e8f0", "opacity": 0.7}},
+    {"op": "circle", "id": "star_5", "cx": 96, "cy": 148, "r": 1.4, "style": {"fill": "#cbd5e1", "opacity": 0.6}},
+
+    {"op": "layer", "id": "atmosphere", "name": "Light Beams"},
+    {"op": "polygon", "id": "light_beam_r", "points": [[212, 178], [512, 118], [512, 232], [212, 192]], "style": {"fill": "url(#beam_right)"}},
+    {"op": "polygon", "id": "light_beam_l", "points": [[196, 178], [0, 134], [0, 224], [196, 192]], "style": {"fill": "url(#beam_left)"}},
+    {"op": "circle", "id": "lantern_glow", "cx": 204, "cy": 185, "r": 54, "style": {"fill": "url(#lantern_halo)"}},
+
+    {"op": "layer", "id": "sea", "name": "Sea"},
+    {"op": "rect", "id": "sea_bg", "x": 0, "y": 344, "width": 512, "height": 168, "style": {"fill": "url(#sea_grad)"}},
+    {"op": "rect", "id": "moon_ref_1", "x": 384, "y": 360, "width": 46, "height": 4, "rx": 2, "style": {"fill": "$moon", "opacity": 0.55}},
+    {"op": "rect", "id": "moon_ref_2", "x": 392, "y": 374, "width": 32, "height": 3.5, "rx": 2, "style": {"fill": "$moon", "opacity": 0.4}},
+    {"op": "rect", "id": "moon_ref_3", "x": 398, "y": 390, "width": 22, "height": 3, "rx": 1.5, "style": {"fill": "$moon", "opacity": 0.3}},
+    {"op": "rect", "id": "wave_1", "x": 304, "y": 424, "width": 92, "height": 3, "rx": 1.5, "style": {"fill": "#64748b", "opacity": 0.25}},
+    {"op": "rect", "id": "wave_2", "x": 348, "y": 456, "width": 116, "height": 3, "rx": 1.5, "style": {"fill": "#64748b", "opacity": 0.2}},
+
+    {"op": "layer", "id": "cliffs", "name": "Cliffs"},
+    {"op": "polygon", "id": "headland_far", "points": [[0, 356], [88, 312], [186, 320], [274, 344], [326, 356], [0, 356]], "style": {"fill": "$cliff_far"}},
+    {"op": "polygon", "id": "cliff_main", "points": [[0, 512], [0, 354], [78, 336], [150, 342], [254, 342], [292, 376], [318, 434], [364, 512]], "style": {"fill": "$cliff_near"}},
+    {"op": "polygon", "id": "cliff_rim", "points": [[150, 342], [254, 342], [278, 366], [230, 360], [164, 358]], "style": {"fill": "#1e293b"}},
+
+    {"op": "layer", "id": "lighthouse", "name": "Lighthouse"},
+    {"op": "group", "id": "keeper_house", "name": "Keeper House"},
+    {"op": "rect", "id": "house_wall", "parent": "keeper_house", "x": 96, "y": 300, "width": 74, "height": 44, "style": {"fill": "$tower_mid"}},
+    {"op": "rect", "id": "house_shadow", "parent": "keeper_house", "x": 144, "y": 300, "width": 26, "height": 44, "style": {"fill": "$tower_shd"}},
+    {"op": "polygon", "id": "house_roof", "parent": "keeper_house", "points": [[88, 302], [133, 274], [176, 302]], "style": {"fill": "$crimson_dk"}},
+    {"op": "rect", "id": "house_win", "parent": "keeper_house", "x": 114, "y": 314, "width": 16, "height": 16, "rx": 2, "style": {"fill": "$lamp_core"}},
+
+    {"op": "group", "id": "tower_grp", "name": "Tower"},
+    {"op": "polygon", "id": "tower_base", "parent": "tower_grp", "points": [[174, 344], [186, 206], [222, 206], [234, 344]], "style": {"fill": "$tower_lit"}},
+    {"op": "polygon", "id": "tower_shade", "parent": "tower_grp", "points": [[206, 206], [222, 206], [234, 344], [210, 344]], "style": {"fill": "$tower_mid"}},
+    {"op": "polygon", "id": "stripe_top", "parent": "tower_grp", "points": [[183.5, 234], [224.5, 234], [227.5, 266], [180.5, 266]], "style": {"fill": "$crimson"}},
+    {"op": "polygon", "id": "stripe_top_shd", "parent": "tower_grp", "points": [[207, 234], [224.5, 234], [227.5, 266], [208, 266]], "style": {"fill": "$crimson_dk"}},
+    {"op": "polygon", "id": "stripe_bot", "parent": "tower_grp", "points": [[178, 294], [230, 294], [232.5, 322], [175.5, 322]], "style": {"fill": "$crimson"}},
+    {"op": "polygon", "id": "stripe_bot_shd", "parent": "tower_grp", "points": [[209, 294], [230, 294], [232.5, 322], [210, 322]], "style": {"fill": "$crimson_dk"}},
+    {"op": "rect", "id": "gallery_deck", "parent": "tower_grp", "x": 176, "y": 198, "width": 56, "height": 9, "rx": 3, "style": {"fill": "#334155"}},
+    {"op": "rect", "id": "lantern_glass", "parent": "tower_grp", "x": 188, "y": 170, "width": 32, "height": 28, "rx": 2, "style": {"fill": "$lamp_core"}},
+    {"op": "line", "id": "mullion_l", "parent": "tower_grp", "x1": 198, "y1": 170, "x2": 198, "y2": 198, "style": {"stroke": "#1e293b", "stroke_width": 2.2}},
+    {"op": "line", "id": "mullion_r", "parent": "tower_grp", "x1": 210, "y1": 170, "x2": 210, "y2": 198, "style": {"stroke": "#1e293b", "stroke_width": 2.2}},
+    {"op": "path", "id": "lantern_dome", "parent": "tower_grp", "d": "M 184 170 C 186 150 222 150 224 170 Z", "style": {"fill": "$crimson_dk"}},
+    {"op": "line", "id": "finial", "parent": "tower_grp", "x1": 204, "y1": 154, "x2": 204, "y2": 140, "style": {"stroke": "#e2e8f0", "stroke_width": 2.5, "stroke_linecap": "round"}},
+    {"op": "rect", "id": "tower_win_1", "parent": "tower_grp", "x": 199, "y": 244, "width": 10, "height": 14, "rx": 5, "style": {"fill": "$lamp_core"}},
+    {"op": "rect", "id": "tower_win_2", "parent": "tower_grp", "x": 199, "y": 302, "width": 10, "height": 14, "rx": 5, "style": {"fill": "#1e293b"}}
+  ]
+}

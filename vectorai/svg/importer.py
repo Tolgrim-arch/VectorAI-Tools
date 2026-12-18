@@ -430,8 +430,10 @@ def _parse_element(
 
 
 def import_svg_with_report(svg_text: str) -> tuple[Scene, dict[str, Any]]:
-    """Parse standard SVG XML into an editable Scene AND return an explicit fidelity report."""
-    root = ET.fromstring(svg_text)
+    """Parse standard SVG XML into an editable Scene AND return an explicit fidelity & security report."""
+    from vectorai.svg.security import safe_parse_svg_xml
+
+    root, security_findings = safe_parse_svg_xml(svg_text, sanitize=True)
     if _local_tag(root.tag) != "svg":
         raise ValueError(f"Expected root <svg> element, got <{_local_tag(root.tag)}>")
 
@@ -478,11 +480,12 @@ def import_svg_with_report(svg_text: str) -> tuple[Scene, dict[str, Any]]:
         main_layer.children.extend(loose_nodes)
 
     report = {
-        "lossless": len(unsupported) == 0,
+        "lossless": len(unsupported) == 0 and len(security_findings) == 0,
         "preserved_nodes": len(scene.all_ids()),
         "preserved_defs": len(scene.defs),
         "unsupported_count": len(unsupported),
         "unsupported_features": unsupported,
+        "security_findings": security_findings,
     }
     return scene, report
 

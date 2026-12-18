@@ -36,8 +36,10 @@ def optimize_svg(
     compact: bool = True,
 ) -> str:
     """Deterministically clean and compact standard SVG markup without altering visual output."""
+    from vectorai.svg.security import safe_parse_svg_xml
+
     ET.register_namespace("", SVG_NS)
-    root = ET.fromstring(svg_text)
+    root, _ = safe_parse_svg_xml(svg_text, sanitize=True)
     _prune_empty_containers(root)
     if strip_metadata:
         _strip_editor_attrs(root)
