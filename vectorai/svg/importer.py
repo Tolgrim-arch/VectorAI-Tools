@@ -1,4 +1,4 @@
-"""Standard SVG importer converting SVG markup into an editable VectorAI-Tools Scene."""
+"""Standard SVG importer converting SVG markup into an editable Scene with explicit fidelity reporting."""
 
 from __future__ import annotations
 
@@ -19,33 +19,40 @@ from vectorai.model.nodes import (
     PolylineNode,
     RectNode,
     TextNode,
+    UseNode,
     VectorNode,
 )
 from vectorai.model.scene import Scene
 from vectorai.model.style import (
     ClipPathDef,
+    FilterDef,
     GradientStop,
     LinearGradientDef,
+    MaskDef,
+    PatternDef,
     RadialGradientDef,
     Style,
 )
 
 _NUM_RE = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+_XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
+_UNSUPPORTED_ELEMENTS = frozenset(
+    {"style", "script", "animate", "animateTransform", "set", "image", "foreignObject", "textPath", "switch", "a"}
+)
+_UNSUPPORTED_STYLE_ATTRS = frozenset(
+    {"marker-start", "marker-mid", "marker-end", "mix-blend-mode", "vector-effect", "paint-order"}
+)
 
 
 def _local_tag(tag: str) -> str:
-    if "}" in tag:
-        return tag.split("}", 1)[1]
-    return tag
+    return tag.split("}", 1)[1] if "}" in tag else tag
 
 
 def _parse_float(value: str | None, default: float = 0.0) -> float:
     if value is None:
         return default
     m = _NUM_RE.search(value.strip())
-    if not m:
-        return default
-    return float(m.group(0))
+    return float(m.group(0)) if m else default
 
 
 def _parse_offset(value: str | None) -> float:
@@ -71,7 +78,7 @@ def _parse_inline_style(style_attr: str | None) -> dict[str, str]:
     return out
 
 
-def _extract_style(el: ET.Element) -> Style:
+def _extract_style(el: ET.Element, unsupported: list[dict[str, Any]]) -> Style:
     merged: dict[str, str] = {}
     for attr in (
         "fill",
@@ -89,10 +96,23 @@ def _extract_style(el: ET.Element) -> Style:
         "font-weight",
         "text-anchor",
         "clip-path",
+        "mask",
+        "filter",
     ):
         if attr in el.attrib:
             merged[attr] = el.attrib[attr].strip()
-    merged.update(_parse_inline_style(el.attrib.get("style")))
+    inline = _parse_inline_style(el.attrib.get("style"))
+    merged.update(inline)
+
+    for attr in sorted(_UNSUPPORTED_STYLE_ATTRS):
+        if attr in el.attrib or attr in inline:
+            unsupported.append(
+                {
+                    "feature": f"attribute:{attr}",
+                    "element_id": el.attrib.get("id"),
+                    "reason": f"Presentation attribute {attr!r} is not yet modeled and was omitted.",
+                }
+            )
 
     data: dict[str, Any] = {}
     if "fill" in merged:
@@ -125,6 +145,10 @@ def _extract_style(el: ET.Element) -> Style:
         data["text_anchor"] = merged["text-anchor"]
     if "clip-path" in merged and merged["clip-path"] != "none":
         data["clip_path"] = merged["clip-path"]
+    if "mask" in merged and merged["mask"] != "none":
+        data["mask"] = merged["mask"]
+    if "filter" in merged and merged["filter"] != "none":
+        data["filter"] = merged["filter"]
     return Style.from_dict(data)
 
 
@@ -159,11 +183,18 @@ def _parse_stops(el: ET.Element) -> list[GradientStop]:
     return stops
 
 
-def _parse_defs(defs_el: ET.Element, scene: Scene, used_ids: set[str]) -> None:
+def _parse_defs(
+    defs_el: ET.Element,
+    scene: Scene,
+    used_ids: set[str],
+    unsupported: list[dict[str, Any]],
+) -> None:
     for child in defs_el:
         tag = _local_tag(child.tag)
         def_id = child.attrib.get("id")
         if not def_id:
+            if tag in _UNSUPPORTED_ELEMENTS:
+                unsupported.append({"feature": f"element:<{tag}>", "element_id": None, "reason": f"<{tag}> inside <defs> is not preserved."})
             continue
         if tag == "linearGradient":
             scene.add_def(
@@ -193,10 +224,73 @@ def _parse_defs(defs_el: ET.Element, scene: Scene, used_ids: set[str]) -> None:
         elif tag == "clipPath":
             clip_children: list[dict[str, Any]] = []
             for sub in child:
-                node = _parse_element(sub, scene, used_ids, as_layer=False)
+                node = _parse_element(sub, scene, used_ids, unsupported, as_layer=False)
                 if node is not None:
                     clip_children.append(node.to_dict())
             scene.add_def(ClipPathDef(id=def_id, children=clip_children))
+        elif tag == "pattern":
+            pat_children: list[dict[str, Any]] = []
+            for sub in child:
+                node = _parse_element(sub, scene, used_ids, unsupported, as_layer=False)
+                if node is not None:
+                    pat_children.append(node.to_dict())
+            scene.add_def(
+                PatternDef(
+                    id=def_id,
+                    x=_parse_float(child.attrib.get("x"), 0.0),
+                    y=_parse_float(child.attrib.get("y"), 0.0),
+                    width=_parse_float(child.attrib.get("width"), 16.0),
+                    height=_parse_float(child.attrib.get("height"), 16.0),
+                    units=child.attrib.get("patternUnits", "userSpaceOnUse"),
+                    children=pat_children,
+                )
+            )
+        elif tag == "mask":
+            mask_children: list[dict[str, Any]] = []
+            for sub in child:
+                node = _parse_element(sub, scene, used_ids, unsupported, as_layer=False)
+                if node is not None:
+                    mask_children.append(node.to_dict())
+            scene.add_def(MaskDef(id=def_id, children=mask_children))
+        elif tag == "filter":
+            prims = [_local_tag(c.tag) for c in child]
+            if prims == ["feGaussianBlur"]:
+                scene.add_def(
+                    FilterDef(
+                        id=def_id,
+                        effect="blur",
+                        std_deviation=_parse_float(child[0].attrib.get("stdDeviation"), 4.0),
+                    )
+                )
+            elif prims == ["feDropShadow"]:
+                ds = child[0]
+                scene.add_def(
+                    FilterDef(
+                        id=def_id,
+                        effect="drop_shadow",
+                        dx=_parse_float(ds.attrib.get("dx"), 0.0),
+                        dy=_parse_float(ds.attrib.get("dy"), 4.0),
+                        std_deviation=_parse_float(ds.attrib.get("stdDeviation"), 4.0),
+                        flood_color=ds.attrib.get("flood-color", "#000000"),
+                        flood_opacity=_parse_float(ds.attrib.get("flood-opacity"), 0.35),
+                    )
+                )
+            else:
+                unsupported.append(
+                    {
+                        "feature": f"filter:{','.join(prims) or 'empty'}",
+                        "element_id": def_id,
+                        "reason": "Complex SVG filter graph is not faithfully representable as a preset filter.",
+                    }
+                )
+        else:
+            unsupported.append(
+                {
+                    "feature": f"def:<{tag}>",
+                    "element_id": def_id,
+                    "reason": f"Definition <{tag}> is not supported by the editable scene model.",
+                }
+            )
 
 
 def _alloc_id(el: ET.Element, prefix: str, scene: Scene, used_ids: set[str]) -> str:
@@ -215,17 +309,30 @@ def _parse_element(
     el: ET.Element,
     scene: Scene,
     used_ids: set[str],
+    unsupported: list[dict[str, Any]],
     *,
     as_layer: bool = False,
 ) -> VectorNode | None:
     tag = _local_tag(el.tag)
-    if tag in ("defs", "title", "desc", "metadata", "style"):
+    if tag in ("defs", "title", "desc", "metadata"):
+        return None
+    if tag in _UNSUPPORTED_ELEMENTS:
+        unsupported.append(
+            {
+                "feature": f"element:<{tag}>",
+                "element_id": el.attrib.get("id"),
+                "reason": f"SVG <{tag}> element cannot be faithfully preserved in the editable vector model.",
+            }
+        )
         return None
 
+    raw_tags = el.attrib.get("data-tags", "")
+    tags = [t.strip() for t in raw_tags.split(",") if t.strip()]
     common = {
         "name": el.attrib.get("data-name"),
+        "tags": tags,
         "visible": _is_visible(el),
-        "style": _extract_style(el),
+        "style": _extract_style(el, unsupported),
         "transform": Transform2D.from_svg(el.attrib.get("transform")),
     }
 
@@ -233,12 +340,10 @@ def _parse_element(
         node_id = _alloc_id(el, "layer" if as_layer else "group", scene, used_ids)
         children: list[VectorNode] = []
         for child in el:
-            parsed = _parse_element(child, scene, used_ids, as_layer=False)
+            parsed = _parse_element(child, scene, used_ids, unsupported, as_layer=False)
             if parsed is not None:
                 children.append(parsed)
-        if as_layer:
-            return LayerNode(id=node_id, children=children, **common)
-        return GroupNode(id=node_id, children=children, **common)
+        return LayerNode(id=node_id, children=children, **common) if as_layer else GroupNode(id=node_id, children=children, **common)
 
     if tag == "rect":
         return RectNode(
@@ -251,7 +356,6 @@ def _parse_element(
             ry=_parse_float(el.attrib["ry"]) if "ry" in el.attrib else None,
             **common,
         )
-
     if tag == "circle":
         return CircleNode(
             id=_alloc_id(el, "circle", scene, used_ids),
@@ -260,7 +364,6 @@ def _parse_element(
             r=max(0.0, _parse_float(el.attrib.get("r"), 0.0)),
             **common,
         )
-
     if tag == "ellipse":
         return EllipseNode(
             id=_alloc_id(el, "ellipse", scene, used_ids),
@@ -270,7 +373,6 @@ def _parse_element(
             ry=max(0.0, _parse_float(el.attrib.get("ry"), 0.0)),
             **common,
         )
-
     if tag == "line":
         return LineNode(
             id=_alloc_id(el, "line", scene, used_ids),
@@ -280,28 +382,24 @@ def _parse_element(
             y2=_parse_float(el.attrib.get("y2"), 0.0),
             **common,
         )
-
     if tag == "polyline":
         return PolylineNode(
             id=_alloc_id(el, "polyline", scene, used_ids),
             points=_parse_points(el.attrib.get("points")),
             **common,
         )
-
     if tag == "polygon":
         return PolygonNode(
             id=_alloc_id(el, "polygon", scene, used_ids),
             points=_parse_points(el.attrib.get("points")),
             **common,
         )
-
     if tag == "path":
         return PathNode(
             id=_alloc_id(el, "path", scene, used_ids),
             d=el.attrib.get("d", "").strip(),
             **common,
         )
-
     if tag == "text":
         full_text = "".join(el.itertext())
         return TextNode(
@@ -311,12 +409,28 @@ def _parse_element(
             text=full_text,
             **common,
         )
+    if tag == "use":
+        href = el.attrib.get("href") or el.attrib.get(_XLINK_HREF) or ""
+        return UseNode(
+            id=_alloc_id(el, "use", scene, used_ids),
+            href=href.lstrip("#"),
+            x=_parse_float(el.attrib.get("x"), 0.0),
+            y=_parse_float(el.attrib.get("y"), 0.0),
+            **common,
+        )
 
+    unsupported.append(
+        {
+            "feature": f"element:<{tag}>",
+            "element_id": el.attrib.get("id"),
+            "reason": f"Unrecognized SVG element <{tag}> was skipped.",
+        }
+    )
     return None
 
 
-def import_svg(svg_text: str) -> Scene:
-    """Parse standard SVG XML into an editable Scene model."""
+def import_svg_with_report(svg_text: str) -> tuple[Scene, dict[str, Any]]:
+    """Parse standard SVG XML into an editable Scene AND return an explicit fidelity report."""
     root = ET.fromstring(svg_text)
     if _local_tag(root.tag) != "svg":
         raise ValueError(f"Expected root <svg> element, got <{_local_tag(root.tag)}>")
@@ -337,6 +451,7 @@ def import_svg(svg_text: str) -> Scene:
 
     scene = Scene(width=width, height=height, view_box=view_box)
     used_ids: set[str] = set()
+    unsupported: list[dict[str, Any]] = []
     loose_nodes: list[VectorNode] = []
 
     for child in root:
@@ -346,15 +461,15 @@ def import_svg(svg_text: str) -> Scene:
         elif tag == "desc" and child.text:
             scene.description = child.text.strip()
         elif tag == "defs":
-            _parse_defs(child, scene, used_ids)
+            _parse_defs(child, scene, used_ids, unsupported)
         elif tag == "rect" and child.attrib.get("id") == "__background__":
             scene.background = child.attrib.get("fill")
         elif tag == "g":
-            layer = _parse_element(child, scene, used_ids, as_layer=True)
+            layer = _parse_element(child, scene, used_ids, unsupported, as_layer=True)
             if isinstance(layer, LayerNode):
                 scene.layers.append(layer)
         else:
-            node = _parse_element(child, scene, used_ids, as_layer=False)
+            node = _parse_element(child, scene, used_ids, unsupported, as_layer=False)
             if node is not None:
                 loose_nodes.append(node)
 
@@ -362,6 +477,19 @@ def import_svg(svg_text: str) -> Scene:
         main_layer = scene.ensure_layer("main")
         main_layer.children.extend(loose_nodes)
 
+    report = {
+        "lossless": len(unsupported) == 0,
+        "preserved_nodes": len(scene.all_ids()),
+        "preserved_defs": len(scene.defs),
+        "unsupported_count": len(unsupported),
+        "unsupported_features": unsupported,
+    }
+    return scene, report
+
+
+def import_svg(svg_text: str) -> Scene:
+    """Parse standard SVG XML into an editable Scene model."""
+    scene, _ = import_svg_with_report(svg_text)
     return scene
 
 
@@ -371,3 +499,11 @@ def import_svg_file(path: str | Path) -> Scene:
     if not resolved.exists():
         raise FileNotFoundError(f"SVG file not found: {resolved}")
     return import_svg(resolved.read_text(encoding="utf-8-sig"))
+
+
+def import_svg_file_with_report(path: str | Path) -> tuple[Scene, dict[str, Any]]:
+    """Read and import an SVG file from disk, returning (Scene, fidelity_report)."""
+    resolved = Path(path).resolve()
+    if not resolved.exists():
+        raise FileNotFoundError(f"SVG file not found: {resolved}")
+    return import_svg_with_report(resolved.read_text(encoding="utf-8-sig"))

@@ -18,6 +18,9 @@ class VectorNode:
     transform: Transform2D = field(default_factory=Transform2D)
     visible: bool = True
     name: str | None = None
+    tags: list[str] = field(default_factory=list)
+    pivot: Point2D | None = None
+    anchors: dict[str, Point2D] = field(default_factory=dict)
     metadata: dict[str, Any] = field(default_factory=dict)
 
     kind: str = field(init=False, default="node")
@@ -42,6 +45,12 @@ class VectorNode:
         out: dict[str, Any] = {"kind": self.kind, "id": self.id}
         if self.name is not None:
             out["name"] = self.name
+        if self.tags:
+            out["tags"] = list(self.tags)
+        if self.pivot is not None:
+            out["pivot"] = self.pivot.to_list()
+        if self.anchors:
+            out["anchors"] = {k: v.to_list() for k, v in sorted(self.anchors.items())}
         if not self.visible:
             out["visible"] = False
         style_dict = self.style.to_dict()
@@ -279,6 +288,30 @@ class GroupNode(VectorNode):
 
 
 @dataclass(slots=True)
+class UseNode(VectorNode):
+    """Explicit SVG <use> reference reusing another node by id with optional offset."""
+
+    href: str = ""
+    x: float = 0.0
+    y: float = 0.0
+
+    def __post_init__(self) -> None:
+        self.kind = "use"
+        self.x = float(self.x)
+        self.y = float(self.y)
+        self.href = self.href.lstrip("#")
+
+    def to_dict(self) -> dict[str, Any]:
+        out = self._base_dict()
+        out["href"] = self.href
+        if self.x != 0.0:
+            out["x"] = self.x
+        if self.y != 0.0:
+            out["y"] = self.y
+        return out
+
+
+@dataclass(slots=True)
 class LayerNode(GroupNode):
     """Top-level semantic layer in a vector scene."""
 
@@ -292,9 +325,13 @@ def node_from_dict(data: dict[str, Any]) -> VectorNode:
     if not isinstance(kind, str):
         raise ValueError(f"Node is missing string 'kind': {data!r}")
     node_id = str(data["id"])
+    raw_anchors = data.get("anchors") or {}
     common = {
         "id": node_id,
         "name": data.get("name"),
+        "tags": [str(t) for t in data.get("tags", [])],
+        "pivot": Point2D.from_any(data["pivot"]) if data.get("pivot") is not None else None,
+        "anchors": {str(k): Point2D.from_any(v) for k, v in raw_anchors.items()},
         "visible": bool(data.get("visible", True)),
         "style": Style.from_dict(data.get("style")),
         "transform": Transform2D.from_any(data.get("transform")),
@@ -352,6 +389,13 @@ def node_from_dict(data: dict[str, Any]) -> VectorNode:
             x=float(data["x"]),
             y=float(data["y"]),
             text=str(data.get("text", "")),
+        )
+    if kind == "use":
+        return UseNode(
+            **common,
+            href=str(data["href"]),
+            x=float(data.get("x", 0.0)),
+            y=float(data.get("y", 0.0)),
         )
     if kind == "group":
         return GroupNode(

@@ -20,10 +20,15 @@ from vectorai.cli.discovery import (
 from vectorai.inspect.diagnostics import inspect_scene
 from vectorai.model.scene import Scene
 from vectorai.preview.sheet import VALID_BACKGROUNDS, render_preview_png, render_review_sheet
+from vectorai.project.store import Project, diff_scenes
 from vectorai.recipe.runner import RecipeResult, run_recipe
 from vectorai.recipe.schema import RECIPE_SCHEMA_VERSION, build_recipe_schema
 from vectorai.svg.exporter import export_svg, write_svg
-from vectorai.svg.importer import import_svg, import_svg_file
+from vectorai.svg.importer import (
+    import_svg_file,
+    import_svg_file_with_report,
+    import_svg_with_report,
+)
 from vectorai.svg.optimizer import optimize_svg
 
 
@@ -43,7 +48,10 @@ def _load_scene_or_recipe(source: str) -> RecipeResult:
         return RecipeResult(scene=scene, warnings=[], ops_executed=0, recipe_hash=scene.content_hash())
     data, base_dir = _read_json_source(source)
     if not isinstance(data, dict):
-        raise ValueError(f"Expected a JSON object for recipe or scene, got {type(data).__name__}")
+        raise ValueError(f"Expected a JSON object for recipe, scene, or project, got {type(data).__name__}")
+    if "project_schema_version" in data and "scene" in data:
+        proj = Project.from_dict(data)
+        return RecipeResult(scene=proj.scene, warnings=[], ops_executed=0, recipe_hash=proj.scene.content_hash())
     if "layers" in data and "ops" not in data:
         scene = Scene.from_dict(data)
         return RecipeResult(scene=scene, warnings=[], ops_executed=0, recipe_hash=scene.content_hash())
@@ -336,26 +344,199 @@ def _cmd_preview(args: argparse.Namespace) -> int:
 
 def _cmd_import(args: argparse.Namespace) -> int:
     if args.source == "-":
-        scene = import_svg(sys.stdin.read())
+        scene, report = import_svg_with_report(sys.stdin.read())
     else:
-        scene = import_svg_file(args.source)
+        scene, report = import_svg_file_with_report(args.source)
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(scene.to_json(indent=2) + "\n", encoding="utf-8")
+    if args.as_project:
+        proj = Project.from_scene(scene, name=args.name or out.stem, label="Imported from SVG")
+        proj.save(out)
+    else:
+        out.write_text(scene.to_json(indent=2) + "\n", encoding="utf-8")
     diag = inspect_scene(scene)
     payload = {
         "ok": True,
         "schema_version": 1,
         "output": str(out),
+        "format": "project" if args.as_project else "scene",
         "content_hash": scene.content_hash(),
         "scene": diag["scene"],
         "diagnostics_summary": diag["summary"],
+        "import_report": report,
     }
     _emit(
         payload,
         as_json=args.json,
-        text=f"Imported SVG -> {out} ({diag['scene']['visible_drawable_count']} drawable(s), {diag['scene']['layer_count']} layer(s))",
+        text=(
+            f"Imported SVG -> {out} ({diag['scene']['visible_drawable_count']} drawable(s), "
+            f"lossless={report['lossless']}, unsupported={report['unsupported_count']})"
+        ),
     )
+    return 0
+
+
+def _cmd_query(args: argparse.Namespace) -> int:
+    result = _load_scene_or_recipe(args.source)
+    matches = result.scene.select(
+        node_id=args.id,
+        name=args.name,
+        group=args.group,
+        tag=args.tag,
+        kind=args.kind,
+        layer=args.layer,
+    )
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "count": len(matches),
+        "nodes": matches,
+    }
+    if args.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=True))
+    else:
+        print(f"Matched {len(matches)} node(s):")
+        for m in matches:
+            tag_str = f" tags={m['tags']}" if m["tags"] else ""
+            name_str = f" ({m['name']})" if m["name"] else ""
+            print(f"  {m['id']}{name_str} [{m['kind']}] parent={m['parent_id']}{tag_str}")
+    return 0
+
+
+def _cmd_diff(args: argparse.Namespace) -> int:
+    scene_a = _load_scene_or_recipe(args.source_a).scene
+    scene_b = _load_scene_or_recipe(args.source_b).scene
+    report = diff_scenes(scene_a, scene_b)
+    payload = {"ok": True, **report}
+    _emit(
+        payload,
+        as_json=args.json,
+        text=(
+            f"Diff: +{report['summary']['added']} -{report['summary']['removed']} "
+            f"~{report['summary']['modified']} (identical={report['identical']})"
+        ),
+    )
+    return 0
+
+
+def _cmd_project_init(args: argparse.Namespace) -> int:
+    out = Path(args.project)
+    if out.exists() and not args.force:
+        raise FileExistsError(f"Project file already exists: {out} (pass --force to overwrite)")
+    proj = Project.create(
+        name=args.name or out.stem,
+        width=args.width,
+        height=args.height,
+        background=args.background,
+    )
+    proj.save(out)
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "project": str(out),
+        "name": proj.name,
+        "rev": proj.current_rev,
+        "scene_hash": proj.scene.content_hash(),
+    }
+    _emit(payload, as_json=args.json, text=f"Initialized project {proj.name!r} at {out} (rev 0)")
+    return 0
+
+
+def _cmd_project_apply(args: argparse.Namespace) -> int:
+    proj = Project.load(args.project)
+    patch_raw, patch_dir = _read_json_source(args.patch)
+    result = proj.apply_transaction(
+        patch_raw,
+        label=args.label,
+        scope=args.scope,
+        solve=not args.no_solve,
+        base_dir=patch_dir,
+    )
+    proj.save(args.project)
+    payload = {"ok": True, "schema_version": 1, "project": str(args.project), **result}
+    _emit(
+        payload,
+        as_json=args.json,
+        text=f"Committed rev {result['rev']} ({result['label']}): +{result['diff']['summary']['added']} -{result['diff']['summary']['removed']} ~{result['diff']['summary']['modified']}",
+    )
+    return 0
+
+
+def _cmd_project_undo(args: argparse.Namespace) -> int:
+    proj = Project.load(args.project)
+    info = proj.undo(steps=args.steps)
+    proj.save(args.project)
+    payload = {"ok": True, "schema_version": 1, "project": str(args.project), **info}
+    _emit(payload, as_json=args.json, text=f"Undid to rev {info['rev']} ({info['label']})")
+    return 0
+
+
+def _cmd_project_redo(args: argparse.Namespace) -> int:
+    proj = Project.load(args.project)
+    info = proj.redo(steps=args.steps)
+    proj.save(args.project)
+    payload = {"ok": True, "schema_version": 1, "project": str(args.project), **info}
+    _emit(payload, as_json=args.json, text=f"Redid to rev {info['rev']} ({info['label']})")
+    return 0
+
+
+def _cmd_project_history(args: argparse.Namespace) -> int:
+    proj = Project.load(args.project)
+    entries = proj.history_summary()
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "project": str(args.project),
+        "name": proj.name,
+        "current_rev": proj.current_rev,
+        "history": entries,
+    }
+    if args.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=True))
+    else:
+        for e in entries:
+            marker = "*" if e["active"] else " "
+            print(f"{marker} rev {e['rev']}: {e['label']} ({e['scene_hash'][:10]}) ops={e['op_count']}")
+    return 0
+
+
+def _cmd_project_diff(args: argparse.Namespace) -> int:
+    proj = Project.load(args.project)
+    report = proj.diff(from_rev=args.from_rev, to_rev=args.to_rev)
+    payload = {"ok": True, "project": str(args.project), **report}
+    _emit(
+        payload,
+        as_json=args.json,
+        text=(
+            f"Diff rev {report['from_rev']} -> rev {report['to_rev']}: "
+            f"+{report['summary']['added']} -{report['summary']['removed']} ~{report['summary']['modified']}"
+        ),
+    )
+    return 0
+
+
+def _cmd_project_export(args: argparse.Namespace) -> int:
+    proj = Project.load(args.project)
+    raw_svg = export_svg(
+        proj.scene,
+        precision=args.precision,
+        pretty=not args.compact,
+        include_hidden=args.include_hidden,
+    )
+    if args.optimize:
+        raw_svg = optimize_svg(raw_svg, compact=args.compact)
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(raw_svg, encoding="utf-8")
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "project": str(args.project),
+        "rev": proj.current_rev,
+        "output": str(out),
+        "scene_hash": proj.scene.content_hash(),
+    }
+    _emit(payload, as_json=args.json, text=f"Exported rev {proj.current_rev} -> {out}")
     return 0
 
 
@@ -509,11 +690,89 @@ def build_parser() -> AgentArgumentParser:
     p_prev.set_defaults(func=_cmd_preview)
 
     # import
-    p_imp = sub.add_parser("import", help="Import a standard SVG file into an editable scene JSON.")
+    p_imp = sub.add_parser("import", help="Import a standard SVG file into an editable scene or versioned project.")
     p_imp.add_argument("source", help="Input SVG file path, or '-' for stdin.")
-    p_imp.add_argument("-o", "--output", required=True, help="Output scene JSON path.")
+    p_imp.add_argument("-o", "--output", required=True, help="Output scene or project JSON path.")
+    p_imp.add_argument("--as-project", action="store_true", help="Save as a versioned .vproj.json project with history.")
+    p_imp.add_argument("--name", default=None, help="Optional project name when using --as-project.")
     p_imp.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_imp.set_defaults(func=_cmd_import)
+
+    # query
+    p_q = sub.add_parser("query", help="Query specific nodes by id, name, group, tag, kind, or layer without dumping the full scene.")
+    p_q.add_argument("source", help="Path to project, scene, recipe JSON, or SVG.")
+    p_q.add_argument("--id", default=None, help="Exact node ID.")
+    p_q.add_argument("--name", default=None, help="Case-insensitive substring match on semantic name.")
+    p_q.add_argument("--group", default=None, help="Restrict search to a group/layer subtree ID.")
+    p_q.add_argument("--tag", default=None, help="Filter by exact tag.")
+    p_q.add_argument("--kind", default=None, help="Filter by node kind (rect, path, group, etc.).")
+    p_q.add_argument("--layer", default=None, help="Restrict search to a top-level layer ID.")
+    p_q.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_q.set_defaults(func=_cmd_query)
+
+    # diff
+    p_diff = sub.add_parser("diff", help="Compare two scenes, recipes, projects, or SVGs semantically.")
+    p_diff.add_argument("source_a", help="Baseline scene/recipe/project/SVG.")
+    p_diff.add_argument("source_b", help="Updated scene/recipe/project/SVG.")
+    p_diff.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_diff.set_defaults(func=_cmd_diff)
+
+    # project
+    p_proj = sub.add_parser("project", help="Manage versioned editable vector projects with history, undo/redo, and scoped transactions.")
+    proj_sub = p_proj.add_subparsers(dest="project_cmd", metavar="<action>")
+
+    pp_init = proj_sub.add_parser("init", help="Create a new versioned project file.")
+    pp_init.add_argument("project", help="Output .vproj.json path.")
+    pp_init.add_argument("--name", default=None, help="Project name.")
+    pp_init.add_argument("--width", type=float, default=512.0, help="Canvas width.")
+    pp_init.add_argument("--height", type=float, default=512.0, help="Canvas height.")
+    pp_init.add_argument("--background", default=None, help="Optional canvas background.")
+    pp_init.add_argument("--force", action="store_true", help="Overwrite existing project file.")
+    pp_init.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    pp_init.set_defaults(func=_cmd_project_init)
+
+    pp_apply = proj_sub.add_parser("apply", help="Apply an atomic edit transaction with optional scope isolation.")
+    pp_apply.add_argument("project", help="Project .vproj.json path.")
+    pp_apply.add_argument("--patch", required=True, help="Patch ops JSON or recipe path, or '-' for stdin.")
+    pp_apply.add_argument("--label", default="Edit", help="Revision label.")
+    pp_apply.add_argument("--scope", default=None, help="Restrict modifications strictly to this node/group subtree ID.")
+    pp_apply.add_argument("--no-solve", action="store_true", help="Skip automatic geometric constraint solving.")
+    pp_apply.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    pp_apply.set_defaults(func=_cmd_project_apply)
+
+    pp_undo = proj_sub.add_parser("undo", help="Undo one or more revisions.")
+    pp_undo.add_argument("project", help="Project .vproj.json path.")
+    pp_undo.add_argument("--steps", type=int, default=1, help="Number of revisions to undo.")
+    pp_undo.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    pp_undo.set_defaults(func=_cmd_project_undo)
+
+    pp_redo = proj_sub.add_parser("redo", help="Redo one or more undone revisions.")
+    pp_redo.add_argument("project", help="Project .vproj.json path.")
+    pp_redo.add_argument("--steps", type=int, default=1, help="Number of revisions to redo.")
+    pp_redo.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    pp_redo.set_defaults(func=_cmd_project_redo)
+
+    pp_hist = proj_sub.add_parser("history", help="List compact revision history.")
+    pp_hist.add_argument("project", help="Project .vproj.json path.")
+    pp_hist.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    pp_hist.set_defaults(func=_cmd_project_history)
+
+    pp_diff = proj_sub.add_parser("diff", help="Diff two revisions in a project.")
+    pp_diff.add_argument("project", help="Project .vproj.json path.")
+    pp_diff.add_argument("--from", dest="from_rev", type=int, default=None, help="Source revision number.")
+    pp_diff.add_argument("--to", dest="to_rev", type=int, default=None, help="Target revision number.")
+    pp_diff.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    pp_diff.set_defaults(func=_cmd_project_diff)
+
+    pp_exp = proj_sub.add_parser("export", help="Export the active project revision to standard SVG.")
+    pp_exp.add_argument("project", help="Project .vproj.json path.")
+    pp_exp.add_argument("-o", "--output", required=True, help="Output SVG path.")
+    pp_exp.add_argument("--precision", type=int, default=3, help="Decimal precision.")
+    pp_exp.add_argument("--compact", action="store_true", help="Emit compact SVG.")
+    pp_exp.add_argument("--optimize", action="store_true", help="Optimize SVG output.")
+    pp_exp.add_argument("--include-hidden", action="store_true", help="Include hidden nodes.")
+    pp_exp.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    pp_exp.set_defaults(func=_cmd_project_export)
 
     # edit
     p_edit = sub.add_parser("edit", help="Apply incremental edit ops to an existing scene or recipe.")

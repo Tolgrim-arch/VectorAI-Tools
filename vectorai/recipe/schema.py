@@ -30,7 +30,7 @@ STYLE_FIELDS: frozenset[str] = frozenset(
 )
 
 COMMON_NODE_OP_FIELDS: frozenset[str] = (
-    frozenset({"op", "id", "name", "layer", "parent", "index", "visible", "style", "transform", "metadata"})
+    frozenset({"op", "id", "name", "tags", "pivot", "anchors", "layer", "parent", "index", "visible", "style", "transform", "metadata"})
     | STYLE_FIELDS
 )
 
@@ -387,6 +387,49 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "required": [],
         "optional": ["targets", "subpaths", "keep_sources", "precision", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
         "example": {"op": "compound_path", "id": "ring", "targets": ["outer", "inner"], "fill_rule": "evenodd"},
+    },
+    # Scene-level reuse, relative placement, constraints, anchors, and tags
+    "use": {
+        "category": "structure",
+        "summary": "Explicitly reuse an existing node by ID via SVG <use href='#id'>.",
+        "required": ["href"],
+        "optional": ["x", "y", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "use", "id": "eye_right", "href": "eye_left", "x": 40, "y": 0},
+    },
+    "place_relative": {
+        "category": "composition",
+        "summary": "Position a node relative to another node ('above', 'below', 'left_of', 'right_of', 'centered_on', 'anchor').",
+        "required": ["target", "reference", "relation"],
+        "optional": ["gap", "offset", "target_anchor", "ref_anchor"],
+        "example": {"op": "place_relative", "target": "hand_l", "reference": "arm_l", "relation": "anchor", "target_anchor": "wrist", "ref_anchor": "wrist"},
+    },
+    "add_constraint": {
+        "category": "composition",
+        "summary": "Attach a persistent geometric constraint ('attach_anchor', 'align_with', 'keep_inside', 'match_size') to the scene.",
+        "required": ["kind", "target"],
+        "optional": ["reference", "target_anchor", "ref_anchor", "offset", "horizontal", "vertical", "margin", "padding", "ratio", "axis", "solve"],
+        "example": {"op": "add_constraint", "kind": "attach_anchor", "target": "head", "target_anchor": "bottom_center", "reference": "torso", "ref_anchor": "top_center"},
+    },
+    "solve_constraints": {
+        "category": "composition",
+        "summary": "Deterministically enforce all persistent geometric constraints on the scene.",
+        "required": [],
+        "optional": ["iterations"],
+        "example": {"op": "solve_constraints", "iterations": 2},
+    },
+    "set_anchors": {
+        "category": "edit",
+        "summary": "Set or clear the local pivot and named anchor points on an existing node.",
+        "required": ["target"],
+        "optional": ["pivot", "anchors"],
+        "example": {"op": "set_anchors", "target": "torso", "pivot": [256, 280], "anchors": {"neck": [256, 210]}},
+    },
+    "set_tags": {
+        "category": "edit",
+        "summary": "Set, add, or remove semantic tags on an existing node for targeted querying.",
+        "required": ["target"],
+        "optional": ["tags", "add", "remove"],
+        "example": {"op": "set_tags", "target": "eye_left", "add": ["face", "highlight"]},
     },
 }
 

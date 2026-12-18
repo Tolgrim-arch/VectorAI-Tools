@@ -28,6 +28,7 @@ class Scene:
     palette: dict[str, str] = field(default_factory=dict)
     defs: list[DefItem] = field(default_factory=list)
     layers: list[LayerNode] = field(default_factory=list)
+    constraints: list[dict[str, Any]] = field(default_factory=list)
     metadata: dict[str, Any] = field(default_factory=dict)
     schema_version: int = SCENE_SCHEMA_VERSION
     _auto_id_counter: int = field(default=0, repr=False, compare=False)
@@ -167,6 +168,178 @@ class Scene:
                 acc = lb if acc is None else acc.union(lb)
         return acc
 
+    def _find_with_parent_transform(
+        self, node_id: str
+    ) -> tuple[VectorNode, GroupNode | None, Transform2D] | None:
+        def _search(
+            container: GroupNode, parent_world: Transform2D
+        ) -> tuple[VectorNode, GroupNode, Transform2D] | None:
+            c_world = parent_world.compose(container.transform)
+            for child in container.children:
+                if child.id == node_id:
+                    return (child, container, c_world)
+                if isinstance(child, GroupNode):
+                    found = _search(child, c_world)
+                    if found is not None:
+                        return found
+            return None
+
+        identity = Transform2D.identity()
+        for layer in self.layers:
+            if layer.id == node_id:
+                return (layer, None, identity)
+            found = _search(layer, identity)
+            if found is not None:
+                return found
+        return None
+
+    def world_transform(self, node_id: str) -> Transform2D:
+        """Return the accumulated global Transform2D of a node."""
+        ctx = self._find_with_parent_transform(node_id)
+        if ctx is None:
+            raise ValueError(f"Node {node_id!r} not found")
+        node, _, parent_world = ctx
+        return parent_world.compose(node.transform)
+
+    def world_bbox(self, node_id: str) -> BBox | None:
+        """Return the geometric world bounding box of a node."""
+        ctx = self._find_with_parent_transform(node_id)
+        if ctx is None:
+            raise ValueError(f"Node {node_id!r} not found")
+        node, _, parent_world = ctx
+        return node.world_bbox(parent_world)
+
+    def visual_bbox(self, node_id: str) -> BBox | None:
+        """Return the visual world bounding box including stroke width and filter margins."""
+        from vectorai.model.style import FilterDef
+
+        ctx = self._find_with_parent_transform(node_id)
+        if ctx is None:
+            raise ValueError(f"Node {node_id!r} not found")
+        node, _, parent_world = ctx
+        geom = node.world_bbox(parent_world)
+        if geom is None:
+            return None
+        pad = 0.0
+        if node.style.stroke and node.style.stroke != "none":
+            sw = float(node.style.stroke_width if node.style.stroke_width is not None else 1.0)
+            pad = max(pad, sw * 0.5)
+        if node.style.filter:
+            fid = node.style.filter.removeprefix("url(#").removesuffix(")")
+            for d in self.defs:
+                if isinstance(d, FilterDef) and d.id == fid:
+                    pad += d.std_deviation * 2.5 + max(abs(d.dx), abs(d.dy))
+        return geom.expand(pad) if pad > 0.0 else geom
+
+    def world_anchor(self, node_id: str, anchor: str = "center") -> Any:
+        """Resolve a named anchor or standard box anchor ('center', 'top_left', etc.) in world space."""
+        from vectorai.model.geometry import Point2D
+
+        ctx = self._find_with_parent_transform(node_id)
+        if ctx is None:
+            raise ValueError(f"Node {node_id!r} not found")
+        node, _, parent_world = ctx
+        combined = parent_world.compose(node.transform)
+        if anchor in node.anchors:
+            return combined.apply(node.anchors[anchor])
+        if anchor == "pivot" and node.pivot is not None:
+            return combined.apply(node.pivot)
+        bbox = node.world_bbox(parent_world)
+        if bbox is None:
+            raise ValueError(f"Node {node_id!r} has no visible bounding box for anchor {anchor!r}")
+        named = {
+            "center": Point2D(bbox.cx, bbox.cy),
+            "pivot": Point2D(bbox.cx, bbox.cy),
+            "top_left": Point2D(bbox.min_x, bbox.min_y),
+            "top_center": Point2D(bbox.cx, bbox.min_y),
+            "top_right": Point2D(bbox.max_x, bbox.min_y),
+            "left_center": Point2D(bbox.min_x, bbox.cy),
+            "right_center": Point2D(bbox.max_x, bbox.cy),
+            "bottom_left": Point2D(bbox.min_x, bbox.max_y),
+            "bottom_center": Point2D(bbox.cx, bbox.max_y),
+            "bottom_right": Point2D(bbox.max_x, bbox.max_y),
+        }
+        if anchor not in named:
+            raise ValueError(f"Unknown anchor {anchor!r} on node {node_id!r}")
+        return named[anchor]
+
+    def subtree_ids(self, node_id: str) -> set[str]:
+        """Return the set of IDs containing node_id and all its descendants."""
+        node = self.find_node(node_id)
+        if node is None:
+            raise ValueError(f"Node {node_id!r} not found")
+        out: set[str] = set()
+
+        def _collect(n: VectorNode) -> None:
+            out.add(n.id)
+            if isinstance(n, GroupNode):
+                for c in n.children:
+                    _collect(c)
+
+        _collect(node)
+        return out
+
+    def select(
+        self,
+        *,
+        node_id: str | None = None,
+        name: str | None = None,
+        group: str | None = None,
+        tag: str | None = None,
+        kind: str | None = None,
+        layer: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Query only the relevant nodes without dumping the full scene into context."""
+        allowed_ids: set[str] | None = None
+        if group is not None:
+            allowed_ids = self.subtree_ids(group)
+        if layer is not None:
+            layer_ids = self.subtree_ids(layer)
+            allowed_ids = layer_ids if allowed_ids is None else (allowed_ids & layer_ids)
+
+        results: list[dict[str, Any]] = []
+
+        def _walk(node: VectorNode, parent_id: str | None, parent_world: Transform2D) -> None:
+            combined = parent_world.compose(node.transform)
+            match = True
+            if allowed_ids is not None and node.id not in allowed_ids:
+                match = False
+            if node_id is not None and node.id != node_id:
+                match = False
+            if name is not None and (node.name is None or name.lower() not in node.name.lower()):
+                match = False
+            if tag is not None and tag not in node.tags:
+                match = False
+            if kind is not None and node.kind != kind:
+                match = False
+
+            if match:
+                wb = node.world_bbox(parent_world)
+                vb = self.visual_bbox(node.id)
+                results.append(
+                    {
+                        "id": node.id,
+                        "name": node.name,
+                        "kind": node.kind,
+                        "parent_id": parent_id,
+                        "tags": list(node.tags),
+                        "visible": node.visible,
+                        "pivot": node.pivot.to_list() if node.pivot is not None else None,
+                        "anchors": {k: v.to_list() for k, v in sorted(node.anchors.items())},
+                        "world_bbox": wb.to_dict() if wb is not None else None,
+                        "visual_bbox": vb.to_dict() if vb is not None else None,
+                        "style": node.style.to_dict(),
+                    }
+                )
+            if isinstance(node, GroupNode):
+                for child in node.children:
+                    _walk(child, node.id, combined)
+
+        identity = Transform2D.identity()
+        for lyr in self.layers:
+            _walk(lyr, None, identity)
+        return results
+
     def to_dict(self) -> dict[str, Any]:
         assert self.view_box is not None
         out: dict[str, Any] = {
@@ -186,6 +359,8 @@ class Scene:
         if self.defs:
             out["defs"] = [d.to_dict() for d in self.defs]
         out["layers"] = [layer.to_dict() for layer in self.layers]
+        if self.constraints:
+            out["constraints"] = list(self.constraints)
         if self.metadata:
             out["metadata"] = dict(self.metadata)
         return out
@@ -223,6 +398,7 @@ class Scene:
             palette={str(k): str(v) for k, v in data.get("palette", {}).items()},
             defs=defs,
             layers=layers,
+            constraints=list(data.get("constraints", [])),
             metadata=dict(data.get("metadata", {})),
             schema_version=version,
         )

@@ -17,6 +17,7 @@ from vectorai.model.nodes import (
     PolylineNode,
     RectNode,
     TextNode,
+    UseNode,
     VectorNode,
     node_from_dict,
 )
@@ -46,6 +47,8 @@ def _apply_common_attrs(
     el.set("id", node.id)
     if node.name:
         el.set("data-name", node.name)
+    if node.tags:
+        el.set("data-tags", ",".join(node.tags))
     if not node.visible and include_hidden:
         el.set("display", "none")
     transform_svg = node.transform.to_svg(precision=precision + 1)
@@ -149,6 +152,16 @@ def _build_node_element(
         el.set("x", fmt_num(node.x, precision))
         el.set("y", fmt_num(node.y, precision))
         el.text = node.text
+        return el
+
+    if isinstance(node, UseNode):
+        el = ET.Element("use")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        el.set("href", f"#{node.href}")
+        if node.x != 0.0:
+            el.set("x", fmt_num(node.x, precision))
+        if node.y != 0.0:
+            el.set("y", fmt_num(node.y, precision))
         return el
 
     raise ValueError(f"Unsupported node type for SVG export: {type(node).__name__}")

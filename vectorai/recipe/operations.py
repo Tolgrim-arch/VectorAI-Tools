@@ -61,9 +61,13 @@ def _extract_style(op: dict[str, Any]) -> Style:
 
 def _common_node_kwargs(scene: Scene, op: dict[str, Any], prefix: str) -> dict[str, Any]:
     node_id = str(op["id"]) if op.get("id") is not None else scene.next_id(prefix)
+    raw_anchors = op.get("anchors") or {}
     return {
         "id": node_id,
         "name": op.get("name"),
+        "tags": [str(t) for t in op.get("tags", [])],
+        "pivot": Point2D.from_any(op["pivot"]) if op.get("pivot") is not None else None,
+        "anchors": {str(k): Point2D.from_any(v) for k, v in raw_anchors.items()},
         "visible": bool(op.get("visible", True)),
         "style": _extract_style(op),
         "transform": Transform2D.from_any(op.get("transform")),
