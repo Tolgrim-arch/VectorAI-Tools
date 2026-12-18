@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "view_box": [0, 0, 512, 512],
+    "background": "#f5ebe0",
+    "title": "Isometric Espresso Station"
+  },
+  "palette": {
+    "cream_top": "#fffdf9",
+    "cream_l": "#e8dfd1",
+    "cream_r": "#cfc2ae",
+    "steel_top": "#e2e8f0",
+    "steel_l": "#94a3b8",
+    "steel_r": "#64748b",
+    "brass": "#d97706",
+    "brass_hi": "#fbbf24",
+    "walnut_top": "#8b5a2b",
+    "walnut_l": "#6b4220",
+    "walnut_r": "#4a2c14",
+    "coffee": "#3e1f0d",
+    "cup_lit": "#ffffff",
+    "cup_shd": "#cbd5e1",
+    "teal": "#0d9488"
+  },
+  "ops": [
+    {"op": "layer", "id": "counter", "name": "Walnut Counter"},
+    {"op": "polygon", "id": "table_top", "points": [[256, 250], [456, 350], [256, 450], [56, 350]], "style": {"fill": "$walnut_top"}},
+    {"op": "polygon", "id": "table_left", "points": [[56, 350], [256, 450], [256, 478], [56, 378]], "style": {"fill": "$walnut_l"}},
+    {"op": "polygon", "id": "table_right", "points": [[256, 450], [456, 350], [456, 378], [256, 478]], "style": {"fill": "$walnut_r"}},
+    {"op": "polygon", "id": "machine_shadow", "points": [[136, 336], [268, 402], [380, 346], [248, 280]], "style": {"fill": "#2c1608", "opacity": 0.28}},
+
+    {"op": "layer", "id": "machine", "name": "Espresso Machine"},
+    {"op": "group", "id": "drip_tray", "name": "Drip Tray"},
+    {"op": "polygon", "id": "tray_top", "parent": "drip_tray", "points": [[144, 326], [256, 382], [356, 332], [244, 276]], "style": {"fill": "$steel_top"}},
+    {"op": "polygon", "id": "tray_left", "parent": "drip_tray", "points": [[144, 326], [256, 382], [256, 400], [144, 344]], "style": {"fill": "$steel_l"}},
+    {"op": "polygon", "id": "tray_right", "parent": "drip_tray", "points": [[256, 382], [356, 332], [356, 350], [256, 400]], "style": {"fill": "$steel_r"}},
+    {"op": "line", "id": "grate_1", "parent": "drip_tray", "x1": 176, "y1": 324, "x2": 266, "y2": 369, "style": {"stroke": "#475569", "stroke_width": 2.5}},
+    {"op": "line", "id": "grate_2", "parent": "drip_tray", "x1": 198, "y1": 313, "x2": 288, "y2": 358, "style": {"stroke": "#475569", "stroke_width": 2.5}},
+    {"op": "line", "id": "grate_3", "parent": "drip_tray", "x1": 220, "y1": 302, "x2": 310, "y2": 347, "style": {"stroke": "#475569", "stroke_width": 2.5}},
+
+    {"op": "group", "id": "body_column", "name": "Main Chassis"},
+    {"op": "polygon", "id": "chassis_back_l", "parent": "body_column", "points": [[144, 152], [244, 202], [244, 326], [144, 276]], "style": {"fill": "$cream_l"}},
+    {"op": "polygon", "id": "chassis_back_r", "parent": "body_column", "points": [[244, 202], [356, 146], [356, 270], [244, 326]], "style": {"fill": "$cream_r"}},
+    {"op": "polygon", "id": "chassis_top", "parent": "body_column", "points": [[256, 96], [356, 146], [244, 202], [144, 152]], "style": {"fill": "$cream_top"}},
+    {"op": "polygon", "id": "cup_warmer", "parent": "body_column", "points": [[256, 108], [336, 148], [244, 194], [164, 154]], "style": {"fill": "$steel_top", "stroke": "$steel_l", "stroke_width": 2}},
+
+    {"op": "group", "id": "grouphead", "name": "Grouphead & Portafilter"},
+    {"op": "polygon", "id": "head_l", "parent": "grouphead", "points": [[212, 186], [268, 214], [268, 248], [212, 220]], "style": {"fill": "$steel_l"}},
+    {"op": "polygon", "id": "head_r", "parent": "grouphead", "points": [[268, 214], [326, 185], [326, 219], [268, 248]], "style": {"fill": "$steel_r"}},
+    {"op": "polygon", "id": "head_top", "parent": "grouphead", "points": [[270, 157], [326, 185], [268, 214], [212, 186]], "style": {"fill": "$steel_top"}},
+    {"op": "circle", "id": "pressure_gauge", "parent": "grouphead", "cx": 298, "cy": 216, "r": 14, "style": {"fill": "#fffdf9", "stroke": "$brass", "stroke_width": 3}},
+    {"op": "line", "id": "gauge_needle", "parent": "grouphead", "x1": 298, "y1": 216, "x2": 305, "y2": 208, "style": {"stroke": "#dc2626", "stroke_width": 2, "stroke_linecap": "round"}},
+    {"op": "ellipse", "id": "pf_basket", "parent": "grouphead", "cx": 244, "cy": 252, "rx": 22, "ry": 12, "style": {"fill": "$brass", "stroke": "#92400e", "stroke_width": 2}},
+    {"op": "line", "id": "pf_handle", "parent": "grouphead", "x1": 228, "y1": 258, "x2": 184, "y2": 280, "style": {"stroke": "$walnut_r", "stroke_width": 9, "stroke_linecap": "round"}},
+    {"op": "line", "id": "espresso_stream", "parent": "grouphead", "x1": 244, "y1": 264, "x2": 244, "y2": 318, "style": {"stroke": "$coffee", "stroke_width": 3.5, "stroke_linecap": "round"}},
+
+    {"op": "layer", "id": "cup_layer", "name": "Espresso Cup & Steam"},
+    {"op": "ellipse", "id": "saucer", "cx": 244, "cy": 334, "rx": 30, "ry": 16, "style": {"fill": "$cup_shd", "stroke": "#94a3b8", "stroke_width": 1.5}},
+    {"op": "path", "id": "cup_body", "d": "M 224 306 L 228 332 C 232 340 256 340 260 332 L 264 306 Z", "style": {"fill": "$cup_lit", "stroke": "#94a3b8", "stroke_width": 1.5}},
+    {"op": "path", "id": "cup_handle", "d": "M 262 312 C 276 312 276 328 260 328", "style": {"fill": "none", "stroke": "$cup_lit", "stroke_width": 4, "stroke_linecap": "round"}},
+    {"op": "ellipse", "id": "cup_rim", "cx": 244, "cy": 306, "rx": 20, "ry": 10, "style": {"fill": "$cup_lit", "stroke": "#cbd5e1", "stroke_width": 1.5}},
+    {"op": "ellipse", "id": "crema", "cx": 244, "cy": 307, "rx": 16, "ry": 7.5, "style": {"fill": "$brass"}},
+    {"op": "path", "id": "steam_1", "d": "M 228 296 C 222 288 228 282 224 274", "style": {"fill": "none", "stroke": "#ffffff", "stroke_width": 2.2, "stroke_linecap": "round", "opacity": 0.65}},
+    {"op": "path", "id": "steam_2", "d": "M 262 296 C 268 288 262 280 266 272", "style": {"fill": "none", "stroke": "#ffffff", "stroke_width": 2.2, "stroke_linecap": "round", "opacity": 0.65}},
+    {"op": "circle", "id": "power_led", "cx": 196, "cy": 216, "r": 5, "style": {"fill": "$teal"}}
+  ]
+}

@@ -184,8 +184,7 @@ def _build_def_element(
             s_el = ET.SubElement(el, "stop")
             s_el.set("offset", f"{fmt_num(stop.offset * 100.0, precision)}%")
             resolved = resolve_paint(stop.color, palette)
-            assert resolved is not None
-            s_el.set("stop-color", resolved)
+            s_el.set("stop-color", resolved if resolved is not None else "#000000")
             if stop.opacity is not None:
                 s_el.set("stop-opacity", fmt_num(stop.opacity, precision))
         return el
@@ -205,8 +204,7 @@ def _build_def_element(
             s_el = ET.SubElement(el, "stop")
             s_el.set("offset", f"{fmt_num(stop.offset * 100.0, precision)}%")
             resolved = resolve_paint(stop.color, palette)
-            assert resolved is not None
-            s_el.set("stop-color", resolved)
+            s_el.set("stop-color", resolved if resolved is not None else "#000000")
             if stop.opacity is not None:
                 s_el.set("stop-opacity", fmt_num(stop.opacity, precision))
         return el
@@ -279,9 +277,9 @@ def export_svg(
     include_hidden: bool = False,
 ) -> str:
     """Serialize a Scene into deterministic, standards-compliant SVG markup."""
-    assert scene.view_box is not None
+    if scene.view_box is None:
+        raise ValueError("Scene view_box must be set before exporting SVG")
     vx, vy, vw, vh = scene.view_box
-
     root = ET.Element("svg")
     root.set("xmlns", SVG_NS)
     root.set("width", fmt_num(scene.width, precision))
@@ -305,14 +303,14 @@ def export_svg(
 
     if scene.background is not None:
         bg_paint = resolve_paint(scene.background, scene.palette)
-        assert bg_paint is not None
-        bg_el = ET.SubElement(root, "rect")
-        bg_el.set("id", "__background__")
-        bg_el.set("x", fmt_num(vx, precision))
-        bg_el.set("y", fmt_num(vy, precision))
-        bg_el.set("width", fmt_num(vw, precision))
-        bg_el.set("height", fmt_num(vh, precision))
-        bg_el.set("fill", bg_paint)
+        if bg_paint is not None:
+            bg_el = ET.SubElement(root, "rect")
+            bg_el.set("id", "__background__")
+            bg_el.set("x", fmt_num(vx, precision))
+            bg_el.set("y", fmt_num(vy, precision))
+            bg_el.set("width", fmt_num(vw, precision))
+            bg_el.set("height", fmt_num(vh, precision))
+            bg_el.set("fill", bg_paint)
 
     for layer in scene.layers:
         layer_el = _build_node_element(layer, scene.palette, precision, include_hidden=include_hidden)

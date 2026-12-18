@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "view_box": [0, 0, 512, 512],
+    "background": "#f6f3ec",
+    "title": "Botanical Glass Terrarium"
+  },
+  "palette": {
+    "brass": "#b48a4e",
+    "brass_dk": "#7c5b2b",
+    "soil_top": "#5c4033",
+    "soil_bot": "#3b2820",
+    "pebble": "#94a3b8",
+    "leaf_dk": "#14532d",
+    "leaf_mid": "#15803d",
+    "leaf_lit": "#4ade80",
+    "succ_dk": "#0f766e",
+    "succ_mid": "#14b8a6",
+    "succ_lit": "#5eead4",
+    "terra": "#c2410c",
+    "glass": "#e0f2fe"
+  },
+  "defs": [
+    {
+      "kind": "linear_gradient",
+      "id": "glass_fill",
+      "x1": 0, "y1": 0, "x2": 1, "y2": 1,
+      "stops": [
+        {"offset": 0.0, "color": "#ffffff", "opacity": 0.55},
+        {"offset": 0.5, "color": "#bae6fd", "opacity": 0.22},
+        {"offset": 1.0, "color": "#38bdf8", "opacity": 0.14}
+      ]
+    },
+    {
+      "kind": "radial_gradient",
+      "id": "warm_sun",
+      "cx": 0.35, "cy": 0.25, "r": 0.65,
+      "stops": [
+        {"offset": 0.0, "color": "#fef3c7", "opacity": 0.7},
+        {"offset": 1.0, "color": "#f6f3ec", "opacity": 0.0}
+      ]
+    }
+  ],
+  "ops": [
+    {"op": "layer", "id": "backdrop", "name": "Backdrop"},
+    {"op": "circle", "id": "sun_wash", "cx": 224, "cy": 210, "r": 200, "style": {"fill": "url(#warm_sun)"}},
+    {"op": "ellipse", "id": "ground_shadow", "cx": 256, "cy": 438, "rx": 142, "ry": 22, "style": {"fill": "#1e293b", "opacity": 0.14}},
+
+    {"op": "layer", "id": "back_glass", "name": "Back Facets"},
+    {"op": "polygon", "id": "dome_back", "points": [[256, 70], [374, 154], [392, 344], [330, 424], [182, 424], [120, 344], [138, 154]], "style": {"fill": "url(#glass_fill)"}},
+    {"op": "line", "id": "back_rib_1", "x1": 256, "y1": 70, "x2": 256, "y2": 344, "style": {"stroke": "$brass", "stroke_width": 2.2, "opacity": 0.35}},
+    {"op": "line", "id": "back_rib_2", "x1": 138, "y1": 154, "x2": 374, "y2": 154, "style": {"stroke": "$brass", "stroke_width": 2.0, "opacity": 0.28}},
+
+    {"op": "layer", "id": "substrate", "name": "Soil & Stones"},
+    {"op": "polygon", "id": "soil_lower", "points": [[128, 356], [384, 356], [330, 424], [182, 424]], "style": {"fill": "$soil_bot"}},
+    {"op": "polygon", "id": "soil_upper", "points": [[122, 344], [190, 326], [318, 328], [390, 344], [378, 366], [134, 366]], "style": {"fill": "$soil_top"}},
+    {"op": "ellipse", "id": "stone_1", "cx": 182, "cy": 386, "rx": 16, "ry": 9, "style": {"fill": "$pebble"}},
+    {"op": "ellipse", "id": "stone_2", "cx": 228, "cy": 398, "rx": 20, "ry": 10, "style": {"fill": "#cbd5e1"}},
+    {"op": "ellipse", "id": "stone_3", "cx": 292, "cy": 390, "rx": 18, "ry": 9, "style": {"fill": "$pebble"}},
+    {"op": "ellipse", "id": "stone_4", "cx": 334, "cy": 378, "rx": 14, "ry": 8, "style": {"fill": "#64748b"}},
+    {"op": "ellipse", "id": "terra_chip", "cx": 260, "cy": 372, "rx": 15, "ry": 7, "style": {"fill": "$terra", "opacity": 0.85}},
+
+    {"op": "layer", "id": "botanicals", "name": "Plants"},
+    {"op": "group", "id": "fern_left", "name": "Tall Fern"},
+    {"op": "path", "id": "fern_stem", "parent": "fern_left", "d": "M 206 336 C 186 270 184 210 218 148", "style": {"fill": "none", "stroke": "$leaf_dk", "stroke_width": 4.5, "stroke_linecap": "round"}},
+    {"op": "path", "id": "leaf_l1", "parent": "fern_left", "d": "M 192 288 C 152 276 146 248 188 260 Z", "style": {"fill": "$leaf_mid"}},
+    {"op": "path", "id": "leaf_l2", "parent": "fern_left", "d": "M 190 242 C 154 222 158 196 196 218 Z", "style": {"fill": "$leaf_lit"}},
+    {"op": "path", "id": "leaf_r1", "parent": "fern_left", "d": "M 198 266 C 238 250 248 274 206 286 Z", "style": {"fill": "$leaf_dk"}},
+    {"op": "path", "id": "leaf_r2", "parent": "fern_left", "d": "M 204 216 C 244 196 254 220 210 238 Z", "style": {"fill": "$leaf_mid"}},
+    {"op": "path", "id": "leaf_tip", "parent": "fern_left", "d": "M 218 148 C 206 178 214 196 232 184 C 238 172 228 156 218 148 Z", "style": {"fill": "$leaf_lit"}},
+
+    {"op": "group", "id": "succulent_main", "name": "Center Succulent"},
+    {"op": "path", "id": "petal_bl", "parent": "succulent_main", "d": "M 270 332 C 224 318 210 278 242 268 C 266 266 278 302 270 332 Z", "style": {"fill": "$succ_dk"}},
+    {"op": "path", "id": "petal_br", "parent": "succulent_main", "d": "M 278 332 C 324 318 342 278 308 266 C 284 264 270 302 278 332 Z", "style": {"fill": "$succ_dk"}},
+    {"op": "path", "id": "petal_ml", "parent": "succulent_main", "d": "M 272 332 C 236 294 236 250 264 244 C 282 248 286 294 272 332 Z", "style": {"fill": "$succ_mid"}},
+    {"op": "path", "id": "petal_mr", "parent": "succulent_main", "d": "M 276 332 C 312 294 314 252 288 246 C 270 250 266 294 276 332 Z", "style": {"fill": "$succ_mid"}},
+    {"op": "path", "id": "petal_center", "parent": "succulent_main", "d": "M 274 330 C 254 294 258 258 274 236 C 290 258 294 294 274 330 Z", "style": {"fill": "$succ_lit"}},
+
+    {"op": "group", "id": "moss_right", "name": "Right Foliage"},
+    {"op": "circle", "id": "moss_1", "parent": "moss_right", "cx": 334, "cy": 324, "r": 24, "style": {"fill": "$leaf_dk"}},
+    {"op": "circle", "id": "moss_2", "parent": "moss_right", "cx": 350, "cy": 334, "r": 18, "style": {"fill": "$leaf_mid"}},
+    {"op": "circle", "id": "moss_3", "parent": "moss_right", "cx": 322, "cy": 318, "r": 14, "style": {"fill": "$leaf_lit"}},
+
+    {"op": "layer", "id": "glass_frame", "name": "Brass Frame & Speculars"},
+    {"op": "polygon", "id": "glare_left", "points": [[156, 174], [182, 160], [166, 308], [146, 316]], "style": {"fill": "#ffffff", "opacity": 0.42}},
+    {"op": "polygon", "id": "glare_thin", "points": [[192, 156], [202, 152], [188, 260], [180, 264]], "style": {"fill": "#ffffff", "opacity": 0.25}},
+    {"op": "polygon", "id": "frame_outer", "points": [[256, 70], [374, 154], [392, 344], [330, 424], [182, 424], [120, 344], [138, 154]], "style": {"fill": "none", "stroke": "$brass_dk", "stroke_width": 6.0, "stroke_linejoin": "round"}},
+    {"op": "polyline", "id": "frame_front_l", "points": [[256, 70], [186, 174], [182, 424]], "style": {"fill": "none", "stroke": "$brass", "stroke_width": 4.2, "stroke_linejoin": "round"}},
+    {"op": "polyline", "id": "frame_front_r", "points": [[256, 70], [326, 174], [330, 424]], "style": {"fill": "none", "stroke": "$brass", "stroke_width": 4.2, "stroke_linejoin": "round"}},
+    {"op": "line", "id": "frame_cross_top", "x1": 186, "y1": 174, "x2": 326, "y2": 174, "style": {"stroke": "$brass", "stroke_width": 4.0}},
+    {"op": "line", "id": "frame_cross_l", "x1": 138, "y1": 154, "x2": 186, "y2": 174, "style": {"stroke": "$brass", "stroke_width": 3.8}},
+    {"op": "line", "id": "frame_cross_r", "x1": 374, "y1": 154, "x2": 326, "y2": 174, "style": {"stroke": "$brass", "stroke_width": 3.8}},
+    {"op": "circle", "id": "top_ring", "cx": 256, "cy": 54, "r": 16, "style": {"fill": "none", "stroke": "$brass_dk", "stroke_width": 5.5}}
+  ]
+}

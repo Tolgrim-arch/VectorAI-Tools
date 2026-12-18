@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "view_box": [0, 0, 512, 512],
+    "background": "#0f172a",
+    "title": "Alpine Mechanical Chronograph"
+  },
+  "palette": {
+    "steel_hi": "#f1f5f9",
+    "steel_mid": "#94a3b8",
+    "steel_dk": "#334155",
+    "dial_hi": "#1e3a5f",
+    "dial_dk": "#0b192c",
+    "lume": "#e2f8e9",
+    "gold": "#eab308",
+    "crimson": "#ef4444",
+    "leather": "#5c341f",
+    "leather_dk": "#3a1e10"
+  },
+  "defs": [
+    {
+      "kind": "linear_gradient",
+      "id": "steel_bezel",
+      "x1": 0, "y1": 0, "x2": 1, "y2": 1,
+      "stops": [
+        {"offset": 0.0, "color": "$steel_hi"},
+        {"offset": 0.45, "color": "$steel_mid"},
+        {"offset": 0.72, "color": "$steel_hi"},
+        {"offset": 1.0, "color": "$steel_dk"}
+      ]
+    },
+    {
+      "kind": "radial_gradient",
+      "id": "dial_sunburst",
+      "cx": 0.42, "cy": 0.36, "r": 0.68,
+      "stops": [
+        {"offset": 0.0, "color": "$dial_hi"},
+        {"offset": 1.0, "color": "$dial_dk"}
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "crystal_sheen",
+      "x1": 0, "y1": 0, "x2": 1, "y2": 1,
+      "stops": [
+        {"offset": 0.0, "color": "#ffffff", "opacity": 0.24},
+        {"offset": 0.48, "color": "#ffffff", "opacity": 0.04},
+        {"offset": 0.5, "color": "#ffffff", "opacity": 0.0},
+        {"offset": 1.0, "color": "#ffffff", "opacity": 0.0}
+      ]
+    }
+  ],
+  "ops": [
+    {"op": "layer", "id": "strap", "name": "Leather Strap"},
+    {"op": "rect", "id": "strap_top", "x": 182, "y": 14, "width": 148, "height": 116, "rx": 14, "style": {"fill": "$leather", "stroke": "$leather_dk", "stroke_width": 4}},
+    {"op": "rect", "id": "strap_bot", "x": 182, "y": 382, "width": 148, "height": 116, "rx": 14, "style": {"fill": "$leather", "stroke": "$leather_dk", "stroke_width": 4}},
+    {"op": "line", "id": "stitch_tl", "x1": 196, "y1": 28, "x2": 196, "y2": 106, "style": {"stroke": "#d6b89c", "stroke_width": 2.2, "stroke_dasharray": "7 6"}},
+    {"op": "line", "id": "stitch_tr", "x1": 316, "y1": 28, "x2": 316, "y2": 106, "style": {"stroke": "#d6b89c", "stroke_width": 2.2, "stroke_dasharray": "7 6"}},
+    {"op": "line", "id": "stitch_bl", "x1": 196, "y1": 406, "x2": 196, "y2": 484, "style": {"stroke": "#d6b89c", "stroke_width": 2.2, "stroke_dasharray": "7 6"}},
+    {"op": "line", "id": "stitch_br", "x1": 316, "y1": 406, "x2": 316, "y2": 484, "style": {"stroke": "#d6b89c", "stroke_width": 2.2, "stroke_dasharray": "7 6"}},
+
+    {"op": "layer", "id": "case", "name": "Watch Case"},
+    {"op": "polygon", "id": "lug_tl", "points": [[162, 108], [190, 92], [198, 168], [160, 182]], "style": {"fill": "url(#steel_bezel)"}},
+    {"op": "polygon", "id": "lug_tr", "points": [[350, 108], [322, 92], [314, 168], [352, 182]], "style": {"fill": "url(#steel_bezel)"}},
+    {"op": "polygon", "id": "lug_bl", "points": [[162, 404], [190, 420], [198, 344], [160, 330]], "style": {"fill": "url(#steel_bezel)"}},
+    {"op": "polygon", "id": "lug_br", "points": [[350, 404], [322, 420], [314, 344], [352, 330]], "style": {"fill": "url(#steel_bezel)"}},
+    {"op": "rect", "id": "crown", "x": 406, "y": 236, "width": 24, "height": 40, "rx": 6, "style": {"fill": "url(#steel_bezel)", "stroke": "$steel_dk", "stroke_width": 2.5}},
+    {"op": "rect", "id": "pusher_top", "x": 388, "y": 164, "width": 22, "height": 20, "rx": 4, "transform": {"rotate": [-30, 388, 174]}, "style": {"fill": "url(#steel_bezel)", "stroke": "$steel_dk", "stroke_width": 2}},
+    {"op": "rect", "id": "pusher_bot", "x": 388, "y": 328, "width": 22, "height": 20, "rx": 4, "transform": {"rotate": [30, 388, 338]}, "style": {"fill": "url(#steel_bezel)", "stroke": "$steel_dk", "stroke_width": 2}},
+    {"op": "circle", "id": "bezel_outer", "cx": 256, "cy": 256, "r": 160, "style": {"fill": "url(#steel_bezel)", "stroke": "$steel_dk", "stroke_width": 3}},
+    {"op": "circle", "id": "bezel_inner", "cx": 256, "cy": 256, "r": 140, "style": {"fill": "$dial_dk", "stroke": "$steel_hi", "stroke_width": 2}},
+
+    {"op": "layer", "id": "dial", "name": "Dial & Indices"},
+    {"op": "circle", "id": "dial_face", "cx": 256, "cy": 256, "r": 134, "style": {"fill": "url(#dial_sunburst)"}},
+    {"op": "circle", "id": "minute_track", "cx": 256, "cy": 256, "r": 122, "style": {"fill": "none", "stroke": "#94a3b8", "stroke_width": 2.5, "stroke_dasharray": "2 10.77"}},
+    {"op": "rect", "id": "idx_12", "x": 250, "y": 134, "width": 12, "height": 24, "rx": 2, "style": {"fill": "$lume", "stroke": "$steel_hi", "stroke_width": 1.5}},
+    {"op": "radial_array", "target": "idx_12", "center": [256, 256], "count": 12, "rotate_items": true, "id_prefix": "hour_idx"},
+    {"op": "remove", "target": "idx_12"},
+    {"op": "polygon", "id": "idx_12_tri", "points": [[246, 134], [266, 134], [256, 158]], "style": {"fill": "$gold"}},
+
+    {"op": "group", "id": "subdial_bot", "name": "Seconds Subdial"},
+    {"op": "circle", "id": "sub_bg", "parent": "subdial_bot", "cx": 256, "cy": 324, "r": 32, "style": {"fill": "#091322", "stroke": "$steel_mid", "stroke_width": 2}},
+    {"op": "circle", "id": "sub_ring", "parent": "subdial_bot", "cx": 256, "cy": 324, "r": 25, "style": {"fill": "none", "stroke": "#64748b", "stroke_width": 1.5, "stroke_dasharray": "1.5 11.5"}},
+    {"op": "line", "id": "sub_hand", "parent": "subdial_bot", "x1": 256, "y1": 324, "x2": 272, "y2": 310, "style": {"stroke": "$gold", "stroke_width": 2.5, "stroke_linecap": "round"}},
+    {"op": "circle", "id": "sub_pin", "parent": "subdial_bot", "cx": 256, "cy": 324, "r": 3.5, "style": {"fill": "$steel_hi"}},
+
+    {"op": "layer", "id": "hands", "name": "Watch Hands"},
+    {"op": "polygon", "id": "hour_hand", "points": [[250, 266], [252, 182], [256, 172], [260, 182], [262, 266]], "transform": {"rotate": [-58, 256, 256]}, "style": {"fill": "$steel_hi", "stroke": "$steel_dk", "stroke_width": 1.2}},
+    {"op": "polygon", "id": "min_hand", "points": [[252, 268], [253.5, 148], [256, 138], [258.5, 148], [260, 268]], "transform": {"rotate": [56, 256, 256]}, "style": {"fill": "$lume", "stroke": "$steel_dk", "stroke_width": 1.2}},
+    {"op": "line", "id": "sec_hand", "x1": 256, "y1": 292, "x2": 256, "y2": 134, "transform": {"rotate": [145, 256, 256]}, "style": {"stroke": "$crimson", "stroke_width": 2.6, "stroke_linecap": "round"}},
+    {"op": "circle", "id": "center_cap", "cx": 256, "cy": 256, "r": 9, "style": {"fill": "$steel_hi", "stroke": "$steel_dk", "stroke_width": 2}},
+    {"op": "circle", "id": "center_pin", "cx": 256, "cy": 256, "r": 3.5, "style": {"fill": "$crimson"}},
+    {"op": "circle", "id": "crystal_overlay", "cx": 256, "cy": 256, "r": 134, "style": {"fill": "url(#crystal_sheen)"}}
+  ]
+}

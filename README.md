@@ -1,86 +1,121 @@
 # VectorAI-Tools
 
-**A deterministic Python CLI and vector scene engine built for AI coding agents.**
+**A deterministic Python CLI and vector scene engine that empowers AI coding agents to design, inspect, incrementally edit, and export standard SVG illustrations autonomously.**
 
-`VectorAI-Tools` empowers agents such as ChatGPT Codex, Claude Code, GitHub Copilot, and Google Antigravity to design, build, inspect, incrementally refine, and export standard SVG vector graphics autonomously—without prefabricated templates, fixed art styles, or external services.
+VectorAI-Tools is built for AI agents such as **ChatGPT Codex**, **Claude Code**, **GitHub Copilot**, and **Google Antigravity**. The human describes what they want in natural language; the external agent supplies the creative intelligence, while `VectorAI-Tools` supplies deterministic vector geometry, perceptual color/composition analysis, visual PNG inspection, structured diagnostics, and production export—with **zero mandatory runtime dependencies**, **no chatbot**, **no web GUI**, and **no external AI APIs**.
 
-## Why VectorAI-Tools?
+---
 
-Writing raw SVG strings by hand is brittle, token-heavy, and hard to edit incrementally. `VectorAI-Tools` gives agents:
+## Visual Portfolio
 
-- **Structured Vector Scene Model** (`vectorai.model`): Layers, groups, standard primitives (`rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `path`, `text`), 2D affine transforms, palette tokens, gradients, and clip paths with stable node IDs.
-- **High-Level & Low-Level Geometry**: Compose raw SVG paths alongside deterministic builders (`regular_polygon`, `star`, `arc`, `smooth_curve`), spatial composition (`align`, `distribute`, `fit_to_viewbox`, `mirror`, `linear_array`, `grid_array`, `radial_array`), and optional boolean/offset geometry (`boolean`, `offset`).
-- **Reproducible Recipes & Incremental Editing** (`vectorai.recipe`): Versioned JSON recipes with `extends` chaining and targeted edit operations (`update`, `restyle`, `transform`, `reorder`, `clone`, `remove`) so agents fix details without rewriting whole illustrations.
-- **Visual Preview & Review Sheets** (`vectorai.preview`): Rasterize scenes to PNG with light/dark/checkerboard backdrops, coordinate grids, bounding boxes, node ID overlays, and Before/After diff sheets (`--against`).
-- **Standard SVG Import & Export** (`vectorai.svg`): Export deterministic SVG 1.1/2.0 and import existing SVGs into editable `.scene.json` documents.
-- **Agent-Optimized CLI** (`vectorai.cli`): Live parser introspection (`vectorai commands --json`), schema inspection (`vectorai schema --json`), fuzzy field linting, stdin (`-`) support, and predictable JSON contracts + exit codes (`0`, `1`, `2`).
-- **Structured Diagnostics** (`vectorai.inspect`): Spatial bounding boxes, viewport overflow detection, degenerate geometry checks, unused/missing `defs`, and deterministic SHA-256 content hashes.
-- **Zero Mandatory Runtime Dependencies**: Pure Python 3.11+ standard library for the core engine; optional `[preview]` (`resvg-py`, `Pillow`) and `[boolean]` (`shapely`) extras.
+All four illustrations below were authored from scratch as deterministic, editable `VectorAI-Tools` recipes (`portfolio/recipes/`), exported to pure standard SVG (`portfolio/svg/`), audited for zero errors, and visually refined via PNG preview inspection:
 
-## Quickstart
+![VectorAI-Tools Original Portfolio Showcase](portfolio/previews/portfolio_showcase.png)
 
-Requires **Python 3.11+**.
+| Illustration | Style & Focus | Source Recipe | Standard SVG |
+| :--- | :--- | :--- | :--- |
+| **Nocturnal Coastal Lighthouse** | Atmospheric twilight gradients, volumetric light beams, crescent path, coastal silhouettes | [`nocturnal_lighthouse.recipe.json`](portfolio/recipes/nocturnal_lighthouse.recipe.json) | [`nocturnal_lighthouse.svg`](portfolio/svg/nocturnal_lighthouse.svg) |
+| **Botanical Glass Terrarium** | Editorial organic foliage, faceted brass frame, translucent glass speculars, pebble strata | [`botanical_terrarium.recipe.json`](portfolio/recipes/botanical_terrarium.recipe.json) | [`botanical_terrarium.svg`](portfolio/svg/botanical_terrarium.svg) |
+| **Alpine Mechanical Chronograph** | Metallic brushed steel gradients, radial array indices, sunburst dial, beveled hands | [`alpine_chronograph.recipe.json`](portfolio/recipes/alpine_chronograph.recipe.json) | [`alpine_chronograph.svg`](portfolio/svg/alpine_chronograph.svg) |
+| **Isometric Espresso Station** | 30° isometric product architecture, walnut/steel/brass material planes, steam curves | [`isometric_espresso.recipe.json`](portfolio/recipes/isometric_espresso.recipe.json) | [`isometric_espresso.svg`](portfolio/svg/isometric_espresso.svg) |
 
-```bash
-git clone https://github.com/Tolgrim-arch/VectorAI-Tools.git
-cd VectorAI-Tools
-python -m pip install -e ".[all,dev]"
+---
 
-# Discover CLI commands and recipe operations as JSON
-vectorai commands --json
-vectorai schema --json
+## Installation
 
-# Render an example recipe to standard SVG + canonical scene JSON
-vectorai render examples/mechanical_gear.recipe.json -o build/gear.svg --scene-out build/gear.scene.json --json
-
-# Generate a 3-panel visual review sheet (Light / Dark / Annotated)
-vectorai preview examples/mechanical_gear.recipe.json -o build/gear_review.png --sheet --json
-
-# Inspect bounds, colors, and diagnostic issues
-vectorai inspect build/gear.scene.json --nodes --json
-
-# Apply an incremental edit and compare Before/After visually
-vectorai edit examples/geometric_emblem.recipe.json --patch examples/geometric_emblem_patch.recipe.json -o build/emblem_v2.svg --json
-vectorai preview examples/geometric_emblem_patch.recipe.json --against examples/geometric_emblem.recipe.json -o build/emblem_diff.png --json
-```
-
-## CLI Commands
-
-| Command | Purpose |
-| :--- | :--- |
-| `vectorai init` | Scaffold a starter recipe JSON file |
-| `vectorai validate` | Validate a recipe/scene/SVG and report lint + diagnostic issues |
-| `vectorai render` | Execute a recipe/scene and export deterministic standard SVG |
-| `vectorai preview` | Render PNG previews or 3-panel visual review/comparison sheets |
-| `vectorai import` | Import a standard SVG file into an editable `.scene.json` |
-| `vectorai edit` | Apply incremental edit ops to an existing scene, recipe, or SVG |
-| `vectorai inspect` | Compute bounding boxes, viewport coverage, and diagnostics |
-| `vectorai schema` | Inspect the recipe schema and individual op specifications |
-| `vectorai commands` | Introspect the live CLI parser (`--json`, `--recursive`) |
-| `vectorai doctor` | Check Python environment and optional preview/boolean backends |
-
-## Repository Structure
-
-```text
-vectorai/
-├── model/      # Geometry, transforms, styles, scene graph nodes, boolean/offset ops
-├── svg/        # Deterministic standard SVG exporter & importer
-├── preview/    # Pluggable PNG rasterizer, diagnostic overlays, review sheets
-├── recipe/     # Schema, extensible op registry, composition ops, reproducible runner
-├── inspect/    # Structured spatial & structural diagnostics
-└── cli/        # Agent-first CLI and live parser discovery
-skills/         # Foundation for future specialized artistic skills
-examples/       # Reproducible declarative, boolean, and incremental patch recipes
-tests/          # Automated pytest suite
-```
-
-## Development
+Core geometry, scene modeling, recipe execution, SVG export, hardened SVG import, color math, diagnostics, and native Vector PDF 1.4 require **Python 3.11+ standard library only** (`dependencies = []`).
 
 ```bash
-pytest
+# Core engine (pure Python stdlib, offline-capable)
+pip install -e .
+
+# Recommended: add fast PNG visual inspection (resvg-py + Pillow)
+pip install -e ".[preview]"
+
+# Optional: add exact boolean geometry & contour offsetting (shapely)
+pip install -e ".[boolean]"
+
+# Full toolchain (preview + boolean + dev)
+pip install -e ".[all]"
+```
+
+Verify your environment at any time:
+
+```bash
+vectorai doctor --json --compact
+```
+
+---
+
+## Autonomous AI Agent Integration
+
+`VectorAI-Tools` is designed so an AI agent with zero prior knowledge of the codebase can discover, learn, and operate it autonomously with minimal token overhead:
+
+```bash
+# 1. Discover the entire CLI tree, flags, and exit codes in minified single-line JSON
+vectorai commands --json --compact
+
+# 2. Inspect any recipe or edit operation schema on demand
+vectorai schema --json --compact
+vectorai schema radial_array --json --compact
+
+# 3. Inspect minimal runnable examples (works offline)
+vectorai examples --json --compact
+vectorai examples minimal-icon --copy icon.recipe.json --json --compact
+
+# 4. Load only the artistic domain skill needed for the task (27 specialized skills)
+vectorai skills list --json --compact
+vectorai skills recommend "expressive character hands" --json --compact
+vectorai skills read hands-feet --section 1 --json --compact
+
+# 5. Execute multi-step pipelines in a single CLI invocation
+vectorai batch pipeline.json --json --compact
+```
+
+See [`AGENTS.md`](AGENTS.md) for the concise 10-step autonomous workflow (`Interpret → Plan → Build → Render → Observe → Identify defects → Fix → Re-render → Validate → Deliver`).
+
+---
+
+## Demonstrated Capabilities
+
+- **Universal Vector Geometry Engine (`vectorai/geometry/`)**: Primitives, quadratic/cubic Béziers, Catmull-Rom splines, variable-width strokes, corner rounding/chamfering, boolean union/difference/intersection/XOR, contour offsetting, symmetry, radial/path arrays, lattice/control-point deformation, shape morphing, organic procedural contours, and individual node/handle editing.
+- **Versioned Scene & Project System (`vectorai/model/`, `vectorai/project/`)**: Persistent semantic IDs, hierarchical layers/groups, local/global transforms, anchor constraints, scoped atomic transactions (automatic rollback on out-of-scope edits), undo/redo history, semantic `diff`, low-token `query`, and hardened SVG import (`vectorai/svg/security.py` blocks XXE/DTD entity bombs, depth/size DoS, `<script>`, event handlers, and `javascript:` URIs).
+- **Artistic Craftsmanship (`vectorai/art/`)**: Tapered/pressure-simulated strokes, cel shading, directional/rim lighting, contact/cast shadows, ambient occlusion approximations, procedural hatching/stippling/textures, isometric/orthographic/perspective projections, skeletal/volume construction, and composable material builders.
+- **Perceptual Color & Composition (`vectorai/color/`, `vectorai/inspect/composition.py`)**: RGB, HSL, HSV, OKLab, and OKLCH spaces, chromatic harmonies, lighting ramps, tonal plane separation, WCAG contrast, sRGB gamut mapping, visual hierarchy, balance, negative space, tangent detection, and multi-size legibility—distinguishing objective defects from intentional stylistic choices.
+- **27 Selective Artistic Skills (`vectorai/skills/`)**: Modular on-demand guides covering fundamentals, anatomy, faces, hands/feet, hair/clothing, animals, creatures, character design, anime/manga, cartoon/chibi, realism, icons, logos, UI, game assets, weapons, vehicles, architecture, nature, isometric, abstract, lettering, infographics, VFX, animation, color/lighting, and critique.
+- **Visual Inspection & Structured Diagnostics (`vectorai/preview/`, `vectorai/inspect/`)**: PNG previews with `--view normal|silhouette|wireframe|nodes|bboxes|grayscale`, `--target <id>` isolation, `--region x,y,w,h` vector zoom, light/dark/checker/transparent backdrops, 4-panel `--against --diff-map` visual diffs, `contact-sheet` grids, and persistent `node_id` diagnostics.
+- **Professional Export System (`vectorai/export/`)**: Target profiles (`browser`, `web-ui`, `icon`, `game`, `print`, `editor` with Inkscape labels), lossless production optimization with pixel-diff perceptual verification (`--verify-optimization`), offline `--text-to-paths`, native Vector PDF 1.4, CSS `@keyframes` & SMIL animated SVG, PNG frame sequences, sprite sheets with JSON UV metadata, and multi-size/color variant batches. See [`docs/EXPORT_COMPATIBILITY.md`](docs/EXPORT_COMPATIBILITY.md).
+
+---
+
+## Rigorous A/B Benchmarking
+
+`VectorAI-Tools` includes a scientifically honest A/B benchmark suite (`vectorai benchmark`) comparing **Condition A** (agent writing raw SVG directly) against **Condition B** (same model using `VectorAI-Tools`) under identical time, token, and iteration budgets across **18 unseen progressive-difficulty categories**:
+
+- Strict separation between **automated objective metrics** (SVG validity, editability, compatibility, geometric precision, novelty guard, budget compliance) and an **11-criterion independent visual/human rubric** (1–5 scale, never auto-filled).
+- Randomized blinded X/Y review sheets (`vectorai benchmark sheet --blind`) showing Normal, Silhouette, and Grayscale views.
+- Append-only logging that **preserves all failures and poor results** and maps recurring defects into an actionable improvement backlog.
+
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for the full protocol.
+
+---
+
+## Known Limitations & Honest Scope
+
+We deliberately document real boundaries rather than claiming universal perfection:
+
+1. **Multimodal Visual Inspection Remains Essential**: Automated diagnostics verify structural and technical soundness, not artistic beauty or anatomical truth. Agents without multimodal vision cannot visually verify proportions, expressions, or silhouette appeal on their own.
+2. **Native Vector PDF 1.4 Scope**: The dependency-free PDF exporter supports solid fills, strokes, opacity, Bézier curves, transforms, and outlined text, but does not natively encode SVG gradients, filters, masks, or patterns (it reports explicit compatibility warnings and recommends Inkscape/CairoSVG or high-DPI PNG when those effects are used).
+3. **Offline Text-to-Paths Outlines**: `--text-to-paths` uses a deterministic built-in geometric vector stroke glyph set (printable ASCII + Spanish/Latin accents) so it works offline without system fonts; for custom typographic fonts (serif/display kerning and TrueType hinting), convert text in Inkscape or a dedicated font shaper.
+4. **External Renderer Differences**: SVG filters, blend modes, and SMIL animations vary across browsers, vector editors, and game engines. Use `vectorai export --profile <target>` and consult [`docs/EXPORT_COMPATIBILITY.md`](docs/EXPORT_COMPATIBILITY.md).
+
+---
+
+## Development & License
+
+```bash
 ruff check vectorai tests
+python3 -m pytest -v
 ```
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+Licensed under the **MIT License** — see [`LICENSE`](LICENSE).
