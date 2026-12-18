@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 600,
+    "height": 600,
+    "view_box": [0, 0, 600, 600],
+    "background": "#0f172a",
+    "title": "Vector Material Studies",
+    "description": "3x3 study of composable pure-vector material finishes (metal, wood, glass, stone, skin, cloth, hair, water, foliage) with coherent -135deg lighting."
+  },
+  "ops": [
+    {"op": "layer", "id": "shadows", "name": "Contact Shadows"},
+    {"op": "layer", "id": "spheres", "name": "Material Spheres"},
+    {"op": "layer", "id": "labels", "name": "Labels"},
+
+    {"op": "circle", "id": "m_metal", "layer": "spheres", "cx": 120, "cy": 110, "r": 62, "fill": "#94a3b8"},
+    {"op": "material_finish", "target": "m_metal", "layer": "spheres", "material": "metal", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_metal", "layer": "shadows", "ground_y": 176, "height": 12},
+    {"op": "text", "id": "lbl_metal", "layer": "labels", "x": 120, "y": 194, "text": "METAL", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"},
+
+    {"op": "circle", "id": "m_wood", "layer": "spheres", "cx": 300, "cy": 110, "r": 62, "fill": "#a16207"},
+    {"op": "material_finish", "target": "m_wood", "layer": "spheres", "material": "wood", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_wood", "layer": "shadows", "ground_y": 176, "height": 12},
+    {"op": "text", "id": "lbl_wood", "layer": "labels", "x": 300, "y": 194, "text": "WOOD", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"},
+
+    {"op": "circle", "id": "m_glass", "layer": "spheres", "cx": 480, "cy": 110, "r": 62, "fill": "#38bdf8"},
+    {"op": "material_finish", "target": "m_glass", "layer": "spheres", "material": "glass", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_glass", "layer": "shadows", "ground_y": 176, "height": 12},
+    {"op": "text", "id": "lbl_glass", "layer": "labels", "x": 480, "y": 194, "text": "GLASS", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"},
+
+    {"op": "circle", "id": "m_stone", "layer": "spheres", "cx": 120, "cy": 300, "r": 62, "fill": "#78716c"},
+    {"op": "material_finish", "target": "m_stone", "layer": "spheres", "material": "stone", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_stone", "layer": "shadows", "ground_y": 366, "height": 12},
+    {"op": "text", "id": "lbl_stone", "layer": "labels", "x": 120, "y": 384, "text": "STONE", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"},
+
+    {"op": "circle", "id": "m_skin", "layer": "spheres", "cx": 300, "cy": 300, "r": 62, "fill": "#e8b48a"},
+    {"op": "material_finish", "target": "m_skin", "layer": "spheres", "material": "skin", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_skin", "layer": "shadows", "ground_y": 366, "height": 12},
+    {"op": "text", "id": "lbl_skin", "layer": "labels", "x": 300, "y": 384, "text": "SKIN", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"},
+
+    {"op": "circle", "id": "m_cloth", "layer": "spheres", "cx": 480, "cy": 300, "r": 62, "fill": "#dc2626"},
+    {"op": "material_finish", "target": "m_cloth", "layer": "spheres", "material": "cloth", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_cloth", "layer": "shadows", "ground_y": 366, "height": 12},
+    {"op": "text", "id": "lbl_cloth", "layer": "labels", "x": 480, "y": 384, "text": "CLOTH", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"},
+
+    {"op": "circle", "id": "m_hair", "layer": "spheres", "cx": 120, "cy": 490, "r": 62, "fill": "#7c2d12"},
+    {"op": "material_finish", "target": "m_hair", "layer": "spheres", "material": "hair", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_hair", "layer": "shadows", "ground_y": 556, "height": 12},
+    {"op": "text", "id": "lbl_hair", "layer": "labels", "x": 120, "y": 574, "text": "HAIR", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"},
+
+    {"op": "circle", "id": "m_water", "layer": "spheres", "cx": 300, "cy": 490, "r": 62, "fill": "#0284c7"},
+    {"op": "material_finish", "target": "m_water", "layer": "spheres", "material": "water", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_water", "layer": "shadows", "ground_y": 556, "height": 12},
+    {"op": "text", "id": "lbl_water", "layer": "labels", "x": 300, "y": 574, "text": "WATER", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"},
+
+    {"op": "circle", "id": "m_foliage", "layer": "spheres", "cx": 480, "cy": 490, "r": 62, "fill": "#16a34a"},
+    {"op": "material_finish", "target": "m_foliage", "layer": "spheres", "material": "foliage", "light_angle": -135},
+    {"op": "contact_shadow", "target": "m_foliage", "layer": "shadows", "ground_y": 556, "height": 12},
+    {"op": "text", "id": "lbl_foliage", "layer": "labels", "x": 480, "y": 574, "text": "FOLIAGE", "font_family": "sans-serif", "font_size": 13, "text_anchor": "middle", "fill": "#cbd5e1"}
+  ]
+}

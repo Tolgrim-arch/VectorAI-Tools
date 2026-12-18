@@ -11,6 +11,7 @@ from typing import Any
 
 from vectorai.model.scene import Scene
 from vectorai.model.style import def_from_dict
+from vectorai.recipe import art_ops as _art_ops  # noqa: F401
 from vectorai.recipe import composition as _composition  # noqa: F401
 from vectorai.recipe import geometry_ops as _geometry_ops  # noqa: F401
 from vectorai.recipe import scene_ops as _scene_ops  # noqa: F401

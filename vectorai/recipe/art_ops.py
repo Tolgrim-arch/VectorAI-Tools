@@ -1,0 +1,366 @@
+"""Recipe operation handlers for artistic craft, lighting, materials, textures, and 3D projection."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from vectorai.art.projection import (
+    build_procedural_variations,
+    build_projected_3d,
+    foreshorten_path_d,
+)
+from vectorai.art.shading import (
+    apply_volume_gradient,
+    build_ambient_occlusion,
+    build_cast_shadow,
+    build_cel_shading,
+    build_contact_shadow,
+    build_rim_light,
+    build_specular_highlight,
+)
+from vectorai.art.silhouette import (
+    brush_stroke_d,
+    expressive_silhouette_d,
+    skeleton_volume_d,
+    spine_volume_d,
+)
+from vectorai.art.textures import (
+    apply_material_finish,
+    build_hatching,
+    build_stippling,
+    create_procedural_pattern,
+)
+from vectorai.geometry.deform import node_to_editable_path
+from vectorai.geometry.path_ir import EditablePath, LineSegment, Subpath
+from vectorai.model.geometry import Point2D
+from vectorai.model.nodes import PathNode
+from vectorai.model.scene import Scene
+from vectorai.recipe.composition import _find_node_context
+from vectorai.recipe.operations import _attach_node, _common_node_kwargs, register_op
+from vectorai.recipe.universal_ops import (
+    _extract_points_from_op_or_target,
+    _replace_or_attach_path,
+)
+
+
+@register_op("skeleton_volume")
+def _op_skeleton_volume(scene: Scene, op: dict[str, Any]) -> None:
+    precision = int(op.get("precision", 3))
+    arc_steps = int(op.get("arc_steps", 12))
+    if "spine" in op and op["spine"] is not None:
+        d = spine_volume_d(op["spine"], arc_steps=arc_steps, precision=precision)
+    elif "bones" in op and op["bones"] is not None:
+        d = skeleton_volume_d(op["bones"], arc_steps=arc_steps, precision=precision)
+    else:
+        raise ValueError("skeleton_volume requires either 'bones' or 'spine'")
+    node = PathNode(**_common_node_kwargs(scene, op, "skeleton"), d=d)
+    _attach_node(scene, node, op)
+
+
+@register_op("expressive_silhouette")
+def _op_expressive_silhouette(scene: Scene, op: dict[str, Any]) -> None:
+    pts, closed, src, parent = _extract_points_from_op_or_target(scene, op)
+    d = expressive_silhouette_d(
+        pts,
+        asymmetry=float(op.get("asymmetry", 0.12)),
+        tension=float(op.get("tension", 0.25)),
+        pinch=float(op.get("pinch", 0.0)),
+        seed=int(op.get("seed", 42)),
+        closed=closed,
+        precision=int(op.get("precision", 3)),
+    )
+    _replace_or_attach_path(scene, op, d, "silhouette", src, parent)
+
+
+@register_op("brush_stroke")
+def _op_brush_stroke(scene: Scene, op: dict[str, Any]) -> None:
+    src = None
+    parent = None
+    if "target" in op and op["target"] is not None:
+        src, parent, _ = _find_node_context(scene, str(op["target"]))
+        ep = node_to_editable_path(src)
+    elif "points" in op and op["points"] is not None:
+        pts = [Point2D.from_any(p) for p in op["points"]]
+        closed = bool(op.get("closed", False))
+        segs = [LineSegment(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts) if closed else len(pts) - 1)]
+        ep = EditablePath([Subpath(segs, closed=closed)])
+    else:
+        raise ValueError("brush_stroke requires either 'target' or 'points'")
+
+    d = brush_stroke_d(
+        ep,
+        profile=str(op.get("profile", "taper_both")),
+        min_width=float(op.get("min_width", 1.5)),
+        max_width=float(op.get("max_width", 10.0)),
+        samples=int(op.get("samples", 32)),
+        cap=str(op.get("cap", "pointed")),
+        nib_angle_deg=float(op.get("nib_angle", 45.0)),
+        pressures=op.get("pressures"),
+        precision=int(op.get("precision", 3)),
+    )
+    kwargs = _common_node_kwargs(scene, op, "brush")
+    if src is not None and not bool(op.get("keep_source", True)):
+        scene.remove_node(src.id)
+    attach_op = dict(op)
+    if attach_op.get("parent") is None and attach_op.get("layer") is None and parent is not None:
+        attach_op["parent"] = parent.id
+    _attach_node(scene, PathNode(**kwargs, d=d), attach_op)
+
+
+@register_op("cel_shade")
+def _op_cel_shade(scene: Scene, op: dict[str, Any]) -> None:
+    build_cel_shading(
+        scene,
+        str(op["target"]),
+        light_angle_deg=float(op.get("light_angle", -135.0)),
+        bands=int(op.get("bands", 2)),
+        shadow_color=op.get("shadow_color"),
+        highlight_color=op.get("highlight_color"),
+        shadow_opacity=float(op.get("shadow_opacity", 0.35)),
+        highlight_opacity=float(op.get("highlight_opacity", 0.25)),
+        terminator_offset=float(op.get("terminator_offset", 0.22)),
+        group_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("rim_light")
+def _op_rim_light(scene: Scene, op: dict[str, Any]) -> None:
+    build_rim_light(
+        scene,
+        str(op["target"]),
+        light_angle_deg=float(op.get("light_angle", -135.0)),
+        thickness=float(op.get("thickness", 6.0)),
+        color=str(op.get("color", "#ffffff")),
+        opacity=float(op.get("opacity", 0.75)),
+        node_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("cast_shadow")
+def _op_cast_shadow(scene: Scene, op: dict[str, Any]) -> None:
+    build_cast_shadow(
+        scene,
+        str(op["target"]),
+        light_angle_deg=float(op.get("light_angle", -135.0)),
+        length=float(op.get("length", 0.65)),
+        squash=float(op.get("squash", 0.32)),
+        ground_y=float(op["ground_y"]) if op.get("ground_y") is not None else None,
+        color=str(op.get("color", "#0f172a")),
+        opacity=float(op.get("opacity", 0.28)),
+        blur=float(op.get("blur", 0.0)),
+        node_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("contact_shadow")
+def _op_contact_shadow(scene: Scene, op: dict[str, Any]) -> None:
+    build_contact_shadow(
+        scene,
+        str(op["target"]),
+        spread=float(op.get("spread", 0.85)),
+        height=float(op.get("height", 10.0)),
+        ground_y=float(op["ground_y"]) if op.get("ground_y") is not None else None,
+        color=str(op.get("color", "#020617")),
+        opacity=float(op.get("opacity", 0.35)),
+        blur=float(op.get("blur", 2.0)),
+        node_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("ambient_occlusion")
+def _op_ambient_occlusion(scene: Scene, op: dict[str, Any]) -> None:
+    build_ambient_occlusion(
+        scene,
+        str(op["target"]),
+        occluder_id=str(op["occluder"]) if op.get("occluder") is not None else None,
+        radius=float(op.get("radius", 10.0)),
+        color=str(op.get("color", "#0f172a")),
+        opacity=float(op.get("opacity", 0.3)),
+        node_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("specular_highlight")
+def _op_specular_highlight(scene: Scene, op: dict[str, Any]) -> None:
+    build_specular_highlight(
+        scene,
+        str(op["target"]),
+        light_angle_deg=float(op.get("light_angle", -135.0)),
+        style_kind=str(op.get("style_kind", "crescent")),
+        size=float(op.get("size", 0.25)),
+        offset_ratio=float(op.get("offset_ratio", 0.35)),
+        color=str(op.get("color", "#ffffff")),
+        opacity=float(op.get("opacity", 0.75)),
+        node_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("volume_gradient")
+def _op_volume_gradient(scene: Scene, op: dict[str, Any]) -> None:
+    apply_volume_gradient(
+        scene,
+        str(op["target"]),
+        mode=str(op.get("mode", "linear")),
+        light_angle_deg=float(op.get("light_angle", -135.0)),
+        base_color=op.get("base_color"),
+        highlight_color=op.get("highlight_color"),
+        shadow_color=op.get("shadow_color"),
+        contrast=float(op.get("contrast", 0.22)),
+        grad_id=op.get("grad_id"),
+    )
+
+
+@register_op("hatching")
+def _op_hatching(scene: Scene, op: dict[str, Any]) -> None:
+    build_hatching(
+        scene,
+        str(op["target"]),
+        angle_deg=float(op.get("angle", 45.0)),
+        spacing=float(op.get("spacing", 8.0)),
+        cross=bool(op.get("cross", False)),
+        cross_angle_deg=float(op["cross_angle"]) if op.get("cross_angle") is not None else None,
+        stroke=str(op.get("stroke", "#0f172a")),
+        stroke_width=float(op.get("stroke_width", 1.2)),
+        opacity=float(op.get("opacity", 0.45)),
+        jitter=float(op.get("jitter", 0.0)),
+        seed=int(op.get("seed", 42)),
+        node_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("stippling")
+def _op_stippling(scene: Scene, op: dict[str, Any]) -> None:
+    build_stippling(
+        scene,
+        str(op["target"]),
+        count=int(op.get("count", 80)),
+        min_r=float(op.get("min_r", 0.8)),
+        max_r=float(op.get("max_r", 2.2)),
+        light_angle_deg=float(op["light_angle"]) if op.get("light_angle") is not None else None,
+        shadow_bias=float(op.get("shadow_bias", 0.0)),
+        color=str(op.get("color", "#0f172a")),
+        opacity=float(op.get("opacity", 0.5)),
+        seed=int(op.get("seed", 42)),
+        group_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("procedural_pattern")
+def _op_procedural_pattern(scene: Scene, op: dict[str, Any]) -> None:
+    pat_id = str(op["id"])
+    create_procedural_pattern(
+        scene,
+        pat_id,
+        kind=str(op.get("kind", "stripes")),
+        scale=float(op.get("scale", 20.0)),
+        color=str(op.get("color", "#38bdf8")),
+        background=op.get("background"),
+        stroke_width=float(op.get("stroke_width", 2.0)),
+        opacity=float(op.get("opacity", 0.5)),
+        seed=int(op.get("seed", 42)),
+    )
+    if op.get("apply_to") is not None:
+        node = scene.find_node(str(op["apply_to"]))
+        if node is None:
+            raise ValueError(f"procedural_pattern apply_to target {op['apply_to']!r} not found")
+        node.style = node.style.merged_with({"fill": f"url(#{pat_id})"})
+
+
+@register_op("material_finish")
+def _op_material_finish(scene: Scene, op: dict[str, Any]) -> None:
+    apply_material_finish(
+        scene,
+        str(op["target"]),
+        material=str(op["material"]),
+        base_color=op.get("base_color"),
+        light_angle_deg=float(op.get("light_angle", -135.0)),
+        intensity=float(op.get("intensity", 1.0)),
+        detail=float(op.get("detail", 1.0)),
+        seed=int(op.get("seed", 42)),
+        enable_shading=bool(op.get("enable_shading", True)),
+        enable_texture=bool(op.get("enable_texture", True)),
+        enable_specular=bool(op.get("enable_specular", True)),
+        enable_rim=bool(op.get("enable_rim", True)),
+        group_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("project_3d")
+def _op_project_3d(scene: Scene, op: dict[str, Any]) -> None:
+    build_projected_3d(
+        scene,
+        mode=str(op.get("mode", "isometric")),
+        solid=op.get("solid"),
+        size=op.get("size", [100.0, 100.0, 100.0]),
+        vertices=op.get("vertices"),
+        faces=op.get("faces"),
+        origin=op.get("origin", [scene.viewport_bbox.cx, scene.viewport_bbox.cy]),
+        yaw=float(op.get("yaw", 0.0)),
+        pitch=float(op.get("pitch", 0.0)),
+        roll=float(op.get("roll", 0.0)),
+        scale=float(op.get("scale", 1.0)),
+        focal_length=float(op.get("focal_length", 360.0)),
+        camera_z=float(op.get("camera_z", 360.0)),
+        base_color=str(op.get("base_color", "#64748b")),
+        light_dir_3d=op.get("light_dir_3d", [-0.5, 0.8, 0.6]),
+        stroke=op.get("stroke", "#0f172a"),
+        stroke_width=float(op.get("stroke_width", 1.5)),
+        group_id=op.get("id"),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("foreshorten")
+def _op_foreshorten(scene: Scene, op: dict[str, Any]) -> None:
+    target_id = str(op["target"])
+    node, parent, _ = _find_node_context(scene, target_id)
+    ep = node_to_editable_path(node)
+    bbox = ep.bbox()
+    if bbox is None:
+        raise ValueError(f"foreshorten target {target_id!r} has empty geometry")
+    d = foreshorten_path_d(
+        bbox,
+        ep,
+        top_scale=float(op.get("top_scale", 0.72)),
+        bottom_scale=float(op.get("bottom_scale", 1.0)),
+        left_scale=float(op.get("left_scale", 1.0)),
+        right_scale=float(op.get("right_scale", 1.0)),
+        compress_x=float(op.get("compress_x", 1.0)),
+        compress_y=float(op.get("compress_y", 1.0)),
+        precision=int(op.get("precision", 3)),
+    )
+    _replace_or_attach_path(scene, op, d, "foreshorten", node, parent)
+
+
+@register_op("procedural_variation")
+def _op_procedural_variation(scene: Scene, op: dict[str, Any]) -> None:
+    build_procedural_variations(
+        scene,
+        str(op["target"]),
+        count=int(op.get("count", 4)),
+        spacing=op.get("spacing", [80.0, 0.0]),
+        scale_jitter=float(op.get("scale_jitter", 0.12)),
+        rotate_jitter_deg=float(op.get("rotate_jitter", 10.0)),
+        lightness_jitter=float(op.get("lightness_jitter", 0.08)),
+        seed=int(op.get("seed", 42)),
+        id_prefix=op.get("id_prefix"),
+    )
