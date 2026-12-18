@@ -35,6 +35,12 @@ from vectorai.color import (
     perceptual_variations,
     plan_tonal_planes,
 )
+from vectorai.export import (
+    EXPORT_PROFILES,
+    export_illustration,
+    export_variants,
+    list_export_profiles,
+)
 from vectorai.inspect.composition import critique_scene
 from vectorai.inspect.diagnostics import inspect_scene
 from vectorai.model.scene import Scene
@@ -894,65 +900,104 @@ def _cmd_examples(args: argparse.Namespace) -> int:
     return 0
 
 
+def _parse_color_variants(items: list[str] | None) -> dict[str, dict[str, str]] | None:
+    if not items:
+        return None
+    variants: dict[str, dict[str, str]] = {}
+    for raw in items:
+        if ":" not in raw:
+            raise ValueError(f"Invalid --color-variant {raw!r}; expected 'name:key=val,key2=val2'")
+        vname, pairs_str = raw.split(":", 1)
+        overrides: dict[str, str] = {}
+        for pair in pairs_str.split(","):
+            pair = pair.strip()
+            if not pair:
+                continue
+            if "=" not in pair:
+                raise ValueError(f"Invalid color override {pair!r} in variant {vname!r}; expected 'key=value'")
+            k, v = pair.split("=", 1)
+            overrides[k.strip()] = v.strip()
+        variants[vname.strip()] = overrides
+    return variants
+
+
 def _cmd_export(args: argparse.Namespace) -> int:
-    result = _load_scene_or_recipe(args.source)
-    out = Path(args.output)
-    fmt = args.format
-    if fmt == "auto":
-        ext = out.suffix.lower()
-        if ext == ".svg":
-            fmt = "svg"
-        elif ext == ".png":
-            fmt = "png"
-        elif ext == ".json":
-            fmt = "scene"
+    if args.list_profiles:
+        profs = list_export_profiles()
+        payload = {"ok": True, "schema_version": 1, "count": len(profs), "profiles": profs, "warnings": [], "errors": []}
+        if args.json:
+            print(format_json(payload))
         else:
-            fmt = "svg"
+            for p in profs:
+                print(f"  {p['name']:<10} [{p['default_format']:<4}] {p['description']}")
+        return 0
 
-    out.parent.mkdir(parents=True, exist_ok=True)
-    extra: dict[str, Any] = {}
-    if fmt == "svg":
-        raw_svg = export_svg(
+    if not args.source or not args.output:
+        raise ValueError("export requires both 'source' and '-o/--output' (unless --list-profiles is passed)")
+
+    result = _load_scene_or_recipe(args.source)
+    sizes = [int(s.strip()) for s in args.sizes.split(",") if s.strip()] if args.sizes else None
+    targets = [t.strip() for t in args.target.split(",") if t.strip()] if args.target else None
+    color_variants = _parse_color_variants(args.color_variant)
+
+    # Multi-variant / multi-target batch export into a directory
+    if sizes or color_variants or (targets and len(targets) > 1):
+        fmt = args.format if args.format != "auto" else "png"
+        report = export_variants(
             result.scene,
-            precision=args.precision,
-            pretty=not getattr(args, "compact", False),
-            include_hidden=args.include_hidden,
-        )
-        if args.optimize:
-            raw_svg = optimize_svg(raw_svg, compact=True)
-        out.write_text(raw_svg, encoding="utf-8")
-        extra["bytes"] = len(raw_svg.encode("utf-8"))
-        extra["optimized"] = bool(args.optimize)
-    elif fmt == "scene":
-        text = json.dumps(result.scene.to_dict(), indent=None if getattr(args, "compact", False) else 2, ensure_ascii=True)
-        out.write_text(text + "\n", encoding="utf-8")
-        extra["bytes"] = len(text.encode("utf-8"))
-    elif fmt == "png":
-        meta = render_view_png(
-            result.scene,
-            out,
-            view=args.view,
-            width=args.width,
-            height=args.height,
-            scale=args.scale,
+            args.output,
+            base_name=args.base_name or Path(args.source).stem.replace(".recipe", "").replace(".scene", ""),
+            fmt=fmt,
+            profile=args.profile,
+            sizes=sizes,
+            color_variants=color_variants,
+            targets=targets,
             background=args.bg,
+            optimize=True if args.optimize else (False if args.no_optimize else None),
+            text_to_paths=True if args.text_to_paths else None,
         )
-        extra.update(meta)
-    else:
-        raise ValueError(f"Unsupported export format {fmt!r}; expected svg, png, or scene")
+        _emit(report, as_json=args.json, text=f"Exported {report['count']} variant(s) -> {report['output_dir']}")
+        return 0 if report["ok"] else 1
 
-    payload = {
-        "ok": True,
-        "schema_version": 1,
-        "output": str(out.resolve()),
-        "format": fmt,
-        "content_hash": result.scene.content_hash(),
-        "warnings": result.warnings,
-        "errors": [],
-        **extra,
-    }
-    _emit(payload, as_json=args.json, text=f"Exported {fmt} -> {out}")
-    return 0
+    anim_spec: dict[str, Any] | None = None
+    if args.animation:
+        anim_data, _ = _read_json_source(args.animation)
+        if not isinstance(anim_data, dict):
+            raise ValueError("Animation spec must be a JSON object")
+        anim_spec = anim_data
+
+    single_target = targets[0] if targets else None
+    opt_flag: bool | None = True if args.optimize else (False if args.no_optimize else None)
+    report = export_illustration(
+        result.scene,
+        args.output,
+        fmt=args.format,
+        profile=args.profile,
+        optimize=opt_flag,
+        text_to_paths=True if args.text_to_paths else None,
+        precision=args.precision,
+        include_hidden=args.include_hidden,
+        compact_svg=True if getattr(args, "compact", False) else None,
+        target_id=single_target,
+        auto_crop=not args.no_auto_crop,
+        crop_pad=args.crop_pad,
+        width=args.width,
+        height=args.height,
+        scale=args.scale,
+        view=args.view,
+        background=args.bg,
+        animation_spec=anim_spec,
+        anim_mode=args.anim_mode,
+        fps=args.fps,
+        frame_count=args.frames,
+        columns=args.columns,
+        padding=args.padding,
+        verify_optimization=args.verify_optimization,
+        probe_external=args.probe_external,
+    )
+    report["warnings"] = list(dict.fromkeys([*result.warnings, *report.get("warnings", [])]))
+    _emit(report, as_json=args.json, text=f"Exported {report['format']} -> {report['output']}")
+    return 0 if report["ok"] else 1
 
 
 def _cmd_batch(args: argparse.Namespace) -> int:
@@ -1095,18 +1140,44 @@ def build_parser() -> AgentArgumentParser:
     p_ex.set_defaults(func=_cmd_examples)
 
     # export
-    p_exp = sub.add_parser("export", help="Export a recipe, scene, or project to SVG, optimized SVG, PNG, or scene JSON.")
-    p_exp.add_argument("source", help="Input recipe, scene, project, or SVG path (or '-' for stdin).")
-    p_exp.add_argument("-o", "--output", required=True, help="Output file path.")
-    p_exp.add_argument("--format", choices=["auto", "svg", "png", "scene"], default="auto", help="Target format (default: inferred from extension).")
+    p_exp = sub.add_parser(
+        "export",
+        help="Professional export to editable/optimized SVG, vector PDF, transparent PNG, animated SVG, frames, sprite sheets, or variants.",
+    )
+    p_exp.add_argument("source", nargs="?", default=None, help="Input recipe, scene, project, or SVG path (or '-' for stdin).")
+    p_exp.add_argument("-o", "--output", default=None, help="Output file path (or output directory for frames/variants).")
+    p_exp.add_argument("--list-profiles", action="store_true", help="List available export profiles and exit.")
+    p_exp.add_argument("--profile", choices=sorted(EXPORT_PROFILES), default=None, help="Target export profile (browser, web-ui, icon, game, print, editor).")
+    p_exp.add_argument(
+        "--format",
+        choices=["auto", "svg", "png", "pdf", "scene", "frames", "spritesheet"],
+        default="auto",
+        help="Target format (default: inferred from extension or profile).",
+    )
     p_exp.add_argument("--optimize", action="store_true", help="Losslessly optimize SVG output.")
-    p_exp.add_argument("--precision", type=int, default=3, help="SVG numeric precision (default: 3).")
+    p_exp.add_argument("--no-optimize", action="store_true", help="Disable SVG optimization even if enabled by profile.")
+    p_exp.add_argument("--verify-optimization", action="store_true", help="Verify via raster diff that optimization did not alter appearance.")
+    p_exp.add_argument("--text-to-paths", action="store_true", help="Convert <text> elements to portable vector outlines.")
+    p_exp.add_argument("--precision", type=int, default=None, help="Numeric precision override (default: 3 or profile default).")
     p_exp.add_argument("--include-hidden", action="store_true", help="Include hidden nodes when exporting SVG.")
-    p_exp.add_argument("--view", choices=sorted(VALID_VIEW_MODES), default="normal", help="PNG view mode (when exporting PNG).")
+    p_exp.add_argument("--target", default=None, help="Export specific node/group ID (or comma-separated IDs for multi-target export).")
+    p_exp.add_argument("--no-auto-crop", action="store_true", help="Keep full scene viewBox when isolating --target.")
+    p_exp.add_argument("--crop-pad", type=float, default=8.0, help="Padding around isolated --target (default: 8).")
+    p_exp.add_argument("--sizes", default=None, help="Comma-separated pixel widths for multi-size variant export (e.g. '16,32,64,128').")
+    p_exp.add_argument("--color-variant", action="append", default=None, help="Color/palette variant override 'name:key=val,key2=val2' (repeatable).")
+    p_exp.add_argument("--base-name", default=None, help="Base filename prefix for multi-variant exports.")
+    p_exp.add_argument("--animation", default=None, help="Path to animation timeline JSON for animated SVG, frames, or spritesheet.")
+    p_exp.add_argument("--anim-mode", choices=["css", "smil"], default=None, help="Animated SVG mechanism (css or smil).")
+    p_exp.add_argument("--fps", type=int, default=None, help="Frames per second for frames/spritesheet export.")
+    p_exp.add_argument("--frames", type=int, default=None, help="Explicit total frame count for frames/spritesheet export.")
+    p_exp.add_argument("--columns", type=int, default=None, help="Sprite sheet grid columns.")
+    p_exp.add_argument("--padding", type=int, default=0, help="Sprite sheet cell padding in pixels.")
+    p_exp.add_argument("--view", choices=sorted(VALID_VIEW_MODES), default="normal", help="PNG view mode.")
     p_exp.add_argument("--bg", choices=sorted(VALID_BACKGROUNDS), default="transparent", help="PNG backdrop (default: transparent).")
     p_exp.add_argument("--width", type=int, default=None, help="PNG output width in pixels.")
     p_exp.add_argument("--height", type=int, default=None, help="PNG output height in pixels.")
     p_exp.add_argument("--scale", type=float, default=1.0, help="PNG render scale factor.")
+    p_exp.add_argument("--probe-external", action="store_true", help="Probe external Chrome/Inkscape rendering compatibility if installed.")
     p_exp.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_exp.set_defaults(func=_cmd_export)
 
