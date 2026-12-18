@@ -8,20 +8,20 @@ VectorAI-Tools is built for AI agents such as **ChatGPT Codex**, **Claude Code**
 
 ## Visual Portfolio
 
-### Featured Character Portrait — Makima (100% Pure Vector SVG + Atmospheric SVG Background)
+### Character Illustration & Scene Composition (100% Pure Vector SVG, Lineless Style)
 
-Authored from scratch from a natural-language character description, visually inspected with `vectorai preview`, and iteratively refined (hair, draped three-strand braid, concentric-ring eyes, and 6 upper / 6 lower eyelashes per eye) with **zero diagnostic errors** and **zero embedded rasters**:
+`VectorAI-Tools` excels at **creating expressive characters in general**—combining layered anatomy, stylized hair, detailed eyes, and full architectural environments in a clean **lineless vector** aesthetic. Authored from scratch from a natural-language description, visually inspected with `vectorai preview`, and iteratively refined with **zero diagnostic errors** and **zero embedded rasters**:
 
 <p align="center">
-  <a href="portfolio/svg/makima.svg">
-    <img src="portfolio/svg/makima.svg" alt="Makima — Pure Vector SVG Portrait created with VectorAI-Tools" width="380" />
+  <a href="portfolio/svg/character_japanese_office.svg">
+    <img src="portfolio/svg/character_japanese_office.svg" alt="Lineless Vector Character in a Traditional Japanese Office created with VectorAI-Tools" width="380" />
   </a>
 </p>
 
 <p align="center">
-  <a href="portfolio/svg/makima.svg"><strong>View Native SVG</strong></a> ·
-  <a href="portfolio/previews/makima.png"><strong>High-Res PNG (1024×1280)</strong></a> ·
-  <a href="portfolio/recipes/makima.recipe.json"><strong>Deterministic Recipe JSON</strong></a>
+  <a href="portfolio/svg/character_japanese_office.svg"><strong>View Native SVG</strong></a> ·
+  <a href="portfolio/previews/character_japanese_office.png"><strong>High-Res PNG (1024×1280)</strong></a> ·
+  <a href="portfolio/recipes/character_japanese_office.recipe.json"><strong>Deterministic Recipe JSON</strong></a>
 </p>
 
 ### Diverse Original Portfolio
@@ -32,7 +32,7 @@ All illustrations below were authored from scratch as deterministic, editable `V
 
 | Illustration | Style & Focus | Source Recipe | Standard SVG | PNG Preview |
 | :--- | :--- | :--- | :--- | :--- |
-| **Makima — Character Portrait** | Anime/editorial character art, concentric-ring eyes, eyelashes, draped braid, twilight SVG backdrop | [`makima.recipe.json`](portfolio/recipes/makima.recipe.json) | [`makima.svg`](portfolio/svg/makima.svg) | [`makima.png`](portfolio/previews/makima.png) |
+| **Character in Traditional Office** | Lineless character illustration, layered hair & braid, expressive eyes, shoji & sunlit office backdrop | [`character_japanese_office.recipe.json`](portfolio/recipes/character_japanese_office.recipe.json) | [`character_japanese_office.svg`](portfolio/svg/character_japanese_office.svg) | [`character_japanese_office.png`](portfolio/previews/character_japanese_office.png) |
 | **Nocturnal Coastal Lighthouse** | Atmospheric twilight gradients, volumetric light beams, crescent path, coastal silhouettes | [`nocturnal_lighthouse.recipe.json`](portfolio/recipes/nocturnal_lighthouse.recipe.json) | [`nocturnal_lighthouse.svg`](portfolio/svg/nocturnal_lighthouse.svg) | [`nocturnal_lighthouse.png`](portfolio/previews/nocturnal_lighthouse.png) |
 | **Botanical Glass Terrarium** | Editorial organic foliage, faceted brass frame, translucent glass speculars, pebble strata | [`botanical_terrarium.recipe.json`](portfolio/recipes/botanical_terrarium.recipe.json) | [`botanical_terrarium.svg`](portfolio/svg/botanical_terrarium.svg) | [`botanical_terrarium.png`](portfolio/previews/botanical_terrarium.png) |
 | **Alpine Mechanical Chronograph** | Metallic brushed steel gradients, radial array indices, sunburst dial, beveled hands | [`alpine_chronograph.recipe.json`](portfolio/recipes/alpine_chronograph.recipe.json) | [`alpine_chronograph.svg`](portfolio/svg/alpine_chronograph.svg) | [`alpine_chronograph.png`](portfolio/previews/alpine_chronograph.png) |
