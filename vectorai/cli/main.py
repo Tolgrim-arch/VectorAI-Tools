@@ -17,8 +17,22 @@ from vectorai.cli.discovery import (
     json_error,
     parse_args,
 )
+from vectorai.color import (
+    HARMONY_OFFSETS,
+    analyze_palette_contrast,
+    describe_color,
+    format_hex,
+    gamut_map_oklch,
+    generate_harmony,
+    generate_lighting_ramp,
+    generate_palette,
+    perceptual_variations,
+    plan_tonal_planes,
+)
+from vectorai.inspect.composition import critique_scene
 from vectorai.inspect.diagnostics import inspect_scene
 from vectorai.model.scene import Scene
+from vectorai.preview.evaluation import render_evaluation_sheet
 from vectorai.preview.sheet import VALID_BACKGROUNDS, render_preview_png, render_review_sheet
 from vectorai.project.store import Project, diff_scenes
 from vectorai.recipe.runner import RecipeResult, run_recipe
@@ -297,9 +311,17 @@ def _cmd_commands(args: argparse.Namespace, parser: argparse.ArgumentParser) -> 
 def _cmd_preview(args: argparse.Namespace) -> int:
     result = _load_scene_or_recipe(args.source)
     previous_scene = _load_scene_or_recipe(args.against).scene if args.against else None
+    use_eval = bool(args.eval)
     use_sheet = bool(args.sheet or previous_scene is not None)
 
-    if use_sheet:
+    if use_eval:
+        info = render_evaluation_sheet(
+            result.scene,
+            args.output,
+            panel_width=args.width or 256,
+        )
+        mode = "evaluation"
+    elif use_sheet:
         info = render_review_sheet(
             result.scene,
             args.output,
@@ -312,6 +334,7 @@ def _cmd_preview(args: argparse.Namespace) -> int:
             show_ids=not args.no_ids,
             show_rulers=not args.no_rulers,
         )
+        mode = "review_sheet"
     else:
         info = render_preview_png(
             result.scene,
@@ -325,11 +348,12 @@ def _cmd_preview(args: argparse.Namespace) -> int:
             show_ids=args.ids,
             show_rulers=args.rulers,
         )
+        mode = "single"
 
     payload = {
         "ok": True,
         "schema_version": 1,
-        "mode": "review_sheet" if use_sheet else "single",
+        "mode": mode,
         "content_hash": result.scene.content_hash(),
         "warnings": result.warnings,
         **info,
@@ -540,6 +564,88 @@ def _cmd_project_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_critique(args: argparse.Namespace) -> int:
+    result = _load_scene_or_recipe(args.source)
+    sizes = tuple(int(s.strip()) for s in args.sizes.split(",") if s.strip())
+    report = critique_scene(
+        result.scene,
+        safe_margin_ratio=args.safe_margin,
+        tangent_tolerance=args.tangent_tol,
+        target_sizes=sizes or (16, 32, 64, 128),
+    )
+    payload = {"ok": True, **report}
+    _emit(
+        payload,
+        as_json=args.json,
+        text=(
+            f"Critique: primary={report['hierarchy']['primary_focal']}, "
+            f"balance={report['balance']['style']}, neg_space={report['space']['negative_space_ratio']:.0%}, "
+            f"objective_defects={len(report['objective_defects'])}, "
+            f"stylistic_observations={len(report['stylistic_observations'])}"
+        ),
+    )
+    return 0
+
+
+def _cmd_color(args: argparse.Namespace) -> int:
+    action = args.color_cmd
+    if action == "describe":
+        payload = {"ok": True, "schema_version": 1, "color": describe_color(args.hex)}
+        _emit(payload, as_json=args.json, text=json.dumps(payload["color"]))
+    elif action == "harmony":
+        colors = generate_harmony(args.hex, scheme=args.scheme, steps=args.steps)
+        payload = {"ok": True, "schema_version": 1, "base": args.hex, "scheme": args.scheme, "colors": colors}
+        _emit(payload, as_json=args.json, text=", ".join(colors))
+    elif action == "palette":
+        pal = generate_palette(args.hex, mode=args.mode, scheme=args.scheme, dark_mode=args.dark)
+        payload = {"ok": True, "schema_version": 1, **pal}
+        _emit(payload, as_json=args.json, text=json.dumps(pal["roles"]))
+    elif action == "ramp":
+        ramp = generate_lighting_ramp(
+            args.hex,
+            steps=args.steps,
+            contrast=args.contrast,
+            warm_light=not args.neutral_temp,
+            cool_shadow=not args.neutral_temp,
+        )
+        payload = {"ok": True, "schema_version": 1, "base": args.hex, "ramp": ramp}
+        _emit(payload, as_json=args.json, text=" -> ".join(ramp))
+    elif action == "planes":
+        planes = plan_tonal_planes(args.hex, planes=args.planes, dark_background=args.dark)
+        payload = {"ok": True, "schema_version": 1, "planes": planes}
+        _emit(payload, as_json=args.json, text=", ".join(f"{p['plane']}={p['hex']}" for p in planes))
+    elif action == "variations":
+        vars_out = perceptual_variations(
+            args.hex,
+            count=args.count,
+            spread_l=args.spread_l,
+            spread_c=args.spread_c,
+            spread_h=args.spread_h,
+            seed=args.seed,
+        )
+        payload = {"ok": True, "schema_version": 1, "base": args.hex, "variations": vars_out}
+        _emit(payload, as_json=args.json, text=", ".join(vars_out))
+    elif action == "contrast":
+        report = analyze_palette_contrast(args.colors)
+        payload = {"ok": True, "schema_version": 1, **report}
+        _emit(payload, as_json=args.json, text=f"Analyzed {report['color_count']} colors (value_spread={report['value_spread']})")
+    elif action == "gamut":
+        rgb, mapped, clipped = gamut_map_oklch(args.L, args.C, args.h)
+        hx = format_hex(rgb)
+        payload = {
+            "ok": True,
+            "schema_version": 1,
+            "input_oklch": {"L": args.L, "C": args.C, "h": args.h},
+            "mapped_oklch": {"L": round(mapped[0], 4), "C": round(mapped[1], 4), "h": round(mapped[2], 2)},
+            "was_out_of_gamut": clipped,
+            "hex": hx,
+        }
+        _emit(payload, as_json=args.json, text=f"{hx} (out_of_gamut={clipped})")
+    else:
+        raise ValueError(f"Unknown color subcommand: {action!r}")
+    return 0
+
+
 def _cmd_optimize(args: argparse.Namespace) -> int:
     if args.source == "-":
         raw_svg = sys.stdin.read()
@@ -682,6 +788,7 @@ def build_parser() -> AgentArgumentParser:
     p_prev.add_argument("--ids", action="store_true", help="Overlay node ID labels (single mode).")
     p_prev.add_argument("--rulers", action="store_true", help="Overlay coordinate ruler ticks (single mode).")
     p_prev.add_argument("--sheet", action="store_true", help="Render 3-panel Light/Dark/Annotated review sheet.")
+    p_prev.add_argument("--eval", action="store_true", help="Render perception evaluation sheet (Light/Dark/Grayscale/Silhouette/Small sizes).")
     p_prev.add_argument("--against", default=None, help="Previous recipe/scene/SVG for Before/After comparison sheet.")
     p_prev.add_argument("--no-bboxes", action="store_true", help="Disable bounding boxes on review sheet.")
     p_prev.add_argument("--no-ids", action="store_true", help="Disable node IDs on review sheet.")
@@ -805,6 +912,76 @@ def build_parser() -> AgentArgumentParser:
     p_cmd.add_argument("--recursive", action="store_true", help="Include nested subcommand trees.")
     p_cmd.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_cmd.set_defaults(func=lambda a: _cmd_commands(a, parser))
+
+    # critique
+    p_crit = sub.add_parser("critique", help="Analyze visual hierarchy, balance, tangents, optical alignment, and multi-size legibility.")
+    p_crit.add_argument("source", help="Path to project, scene, recipe JSON, or SVG.")
+    p_crit.add_argument("--safe-margin", type=float, default=0.05, help="Safe margin ratio of min(width, height) (default: 0.05).")
+    p_crit.add_argument("--tangent-tol", type=float, default=2.5, help="Maximum gap in units to flag accidental visual tangents (default: 2.5).")
+    p_crit.add_argument("--sizes", default="16,32,64,128", help="Comma-separated target pixel sizes for legibility analysis.")
+    p_crit.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_crit.set_defaults(func=_cmd_critique)
+
+    # color
+    p_col = sub.add_parser("color", help="Perceptual color theory tools (RGB/HSL/HSV/OKLab/OKLCH, harmonies, palettes, ramps, gamut, contrast).")
+    col_sub = p_col.add_subparsers(dest="color_cmd", metavar="<action>")
+
+    pc_desc = col_sub.add_parser("describe", help="Convert a hex color to RGB, HSL, HSV, OKLab, OKLCH, and luminance.")
+    pc_desc.add_argument("hex", help="Hex color (e.g. '#38bdf8').")
+    pc_desc.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pc_desc.set_defaults(func=_cmd_color)
+
+    pc_harm = col_sub.add_parser("harmony", help="Generate a perceptual OKLCH color harmony.")
+    pc_harm.add_argument("hex", help="Base hex color.")
+    pc_harm.add_argument("--scheme", choices=sorted(HARMONY_OFFSETS), default="analogous", help="Harmony scheme.")
+    pc_harm.add_argument("--steps", type=int, default=5, help="Number of steps (for monochromatic).")
+    pc_harm.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pc_harm.set_defaults(func=_cmd_color)
+
+    pc_pal = col_sub.add_parser("palette", help="Generate a limited or extended semantic palette.")
+    pc_pal.add_argument("hex", help="Base hex color.")
+    pc_pal.add_argument("--mode", choices=["limited", "extended"], default="limited", help="Palette scope.")
+    pc_pal.add_argument("--scheme", choices=sorted(HARMONY_OFFSETS), default="split_complementary", help="Harmony scheme.")
+    pc_pal.add_argument("--dark", action="store_true", help="Optimize background/surface/ink roles for dark mode.")
+    pc_pal.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pc_pal.set_defaults(func=_cmd_color)
+
+    pc_ramp = col_sub.add_parser("ramp", help="Generate a shadow-to-highlight perceptual lighting ramp.")
+    pc_ramp.add_argument("hex", help="Base midtone hex color.")
+    pc_ramp.add_argument("--steps", type=int, default=5, help="Number of ramp stops.")
+    pc_ramp.add_argument("--contrast", type=float, default=0.32, help="OKLab lightness spread.")
+    pc_ramp.add_argument("--neutral-temp", action="store_true", help="Disable warm-light / cool-shadow hue shifting.")
+    pc_ramp.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pc_ramp.set_defaults(func=_cmd_color)
+
+    pc_planes = col_sub.add_parser("planes", help="Separate foreground/midground/background tonal value planes.")
+    pc_planes.add_argument("hex", help="Base hex color.")
+    pc_planes.add_argument("--planes", type=int, default=3, help="Number of depth planes (2..5).")
+    pc_planes.add_argument("--dark", action="store_true", help="Invert value progression for dark backgrounds.")
+    pc_planes.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pc_planes.set_defaults(func=_cmd_color)
+
+    pc_var = col_sub.add_parser("variations", help="Generate reproducible perceptually coherent OKLCH variations.")
+    pc_var.add_argument("hex", help="Base hex color.")
+    pc_var.add_argument("--count", type=int, default=5, help="Number of variations.")
+    pc_var.add_argument("--spread-l", type=float, default=0.08, help="Lightness spread.")
+    pc_var.add_argument("--spread-c", type=float, default=0.04, help="Chroma spread.")
+    pc_var.add_argument("--spread-h", type=float, default=12.0, help="Hue spread in degrees.")
+    pc_var.add_argument("--seed", type=int, default=42, help="Random seed.")
+    pc_var.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pc_var.set_defaults(func=_cmd_color)
+
+    pc_con = col_sub.add_parser("contrast", help="Analyze pairwise WCAG contrast and OKLab value spread.")
+    pc_con.add_argument("colors", nargs="+", help="Two or more hex colors.")
+    pc_con.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pc_con.set_defaults(func=_cmd_color)
+
+    pc_gam = col_sub.add_parser("gamut", help="Check and perceptually map an OKLCH color into sRGB gamut.")
+    pc_gam.add_argument("L", type=float, help="OKLab lightness (0..1).")
+    pc_gam.add_argument("C", type=float, help="OKLCH chroma (>= 0).")
+    pc_gam.add_argument("h", type=float, help="OKLCH hue in degrees (0..360).")
+    pc_gam.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pc_gam.set_defaults(func=_cmd_color)
 
     # doctor
     p_doc = sub.add_parser("doctor", help="Check runtime environment and optional preview backends.")

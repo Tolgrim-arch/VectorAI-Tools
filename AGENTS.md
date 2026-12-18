@@ -25,3 +25,11 @@ Do **not** build a chatbot, web frontend, server, human GUI editor, or mandatory
 - **Minimal Dependencies:** Keep the core engine dependency-free (Python 3.11+ stdlib). Add optional extras only when justified by real needs (e.g., raster preview backends).
 - **Zero Workarounds:** When a task exposes a missing primitive, diagnostic blind spot, or CLI friction, fix it in `VectorAI-Tools` with automated tests rather than writing one-off scripts.
 - **Verification:** Always run `pytest` and `ruff check` before finishing changes.
+
+## Git & GitHub Workflow
+- Use feature branches and Pull Requests targeting `main` whenever delivering new systems or enhancements.
+- Include the following trailers in every commit:
+  ```text
+  Co-authored-by: Claude <noreply@anthropic.com>
+  Co-authored-by: Codex <noreply@openai.com>
+  ```
