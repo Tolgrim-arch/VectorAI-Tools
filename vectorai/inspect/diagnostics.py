@@ -244,8 +244,10 @@ def inspect_scene(scene: Scene, *, include_nodes: bool = False) -> dict[str, Any
             )
 
     from vectorai.geometry.validation import validate_scene_geometry
+    from vectorai.inspect.checks import run_extended_diagnostics
 
     issues.extend(validate_scene_geometry(scene))
+    issues.extend(run_extended_diagnostics(scene))
 
     viewport_area = viewport.width * viewport.height
     coverage_ratio = (

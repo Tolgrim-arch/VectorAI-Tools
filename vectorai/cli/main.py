@@ -33,7 +33,13 @@ from vectorai.inspect.composition import critique_scene
 from vectorai.inspect.diagnostics import inspect_scene
 from vectorai.model.scene import Scene
 from vectorai.preview.evaluation import render_evaluation_sheet
-from vectorai.preview.sheet import VALID_BACKGROUNDS, render_preview_png, render_review_sheet
+from vectorai.preview.sheet import VALID_BACKGROUNDS, render_review_sheet
+from vectorai.preview.views import (
+    VALID_VIEW_MODES,
+    render_contact_sheet,
+    render_diff_comparison_sheet,
+    render_view_png,
+)
 from vectorai.project.store import Project, diff_scenes
 from vectorai.recipe.runner import RecipeResult, run_recipe
 from vectorai.recipe.schema import RECIPE_SCHEMA_VERSION, build_recipe_schema
@@ -309,13 +315,36 @@ def _cmd_commands(args: argparse.Namespace, parser: argparse.ArgumentParser) -> 
     return 0
 
 
+def _parse_region(raw: str | None) -> tuple[float, float, float, float] | None:
+    if raw is None:
+        return None
+    parts = [float(p.strip()) for p in raw.split(",")]
+    if len(parts) != 4:
+        raise ValueError(f"--region expects 'x,y,w,h' (4 numbers), got {raw!r}")
+    return (parts[0], parts[1], parts[2], parts[3])
+
+
 def _cmd_preview(args: argparse.Namespace) -> int:
     result = _load_scene_or_recipe(args.source)
     previous_scene = _load_scene_or_recipe(args.against).scene if args.against else None
     use_eval = bool(args.eval)
+    use_diff_map = bool(args.diff_map)
     use_sheet = bool(args.sheet or previous_scene is not None)
+    region = _parse_region(args.region)
 
-    if use_eval:
+    if use_diff_map:
+        if previous_scene is None:
+            raise ValueError("--diff-map requires --against <previous_scene_or_recipe>")
+        info = render_diff_comparison_sheet(
+            result.scene,
+            previous_scene,
+            args.output,
+            width=args.width,
+            height=args.height,
+            scale=args.scale,
+        )
+        mode = "diff_map"
+    elif use_eval:
         info = render_evaluation_sheet(
             result.scene,
             args.output,
@@ -337,9 +366,14 @@ def _cmd_preview(args: argparse.Namespace) -> int:
         )
         mode = "review_sheet"
     else:
-        info = render_preview_png(
+        info = render_view_png(
             result.scene,
             args.output,
+            view=args.view,
+            target_id=args.target,
+            region=region,
+            auto_crop=not args.no_auto_crop,
+            crop_pad=args.crop_pad,
             width=args.width,
             height=args.height,
             scale=args.scale,
@@ -362,7 +396,29 @@ def _cmd_preview(args: argparse.Namespace) -> int:
     _emit(
         payload,
         as_json=args.json,
-        text=f"Preview saved to {info['output']} ({info['width']}x{info['height']}, backend={info['backend']})",
+        text=f"Preview saved to {info['output']} ({info['width']}x{info['height']}, mode={mode}, backend={info['backend']})",
+    )
+    return 0
+
+
+def _cmd_contact_sheet(args: argparse.Namespace) -> int:
+    items = []
+    for src in args.sources:
+        res = _load_scene_or_recipe(src)
+        label = Path(src).stem
+        items.append((label, res.scene))
+    info = render_contact_sheet(
+        items,
+        args.output,
+        columns=args.columns,
+        tile_width=args.tile_width,
+        background=args.bg,
+    )
+    payload = {"ok": True, "schema_version": 1, **info}
+    _emit(
+        payload,
+        as_json=args.json,
+        text=f"Contact sheet saved to {info['output']} ({info['count']} variant(s), {info['width']}x{info['height']})",
     )
     return 0
 
@@ -819,9 +875,19 @@ def build_parser() -> AgentArgumentParser:
     p_opt.set_defaults(func=_cmd_optimize)
 
     # preview
-    p_prev = sub.add_parser("preview", help="Render a PNG preview or multi-panel visual review sheet.")
-    p_prev.add_argument("source", help="Path to recipe/scene JSON or SVG, or '-' for stdin.")
+    p_prev = sub.add_parser("preview", help="Render a PNG preview, specialized view, diff map, or evaluation sheet.")
+    p_prev.add_argument("source", help="Path to project, recipe, scene JSON, or SVG, or '-' for stdin.")
     p_prev.add_argument("-o", "--output", required=True, help="Output PNG file path.")
+    p_prev.add_argument(
+        "--view",
+        choices=sorted(VALID_VIEW_MODES),
+        default="normal",
+        help="Inspection view mode: normal, silhouette, wireframe, nodes, bboxes, grayscale (default: normal).",
+    )
+    p_prev.add_argument("--target", default=None, help="Isolate and preview a single element or group ID.")
+    p_prev.add_argument("--no-auto-crop", action="store_true", help="Keep full canvas viewBox when isolating --target.")
+    p_prev.add_argument("--crop-pad", type=float, default=12.0, help="Padding around auto-cropped --target (default: 12).")
+    p_prev.add_argument("--region", default=None, help="Zoom into a specific region 'x,y,w,h' at full vector sharpness.")
     p_prev.add_argument("--scale", type=float, default=1.0, help="Raster zoom scale (default: 1.0).")
     p_prev.add_argument("--width", type=int, default=None, help="Explicit output width in pixels.")
     p_prev.add_argument("--height", type=int, default=None, help="Explicit output height in pixels.")
@@ -837,12 +903,23 @@ def build_parser() -> AgentArgumentParser:
     p_prev.add_argument("--rulers", action="store_true", help="Overlay coordinate ruler ticks (single mode).")
     p_prev.add_argument("--sheet", action="store_true", help="Render 3-panel Light/Dark/Annotated review sheet.")
     p_prev.add_argument("--eval", action="store_true", help="Render perception evaluation sheet (Light/Dark/Grayscale/Silhouette/Small sizes).")
-    p_prev.add_argument("--against", default=None, help="Previous recipe/scene/SVG for Before/After comparison sheet.")
+    p_prev.add_argument("--against", default=None, help="Previous recipe/scene/project/SVG for Before/After comparison.")
+    p_prev.add_argument("--diff-map", action="store_true", help="Render 4-panel BEFORE/AFTER/DIFF MAP/ANNOTATED sheet (requires --against).")
     p_prev.add_argument("--no-bboxes", action="store_true", help="Disable bounding boxes on review sheet.")
     p_prev.add_argument("--no-ids", action="store_true", help="Disable node IDs on review sheet.")
     p_prev.add_argument("--no-rulers", action="store_true", help="Disable grid/rulers on review sheet.")
     p_prev.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_prev.set_defaults(func=_cmd_preview)
+
+    # contact-sheet
+    p_cs = sub.add_parser("contact-sheet", help="Render a labeled contact sheet grid comparing multiple variants.")
+    p_cs.add_argument("sources", nargs="+", help="Two or more recipe, scene, project, or SVG paths.")
+    p_cs.add_argument("-o", "--output", required=True, help="Output contact sheet PNG path.")
+    p_cs.add_argument("--columns", type=int, default=3, help="Grid columns (default: 3).")
+    p_cs.add_argument("--tile-width", type=int, default=256, help="Tile width in pixels (default: 256).")
+    p_cs.add_argument("--bg", choices=sorted(VALID_BACKGROUNDS), default="checker", help="Tile backdrop.")
+    p_cs.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_cs.set_defaults(func=_cmd_contact_sheet)
 
     # import
     p_imp = sub.add_parser("import", help="Import a standard SVG file into an editable scene or versioned project.")
