@@ -1,0 +1,66 @@
+"""Universal geometric engine exports."""
+
+from vectorai.geometry.curves import (
+    bezier_path_d,
+    chamfer_polygon_d,
+    extrude_contour_paths,
+    fillet_polygon_d,
+    simplify_points,
+    smooth_points_chaikin,
+    spline_path_d,
+    variable_stroke_path_d,
+)
+from vectorai.geometry.deform import (
+    build_lattice_mapper,
+    build_parametric_warp,
+    deform_editable_path,
+    morph_paths,
+    node_to_editable_path,
+    organic_blob_d,
+    organic_branch_d,
+    organic_wave_d,
+    reflect_across_line,
+    resample_subpath_uniform,
+)
+from vectorai.geometry.path_ir import (
+    ArcSegment,
+    CubicBezier,
+    EditablePath,
+    LineSegment,
+    QuadBezier,
+    Subpath,
+    analyze_path,
+    parse_svg_path,
+)
+from vectorai.geometry.validation import validate_node_geometry, validate_scene_geometry
+
+__all__ = [
+    "ArcSegment",
+    "CubicBezier",
+    "EditablePath",
+    "LineSegment",
+    "QuadBezier",
+    "Subpath",
+    "analyze_path",
+    "bezier_path_d",
+    "build_lattice_mapper",
+    "build_parametric_warp",
+    "chamfer_polygon_d",
+    "deform_editable_path",
+    "extrude_contour_paths",
+    "fillet_polygon_d",
+    "morph_paths",
+    "node_to_editable_path",
+    "organic_blob_d",
+    "organic_branch_d",
+    "organic_wave_d",
+    "parse_svg_path",
+    "reflect_across_line",
+    "resample_subpath_uniform",
+    "simplify_points",
+    "smooth_points_chaikin",
+    "spline_path_d",
+    "validate_node_geometry",
+    "validate_scene_geometry",
+    "variable_stroke_path_d",
+]

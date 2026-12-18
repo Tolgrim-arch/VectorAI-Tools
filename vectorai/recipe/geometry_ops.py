@@ -36,6 +36,11 @@ def _op_boolean(scene: Scene, op: dict[str, Any]) -> None:
     segments = int(op.get("segments", 48))
     precision = int(op.get("precision", 3))
     path_d, has_holes = boolean_nodes(resolved, mode, segments=segments, precision=precision)
+    if not path_d.strip() and not bool(op.get("allow_empty", False)):
+        raise ValueError(
+            f"boolean {mode!r} on {targets!r} produced empty geometry "
+            "(pass allow_empty: true if an empty result is intentional)"
+        )
 
     kwargs = _common_node_kwargs(scene, op, f"bool_{mode}")
     # Inherit first source style if caller did not specify explicit style
@@ -69,6 +74,11 @@ def _op_offset(scene: Scene, op: dict[str, Any]) -> None:
     path_d, has_holes = offset_node(
         node, p_world, distance, join_style=join_style, segments=segments, precision=precision
     )
+    if not path_d.strip() and not bool(op.get("allow_empty", False)):
+        raise ValueError(
+            f"offset ({distance}) on {target_id!r} collapsed to empty geometry "
+            "(pass allow_empty: true if intentional)"
+        )
 
     kwargs = _common_node_kwargs(scene, op, "offset")
     explicit_style = _extract_style(op).to_dict()
