@@ -713,3 +713,56 @@ def parse_path_bounds(d: str) -> BBox | None:
             raise ValueError(f"Unsupported SVG path command: {cmd!r}")
 
     return BBox.from_points(collected)
+
+
+def calligraphic_stroke_d(
+    points: Sequence[Point2D],
+    widths: Sequence[float] | float,
+    *,
+    closed: bool = False,
+    precision: int = 3,
+) -> str:
+    """Build a closed SVG path `d` representing a variable-width calligraphic stroke."""
+    n = len(points)
+    if n < 2:
+        raise ValueError(f"calligraphic_stroke requires at least 2 points, got {n}")
+    if isinstance(widths, (int, float)):
+        w_list = [float(widths)] * n
+    else:
+        w_list = [float(w) for w in widths]
+        if len(w_list) != n:
+            raise ValueError(f"widths length ({len(w_list)}) must match points length ({n})")
+    if any(w < 0 for w in w_list):
+        raise ValueError("calligraphic_stroke widths must be >= 0")
+
+    left_pts: list[Point2D] = []
+    right_pts: list[Point2D] = []
+
+    for i in range(n):
+        if closed:
+            p_prev = points[(i - 1) % n]
+            p_next = points[(i + 1) % n]
+        else:
+            p_prev = points[max(0, i - 1)]
+            p_next = points[min(n - 1, i + 1)]
+
+        tx = p_next.x - p_prev.x
+        ty = p_next.y - p_prev.y
+        length = math.hypot(tx, ty)
+        if length <= 1e-9:
+            nx, ny = 0.0, 1.0
+        else:
+            nx, ny = -ty / length, tx / length
+
+        half_w = w_list[i] * 0.5
+        left_pts.append(Point2D(points[i].x + nx * half_w, points[i].y + ny * half_w))
+        right_pts.append(Point2D(points[i].x - nx * half_w, points[i].y - ny * half_w))
+
+    if closed:
+        outer = points_to_path_d(left_pts, closed=True, precision=precision)
+        inner = points_to_path_d(list(reversed(right_pts)), closed=True, precision=precision)
+        return f"{outer} {inner}"
+
+    combined = left_pts + list(reversed(right_pts))
+    return points_to_path_d(combined, closed=True, precision=precision)
+

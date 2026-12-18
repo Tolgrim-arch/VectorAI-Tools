@@ -10,6 +10,7 @@ from vectorai.model.geometry import (
     Point2D,
     Transform2D,
     arc_path_d,
+    calligraphic_stroke_d,
     regular_polygon_points,
     smooth_curve_path_d,
     star_points,
@@ -265,6 +266,22 @@ def _op_smooth_curve(scene: Scene, op: dict[str, Any]) -> None:
         tension=float(op.get("tension", 0.25)),
     )
     node = PathNode(**_common_node_kwargs(scene, op, "curve"), d=d)
+    _attach_node(scene, node, op)
+
+
+@register_op("calligraphic_stroke")
+def _op_calligraphic_stroke(scene: Scene, op: dict[str, Any]) -> None:
+    pts = [Point2D.from_any(p) for p in op["points"]]
+    d = calligraphic_stroke_d(
+        points=pts,
+        widths=op["widths"],
+        closed=bool(op.get("closed", False)),
+        precision=int(op.get("precision", 3)),
+    )
+    kwargs = _common_node_kwargs(scene, op, "calligraphy")
+    if bool(op.get("closed", False)) and kwargs["style"].fill_rule is None:
+        kwargs["style"] = kwargs["style"].merged_with({"fill_rule": "evenodd"})
+    node = PathNode(**kwargs, d=d)
     _attach_node(scene, node, op)
 
 

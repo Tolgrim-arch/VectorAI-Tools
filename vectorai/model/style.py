@@ -48,6 +48,8 @@ class Style:
     font_weight: str | int | None = None
     text_anchor: str | None = None
     clip_path: str | None = None
+    mask: str | None = None
+    filter: str | None = None
 
     def __post_init__(self) -> None:
         if self.stroke_linecap is not None and self.stroke_linecap not in VALID_LINECAPS:
@@ -124,6 +126,12 @@ class Style:
         if self.clip_path is not None:
             cp = self.clip_path
             attrs["clip-path"] = cp if cp.startswith("url(") else f"url(#{cp})"
+        if self.mask is not None:
+            mk = self.mask
+            attrs["mask"] = mk if mk.startswith("url(") else f"url(#{mk})"
+        if self.filter is not None:
+            flt = self.filter
+            attrs["filter"] = flt if flt.startswith("url(") else f"url(#{flt})"
         return attrs
 
     def to_dict(self) -> dict[str, Any]:
@@ -144,6 +152,8 @@ class Style:
             "font_weight",
             "text_anchor",
             "clip_path",
+            "mask",
+            "filter",
         ):
             val = getattr(self, name)
             if val is not None:
@@ -172,6 +182,8 @@ class Style:
             "font_weight",
             "text_anchor",
             "clip_path",
+            "mask",
+            "filter",
         }
         unknown = set(data) - allowed
         if unknown:
@@ -302,7 +314,113 @@ class ClipPathDef:
         )
 
 
-DefItem = LinearGradientDef | RadialGradientDef | ClipPathDef
+@dataclass(slots=True)
+class PatternDef:
+    id: str
+    width: float
+    height: float
+    x: float = 0.0
+    y: float = 0.0
+    units: str = "userSpaceOnUse"
+    children: list[dict[str, Any]] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "pattern",
+            "id": self.id,
+            "x": self.x,
+            "y": self.y,
+            "width": self.width,
+            "height": self.height,
+            "units": self.units,
+            "children": list(self.children),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PatternDef:
+        return cls(
+            id=str(data["id"]),
+            x=float(data.get("x", 0.0)),
+            y=float(data.get("y", 0.0)),
+            width=float(data["width"]),
+            height=float(data["height"]),
+            units=str(data.get("units", "userSpaceOnUse")),
+            children=list(data.get("children", [])),
+        )
+
+
+@dataclass(slots=True)
+class MaskDef:
+    id: str
+    children: list[dict[str, Any]] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": "mask",
+            "id": self.id,
+            "children": list(self.children),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> MaskDef:
+        return cls(
+            id=str(data["id"]),
+            children=list(data.get("children", [])),
+        )
+
+
+@dataclass(slots=True)
+class FilterDef:
+    """Deterministic SVG filter preset ('blur' or 'drop_shadow')."""
+
+    id: str
+    effect: str = "drop_shadow"
+    std_deviation: float = 4.0
+    dx: float = 0.0
+    dy: float = 4.0
+    flood_color: str = "#000000"
+    flood_opacity: float = 0.35
+
+    def __post_init__(self) -> None:
+        if self.effect not in ("blur", "drop_shadow"):
+            raise ValueError(f"Unsupported filter effect {self.effect!r}; expected 'blur' or 'drop_shadow'")
+        if self.std_deviation < 0:
+            raise ValueError(f"std_deviation must be >= 0, got {self.std_deviation}")
+        if not (0.0 <= self.flood_opacity <= 1.0):
+            raise ValueError(f"flood_opacity must be in [0, 1], got {self.flood_opacity}")
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "kind": "filter",
+            "id": self.id,
+            "effect": self.effect,
+            "std_deviation": self.std_deviation,
+        }
+        if self.effect == "drop_shadow":
+            out.update(
+                {
+                    "dx": self.dx,
+                    "dy": self.dy,
+                    "flood_color": self.flood_color,
+                    "flood_opacity": self.flood_opacity,
+                }
+            )
+        return out
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> FilterDef:
+        return cls(
+            id=str(data["id"]),
+            effect=str(data.get("effect", "drop_shadow")),
+            std_deviation=float(data.get("std_deviation", 4.0)),
+            dx=float(data.get("dx", 0.0)),
+            dy=float(data.get("dy", 4.0)),
+            flood_color=str(data.get("flood_color", "#000000")),
+            flood_opacity=float(data.get("flood_opacity", 0.35)),
+        )
+
+
+DefItem = LinearGradientDef | RadialGradientDef | ClipPathDef | PatternDef | MaskDef | FilterDef
 
 
 def def_from_dict(data: dict[str, Any]) -> DefItem:
@@ -313,4 +431,10 @@ def def_from_dict(data: dict[str, Any]) -> DefItem:
         return RadialGradientDef.from_dict(data)
     if kind == "clip_path":
         return ClipPathDef.from_dict(data)
+    if kind == "pattern":
+        return PatternDef.from_dict(data)
+    if kind == "mask":
+        return MaskDef.from_dict(data)
+    if kind == "filter":
+        return FilterDef.from_dict(data)
     raise ValueError(f"Unsupported def kind: {kind!r}")

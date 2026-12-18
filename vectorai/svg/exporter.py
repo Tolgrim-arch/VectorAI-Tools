@@ -24,7 +24,10 @@ from vectorai.model.scene import Scene
 from vectorai.model.style import (
     ClipPathDef,
     DefItem,
+    FilterDef,
     LinearGradientDef,
+    MaskDef,
+    PatternDef,
     RadialGradientDef,
     resolve_paint,
 )
@@ -205,6 +208,51 @@ def _build_def_element(
             child_el = _build_node_element(child_node, palette, precision, include_hidden=False)
             if child_el is not None:
                 el.append(child_el)
+        return el
+
+    if isinstance(item, PatternDef):
+        el = ET.Element("pattern")
+        el.set("id", item.id)
+        el.set("x", fmt_num(item.x, precision))
+        el.set("y", fmt_num(item.y, precision))
+        el.set("width", fmt_num(item.width, precision))
+        el.set("height", fmt_num(item.height, precision))
+        el.set("patternUnits", item.units)
+        for idx, child_dict in enumerate(item.children):
+            c_data = dict(child_dict)
+            c_data.setdefault("id", f"{item.id}_pat_{idx}")
+            child_node = node_from_dict(c_data)
+            child_el = _build_node_element(child_node, palette, precision, include_hidden=False)
+            if child_el is not None:
+                el.append(child_el)
+        return el
+
+    if isinstance(item, MaskDef):
+        el = ET.Element("mask")
+        el.set("id", item.id)
+        for idx, child_dict in enumerate(item.children):
+            c_data = dict(child_dict)
+            c_data.setdefault("id", f"{item.id}_mask_{idx}")
+            child_node = node_from_dict(c_data)
+            child_el = _build_node_element(child_node, palette, precision, include_hidden=False)
+            if child_el is not None:
+                el.append(child_el)
+        return el
+
+    if isinstance(item, FilterDef):
+        el = ET.Element("filter")
+        el.set("id", item.id)
+        if item.effect == "blur":
+            blur = ET.SubElement(el, "feGaussianBlur")
+            blur.set("stdDeviation", fmt_num(item.std_deviation, precision))
+        else:
+            ds = ET.SubElement(el, "feDropShadow")
+            ds.set("dx", fmt_num(item.dx, precision))
+            ds.set("dy", fmt_num(item.dy, precision))
+            ds.set("stdDeviation", fmt_num(item.std_deviation, precision))
+            resolved_color = resolve_paint(item.flood_color, palette) or item.flood_color
+            ds.set("flood-color", resolved_color)
+            ds.set("flood-opacity", fmt_num(item.flood_opacity, precision))
         return el
 
     raise ValueError(f"Unsupported def item: {type(item).__name__}")

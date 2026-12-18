@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "view_box": [0, 0, 512, 512],
+    "background": "#0f172a",
+    "title": "Editorial Badge",
+    "description": "Phase 3 example showcasing pattern, mask, drop_shadow filter, and calligraphic_stroke."
+  },
+  "palette": {
+    "card": "#1e293b",
+    "accent": "#38bdf8",
+    "gold": "#facc15",
+    "ink": "#f8fafc"
+  },
+  "defs": [
+    {
+      "kind": "pattern",
+      "id": "grid_dots",
+      "width": 24,
+      "height": 24,
+      "children": [
+        {"kind": "circle", "cx": 12, "cy": 12, "r": 2, "fill": "$accent", "opacity": 0.25}
+      ]
+    },
+    {
+      "kind": "filter",
+      "id": "soft_shadow",
+      "effect": "drop_shadow",
+      "dx": 0,
+      "dy": 10,
+      "std_deviation": 8,
+      "flood_color": "#000000",
+      "flood_opacity": 0.45
+    },
+    {
+      "kind": "mask",
+      "id": "badge_mask",
+      "children": [
+        {"kind": "circle", "cx": 256, "cy": 256, "r": 160, "fill": "#ffffff"}
+      ]
+    }
+  ],
+  "ops": [
+    {"op": "layer", "id": "bg_pattern", "name": "Pattern Backdrop"},
+    {"op": "layer", "id": "badge", "name": "Badge"},
+    {
+      "op": "rect",
+      "id": "dot_field",
+      "layer": "bg_pattern",
+      "x": 0,
+      "y": 0,
+      "width": 512,
+      "height": 512,
+      "fill": "url(#grid_dots)"
+    },
+    {
+      "op": "circle",
+      "id": "badge_base",
+      "layer": "badge",
+      "cx": 256,
+      "cy": 256,
+      "r": 160,
+      "fill": "$card",
+      "stroke": "$accent",
+      "stroke_width": 6,
+      "filter": "soft_shadow"
+    },
+    {
+      "op": "calligraphic_stroke",
+      "id": "ribbon_swoosh",
+      "layer": "badge",
+      "points": [[120, 300], [200, 210], [290, 260], [392, 180]],
+      "widths": [6, 26, 18, 4],
+      "fill": "$gold",
+      "mask": "badge_mask"
+    },
+    {
+      "op": "text",
+      "id": "badge_title",
+      "layer": "badge",
+      "x": 256,
+      "y": 356,
+      "text": "VECTOR",
+      "font_family": "sans-serif",
+      "font_size": 32,
+      "font_weight": "bold",
+      "text_anchor": "middle",
+      "fill": "$ink"
+    }
+  ]
+}

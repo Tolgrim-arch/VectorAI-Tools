@@ -22,8 +22,9 @@ from vectorai.model.scene import Scene
 from vectorai.preview.sheet import VALID_BACKGROUNDS, render_preview_png, render_review_sheet
 from vectorai.recipe.runner import RecipeResult, run_recipe
 from vectorai.recipe.schema import RECIPE_SCHEMA_VERSION, build_recipe_schema
-from vectorai.svg.exporter import write_svg
+from vectorai.svg.exporter import export_svg, write_svg
 from vectorai.svg.importer import import_svg, import_svg_file
+from vectorai.svg.optimizer import optimize_svg
 
 
 def _read_json_source(source: str) -> tuple[Any, Path]:
@@ -125,13 +126,25 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
 def _cmd_render(args: argparse.Namespace) -> int:
     result = _load_scene_or_recipe(args.source)
-    svg_path = write_svg(
-        result.scene,
-        args.output,
-        precision=args.precision,
-        pretty=not args.compact,
-        include_hidden=args.include_hidden,
-    )
+    if args.optimize:
+        raw_svg = export_svg(
+            result.scene,
+            precision=args.precision,
+            pretty=not args.compact,
+            include_hidden=args.include_hidden,
+        )
+        opt_svg = optimize_svg(raw_svg, compact=args.compact)
+        svg_path = Path(args.output)
+        svg_path.parent.mkdir(parents=True, exist_ok=True)
+        svg_path.write_text(opt_svg, encoding="utf-8")
+    else:
+        svg_path = write_svg(
+            result.scene,
+            args.output,
+            precision=args.precision,
+            pretty=not args.compact,
+            include_hidden=args.include_hidden,
+        )
     scene_out_str: str | None = None
     if args.scene_out is not None:
         sp = Path(args.scene_out)
@@ -346,6 +359,43 @@ def _cmd_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_optimize(args: argparse.Namespace) -> int:
+    if args.source == "-":
+        raw_svg = sys.stdin.read()
+    else:
+        src_path = Path(args.source).resolve()
+        if not src_path.exists():
+            raise FileNotFoundError(f"SVG file not found: {src_path}")
+        raw_svg = src_path.read_text(encoding="utf-8-sig")
+
+    opt_svg = optimize_svg(
+        raw_svg,
+        strip_metadata=not args.keep_metadata,
+        compact=not args.pretty,
+    )
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(opt_svg, encoding="utf-8")
+
+    before_bytes = len(raw_svg.encode("utf-8"))
+    after_bytes = len(opt_svg.encode("utf-8"))
+    saved_pct = round(((before_bytes - after_bytes) / before_bytes) * 100.0, 2) if before_bytes else 0.0
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "output": str(out),
+        "before_bytes": before_bytes,
+        "after_bytes": after_bytes,
+        "saved_percent": saved_pct,
+    }
+    _emit(
+        payload,
+        as_json=args.json,
+        text=f"Optimized SVG -> {out} ({before_bytes}B -> {after_bytes}B, -{saved_pct}%)",
+    )
+    return 0
+
+
 def _cmd_doctor(args: argparse.Namespace) -> int:
     preview_backends = {
         "resvg_py": importlib.util.find_spec("resvg_py") is not None,
@@ -419,9 +469,19 @@ def build_parser() -> AgentArgumentParser:
     p_ren.add_argument("--scene-out", default=None, help="Optional canonical scene JSON snapshot path.")
     p_ren.add_argument("--precision", type=int, default=3, help="Decimal precision for SVG numbers.")
     p_ren.add_argument("--compact", action="store_true", help="Emit compact non-indented SVG.")
+    p_ren.add_argument("--optimize", action="store_true", help="Prune empty containers and strip editor metadata.")
     p_ren.add_argument("--include-hidden", action="store_true", help="Emit hidden nodes with display='none'.")
     p_ren.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_ren.set_defaults(func=_cmd_render)
+
+    # optimize
+    p_opt = sub.add_parser("optimize", help="Losslessly optimize and compact a standard SVG file.")
+    p_opt.add_argument("source", help="Input SVG file path, or '-' for stdin.")
+    p_opt.add_argument("-o", "--output", required=True, help="Output optimized SVG file path.")
+    p_opt.add_argument("--pretty", action="store_true", help="Keep indented formatting instead of compacting.")
+    p_opt.add_argument("--keep-metadata", action="store_true", help="Preserve data-name and data-layer attributes.")
+    p_opt.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_opt.set_defaults(func=_cmd_optimize)
 
     # preview
     p_prev = sub.add_parser("preview", help="Render a PNG preview or multi-panel visual review sheet.")

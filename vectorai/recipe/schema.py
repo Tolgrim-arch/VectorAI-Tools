@@ -24,6 +24,8 @@ STYLE_FIELDS: frozenset[str] = frozenset(
         "font_weight",
         "text_anchor",
         "clip_path",
+        "mask",
+        "filter",
     }
 )
 
@@ -150,6 +152,13 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "required": ["points"],
         "optional": ["closed", "tension", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
         "example": {"op": "smooth_curve", "id": "blob", "points": [[200, 120], [340, 180], [300, 340], [160, 290]], "closed": True, "tension": 0.25, "fill": "#ec4899"},
+    },
+    "calligraphic_stroke": {
+        "category": "geometry",
+        "summary": "Generate a variable-width calligraphic stroke polygon/path from waypoints and per-point widths.",
+        "required": ["points", "widths"],
+        "optional": ["closed", "precision", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "calligraphic_stroke", "id": "brush", "points": [[40, 200], [160, 120], [280, 200]], "widths": [4, 18, 2], "fill": "#f8fafc"},
     },
     # Incremental editing operations
     "update": {

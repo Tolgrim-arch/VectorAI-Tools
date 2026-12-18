@@ -32,13 +32,13 @@ def _extract_def_refs(node: VectorNode, palette: dict[str, str]) -> set[str]:
         if raw:
             resolved = resolve_paint(raw, palette) or ""
             refs.update(_URL_REF_RE.findall(resolved))
-    if node.style.clip_path:
-        cp = node.style.clip_path
-        matches = _URL_REF_RE.findall(cp)
-        if matches:
-            refs.update(matches)
-        else:
-            refs.add(cp)
+    for ref_attr in (node.style.clip_path, node.style.mask, node.style.filter):
+        if ref_attr:
+            matches = _URL_REF_RE.findall(ref_attr)
+            if matches:
+                refs.update(matches)
+            else:
+                refs.add(ref_attr)
     return refs
 
 
