@@ -12,6 +12,16 @@ from pathlib import Path
 from typing import Any
 
 from vectorai import __version__
+from vectorai.benchmark import (
+    evaluate_svg_automated,
+    generate_benchmark_report,
+    get_benchmark_task,
+    init_benchmark_study,
+    list_benchmark_tasks,
+    record_automated_evaluation,
+    record_visual_rubric_score,
+    render_ab_comparison_sheet,
+)
 from vectorai.cli.batch import execute_batch_manifest
 from vectorai.cli.discovery import (
     _COMPACT_OUTPUT,
@@ -1020,6 +1030,113 @@ def _cmd_batch(args: argparse.Namespace) -> int:
     return 0 if report["ok"] else 1
 
 
+def _cmd_benchmark(args: argparse.Namespace) -> int:
+    action = args.bench_cmd
+    if action == "list":
+        tasks = list_benchmark_tasks(tier=args.tier, category=args.category)
+        payload = {"ok": True, "schema_version": 1, "count": len(tasks), "tasks": tasks, "warnings": [], "errors": []}
+        if args.json:
+            print(format_json(payload))
+        else:
+            for t in tasks:
+                print(f"  {t['id']:<24} [T{t['tier']}] {t['category']:<20} {t['title']}")
+        return 0
+
+    if action == "init-run":
+        task_ids = [s.strip() for s in args.tasks.split(",") if s.strip()] if args.tasks else None
+        res = init_benchmark_study(args.run_dir, model=args.model, task_ids=task_ids, seed=args.seed)
+        _emit(res, as_json=args.json, text=f"Initialized benchmark study ({res['task_count']} tasks) -> {res['run_dir']}")
+        return 0
+
+    if action == "evaluate":
+        if args.run_dir:
+            rec = record_automated_evaluation(
+                args.run_dir,
+                args.svg,
+                task_id=args.task,
+                condition=args.condition,
+                model=args.model,
+                tokens_in=args.tokens_in,
+                tokens_out=args.tokens_out,
+                iterations=args.iterations,
+                elapsed_ms=args.elapsed_ms,
+                notes=args.notes,
+            )
+        else:
+            rec = evaluate_svg_automated(
+                args.svg,
+                get_benchmark_task(args.task),
+                condition=args.condition,
+                model=args.model,
+                tokens_in=args.tokens_in,
+                tokens_out=args.tokens_out,
+                iterations=args.iterations,
+                elapsed_ms=args.elapsed_ms,
+            )
+        payload = {"ok": True, "schema_version": 1, "evaluation": rec, "warnings": [], "errors": []}
+        _emit(
+            payload,
+            as_json=args.json,
+            text=(
+                f"Evaluated {rec['task_id']} [{rec['condition']}] -> {rec['status']} "
+                f"(edit={rec['automated_metrics']['editability_score']}, "
+                f"compat={rec['automated_metrics']['compatibility_score']}, "
+                f"geom={rec['automated_metrics']['geometric_precision_score']})"
+            ),
+        )
+        return 0
+
+    if action == "score":
+        scores_data, _ = _read_json_source(args.rubric)
+        if not isinstance(scores_data, dict):
+            raise ValueError("Rubric file must be a JSON object mapping criterion keys to scores (1..5)")
+        rec = record_visual_rubric_score(
+            args.run_dir,
+            task_id=args.task,
+            condition=args.condition,
+            scores=scores_data,
+            evaluator=args.evaluator,
+            blind_label=args.blind_label,
+            notes=args.notes,
+        )
+        payload = {"ok": True, "schema_version": 1, "rubric_record": rec, "warnings": [], "errors": []}
+        _emit(payload, as_json=args.json, text=f"Recorded visual score for {rec['task_id']} [{rec['condition']}]: mean={rec['mean_score']}/5")
+        return 0
+
+    if action == "sheet":
+        swap = False
+        blind_key_file = Path(args.run_dir) / "blind_key.json"
+        if args.blind and blind_key_file.exists():
+            bkey = json.loads(blind_key_file.read_text(encoding="utf-8"))
+            swap = bkey.get(args.task, {}).get("X") == "B"
+        res = render_ab_comparison_sheet(
+            args.svg_a,
+            args.svg_b,
+            args.output,
+            task_id=args.task,
+            blind=args.blind,
+            swap_order=swap,
+            tile_size=args.tile_size,
+        )
+        _emit(res, as_json=args.json, text=f"Rendered benchmark review sheet -> {res['output']}")
+        return 0
+
+    if action == "report":
+        report = generate_benchmark_report(args.run_dir, markdown_out=args.output)
+        _emit(
+            report,
+            as_json=args.json,
+            text=(
+                f"Benchmark report: A={report['conditions']['A']['runs_total']} runs, "
+                f"B={report['conditions']['B']['runs_total']} runs, "
+                f"preserved_failures={report['failures_preserved_count']}"
+            ),
+        )
+        return 0
+
+    raise ValueError(f"Unknown benchmark subcommand: {action!r}")
+
+
 def _cmd_optimize(args: argparse.Namespace) -> int:
     if args.source == "-":
         raw_svg = sys.stdin.read()
@@ -1492,6 +1609,66 @@ def build_parser() -> AgentArgumentParser:
     ps_show.add_argument("--section", default=None, help="Optional section number ('1'..'7') or heading keyword.")
     ps_show.add_argument("--json", action="store_true", help="Emit JSON output.")
     ps_show.set_defaults(func=_cmd_skills)
+
+    # benchmark
+    p_bm = sub.add_parser("benchmark", help="Rigorous A (raw SVG) vs B (VectorAI-Tools) benchmark suite and reporting.")
+    bm_sub = p_bm.add_subparsers(dest="bench_cmd", metavar="<action>")
+
+    pb_list = bm_sub.add_parser("list", help="List the 18 progressive unseen benchmark tasks and budgets.")
+    pb_list.add_argument("--tier", type=int, choices=[1, 2, 3, 4, 5], default=None, help="Filter by difficulty tier (1..5).")
+    pb_list.add_argument("--category", default=None, help="Filter by category name.")
+    pb_list.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pb_list.set_defaults(func=_cmd_benchmark)
+
+    pb_init = bm_sub.add_parser("init-run", help="Initialize an A/B benchmark study directory with randomized blind keys.")
+    pb_init.add_argument("run_dir", help="Study output directory.")
+    pb_init.add_argument("--model", required=True, help="Identifier of the AI model being benchmarked.")
+    pb_init.add_argument("--tasks", default=None, help="Optional comma-separated subset of task IDs.")
+    pb_init.add_argument("--seed", type=int, default=42, help="Random seed for blind A/B assignment.")
+    pb_init.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pb_init.set_defaults(func=_cmd_benchmark)
+
+    pb_eval = bm_sub.add_parser("evaluate", help="Run automated objective metrics & novelty guard on a candidate SVG.")
+    pb_eval.add_argument("svg", help="Candidate SVG file path.")
+    pb_eval.add_argument("--task", required=True, help="Benchmark task ID (e.g. t01_simple_icon).")
+    pb_eval.add_argument("--condition", choices=["A", "B"], required=True, help="Condition A (raw SVG) or B (VectorAI-Tools).")
+    pb_eval.add_argument("--model", required=True, help="AI model identifier.")
+    pb_eval.add_argument("--run-dir", default=None, help="Optional study directory to append the evaluation log.")
+    pb_eval.add_argument("--tokens-in", type=int, default=0, help="Prompt/input tokens consumed.")
+    pb_eval.add_argument("--tokens-out", type=int, default=0, help="Completion/output tokens consumed.")
+    pb_eval.add_argument("--iterations", type=int, default=1, help="Number of iterations used.")
+    pb_eval.add_argument("--elapsed-ms", type=int, default=0, help="Wall-clock elapsed time in milliseconds.")
+    pb_eval.add_argument("--notes", default=None, help="Optional run notes.")
+    pb_eval.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pb_eval.set_defaults(func=_cmd_benchmark)
+
+    pb_score = bm_sub.add_parser("score", help="Record independent visual/human rubric scores (1..5) for a benchmark run.")
+    pb_score.add_argument("run_dir", help="Study directory.")
+    pb_score.add_argument("--task", required=True, help="Benchmark task ID.")
+    pb_score.add_argument("--condition", choices=["A", "B"], required=True, help="Condition A or B.")
+    pb_score.add_argument("--rubric", required=True, help="Path to JSON file with 11 visual rubric scores (or '-' for stdin).")
+    pb_score.add_argument("--evaluator", required=True, help="Reviewer / VLM judge identifier.")
+    pb_score.add_argument("--blind-label", choices=["X", "Y"], default=None, help="Optional blind label assigned during review.")
+    pb_score.add_argument("--notes", default=None, help="Optional qualitative critique notes.")
+    pb_score.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pb_score.set_defaults(func=_cmd_benchmark)
+
+    pb_sheet = bm_sub.add_parser("sheet", help="Render a side-by-side (or blinded X/Y) Normal+Silhouette+Grayscale review sheet.")
+    pb_sheet.add_argument("run_dir", help="Study directory (reads blind_key.json when --blind is set).")
+    pb_sheet.add_argument("--task", required=True, help="Benchmark task ID.")
+    pb_sheet.add_argument("--svg-a", required=True, help="Condition A SVG path.")
+    pb_sheet.add_argument("--svg-b", required=True, help="Condition B SVG path.")
+    pb_sheet.add_argument("-o", "--output", required=True, help="Output PNG review sheet path.")
+    pb_sheet.add_argument("--blind", action="store_true", help="Anonymize A/B as X/Y using study blind_key.json.")
+    pb_sheet.add_argument("--tile-size", type=int, default=240, help="Panel tile size in pixels (default: 240).")
+    pb_sheet.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pb_sheet.set_defaults(func=_cmd_benchmark)
+
+    pb_rep = bm_sub.add_parser("report", help="Generate an honest A vs B aggregate report preserving all failures & improvement backlog.")
+    pb_rep.add_argument("run_dir", help="Study directory.")
+    pb_rep.add_argument("-o", "--output", default=None, help="Optional Markdown report output path.")
+    pb_rep.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pb_rep.set_defaults(func=_cmd_benchmark)
 
     # doctor
     p_doc = sub.add_parser("doctor", help="Check runtime environment and optional preview backends.")
