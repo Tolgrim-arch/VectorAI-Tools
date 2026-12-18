@@ -80,7 +80,7 @@ def test_progressive_character_project_constraints_scope_and_undo_redo(tmp_path:
         encoding="utf-8",
     )
     rc_bad = main(["project", "apply", str(proj_path), "--patch", str(patch_bad_scope), "--scope", "mano_derecha", "--json"])
-    assert rc_bad == 1
+    assert rc_bad == 6
     err = json.loads(capsys.readouterr().err)
     assert "Scope isolation violated" in err["message"]
     assert Project.load(proj_path).current_rev == 2

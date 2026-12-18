@@ -5,18 +5,24 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import platform
 import shutil
 import sys
 from pathlib import Path
 from typing import Any
 
 from vectorai import __version__
+from vectorai.cli.batch import execute_batch_manifest
 from vectorai.cli.discovery import (
+    _COMPACT_OUTPUT,
     AgentArgumentParser,
     build_command_catalog,
+    classify_exception,
+    format_json,
     json_error,
     parse_args,
 )
+from vectorai.cli.examples import get_example, list_examples
 from vectorai.color import (
     HARMONY_OFFSETS,
     analyze_palette_contrast,
@@ -81,7 +87,7 @@ def _load_scene_or_recipe(source: str) -> RecipeResult:
 
 def _emit(payload: dict[str, Any], *, as_json: bool, text: str) -> None:
     if as_json:
-        print(json.dumps(payload, indent=2, ensure_ascii=True))
+        print(format_json(payload))
     else:
         print(text)
 
@@ -264,7 +270,7 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
     report = inspect_scene(result.scene, include_nodes=args.nodes)
     report["lint_warnings"] = result.warnings
     if args.json:
-        print(json.dumps(report, indent=2, ensure_ascii=True))
+        print(format_json(report))
     else:
         sc = report["scene"]
         lines = [
@@ -283,7 +289,7 @@ def _cmd_schema(args: argparse.Namespace) -> int:
     data = build_recipe_schema(args.op_name)
     payload = {"ok": True, **data}
     if args.json:
-        print(json.dumps(payload, indent=2, ensure_ascii=True))
+        print(format_json(payload))
     else:
         if args.op_name:
             spec = data["spec"]
@@ -300,9 +306,14 @@ def _cmd_schema(args: argparse.Namespace) -> int:
 
 
 def _cmd_commands(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
-    catalog = build_command_catalog(parser, args.path, recursive=args.recursive)
+    catalog = build_command_catalog(
+        parser,
+        args.path,
+        recursive=args.recursive,
+        compact=bool(getattr(args, "compact", False)),
+    )
     if args.json:
-        print(json.dumps(catalog, indent=2, ensure_ascii=True))
+        print(format_json(catalog))
     else:
         cmd = catalog["command"]
         print(f"{cmd['usage']}")
@@ -474,7 +485,7 @@ def _cmd_query(args: argparse.Namespace) -> int:
         "nodes": matches,
     }
     if args.json:
-        print(json.dumps(payload, indent=2, ensure_ascii=True))
+        print(format_json(payload))
     else:
         print(f"Matched {len(matches)} node(s):")
         for m in matches:
@@ -573,7 +584,7 @@ def _cmd_project_history(args: argparse.Namespace) -> int:
         "history": entries,
     }
     if args.json:
-        print(json.dumps(payload, indent=2, ensure_ascii=True))
+        print(format_json(payload))
     else:
         for e in entries:
             marker = "*" if e["active"] else " "
@@ -712,7 +723,7 @@ def _cmd_skills(args: argparse.Namespace) -> int:
         items = [d.metadata_dict() for d in docs]
         payload = {"ok": True, "schema_version": 1, "count": len(items), "skills": items}
         if args.json:
-            print(json.dumps(payload, indent=2, ensure_ascii=True))
+            print(format_json(payload))
         else:
             for item in items:
                 print(f"  {item['name']:<30} [{item['category']:<12}] {item['summary']}")
@@ -721,11 +732,11 @@ def _cmd_skills(args: argparse.Namespace) -> int:
         matches = search_skills(query, category=getattr(args, "category", None), limit=args.limit)
         payload = {"ok": True, "schema_version": 1, "query": query, "count": len(matches), "skills": matches}
         if args.json:
-            print(json.dumps(payload, indent=2, ensure_ascii=True))
+            print(format_json(payload))
         else:
             for item in matches:
                 print(f"  {item['name']:<30} (score={item['score']}) {item['summary']}")
-    elif action == "show":
+    elif action in ("show", "read"):
         doc = get_skill(args.name)
         if args.section:
             heading, content = get_skill_section(doc, args.section)
@@ -748,6 +759,220 @@ def _cmd_skills(args: argparse.Namespace) -> int:
     else:
         raise ValueError(f"Unknown skills subcommand: {action!r}")
     return 0
+
+
+def _cmd_create(args: argparse.Namespace) -> int:
+    out_path = Path(args.output)
+    if out_path.exists() and not args.force:
+        raise FileExistsError(f"Output file already exists: {out_path} (pass --force to overwrite)")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    fmt = args.format
+    if args.from_example:
+        ex = get_example(args.from_example)
+        content = ex["content"]
+        if fmt == "recipe":
+            out_path.write_text(json.dumps(content, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        elif fmt == "scene":
+            res = run_recipe(content)
+            out_path.write_text(json.dumps(res.scene.to_dict(), indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        elif fmt == "project":
+            res = run_recipe(content)
+            proj = Project.create(
+                name=args.title or args.from_example,
+                width=res.scene.width,
+                height=res.scene.height,
+                background=res.scene.background,
+            )
+            proj.scene = res.scene
+            proj.save(out_path)
+        else:
+            raise ValueError(f"Unsupported format: {fmt!r}")
+    else:
+        if fmt == "recipe":
+            canvas: dict[str, Any] = {
+                "width": args.width,
+                "height": args.height,
+                "view_box": [0, 0, args.width, args.height],
+            }
+            if args.background is not None:
+                canvas["background"] = args.background
+            if args.title is not None:
+                canvas["title"] = args.title
+            recipe: dict[str, Any] = {
+                "schema_version": RECIPE_SCHEMA_VERSION,
+                "canvas": canvas,
+                "palette": {},
+                "defs": [],
+                "ops": [{"op": "layer", "id": "main", "name": "Main"}],
+            }
+            out_path.write_text(json.dumps(recipe, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        elif fmt == "scene":
+            scene = Scene(
+                width=args.width,
+                height=args.height,
+                view_box=(0.0, 0.0, args.width, args.height),
+                background=args.background,
+                title=args.title,
+            )
+            scene.ensure_layer("main", name="Main")
+            out_path.write_text(json.dumps(scene.to_dict(), indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        elif fmt == "project":
+            proj = Project.create(
+                name=args.title or out_path.stem,
+                width=args.width,
+                height=args.height,
+                background=args.background,
+            )
+            proj.save(out_path)
+        else:
+            raise ValueError(f"Unsupported format: {fmt!r}")
+
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "output": str(out_path.resolve()),
+        "format": fmt,
+        "from_example": args.from_example,
+        "warnings": [],
+        "errors": [],
+    }
+    _emit(payload, as_json=args.json, text=f"Created {fmt} -> {out_path}")
+    return 0
+
+
+def _cmd_examples(args: argparse.Namespace) -> int:
+    if not args.name:
+        items = list_examples()
+        payload = {
+            "ok": True,
+            "schema_version": 1,
+            "count": len(items),
+            "examples": items,
+            "warnings": [],
+            "errors": [],
+        }
+        if args.json:
+            print(format_json(payload))
+        else:
+            for item in items:
+                print(f"  {item['name']:<26} [{item['category']:<10}] {item['description']}")
+        return 0
+
+    entry = get_example(args.name)
+    copied_to: str | None = None
+    if args.copy:
+        dest = Path(args.copy)
+        if dest.exists() and not args.force:
+            raise FileExistsError(f"Destination already exists: {dest} (pass --force to overwrite)")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(entry["content"], indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        copied_to = str(dest.resolve())
+
+    if args.raw and not args.json:
+        print(format_json(entry["content"]))
+        return 0
+
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        **entry,
+        "warnings": [],
+        "errors": [],
+    }
+    if copied_to is not None:
+        payload["output"] = copied_to
+    _emit(
+        payload,
+        as_json=args.json,
+        text=(
+            f"Copied example {args.name!r} -> {copied_to}"
+            if copied_to
+            else f"{entry['name']}: {entry['description']}\nCommand: {entry['recommended_cmd']}"
+        ),
+    )
+    return 0
+
+
+def _cmd_export(args: argparse.Namespace) -> int:
+    result = _load_scene_or_recipe(args.source)
+    out = Path(args.output)
+    fmt = args.format
+    if fmt == "auto":
+        ext = out.suffix.lower()
+        if ext == ".svg":
+            fmt = "svg"
+        elif ext == ".png":
+            fmt = "png"
+        elif ext == ".json":
+            fmt = "scene"
+        else:
+            fmt = "svg"
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    extra: dict[str, Any] = {}
+    if fmt == "svg":
+        raw_svg = export_svg(
+            result.scene,
+            precision=args.precision,
+            pretty=not getattr(args, "compact", False),
+            include_hidden=args.include_hidden,
+        )
+        if args.optimize:
+            raw_svg = optimize_svg(raw_svg, compact=True)
+        out.write_text(raw_svg, encoding="utf-8")
+        extra["bytes"] = len(raw_svg.encode("utf-8"))
+        extra["optimized"] = bool(args.optimize)
+    elif fmt == "scene":
+        text = json.dumps(result.scene.to_dict(), indent=None if getattr(args, "compact", False) else 2, ensure_ascii=True)
+        out.write_text(text + "\n", encoding="utf-8")
+        extra["bytes"] = len(text.encode("utf-8"))
+    elif fmt == "png":
+        meta = render_view_png(
+            result.scene,
+            out,
+            view=args.view,
+            width=args.width,
+            height=args.height,
+            scale=args.scale,
+            background=args.bg,
+        )
+        extra.update(meta)
+    else:
+        raise ValueError(f"Unsupported export format {fmt!r}; expected svg, png, or scene")
+
+    payload = {
+        "ok": True,
+        "schema_version": 1,
+        "output": str(out.resolve()),
+        "format": fmt,
+        "content_hash": result.scene.content_hash(),
+        "warnings": result.warnings,
+        "errors": [],
+        **extra,
+    }
+    _emit(payload, as_json=args.json, text=f"Exported {fmt} -> {out}")
+    return 0
+
+
+def _cmd_batch(args: argparse.Namespace) -> int:
+    manifest, _ = _read_json_source(args.manifest)
+    if not isinstance(manifest, dict):
+        raise ValueError("Batch manifest must be a JSON object")
+    report = execute_batch_manifest(
+        manifest,
+        dispatch=main,
+        stop_on_error=not args.continue_on_error,
+    )
+    _emit(
+        report,
+        as_json=args.json,
+        text=(
+            f"Batch completed: {report['succeeded']}/{report['total_steps']} succeeded, "
+            f"{report['failed']} failed"
+        ),
+    )
+    return 0 if report["ok"] else 1
 
 
 def _cmd_optimize(args: argparse.Namespace) -> int:
@@ -801,7 +1026,11 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
         "program": "vectorai",
         "version": __version__,
         "python": sys.version.split()[0],
+        "platform": platform.system().lower(),
+        "offline_ready": True,
         "core_dependencies": [],
+        "skills_count": len(discover_skills()),
+        "examples_count": len(list_examples()),
         "optional_preview_backends": preview_backends,
         "optional_libraries": {
             "pillow": pillow_ok,
@@ -809,14 +1038,17 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
         },
         "preview_available": any(preview_backends.values()) and pillow_ok,
         "boolean_available": shapely_ok,
+        "warnings": [],
+        "errors": [],
     }
     if args.json:
-        print(json.dumps(payload, indent=2, ensure_ascii=True))
+        print(format_json(payload))
     else:
         avail = [k for k, v in preview_backends.items() if v]
         preview_msg = ", ".join(avail) if avail else "none (install vectorai-tools[preview])"
         bool_msg = "shapely" if shapely_ok else "none (install vectorai-tools[boolean])"
-        print(f"vectorai {__version__} (Python {payload['python']})")
+        print(f"vectorai {__version__} (Python {payload['python']} on {payload['platform']})")
+        print(f"Skills: {payload['skills_count']} | Examples: {payload['examples_count']} | Offline-ready: yes")
         print(f"Preview rasterizers: {preview_msg} | Pillow: {'yes' if pillow_ok else 'no'}")
         print(f"Boolean/offset backend: {bool_msg}")
     return 0
@@ -833,7 +1065,57 @@ def build_parser() -> AgentArgumentParser:
         description="Deterministic CLI and vector scene engine for AI agents.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument(
+        "--compact",
+        action="store_true",
+        help="Emit minified single-line JSON and trim verbose defaults to minimize agent tokens.",
+    )
     sub = parser.add_subparsers(dest="subcommand", metavar="<command>")
+
+    # create
+    p_create = sub.add_parser("create", help="Create a starter recipe, scene, or versioned project (or copy from an example).")
+    p_create.add_argument("output", help="Destination file path.")
+    p_create.add_argument("--format", choices=["recipe", "scene", "project"], default="recipe", help="Artifact format (default: recipe).")
+    p_create.add_argument("--from-example", default=None, help="Seed from a built-in or bundled example name.")
+    p_create.add_argument("--width", type=float, default=512.0, help="Canvas width (default: 512).")
+    p_create.add_argument("--height", type=float, default=512.0, help="Canvas height (default: 512).")
+    p_create.add_argument("--background", default=None, help="Optional canvas background color.")
+    p_create.add_argument("--title", default=None, help="Optional SVG/project title.")
+    p_create.add_argument("--force", action="store_true", help="Overwrite existing file.")
+    p_create.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_create.set_defaults(func=_cmd_create)
+
+    # examples
+    p_ex = sub.add_parser("examples", help="List, inspect, or copy minimal runnable examples.")
+    p_ex.add_argument("name", nargs="?", default=None, help="Optional example name to inspect.")
+    p_ex.add_argument("--copy", default=None, help="Copy the selected example JSON to this destination path.")
+    p_ex.add_argument("--raw", action="store_true", help="Print only the raw example JSON content.")
+    p_ex.add_argument("--force", action="store_true", help="Overwrite destination when using --copy.")
+    p_ex.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_ex.set_defaults(func=_cmd_examples)
+
+    # export
+    p_exp = sub.add_parser("export", help="Export a recipe, scene, or project to SVG, optimized SVG, PNG, or scene JSON.")
+    p_exp.add_argument("source", help="Input recipe, scene, project, or SVG path (or '-' for stdin).")
+    p_exp.add_argument("-o", "--output", required=True, help="Output file path.")
+    p_exp.add_argument("--format", choices=["auto", "svg", "png", "scene"], default="auto", help="Target format (default: inferred from extension).")
+    p_exp.add_argument("--optimize", action="store_true", help="Losslessly optimize SVG output.")
+    p_exp.add_argument("--precision", type=int, default=3, help="SVG numeric precision (default: 3).")
+    p_exp.add_argument("--include-hidden", action="store_true", help="Include hidden nodes when exporting SVG.")
+    p_exp.add_argument("--view", choices=sorted(VALID_VIEW_MODES), default="normal", help="PNG view mode (when exporting PNG).")
+    p_exp.add_argument("--bg", choices=sorted(VALID_BACKGROUNDS), default="transparent", help="PNG backdrop (default: transparent).")
+    p_exp.add_argument("--width", type=int, default=None, help="PNG output width in pixels.")
+    p_exp.add_argument("--height", type=int, default=None, help="PNG output height in pixels.")
+    p_exp.add_argument("--scale", type=float, default=1.0, help="PNG render scale factor.")
+    p_exp.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_exp.set_defaults(func=_cmd_export)
+
+    # batch
+    p_batch = sub.add_parser("batch", help="Execute a multi-step JSON manifest of vectorai commands in a single invocation.")
+    p_batch.add_argument("manifest", help="Path to batch manifest JSON, or '-' for stdin.")
+    p_batch.add_argument("--continue-on-error", action="store_true", help="Continue remaining steps even if a step fails.")
+    p_batch.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_batch.set_defaults(func=_cmd_batch)
 
     # init
     p_init = sub.add_parser("init", help="Create a starter vector recipe JSON file.")
@@ -1130,7 +1412,11 @@ def build_parser() -> AgentArgumentParser:
     ps_rec.add_argument("--json", action="store_true", help="Emit JSON output.")
     ps_rec.set_defaults(func=_cmd_skills)
 
-    ps_show = sk_sub.add_parser("show", help="Load a single skill or a specific section (1..7 or heading keyword).")
+    ps_show = sk_sub.add_parser(
+        "show",
+        aliases=["read"],
+        help="Load a single skill or a specific section (1..7 or heading keyword).",
+    )
     ps_show.add_argument("name", help="Skill name (e.g. 'hands-feet').")
     ps_show.add_argument("--section", default=None, help="Optional section number ('1'..'7') or heading keyword.")
     ps_show.add_argument("--json", action="store_true", help="Emit JSON output.")
@@ -1151,24 +1437,28 @@ def main(argv: list[str] | None = None) -> int:
     if func is None:
         parser.print_help()
         return 0
+    compact_token = _COMPACT_OUTPUT.set(bool(getattr(args, "compact", False)))
     try:
         return int(func(args))
     except Exception as exc:
         command = " ".join(p for p in ("vectorai", getattr(args, "subcommand", None)) if p)
+        error_code, exit_code, hint = classify_exception(exc)
         if getattr(args, "json", False):
             print(
-                json.dumps(
+                format_json(
                     json_error(
-                        error_code="execution_error",
+                        error_code=error_code,
                         command=command,
                         message=str(exc),
-                        exit_code=1,
+                        exit_code=exit_code,
                         error_type=type(exc).__name__,
-                    ),
-                    ensure_ascii=True,
+                        hint=hint,
+                    )
                 ),
                 file=sys.stderr,
             )
         else:
-            print(f"error: {exc}", file=sys.stderr)
-        return 1
+            print(f"error [{error_code}]: {exc}\nhint: {hint}", file=sys.stderr)
+        return exit_code
+    finally:
+        _COMPACT_OUTPUT.reset(compact_token)

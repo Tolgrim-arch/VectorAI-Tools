@@ -1,56 +1,30 @@
 # AGENTS.md
 
-## Mission
-`VectorAI-Tools` is a deterministic Python CLI and vector scene engine designed so AI coding agents (ChatGPT Codex, Claude Code, GitHub Copilot, Google Antigravity) can design, build, inspect, incrementally edit, and export standard SVG graphics autonomously.
+`VectorAI-Tools` is a deterministic, offline-capable Python CLI and vector scene engine for autonomous AI coding agents. Do **not** build chatbots, web UIs, servers, human editors, or mandatory AI API integrations.
 
-Do **not** build a chatbot, web frontend, server, human GUI editor, or mandatory AI API integration. The external agent supplies the intelligence; `VectorAI-Tools` supplies deterministic vector craftsmanship.
+## Discover On Demand (Low-Token)
+Pass `--json --compact` on any command for single-line machine-readable output:
+- CLI tree & error codes: `vectorai commands --json --compact` (or `vectorai commands <cmd> --json --compact`)
+- Recipe & edit op schema: `vectorai schema [op] --json --compact`
+- Minimal runnable examples: `vectorai examples [name] --json --compact`
+- Artistic skills (load only what you need): `vectorai skills list --json --compact`, `vectorai skills recommend "<task>" --json`, `vectorai skills read <name> [--section 1..7]`
+- Environment check: `vectorai doctor --json --compact`
 
-## Core Principles
-- **Unlimited Creative Freedom:** Never impose a fixed artistic style or rely on prefabricated art templates. Provide general-purpose, composable low-level and high-level geometric primitives.
-- **Deterministic & Reproducible:** Identical recipes must produce byte-identical SVG and scene JSON outputs.
-- **Incremental Editing First:** Prefer targeted mutations (`update`, `restyle`, `transform`, `reorder`, `clone`, `remove`, `extends`) over regenerating an entire illustration.
-- **Low Token & Context Cost:** Discover the live CLI via `vectorai commands --json` and recipe operations via `vectorai schema [op] --json` instead of reading source files.
-- **Standard SVG Compatibility:** Emit clean, valid SVG 1.1/2.0 with zero external service dependencies.
-
-## Mandatory Recommended Agent Workflow
-Follow this 10-step closed loop for every illustration task:
-
+## Autonomous Workflow (10-Step Loop)
 **Interpret → Plan → Build → Render → Observe → Identify defects → Fix → Re-render → Validate → Deliver**
 
-1. **Interpret:** Parse the user's request (subject, style, proportions, mood, constraints, target size/aspect ratio). Load only the relevant domain skills via `vectorai skills list --json` and `vectorai skills show <name>`.
-2. **Plan:** Discover capabilities (`vectorai commands --json`, `vectorai schema [op] --json`) and outline semantic groups, layers, palette, and lighting before writing geometry.
-3. **Build:** Author or extend a deterministic recipe (`schema_version: 1`) or import an existing SVG (`vectorai import in.svg -o scene.json`). Assign persistent, semantic `id`s to every structural part.
-4. **Render:** Export both SVG and scene JSON (`vectorai render recipe.json -o out.svg --scene-out out.scene.json --json`) and generate PNG inspection renders (`vectorai preview out.scene.json -o review.png --sheet --json`).
-5. **Observe:** Visually inspect the rendered PNGs directly (never declare success solely because the SVG is syntactically valid). Use targeted views when needed:
-   - Views: `--view silhouette | wireframe | nodes | bboxes | grayscale | normal`
-   - Isolation & zoom: `--target <node_id>`, `--region x,y,w,h`
-   - Backdrops: `--bg light | dark | checker | transparent`
-   - Multi-size / evaluation sheet: `--eval` or `vectorai contact-sheet a.json b.json -o grid.png`
-6. **Identify defects:** Combine structured diagnostics (`vectorai inspect out.scene.json --nodes --json`, `vectorai compose out.scene.json --json`) with visual critique (proportions, anatomy, silhouette clarity, tangents, contrast, alignment).
-7. **Fix:** Apply localized incremental edits (`vectorai edit out.scene.json --patch patch.json ...`) targeting only offending `node_id`s—do not rebuild unrelated geometry.
-8. **Re-render:** Generate an updated PNG and a visual diff map (`vectorai preview out.scene.json --against prev.scene.json --diff-map -o diff.png --json`) to confirm the fix improved the target area without regressions.
-9. **Validate:** Confirm zero technical errors (`vectorai validate`, `vectorai inspect`) and acceptable visual quality across sizes/backgrounds.
-10. **Deliver:** Present the final SVG (and PNG preview when helpful) cleanly.
+1. **Create / Build:** Author a deterministic recipe (`vectorai create`, `vectorai render`) or run multi-step pipelines in one call via `vectorai batch manifest.json --json --compact`. Assign semantic persistent `id`s to every part.
+2. **Observe Visually:** Never trust SVG syntax alone. Render PNG previews (`vectorai preview --sheet`, `--view silhouette|wireframe|nodes|bboxes|grayscale`, `--target <id>`, `--region x,y,w,h`, `--bg light|dark|checker|transparent`, `vectorai contact-sheet`).
+3. **Inspect & Edit Incrementally:** Query slices (`vectorai query`), run diagnostics (`vectorai inspect`, `vectorai validate`, `vectorai critique`), patch only offending `node_id`s (`vectorai edit` / `vectorai project commit`), and verify changes with `vectorai preview --against prev.scene.json --diff-map` and `vectorai diff`.
+4. **Export:** Deliver clean SVG/PNG/scene via `vectorai export source -o out.svg --optimize --json --compact`.
 
-### Technical Validation vs. Artistic Evaluation
-- **Technical validation** (`validate`, `inspect`) verifies objective structural integrity: valid XML/SVG export, resolved `defs`/`<use>` references, non-degenerate paths, no unintended clipping/invisibility/overflow, precision, and reasonable complexity.
-- **Artistic & multimodal evaluation** (`preview --view ...`, `--eval`, `--diff-map`, `contact-sheet`, `compose`) evaluates semantic accuracy, anatomy, silhouette readability, tonal hierarchy, color harmony, and stylistic fidelity. A technically valid SVG can still be artistically wrong; always inspect visually when multimodal vision is available.
-- Respect intentional stylistic choices (asymmetry, monochrome palettes, stylized proportions) and distinguish them from objective defects.
+### Validation, Budgets & Honesty
+- Separate **technical validation** (`validate`, `inspect`) from **artistic/multimodal evaluation** (`preview`, `critique`, `contact-sheet`). Respect intentional stylistic choices.
+- Cap refinement at **3–5 localized passes** per milestone (pivot strategy after 2 failed attempts on the same flaw). Never loop infinitely; report real limitations honestly instead of claiming perfection.
 
-### Iteration Budgets & Honest Limitation Reporting
-- **Cap refinement loops:** Spend at most **3–5 localized correction passes** per milestone (and pivot construction strategy if 2 consecutive attempts fail to resolve the same structural defect). Never enter infinite self-correction loops.
-- **Report limitations honestly:** If a raster backend is missing, multimodal visual inspection is unavailable, or a requested level of complexity/detail cannot be reliably verified or achieved within budget, explicitly communicate that limitation to the user instead of claiming the result is perfect.
-
-## Engineering Standards
-- **SOLID / DRY / KISS:** Keep scene modeling (`vectorai.model`), SVG export (`vectorai.svg`), recipe execution (`vectorai.recipe`), diagnostics (`vectorai.inspect`), and CLI (`vectorai.cli`) strictly decoupled.
-- **Open/Closed Operations:** Add new geometric builders or edit ops via `@register_op` + `OP_SPECS` without modifying the core runner loop.
-- **Minimal Dependencies:** Keep the core engine dependency-free (Python 3.11+ stdlib). Add optional extras only when justified by real needs (e.g., raster preview backends).
-- **Zero Workarounds:** When a task exposes a missing primitive, diagnostic blind spot, or CLI friction, fix it in `VectorAI-Tools` with automated tests rather than writing one-off scripts.
-- **Verification:** Always run `pytest` and `ruff check` before finishing changes.
-
-## Git & GitHub Workflow
-- Use feature branches and Pull Requests targeting `main` whenever delivering new systems or enhancements.
-- Include the following trailers in every commit:
+## Engineering & Git Rules
+- Keep core stdlib-only (`dependencies = []`), deterministic, non-interactive, and cross-platform; fix missing primitives in the engine with tests (`ruff check` + `pytest`) instead of one-off scripts.
+- Use feature branches + Pull Requests into `main` with trailers:
   ```text
   Co-authored-by: Claude <noreply@anthropic.com>
   Co-authored-by: Codex <noreply@openai.com>
