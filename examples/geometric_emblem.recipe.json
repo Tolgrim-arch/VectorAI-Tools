@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "view_box": [0, 0, 512, 512],
+    "background": "$bg",
+    "title": "Geometric Emblem",
+    "description": "Declarative vector scene demonstrating layers, gradients, high-level geometry, and transforms."
+  },
+  "palette": {
+    "bg": "#0f172a",
+    "accent": "#38bdf8",
+    "gold": "#facc15",
+    "ink": "#f8fafc"
+  },
+  "defs": [
+    {
+      "kind": "linear_gradient",
+      "id": "ring_grad",
+      "x1": 0,
+      "y1": 0,
+      "x2": 1,
+      "y2": 1,
+      "stops": [
+        {"offset": 0.0, "color": "#38bdf8"},
+        {"offset": 1.0, "color": "#6366f1"}
+      ]
+    }
+  ],
+  "ops": [
+    {"op": "layer", "id": "backdrop", "name": "Backdrop"},
+    {"op": "layer", "id": "emblem", "name": "Emblem"},
+    {
+      "op": "regular_polygon",
+      "id": "outer_hex",
+      "layer": "backdrop",
+      "cx": 256,
+      "cy": 256,
+      "r": 196,
+      "sides": 6,
+      "fill": "none",
+      "stroke": "url(#ring_grad)",
+      "stroke_width": 12,
+      "stroke_linejoin": "round"
+    },
+    {
+      "op": "star",
+      "id": "center_star",
+      "layer": "emblem",
+      "cx": 256,
+      "cy": 256,
+      "outer_r": 116,
+      "inner_r": 50,
+      "points": 8,
+      "fill": "$gold"
+    },
+    {
+      "op": "circle",
+      "id": "core",
+      "layer": "emblem",
+      "cx": 256,
+      "cy": 256,
+      "r": 26,
+      "fill": "$bg",
+      "stroke": "$ink",
+      "stroke_width": 4
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+"""Recipe schema definitions, op catalog, and fuzzy field linting for AI agents."""
+
+from __future__ import annotations
+
+import difflib
+from typing import Any
+
+RECIPE_SCHEMA_VERSION = 1
+
+STYLE_FIELDS: frozenset[str] = frozenset(
+    {
+        "fill",
+        "fill_opacity",
+        "fill_rule",
+        "stroke",
+        "stroke_width",
+        "stroke_opacity",
+        "stroke_linecap",
+        "stroke_linejoin",
+        "stroke_dasharray",
+        "opacity",
+        "font_family",
+        "font_size",
+        "font_weight",
+        "text_anchor",
+        "clip_path",
+    }
+)
+
+COMMON_NODE_OP_FIELDS: frozenset[str] = (
+    frozenset({"op", "id", "name", "layer", "parent", "index", "visible", "style", "transform", "metadata"})
+    | STYLE_FIELDS
+)
+
+TOP_LEVEL_RECIPE_FIELDS: frozenset[str] = frozenset(
+    {"schema_version", "extends", "canvas", "palette", "defs", "ops", "metadata"}
+)
+
+OP_SPECS: dict[str, dict[str, Any]] = {
+    # Structure & definitions
+    "layer": {
+        "category": "structure",
+        "summary": "Create or select a top-level layer.",
+        "required": ["id"],
+        "optional": ["name", "visible", "style", "transform", "metadata", *sorted(STYLE_FIELDS)],
+        "example": {"op": "layer", "id": "foreground", "name": "Foreground"},
+    },
+    "group": {
+        "category": "structure",
+        "summary": "Create a group container node inside a layer or parent group.",
+        "required": [],
+        "optional": ["id", "name", "layer", "parent", "index", "visible", "style", "transform", "metadata", *sorted(STYLE_FIELDS)],
+        "example": {"op": "group", "id": "badge", "layer": "main", "transform": {"translate": [64, 64]}},
+    },
+    "def": {
+        "category": "structure",
+        "summary": "Add or replace a reusable definition (linear_gradient, radial_gradient, clip_path).",
+        "required": ["kind", "id"],
+        "optional": ["x1", "y1", "x2", "y2", "cx", "cy", "r", "fx", "fy", "units", "stops", "children"],
+        "example": {
+            "op": "def",
+            "kind": "linear_gradient",
+            "id": "sky_grad",
+            "x1": 0, "y1": 0, "x2": 0, "y2": 1,
+            "stops": [{"offset": 0, "color": "#0ea5e9"}, {"offset": 1, "color": "#1e3a8a"}],
+        },
+    },
+    # Low-level primitives
+    "rect": {
+        "category": "primitive",
+        "summary": "Add a rectangle (optionally rounded via rx/ry).",
+        "required": ["width", "height"],
+        "optional": ["x", "y", "rx", "ry", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "rect", "id": "card", "x": 32, "y": 32, "width": 200, "height": 120, "rx": 12, "fill": "#1e293b"},
+    },
+    "circle": {
+        "category": "primitive",
+        "summary": "Add a circle centered at (cx, cy) with radius r.",
+        "required": ["cx", "cy", "r"],
+        "optional": sorted(COMMON_NODE_OP_FIELDS - {"op"}),
+        "example": {"op": "circle", "id": "sun", "cx": 256, "cy": 256, "r": 80, "fill": "#f59e0b"},
+    },
+    "ellipse": {
+        "category": "primitive",
+        "summary": "Add an ellipse centered at (cx, cy) with radii (rx, ry).",
+        "required": ["cx", "cy", "rx", "ry"],
+        "optional": sorted(COMMON_NODE_OP_FIELDS - {"op"}),
+        "example": {"op": "ellipse", "id": "shadow", "cx": 256, "cy": 420, "rx": 110, "ry": 20, "fill": "#000000", "opacity": 0.2},
+    },
+    "line": {
+        "category": "primitive",
+        "summary": "Add a line segment from (x1, y1) to (x2, y2).",
+        "required": ["x1", "y1", "x2", "y2"],
+        "optional": sorted(COMMON_NODE_OP_FIELDS - {"op"}),
+        "example": {"op": "line", "id": "axis", "x1": 40, "y1": 256, "x2": 472, "y2": 256, "stroke": "#94a3b8", "stroke_width": 2},
+    },
+    "polyline": {
+        "category": "primitive",
+        "summary": "Add an open polyline from a sequence of [x, y] points.",
+        "required": ["points"],
+        "optional": sorted(COMMON_NODE_OP_FIELDS - {"op"}),
+        "example": {"op": "polyline", "id": "wave", "points": [[40, 200], [120, 140], [200, 200]], "fill": "none", "stroke": "#38bdf8", "stroke_width": 4},
+    },
+    "polygon": {
+        "category": "primitive",
+        "summary": "Add a closed polygon from a sequence of [x, y] points.",
+        "required": ["points"],
+        "optional": sorted(COMMON_NODE_OP_FIELDS - {"op"}),
+        "example": {"op": "polygon", "id": "tri", "points": [[256, 64], [420, 380], [92, 380]], "fill": "#22c55e"},
+    },
+    "path": {
+        "category": "primitive",
+        "summary": "Add an arbitrary SVG path from a standard `d` path data string.",
+        "required": ["d"],
+        "optional": sorted(COMMON_NODE_OP_FIELDS - {"op"}),
+        "example": {"op": "path", "id": "swoosh", "d": "M 40 256 C 140 120 372 392 472 256", "fill": "none", "stroke": "#f43f5e", "stroke_width": 6},
+    },
+    "text": {
+        "category": "primitive",
+        "summary": "Add a vector text element at (x, y).",
+        "required": ["x", "y", "text"],
+        "optional": sorted(COMMON_NODE_OP_FIELDS - {"op"}),
+        "example": {"op": "text", "id": "label", "x": 256, "y": 460, "text": "VECTOR", "font_size": 28, "text_anchor": "middle", "fill": "#f8fafc"},
+    },
+    # High-level geometric builders
+    "regular_polygon": {
+        "category": "geometry",
+        "summary": "Generate a regular n-gon centered at (cx, cy) with radius r and n sides.",
+        "required": ["cx", "cy", "r", "sides"],
+        "optional": ["rotation", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "regular_polygon", "id": "hex", "cx": 256, "cy": 256, "r": 120, "sides": 6, "fill": "#6366f1"},
+    },
+    "star": {
+        "category": "geometry",
+        "summary": "Generate a star polygon with outer_r, inner_r, and point count.",
+        "required": ["cx", "cy", "outer_r", "inner_r"],
+        "optional": ["points", "rotation", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "star", "id": "emblem", "cx": 256, "cy": 256, "outer_r": 110, "inner_r": 48, "points": 5, "fill": "#facc15"},
+    },
+    "arc": {
+        "category": "geometry",
+        "summary": "Generate an elliptical arc path (`close`: 'none', 'chord', or 'pie').",
+        "required": ["cx", "cy", "rx", "ry", "start_deg", "end_deg"],
+        "optional": ["close", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "arc", "id": "slice", "cx": 256, "cy": 256, "rx": 100, "ry": 100, "start_deg": -90, "end_deg": 45, "close": "pie", "fill": "#10b981"},
+    },
+    "smooth_curve": {
+        "category": "geometry",
+        "summary": "Generate a smooth Catmull-Rom cubic Bezier path through waypoints.",
+        "required": ["points"],
+        "optional": ["closed", "tension", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "smooth_curve", "id": "blob", "points": [[200, 120], [340, 180], [300, 340], [160, 290]], "closed": True, "tension": 0.25, "fill": "#ec4899"},
+    },
+    # Incremental editing operations
+    "update": {
+        "category": "edit",
+        "summary": "Incrementally update geometric attributes, visibility, name, or metadata of an existing node.",
+        "required": ["target"],
+        "optional": ["set", "name", "visible", "metadata"],
+        "example": {"op": "update", "target": "sun", "set": {"r": 96, "cy": 220}},
+    },
+    "restyle": {
+        "category": "edit",
+        "summary": "Merge or clear style properties on an existing node.",
+        "required": ["target"],
+        "optional": ["style", *sorted(STYLE_FIELDS)],
+        "example": {"op": "restyle", "target": "emblem", "fill": "#38bdf8", "stroke": "#ffffff", "stroke_width": 4},
+    },
+    "transform": {
+        "category": "edit",
+        "summary": "Compose (or replace) a 2D affine transform on an existing node.",
+        "required": ["target"],
+        "optional": ["replace", "matrix", "translate", "rotate", "scale", "pivot", "skew_x", "skew_y"],
+        "example": {"op": "transform", "target": "emblem", "rotate": 18, "pivot": [256, 256]},
+    },
+    "remove": {
+        "category": "edit",
+        "summary": "Remove an existing node or layer from the scene.",
+        "required": ["target"],
+        "optional": [],
+        "example": {"op": "remove", "target": "shadow"},
+    },
+    "reorder": {
+        "category": "edit",
+        "summary": "Change the z-order or parent container of an existing node.",
+        "required": ["target"],
+        "optional": ["parent", "layer", "index", "position"],
+        "example": {"op": "reorder", "target": "emblem", "position": "front"},
+    },
+    "clone": {
+        "category": "edit",
+        "summary": "Duplicate an existing node (or group) with a new ID and optional transform/style overrides.",
+        "required": ["target"],
+        "optional": ["id", "layer", "parent", "index", "transform", "style", *sorted(STYLE_FIELDS)],
+        "example": {"op": "clone", "target": "emblem", "id": "emblem_copy", "transform": {"translate": [120, 0]}},
+    },
+    "set_palette": {
+        "category": "edit",
+        "summary": "Add or override named color tokens in the scene palette.",
+        "required": ["colors"],
+        "optional": [],
+        "example": {"op": "set_palette", "colors": {"accent": "#22d3ee"}},
+    },
+    "set_canvas": {
+        "category": "edit",
+        "summary": "Update scene canvas dimensions, view_box, background, title, or description.",
+        "required": [],
+        "optional": ["width", "height", "view_box", "background", "title", "description"],
+        "example": {"op": "set_canvas", "background": "#020617"},
+    },
+}
+
+
+def lint_recipe_top_level(recipe: dict[str, Any]) -> list[str]:
+    """Return fuzzy warnings for unknown top-level keys in a recipe."""
+    warnings: list[str] = []
+    for key in recipe:
+        if key not in TOP_LEVEL_RECIPE_FIELDS:
+            suggestion = difflib.get_close_matches(key, sorted(TOP_LEVEL_RECIPE_FIELDS), n=1, cutoff=0.6)
+            hint = f" (did you mean {suggestion[0]!r}?)" if suggestion else ""
+            warnings.append(f"Unknown top-level recipe field {key!r}{hint}")
+    return warnings
+
+
+def lint_op(op: dict[str, Any], index: int) -> list[str]:
+    """Return fuzzy warnings for unknown fields on a recipe operation."""
+    kind = op.get("op")
+    if not isinstance(kind, str) or kind not in OP_SPECS:
+        return []
+    spec = OP_SPECS[kind]
+    allowed = {"op", *spec["required"], *spec["optional"]}
+    warnings: list[str] = []
+    for key in op:
+        if key not in allowed:
+            suggestion = difflib.get_close_matches(key, sorted(allowed), n=1, cutoff=0.6)
+            hint = f" (did you mean {suggestion[0]!r}?)" if suggestion else ""
+            warnings.append(f"ops[{index}] ({kind}): unknown field {key!r}{hint}")
+    return warnings
+
+
+def build_recipe_schema(op_name: str | None = None) -> dict[str, Any]:
+    """Return machine-readable recipe schema and operation catalog."""
+    if op_name is not None:
+        if op_name not in OP_SPECS:
+            suggestion = difflib.get_close_matches(op_name, sorted(OP_SPECS), n=1, cutoff=0.5)
+            hint = f"; did you mean {suggestion[0]!r}?" if suggestion else ""
+            raise ValueError(f"Unknown op {op_name!r}{hint}")
+        return {
+            "schema_version": RECIPE_SCHEMA_VERSION,
+            "op": op_name,
+            "spec": OP_SPECS[op_name],
+        }
+    return {
+        "schema_version": RECIPE_SCHEMA_VERSION,
+        "top_level_fields": sorted(TOP_LEVEL_RECIPE_FIELDS),
+        "style_fields": sorted(STYLE_FIELDS),
+        "ops": OP_SPECS,
+    }

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "extends": "geometric_emblem.recipe.json",
+  "palette": {
+    "gold": "#fb923c"
+  },
+  "ops": [
+    {
+      "op": "transform",
+      "target": "center_star",
+      "rotate": 22.5,
+      "pivot": [256, 256]
+    },
+    {
+      "op": "restyle",
+      "target": "core",
+      "stroke": "$accent",
+      "stroke_width": 6
+    },
+    {
+      "op": "arc",
+      "id": "orbit_arc",
+      "layer": "emblem",
+      "cx": 256,
+      "cy": 256,
+      "rx": 148,
+      "ry": 148,
+      "start_deg": -45,
+      "end_deg": 135,
+      "close": "none",
+      "fill": "none",
+      "stroke": "$ink",
+      "stroke_width": 4,
+      "stroke_linecap": "round"
+    }
+  ]
+}

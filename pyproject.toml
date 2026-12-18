@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vectorai-tools"
+version = "0.1.0"
+description = "Deterministic Python CLI and scene engine empowering AI agents to design, edit, and inspect standard SVG vector graphics."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Tolgrim-arch" }
+]
+keywords = ["svg", "vector-graphics", "ai-agents", "cli", "deterministic", "procedural"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics :: Editors :: Vector-Based",
+]
+dependencies = []
+
+[project.optional-dependencies]
+preview = ["resvg-py>=0.2.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+vectorai = "vectorai.cli.main:main"
+
+[project.urls]
+Repository = "https://github.com/Tolgrim-arch/VectorAI-Tools"
+Issues = "https://github.com/Tolgrim-arch/VectorAI-Tools/issues"
+
+[tool.setuptools.packages.find]
+include = ["vectorai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

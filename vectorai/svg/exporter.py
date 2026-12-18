@@ -1,0 +1,286 @@
+"""Deterministic standard SVG serializer for VectorAI-Tools scenes."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from vectorai.model.geometry import fmt_num
+from vectorai.model.nodes import (
+    CircleNode,
+    EllipseNode,
+    GroupNode,
+    LayerNode,
+    LineNode,
+    PathNode,
+    PolygonNode,
+    PolylineNode,
+    RectNode,
+    TextNode,
+    VectorNode,
+    node_from_dict,
+)
+from vectorai.model.scene import Scene
+from vectorai.model.style import (
+    ClipPathDef,
+    DefItem,
+    LinearGradientDef,
+    RadialGradientDef,
+    resolve_paint,
+)
+
+SVG_NS = "http://www.w3.org/2000/svg"
+
+
+def _apply_common_attrs(
+    el: ET.Element,
+    node: VectorNode,
+    palette: dict[str, str],
+    precision: int,
+    *,
+    include_hidden: bool,
+) -> None:
+    el.set("id", node.id)
+    if node.name:
+        el.set("data-name", node.name)
+    if not node.visible and include_hidden:
+        el.set("display", "none")
+    transform_svg = node.transform.to_svg(precision=precision + 1)
+    if transform_svg:
+        el.set("transform", transform_svg)
+    for key, val in node.style.to_svg_attrs(palette, precision=precision).items():
+        el.set(key, val)
+
+
+def _build_node_element(
+    node: VectorNode,
+    palette: dict[str, str],
+    precision: int,
+    *,
+    include_hidden: bool,
+) -> ET.Element | None:
+    if not node.visible and not include_hidden:
+        return None
+
+    if isinstance(node, LayerNode):
+        el = ET.Element("g")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        el.set("data-layer", "true")
+        for child in node.children:
+            child_el = _build_node_element(child, palette, precision, include_hidden=include_hidden)
+            if child_el is not None:
+                el.append(child_el)
+        return el
+
+    if isinstance(node, GroupNode):
+        el = ET.Element("g")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        for child in node.children:
+            child_el = _build_node_element(child, palette, precision, include_hidden=include_hidden)
+            if child_el is not None:
+                el.append(child_el)
+        return el
+
+    if isinstance(node, RectNode):
+        el = ET.Element("rect")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        el.set("x", fmt_num(node.x, precision))
+        el.set("y", fmt_num(node.y, precision))
+        el.set("width", fmt_num(node.width, precision))
+        el.set("height", fmt_num(node.height, precision))
+        if node.rx is not None:
+            el.set("rx", fmt_num(node.rx, precision))
+        if node.ry is not None:
+            el.set("ry", fmt_num(node.ry, precision))
+        return el
+
+    if isinstance(node, CircleNode):
+        el = ET.Element("circle")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        el.set("cx", fmt_num(node.cx, precision))
+        el.set("cy", fmt_num(node.cy, precision))
+        el.set("r", fmt_num(node.r, precision))
+        return el
+
+    if isinstance(node, EllipseNode):
+        el = ET.Element("ellipse")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        el.set("cx", fmt_num(node.cx, precision))
+        el.set("cy", fmt_num(node.cy, precision))
+        el.set("rx", fmt_num(node.rx, precision))
+        el.set("ry", fmt_num(node.ry, precision))
+        return el
+
+    if isinstance(node, LineNode):
+        el = ET.Element("line")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        el.set("x1", fmt_num(node.x1, precision))
+        el.set("y1", fmt_num(node.y1, precision))
+        el.set("x2", fmt_num(node.x2, precision))
+        el.set("y2", fmt_num(node.y2, precision))
+        return el
+
+    if isinstance(node, PolylineNode):
+        el = ET.Element("polyline")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        pts = " ".join(f"{fmt_num(p.x, precision)},{fmt_num(p.y, precision)}" for p in node.points)
+        el.set("points", pts)
+        return el
+
+    if isinstance(node, PolygonNode):
+        el = ET.Element("polygon")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        pts = " ".join(f"{fmt_num(p.x, precision)},{fmt_num(p.y, precision)}" for p in node.points)
+        el.set("points", pts)
+        return el
+
+    if isinstance(node, PathNode):
+        el = ET.Element("path")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        el.set("d", node.d)
+        return el
+
+    if isinstance(node, TextNode):
+        el = ET.Element("text")
+        _apply_common_attrs(el, node, palette, precision, include_hidden=include_hidden)
+        el.set("x", fmt_num(node.x, precision))
+        el.set("y", fmt_num(node.y, precision))
+        el.text = node.text
+        return el
+
+    raise ValueError(f"Unsupported node type for SVG export: {type(node).__name__}")
+
+
+def _build_def_element(
+    item: DefItem,
+    palette: dict[str, str],
+    precision: int,
+) -> ET.Element:
+    if isinstance(item, LinearGradientDef):
+        el = ET.Element("linearGradient")
+        el.set("id", item.id)
+        el.set("x1", fmt_num(item.x1, precision))
+        el.set("y1", fmt_num(item.y1, precision))
+        el.set("x2", fmt_num(item.x2, precision))
+        el.set("y2", fmt_num(item.y2, precision))
+        el.set("gradientUnits", item.units)
+        for stop in item.stops:
+            s_el = ET.SubElement(el, "stop")
+            s_el.set("offset", f"{fmt_num(stop.offset * 100.0, precision)}%")
+            resolved = resolve_paint(stop.color, palette)
+            assert resolved is not None
+            s_el.set("stop-color", resolved)
+            if stop.opacity is not None:
+                s_el.set("stop-opacity", fmt_num(stop.opacity, precision))
+        return el
+
+    if isinstance(item, RadialGradientDef):
+        el = ET.Element("radialGradient")
+        el.set("id", item.id)
+        el.set("cx", fmt_num(item.cx, precision))
+        el.set("cy", fmt_num(item.cy, precision))
+        el.set("r", fmt_num(item.r, precision))
+        if item.fx is not None:
+            el.set("fx", fmt_num(item.fx, precision))
+        if item.fy is not None:
+            el.set("fy", fmt_num(item.fy, precision))
+        el.set("gradientUnits", item.units)
+        for stop in item.stops:
+            s_el = ET.SubElement(el, "stop")
+            s_el.set("offset", f"{fmt_num(stop.offset * 100.0, precision)}%")
+            resolved = resolve_paint(stop.color, palette)
+            assert resolved is not None
+            s_el.set("stop-color", resolved)
+            if stop.opacity is not None:
+                s_el.set("stop-opacity", fmt_num(stop.opacity, precision))
+        return el
+
+    if isinstance(item, ClipPathDef):
+        el = ET.Element("clipPath")
+        el.set("id", item.id)
+        for idx, child_dict in enumerate(item.children):
+            c_data = dict(child_dict)
+            c_data.setdefault("id", f"{item.id}_clip_{idx}")
+            child_node = node_from_dict(c_data)
+            child_el = _build_node_element(child_node, palette, precision, include_hidden=False)
+            if child_el is not None:
+                el.append(child_el)
+        return el
+
+    raise ValueError(f"Unsupported def item: {type(item).__name__}")
+
+
+def export_svg(
+    scene: Scene,
+    *,
+    precision: int = 3,
+    pretty: bool = True,
+    include_hidden: bool = False,
+) -> str:
+    """Serialize a Scene into deterministic, standards-compliant SVG markup."""
+    assert scene.view_box is not None
+    vx, vy, vw, vh = scene.view_box
+
+    root = ET.Element("svg")
+    root.set("xmlns", SVG_NS)
+    root.set("width", fmt_num(scene.width, precision))
+    root.set("height", fmt_num(scene.height, precision))
+    root.set(
+        "viewBox",
+        f"{fmt_num(vx, precision)} {fmt_num(vy, precision)} {fmt_num(vw, precision)} {fmt_num(vh, precision)}",
+    )
+
+    if scene.title:
+        title_el = ET.SubElement(root, "title")
+        title_el.text = scene.title
+    if scene.description:
+        desc_el = ET.SubElement(root, "desc")
+        desc_el.text = scene.description
+
+    if scene.defs:
+        defs_el = ET.SubElement(root, "defs")
+        for item in scene.defs:
+            defs_el.append(_build_def_element(item, scene.palette, precision))
+
+    if scene.background is not None:
+        bg_paint = resolve_paint(scene.background, scene.palette)
+        assert bg_paint is not None
+        bg_el = ET.SubElement(root, "rect")
+        bg_el.set("id", "__background__")
+        bg_el.set("x", fmt_num(vx, precision))
+        bg_el.set("y", fmt_num(vy, precision))
+        bg_el.set("width", fmt_num(vw, precision))
+        bg_el.set("height", fmt_num(vh, precision))
+        bg_el.set("fill", bg_paint)
+
+    for layer in scene.layers:
+        layer_el = _build_node_element(layer, scene.palette, precision, include_hidden=include_hidden)
+        if layer_el is not None:
+            root.append(layer_el)
+
+    if pretty:
+        ET.indent(root, space="  ")
+
+    xml_body = ET.tostring(root, encoding="unicode")
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n{xml_body}\n'
+
+
+def write_svg(
+    scene: Scene,
+    output_path: str | Path,
+    *,
+    precision: int = 3,
+    pretty: bool = True,
+    include_hidden: bool = False,
+) -> Path:
+    """Export a Scene to an SVG file on disk."""
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    svg_text = export_svg(
+        scene,
+        precision=precision,
+        pretty=pretty,
+        include_hidden=include_hidden,
+    )
+    path.write_text(svg_text, encoding="utf-8")
+    return path
