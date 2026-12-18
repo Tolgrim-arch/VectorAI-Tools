@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 640,
+    "view_box": [0, 0, 512, 640],
+    "title": "Makima — Vector Portrait"
+  },
+  "palette": {
+    "bg_top": "#121520",
+    "bg_mid": "#1f2433",
+    "bg_low": "#2d2530",
+    "accent_red": "#8f2323",
+    "skin_base": "#fde6d8",
+    "skin_mid": "#f0c8b4",
+    "skin_shd": "#d9a38c",
+    "skin_deep": "#b87a66",
+    "hair_hi": "#e37e62",
+    "hair_base": "#c4533c",
+    "hair_mid": "#9c3626",
+    "hair_dk": "#6b2017",
+    "hair_ink": "#3d120d",
+    "eye_gold": "#f4c430",
+    "eye_amber": "#e69b22",
+    "eye_ring": "#c9381c",
+    "eye_rim": "#3a1b10",
+    "shirt_lit": "#f8fafc",
+    "shirt_shd": "#cbd5e1",
+    "suit_base": "#1e222b",
+    "suit_hi": "#2e3442",
+    "suit_dk": "#111318",
+    "tie_base": "#14171f",
+    "ink": "#241616"
+  },
+  "defs": [
+    {
+      "kind": "linear_gradient",
+      "id": "bg_grad",
+      "x1": 0, "y1": 0, "x2": 0, "y2": 1,
+      "stops": [
+        {"offset": 0.0, "color": "$bg_top"},
+        {"offset": 0.58, "color": "$bg_mid"},
+        {"offset": 1.0, "color": "$bg_low"}
+      ]
+    },
+    {
+      "kind": "radial_gradient",
+      "id": "halo_crimson",
+      "cx": 0.5, "cy": 0.36, "r": 0.52,
+      "stops": [
+        {"offset": 0.0, "color": "#b9382c", "opacity": 0.34},
+        {"offset": 0.55, "color": "#6b1d24", "opacity": 0.14},
+        {"offset": 1.0, "color": "#121520", "opacity": 0.0}
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "window_beam",
+      "x1": 0, "y1": 0, "x2": 1, "y2": 1,
+      "stops": [
+        {"offset": 0.0, "color": "#f8fafc", "opacity": 0.14},
+        {"offset": 0.65, "color": "#fca5a5", "opacity": 0.06},
+        {"offset": 1.0, "color": "#121520", "opacity": 0.0}
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "hair_crown_grad",
+      "x1": 0.2, "y1": 0.0, "x2": 0.8, "y2": 1.0,
+      "stops": [
+        {"offset": 0.0, "color": "$hair_hi"},
+        {"offset": 0.45, "color": "$hair_base"},
+        {"offset": 1.0, "color": "$hair_mid"}
+      ]
+    },
+    {
+      "kind": "radial_gradient",
+      "id": "iris_grad",
+      "cx": 0.5, "cy": 0.55, "r": 0.55,
+      "stops": [
+        {"offset": 0.0, "color": "#fde047"},
+        {"offset": 0.62, "color": "$eye_gold"},
+        {"offset": 1.0, "color": "$eye_amber"}
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "skin_grad",
+      "x1": 0.3, "y1": 0.0, "x2": 0.7, "y2": 1.0,
+      "stops": [
+        {"offset": 0.0, "color": "#fff0e6"},
+        {"offset": 0.55, "color": "$skin_base"},
+        {"offset": 1.0, "color": "$skin_mid"}
+      ]
+    },
+    {
+      "kind": "clip_path",
+      "id": "clip_eye_l",
+      "children": [
+        {"kind": "path", "d": "M 188 265 C 200 250 226 250 237 265 C 228 279 200 280 188 265 Z"}
+      ]
+    },
+    {
+      "kind": "clip_path",
+      "id": "clip_eye_r",
+      "children": [
+        {"kind": "path", "d": "M 275 265 C 286 250 312 250 324 265 C 312 280 284 279 275 265 Z"}
+      ]
+    }
+  ],
+  "ops": [
+    {"op": "layer", "id": "background", "name": "Architectural Twilight Background"},
+    {"op": "rect", "id": "bg_rect", "x": 0, "y": 0, "width": 512, "height": 640, "style": {"fill": "url(#bg_grad)"}},
+    {"op": "circle", "id": "bg_halo", "cx": 256, "cy": 250, "r": 235, "style": {"fill": "url(#halo_crimson)"}},
+    {"op": "polygon", "id": "light_shaft_1", "points": [[0, 40], [210, 0], [420, 640], [120, 640]], "style": {"fill": "url(#window_beam)"}},
+    {"op": "polygon", "id": "light_shaft_2", "points": [[300, 0], [440, 0], [512, 340], [512, 560]], "style": {"fill": "url(#window_beam)"}},
+    {"op": "circle", "id": "aura_ring_outer", "cx": 256, "cy": 248, "r": 182, "style": {"fill": "none", "stroke": "#d9534f", "stroke_width": 1.4, "opacity": 0.28}},
+    {"op": "circle", "id": "aura_ring_inner", "cx": 256, "cy": 248, "r": 152, "style": {"fill": "none", "stroke": "#f59e0b", "stroke_width": 1.0, "opacity": 0.22}},
+    {"op": "line", "id": "arch_col_l", "x1": 64, "y1": 0, "x2": 64, "y2": 640, "style": {"stroke": "#ffffff", "stroke_width": 1.0, "opacity": 0.08}},
+    {"op": "line", "id": "arch_col_r", "x1": 448, "y1": 0, "x2": 448, "y2": 640, "style": {"stroke": "#ffffff", "stroke_width": 1.0, "opacity": 0.08}},
+    {"op": "line", "id": "arch_horiz", "x1": 0, "y1": 468, "x2": 512, "y2": 468, "style": {"stroke": "#ffffff", "stroke_width": 1.0, "opacity": 0.08}},
+
+    {"op": "layer", "id": "hair_back", "name": "Back Hair"},
+    {"op": "path", "id": "hair_back_mass", "d": "M 148 226 C 142 138 190 92 256 92 C 322 92 370 138 364 226 C 362 292 346 350 326 398 L 186 398 C 166 350 150 292 148 226 Z", "style": {"fill": "$hair_dk", "stroke": "$hair_ink", "stroke_width": 2.2}},
+
+    {"op": "layer", "id": "body_outfit", "name": "Suit, Shirt & Tie"},
+    {"op": "group", "id": "torso_group", "name": "Torso & Outfit"},
+    {"op": "path", "id": "coat_body", "parent": "torso_group", "d": "M 102 640 L 122 474 C 132 436 164 416 206 404 L 306 404 C 348 416 380 436 390 474 L 410 640 Z", "style": {"fill": "$suit_base", "stroke": "$suit_dk", "stroke_width": 2.5}},
+    {"op": "path", "id": "coat_shoulder_hi_l", "parent": "torso_group", "d": "M 128 468 C 140 438 168 422 204 410 L 186 456 Z", "style": {"fill": "$suit_hi", "opacity": 0.65}},
+    {"op": "path", "id": "coat_shoulder_hi_r", "parent": "torso_group", "d": "M 384 468 C 372 438 344 422 308 410 L 326 456 Z", "style": {"fill": "$suit_hi", "opacity": 0.45}},
+    {"op": "path", "id": "shirt_v", "parent": "torso_group", "d": "M 206 404 L 256 544 L 306 404 Z", "style": {"fill": "$shirt_lit", "stroke": "$shirt_shd", "stroke_width": 1.6}},
+    {"op": "path", "id": "shirt_v_shd", "parent": "torso_group", "d": "M 256 544 L 306 404 L 284 404 L 256 516 Z", "style": {"fill": "$shirt_shd", "opacity": 0.55}},
+    {"op": "path", "id": "lapel_l", "parent": "torso_group", "d": "M 206 404 L 176 462 L 202 486 L 190 508 L 256 604 L 256 544 Z", "style": {"fill": "$suit_hi", "stroke": "$suit_dk", "stroke_width": 2.0}},
+    {"op": "path", "id": "lapel_r", "parent": "torso_group", "d": "M 306 404 L 336 462 L 310 486 L 322 508 L 256 604 L 256 544 Z", "style": {"fill": "$suit_hi", "stroke": "$suit_dk", "stroke_width": 2.0}},
+    {"op": "path", "id": "collar_l", "parent": "torso_group", "d": "M 222 396 L 204 422 L 238 442 L 248 424 Z", "style": {"fill": "$shirt_lit", "stroke": "$shirt_shd", "stroke_width": 1.6}},
+    {"op": "path", "id": "collar_r", "parent": "torso_group", "d": "M 290 396 L 308 422 L 274 442 L 264 424 Z", "style": {"fill": "$shirt_lit", "stroke": "$shirt_shd", "stroke_width": 1.6}},
+    {"op": "polygon", "id": "tie_knot", "parent": "torso_group", "points": [[245, 424], [267, 424], [263, 444], [249, 444]], "style": {"fill": "$tie_base", "stroke": "$suit_dk", "stroke_width": 1.4}},
+    {"op": "polygon", "id": "tie_blade", "parent": "torso_group", "points": [[249, 444], [263, 444], [268, 548], [256, 566], [244, 548]], "style": {"fill": "$tie_base", "stroke": "$suit_dk", "stroke_width": 1.4}},
+    {"op": "line", "id": "tie_highlight", "parent": "torso_group", "x1": 253, "y1": 450, "x2": 251, "y2": 540, "style": {"stroke": "#475569", "stroke_width": 1.5, "opacity": 0.45}},
+
+    {"op": "layer", "id": "neck_and_face", "name": "Neck, Ears & Face"},
+    {"op": "path", "id": "neck_shape", "d": "M 226 336 L 222 414 C 236 426 276 426 290 414 L 286 336 Z", "style": {"fill": "$skin_base", "stroke": "$ink", "stroke_width": 1.8}},
+    {"op": "path", "id": "neck_cast_shadow", "d": "M 226 338 C 238 370 274 370 286 338 L 288 386 C 272 396 240 396 224 386 Z", "style": {"fill": "$skin_shd", "opacity": 0.72}},
+    {"op": "path", "id": "clavicle_l", "d": "M 218 418 Q 238 426 250 424", "style": {"fill": "none", "stroke": "$skin_deep", "stroke_width": 1.4, "opacity": 0.55}},
+    {"op": "path", "id": "clavicle_r", "d": "M 294 418 Q 274 426 262 424", "style": {"fill": "none", "stroke": "$skin_deep", "stroke_width": 1.4, "opacity": 0.55}},
+
+    {"op": "path", "id": "ear_l", "d": "M 168 258 C 156 260 156 292 170 300 Z", "style": {"fill": "$skin_mid", "stroke": "$ink", "stroke_width": 1.6}},
+    {"op": "path", "id": "ear_r", "d": "M 344 258 C 356 260 356 292 342 300 Z", "style": {"fill": "$skin_mid", "stroke": "$ink", "stroke_width": 1.6}},
+
+    {"op": "path", "id": "face_oval", "d": "M 170 228 C 168 176 202 146 256 146 C 310 146 344 176 342 228 C 340 278 326 318 298 346 C 280 362 267 370 256 370 C 245 370 232 362 214 346 C 186 318 172 278 170 228 Z", "style": {"fill": "url(#skin_grad)", "stroke": "$ink", "stroke_width": 2.0}},
+    {"op": "path", "id": "face_side_shd_r", "d": "M 332 232 C 334 276 320 316 296 342 C 284 354 274 361 266 364 C 286 352 308 328 320 296 C 328 274 332 252 332 232 Z", "style": {"fill": "$skin_shd", "opacity": 0.42}},
+    {"op": "ellipse", "id": "cheek_blush_l", "cx": 204, "cy": 292, "rx": 16, "ry": 6, "style": {"fill": "#f4a698", "opacity": 0.2}},
+    {"op": "ellipse", "id": "cheek_blush_r", "cx": 308, "cy": 292, "rx": 16, "ry": 6, "style": {"fill": "#f4a698", "opacity": 0.2}},
+
+    {"op": "layer", "id": "facial_features", "name": "Eyes, Nose & Contained Smile"},
+    {"op": "group", "id": "eye_left", "name": "Left Eye (Golden Concentric Rings)"},
+    {"op": "path", "id": "sclera_l", "parent": "eye_left", "d": "M 188 265 C 200 250 226 250 237 265 C 228 279 200 280 188 265 Z", "style": {"fill": "#ffffff"}},
+    {"op": "group", "id": "iris_clip_l", "parent": "eye_left", "style": {"clip_path": "url(#clip_eye_l)"}},
+    {"op": "circle", "id": "iris_base_l", "parent": "iris_clip_l", "cx": 214, "cy": 265, "r": 14.5, "style": {"fill": "url(#iris_grad)", "stroke": "$eye_rim", "stroke_width": 2.4}},
+    {"op": "circle", "id": "iris_ring_outer_l", "parent": "iris_clip_l", "cx": 214, "cy": 265, "r": 10.2, "style": {"fill": "none", "stroke": "$eye_ring", "stroke_width": 1.9}},
+    {"op": "circle", "id": "iris_ring_inner_l", "parent": "iris_clip_l", "cx": 214, "cy": 265, "r": 6.2, "style": {"fill": "none", "stroke": "$eye_ring", "stroke_width": 1.6}},
+    {"op": "circle", "id": "pupil_l", "parent": "iris_clip_l", "cx": 214, "cy": 265, "r": 2.6, "style": {"fill": "#2b0d08"}},
+    {"op": "path", "id": "eye_top_shadow_l", "parent": "iris_clip_l", "d": "M 184 248 L 242 248 L 242 260 C 226 256 200 256 184 260 Z", "style": {"fill": "#47241a", "opacity": 0.28}},
+    {"op": "circle", "id": "eye_spec_l", "parent": "iris_clip_l", "cx": 208, "cy": 260, "r": 2.2, "style": {"fill": "#ffffff", "opacity": 0.92}},
+    {"op": "path", "id": "lash_upper_l", "parent": "eye_left", "d": "M 183 263 C 196 247 226 247 239 264 C 226 253 198 253 185 266 Z", "style": {"fill": "$ink"}},
+    {"op": "line", "id": "ulash_l_1", "parent": "eye_left", "x1": 188, "y1": 259, "x2": 183, "y2": 254, "style": {"stroke": "$ink", "stroke_width": 1.4, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_l_2", "parent": "eye_left", "x1": 196, "y1": 254, "x2": 192, "y2": 248, "style": {"stroke": "$ink", "stroke_width": 1.4, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_l_3", "parent": "eye_left", "x1": 204, "y1": 251, "x2": 202, "y2": 245, "style": {"stroke": "$ink", "stroke_width": 1.3, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_l_4", "parent": "eye_left", "x1": 212, "y1": 250, "x2": 212, "y2": 244, "style": {"stroke": "$ink", "stroke_width": 1.3, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_l_5", "parent": "eye_left", "x1": 220, "y1": 251, "x2": 222, "y2": 245, "style": {"stroke": "$ink", "stroke_width": 1.2, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_l_6", "parent": "eye_left", "x1": 228, "y1": 254, "x2": 231, "y2": 249, "style": {"stroke": "$ink", "stroke_width": 1.2, "stroke_linecap": "round"}},
+    {"op": "path", "id": "lash_lower_l", "parent": "eye_left", "d": "M 194 275 C 206 280 222 279 234 273", "style": {"fill": "none", "stroke": "$ink", "stroke_width": 1.2, "opacity": 0.75}},
+    {"op": "line", "id": "llash_l_1", "parent": "eye_left", "x1": 196, "y1": 276, "x2": 194, "y2": 280, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_l_2", "parent": "eye_left", "x1": 203, "y1": 278, "x2": 202, "y2": 282, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_l_3", "parent": "eye_left", "x1": 210, "y1": 279, "x2": 210, "y2": 283, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_l_4", "parent": "eye_left", "x1": 217, "y1": 279, "x2": 218, "y2": 283, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_l_5", "parent": "eye_left", "x1": 224, "y1": 278, "x2": 226, "y2": 282, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_l_6", "parent": "eye_left", "x1": 231, "y1": 275, "x2": 233, "y2": 279, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "path", "id": "eyelid_crease_l", "parent": "eye_left", "d": "M 190 250 C 204 242 224 242 236 251", "style": {"fill": "none", "stroke": "$skin_deep", "stroke_width": 1.4, "opacity": 0.8}},
+
+    {"op": "group", "id": "eye_right", "name": "Right Eye (Golden Concentric Rings)"},
+    {"op": "path", "id": "sclera_r", "parent": "eye_right", "d": "M 275 265 C 286 250 312 250 324 265 C 312 280 284 279 275 265 Z", "style": {"fill": "#ffffff"}},
+    {"op": "group", "id": "iris_clip_r", "parent": "eye_right", "style": {"clip_path": "url(#clip_eye_r)"}},
+    {"op": "circle", "id": "iris_base_r", "parent": "iris_clip_r", "cx": 298, "cy": 265, "r": 14.5, "style": {"fill": "url(#iris_grad)", "stroke": "$eye_rim", "stroke_width": 2.4}},
+    {"op": "circle", "id": "iris_ring_outer_r", "parent": "iris_clip_r", "cx": 298, "cy": 265, "r": 10.2, "style": {"fill": "none", "stroke": "$eye_ring", "stroke_width": 1.9}},
+    {"op": "circle", "id": "iris_ring_inner_r", "parent": "iris_clip_r", "cx": 298, "cy": 265, "r": 6.2, "style": {"fill": "none", "stroke": "$eye_ring", "stroke_width": 1.6}},
+    {"op": "circle", "id": "pupil_r", "parent": "iris_clip_r", "cx": 298, "cy": 265, "r": 2.6, "style": {"fill": "#2b0d08"}},
+    {"op": "path", "id": "eye_top_shadow_r", "parent": "iris_clip_r", "d": "M 270 248 L 328 248 L 328 260 C 312 256 286 256 270 260 Z", "style": {"fill": "#47241a", "opacity": 0.28}},
+    {"op": "circle", "id": "eye_spec_r", "parent": "iris_clip_r", "cx": 292, "cy": 260, "r": 2.2, "style": {"fill": "#ffffff", "opacity": 0.92}},
+    {"op": "path", "id": "lash_upper_r", "parent": "eye_right", "d": "M 329 263 C 316 247 286 247 273 264 C 286 253 314 253 327 266 Z", "style": {"fill": "$ink"}},
+    {"op": "line", "id": "ulash_r_1", "parent": "eye_right", "x1": 284, "y1": 254, "x2": 281, "y2": 249, "style": {"stroke": "$ink", "stroke_width": 1.2, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_r_2", "parent": "eye_right", "x1": 292, "y1": 251, "x2": 290, "y2": 245, "style": {"stroke": "$ink", "stroke_width": 1.2, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_r_3", "parent": "eye_right", "x1": 300, "y1": 250, "x2": 300, "y2": 244, "style": {"stroke": "$ink", "stroke_width": 1.3, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_r_4", "parent": "eye_right", "x1": 308, "y1": 251, "x2": 310, "y2": 245, "style": {"stroke": "$ink", "stroke_width": 1.3, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_r_5", "parent": "eye_right", "x1": 316, "y1": 254, "x2": 320, "y2": 248, "style": {"stroke": "$ink", "stroke_width": 1.4, "stroke_linecap": "round"}},
+    {"op": "line", "id": "ulash_r_6", "parent": "eye_right", "x1": 324, "y1": 259, "x2": 329, "y2": 254, "style": {"stroke": "$ink", "stroke_width": 1.4, "stroke_linecap": "round"}},
+    {"op": "path", "id": "lash_lower_r", "parent": "eye_right", "d": "M 318 275 C 306 280 290 279 278 273", "style": {"fill": "none", "stroke": "$ink", "stroke_width": 1.2, "opacity": 0.75}},
+    {"op": "line", "id": "llash_r_1", "parent": "eye_right", "x1": 281, "y1": 275, "x2": 279, "y2": 279, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_r_2", "parent": "eye_right", "x1": 288, "y1": 278, "x2": 286, "y2": 282, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_r_3", "parent": "eye_right", "x1": 295, "y1": 279, "x2": 294, "y2": 283, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_r_4", "parent": "eye_right", "x1": 302, "y1": 279, "x2": 302, "y2": 283, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_r_5", "parent": "eye_right", "x1": 309, "y1": 278, "x2": 310, "y2": 282, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "line", "id": "llash_r_6", "parent": "eye_right", "x1": 316, "y1": 276, "x2": 318, "y2": 280, "style": {"stroke": "$ink", "stroke_width": 1.0, "stroke_linecap": "round", "opacity": 0.8}},
+    {"op": "path", "id": "eyelid_crease_r", "parent": "eye_right", "d": "M 322 250 C 308 242 288 242 276 251", "style": {"fill": "none", "stroke": "$skin_deep", "stroke_width": 1.4, "opacity": 0.8}},
+
+    {"op": "path", "id": "brow_l", "d": "M 186 238 C 202 232 222 233 236 238", "style": {"fill": "none", "stroke": "$hair_dk", "stroke_width": 2.4, "stroke_linecap": "round"}},
+    {"op": "path", "id": "brow_r", "d": "M 326 238 C 310 232 290 233 276 238", "style": {"fill": "none", "stroke": "$hair_dk", "stroke_width": 2.4, "stroke_linecap": "round"}},
+
+    {"op": "path", "id": "nose_bridge", "d": "M 255 276 L 253 298 C 253 301 257 302 259 300", "style": {"fill": "none", "stroke": "$skin_deep", "stroke_width": 1.5, "stroke_linecap": "round"}},
+    {"op": "path", "id": "nose_shd", "d": "M 256 282 L 260 299 L 254 301 Z", "style": {"fill": "$skin_shd", "opacity": 0.45}},
+
+    {"op": "path", "id": "mouth_smile", "d": "M 240 326 C 249 331 263 331 272 326", "style": {"fill": "none", "stroke": "#8c4a42", "stroke_width": 2.0, "stroke_linecap": "round"}},
+    {"op": "path", "id": "lower_lip_shd", "d": "M 249 334 Q 256 337 263 334", "style": {"fill": "none", "stroke": "$skin_shd", "stroke_width": 1.5, "stroke_linecap": "round"}},
+
+    {"op": "layer", "id": "braid_front", "name": "Draped Low Three-Strand Braid"},
+    {"op": "group", "id": "braid_group", "name": "Signature Shoulder Braid"},
+    {"op": "path", "id": "braid_1", "parent": "braid_group", "d": "M 322 394 C 344 402 356 426 344 446 C 326 440 314 416 322 394 Z", "style": {"fill": "$hair_mid", "stroke": "$hair_ink", "stroke_width": 2.0}},
+    {"op": "path", "id": "braid_2", "parent": "braid_group", "d": "M 342 426 C 362 438 368 466 350 486 C 332 478 326 450 342 426 Z", "style": {"fill": "$hair_base", "stroke": "$hair_ink", "stroke_width": 2.0}},
+    {"op": "path", "id": "braid_3", "parent": "braid_group", "d": "M 332 464 C 354 474 364 502 348 522 C 330 514 322 486 332 464 Z", "style": {"fill": "$hair_mid", "stroke": "$hair_ink", "stroke_width": 2.0}},
+    {"op": "path", "id": "braid_4", "parent": "braid_group", "d": "M 346 502 C 364 514 368 540 352 558 C 334 550 330 524 346 502 Z", "style": {"fill": "$hair_base", "stroke": "$hair_ink", "stroke_width": 2.0}},
+    {"op": "path", "id": "braid_5", "parent": "braid_group", "d": "M 338 538 C 356 548 362 572 348 588 C 332 582 328 558 338 538 Z", "style": {"fill": "$hair_mid", "stroke": "$hair_ink", "stroke_width": 2.0}},
+    {"op": "rect", "id": "braid_tie", "parent": "braid_group", "x": 336, "y": 582, "width": 24, "height": 8, "rx": 4, "style": {"fill": "#14171f", "stroke": "#334155", "stroke_width": 1.0}},
+    {"op": "path", "id": "braid_tail", "parent": "braid_group", "d": "M 340 590 C 334 610 340 628 350 638 C 362 624 364 606 356 590 Z", "style": {"fill": "$hair_base", "stroke": "$hair_ink", "stroke_width": 1.8}},
+
+    {"op": "layer", "id": "hair_front", "name": "Crown, Silky Bangs & Side Framing Strands"},
+    {"op": "path", "id": "bangs_shadow", "d": "M 174 224 C 194 242 222 248 256 246 C 290 248 318 242 338 224 L 336 196 L 176 196 Z", "style": {"fill": "$skin_shd", "opacity": 0.38}},
+
+    {"op": "group", "id": "side_strands", "name": "Long Framing Side Strands"},
+    {"op": "path", "id": "strand_left", "parent": "side_strands", "d": "M 164 190 C 150 250 154 334 176 426 C 182 446 188 462 192 470 C 194 442 190 394 182 328 C 176 280 176 236 184 196 Z", "style": {"fill": "url(#hair_crown_grad)", "stroke": "$hair_ink", "stroke_width": 1.9}},
+    {"op": "path", "id": "strand_right", "parent": "side_strands", "d": "M 348 190 C 362 250 358 334 336 426 C 330 446 324 462 320 470 C 318 442 322 394 330 328 C 336 280 336 236 328 196 Z", "style": {"fill": "url(#hair_crown_grad)", "stroke": "$hair_ink", "stroke_width": 1.9}},
+
+    {"op": "group", "id": "crown_and_bangs", "name": "Crown & Pointed Bangs"},
+    {"op": "path", "id": "crown_main", "parent": "crown_and_bangs", "d": "M 150 232 C 146 138 194 92 256 92 C 318 92 366 138 362 232 C 354 220 346 212 338 226 C 330 206 324 196 318 238 C 310 218 304 202 296 244 C 288 224 282 204 274 248 C 266 226 262 202 256 254 C 248 226 244 202 236 248 C 228 224 222 204 214 244 C 206 218 200 202 192 238 C 186 208 180 200 172 228 C 164 216 156 220 150 232 Z", "style": {"fill": "url(#hair_crown_grad)", "stroke": "$hair_ink", "stroke_width": 2.0, "stroke_linejoin": "round"}},
+    {"op": "path", "id": "hair_highlight_arc", "parent": "crown_and_bangs", "d": "M 186 160 C 214 142 298 142 326 160 C 298 152 214 152 186 160 Z", "style": {"fill": "#f4a58c", "opacity": 0.55}},
+    {"op": "path", "id": "bang_line_1", "parent": "crown_and_bangs", "d": "M 226 150 C 222 184 218 214 214 244", "style": {"fill": "none", "stroke": "$hair_dk", "stroke_width": 1.3, "opacity": 0.55}},
+    {"op": "path", "id": "bang_line_2", "parent": "crown_and_bangs", "d": "M 256 144 C 256 184 256 218 256 254", "style": {"fill": "none", "stroke": "$hair_dk", "stroke_width": 1.3, "opacity": 0.55}},
+    {"op": "path", "id": "bang_line_3", "parent": "crown_and_bangs", "d": "M 286 150 C 290 184 294 214 296 244", "style": {"fill": "none", "stroke": "$hair_dk", "stroke_width": 1.3, "opacity": 0.55}}
+  ]
+}

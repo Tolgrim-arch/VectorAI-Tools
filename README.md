@@ -8,16 +8,35 @@ VectorAI-Tools is built for AI agents such as **ChatGPT Codex**, **Claude Code**
 
 ## Visual Portfolio
 
-All four illustrations below were authored from scratch as deterministic, editable `VectorAI-Tools` recipes (`portfolio/recipes/`), exported to pure standard SVG (`portfolio/svg/`), audited for zero errors, and visually refined via PNG preview inspection:
+### Featured Character Portrait — Makima (100% Pure Vector SVG + Atmospheric SVG Background)
+
+Authored from scratch from a natural-language character description, visually inspected with `vectorai preview`, and iteratively refined (hair, draped three-strand braid, concentric-ring eyes, and 6 upper / 6 lower eyelashes per eye) with **zero diagnostic errors** and **zero embedded rasters**:
+
+<p align="center">
+  <a href="portfolio/svg/makima.svg">
+    <img src="portfolio/svg/makima.svg" alt="Makima — Pure Vector SVG Portrait created with VectorAI-Tools" width="380" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="portfolio/svg/makima.svg"><strong>View Native SVG</strong></a> ·
+  <a href="portfolio/previews/makima.png"><strong>High-Res PNG (1024×1280)</strong></a> ·
+  <a href="portfolio/recipes/makima.recipe.json"><strong>Deterministic Recipe JSON</strong></a>
+</p>
+
+### Diverse Original Portfolio
+
+All illustrations below were authored from scratch as deterministic, editable `VectorAI-Tools` recipes (`portfolio/recipes/`), exported to pure standard SVG (`portfolio/svg/`), audited for zero errors, and visually refined via PNG preview inspection:
 
 ![VectorAI-Tools Original Portfolio Showcase](portfolio/previews/portfolio_showcase.png)
 
-| Illustration | Style & Focus | Source Recipe | Standard SVG |
-| :--- | :--- | :--- | :--- |
-| **Nocturnal Coastal Lighthouse** | Atmospheric twilight gradients, volumetric light beams, crescent path, coastal silhouettes | [`nocturnal_lighthouse.recipe.json`](portfolio/recipes/nocturnal_lighthouse.recipe.json) | [`nocturnal_lighthouse.svg`](portfolio/svg/nocturnal_lighthouse.svg) |
-| **Botanical Glass Terrarium** | Editorial organic foliage, faceted brass frame, translucent glass speculars, pebble strata | [`botanical_terrarium.recipe.json`](portfolio/recipes/botanical_terrarium.recipe.json) | [`botanical_terrarium.svg`](portfolio/svg/botanical_terrarium.svg) |
-| **Alpine Mechanical Chronograph** | Metallic brushed steel gradients, radial array indices, sunburst dial, beveled hands | [`alpine_chronograph.recipe.json`](portfolio/recipes/alpine_chronograph.recipe.json) | [`alpine_chronograph.svg`](portfolio/svg/alpine_chronograph.svg) |
-| **Isometric Espresso Station** | 30° isometric product architecture, walnut/steel/brass material planes, steam curves | [`isometric_espresso.recipe.json`](portfolio/recipes/isometric_espresso.recipe.json) | [`isometric_espresso.svg`](portfolio/svg/isometric_espresso.svg) |
+| Illustration | Style & Focus | Source Recipe | Standard SVG | PNG Preview |
+| :--- | :--- | :--- | :--- | :--- |
+| **Makima — Character Portrait** | Anime/editorial character art, concentric-ring eyes, eyelashes, draped braid, twilight SVG backdrop | [`makima.recipe.json`](portfolio/recipes/makima.recipe.json) | [`makima.svg`](portfolio/svg/makima.svg) | [`makima.png`](portfolio/previews/makima.png) |
+| **Nocturnal Coastal Lighthouse** | Atmospheric twilight gradients, volumetric light beams, crescent path, coastal silhouettes | [`nocturnal_lighthouse.recipe.json`](portfolio/recipes/nocturnal_lighthouse.recipe.json) | [`nocturnal_lighthouse.svg`](portfolio/svg/nocturnal_lighthouse.svg) | [`nocturnal_lighthouse.png`](portfolio/previews/nocturnal_lighthouse.png) |
+| **Botanical Glass Terrarium** | Editorial organic foliage, faceted brass frame, translucent glass speculars, pebble strata | [`botanical_terrarium.recipe.json`](portfolio/recipes/botanical_terrarium.recipe.json) | [`botanical_terrarium.svg`](portfolio/svg/botanical_terrarium.svg) | [`botanical_terrarium.png`](portfolio/previews/botanical_terrarium.png) |
+| **Alpine Mechanical Chronograph** | Metallic brushed steel gradients, radial array indices, sunburst dial, beveled hands | [`alpine_chronograph.recipe.json`](portfolio/recipes/alpine_chronograph.recipe.json) | [`alpine_chronograph.svg`](portfolio/svg/alpine_chronograph.svg) | [`alpine_chronograph.png`](portfolio/previews/alpine_chronograph.png) |
+| **Isometric Espresso Station** | 30° isometric product architecture, walnut/steel/brass material planes, steam curves | [`isometric_espresso.recipe.json`](portfolio/recipes/isometric_espresso.recipe.json) | [`isometric_espresso.svg`](portfolio/svg/isometric_espresso.svg) | [`isometric_espresso.png`](portfolio/previews/isometric_espresso.png) |
 
 ---
 
