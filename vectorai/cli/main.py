@@ -37,6 +37,7 @@ from vectorai.preview.sheet import VALID_BACKGROUNDS, render_preview_png, render
 from vectorai.project.store import Project, diff_scenes
 from vectorai.recipe.runner import RecipeResult, run_recipe
 from vectorai.recipe.schema import RECIPE_SCHEMA_VERSION, build_recipe_schema
+from vectorai.skills import discover_skills, get_skill, get_skill_section, search_skills
 from vectorai.svg.exporter import export_svg, write_svg
 from vectorai.svg.importer import (
     import_svg_file,
@@ -646,6 +647,53 @@ def _cmd_color(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_skills(args: argparse.Namespace) -> int:
+    action = args.skills_cmd
+    if action == "list":
+        docs = discover_skills()
+        if args.category:
+            docs = [d for d in docs if d.category.lower() == args.category.lower()]
+        items = [d.metadata_dict() for d in docs]
+        payload = {"ok": True, "schema_version": 1, "count": len(items), "skills": items}
+        if args.json:
+            print(json.dumps(payload, indent=2, ensure_ascii=True))
+        else:
+            for item in items:
+                print(f"  {item['name']:<30} [{item['category']:<12}] {item['summary']}")
+    elif action in ("search", "recommend"):
+        query = " ".join(args.query)
+        matches = search_skills(query, category=getattr(args, "category", None), limit=args.limit)
+        payload = {"ok": True, "schema_version": 1, "query": query, "count": len(matches), "skills": matches}
+        if args.json:
+            print(json.dumps(payload, indent=2, ensure_ascii=True))
+        else:
+            for item in matches:
+                print(f"  {item['name']:<30} (score={item['score']}) {item['summary']}")
+    elif action == "show":
+        doc = get_skill(args.name)
+        if args.section:
+            heading, content = get_skill_section(doc, args.section)
+            payload = {
+                "ok": True,
+                "schema_version": 1,
+                "skill": doc.metadata_dict(),
+                "section": heading,
+                "content": content,
+            }
+            _emit(payload, as_json=args.json, text=f"# {doc.title}\n\n## {heading}\n{content}")
+        else:
+            payload = {
+                "ok": True,
+                "schema_version": 1,
+                "skill": doc.metadata_dict(),
+                "content": doc.body,
+            }
+            _emit(payload, as_json=args.json, text=doc.body)
+    else:
+        raise ValueError(f"Unknown skills subcommand: {action!r}")
+    return 0
+
+
 def _cmd_optimize(args: argparse.Namespace) -> int:
     if args.source == "-":
         raw_svg = sys.stdin.read()
@@ -982,6 +1030,34 @@ def build_parser() -> AgentArgumentParser:
     pc_gam.add_argument("h", type=float, help="OKLCH hue in degrees (0..360).")
     pc_gam.add_argument("--json", action="store_true", help="Emit JSON output.")
     pc_gam.set_defaults(func=_cmd_color)
+
+    # skills
+    p_sk = sub.add_parser("skills", help="Discover, search, and selectively load specialized artistic skills.")
+    sk_sub = p_sk.add_subparsers(dest="skills_cmd", metavar="<action>")
+
+    ps_list = sk_sub.add_parser("list", help="List available artistic skills (metadata only, low-token).")
+    ps_list.add_argument("--category", default=None, help="Filter by category.")
+    ps_list.add_argument("--json", action="store_true", help="Emit JSON output.")
+    ps_list.set_defaults(func=_cmd_skills)
+
+    ps_search = sk_sub.add_parser("search", help="Search skills by keywords, tags, or VectorAI-Tools ops.")
+    ps_search.add_argument("query", nargs="+", help="Search query terms.")
+    ps_search.add_argument("--category", default=None, help="Optional category filter.")
+    ps_search.add_argument("--limit", type=int, default=6, help="Maximum results (default: 6).")
+    ps_search.add_argument("--json", action="store_true", help="Emit JSON output.")
+    ps_search.set_defaults(func=_cmd_skills)
+
+    ps_rec = sk_sub.add_parser("recommend", help="Recommend top relevant skills for a natural-language task prompt.")
+    ps_rec.add_argument("query", nargs="+", help="Task description or keywords.")
+    ps_rec.add_argument("--limit", type=int, default=4, help="Maximum recommended skills (default: 4).")
+    ps_rec.add_argument("--json", action="store_true", help="Emit JSON output.")
+    ps_rec.set_defaults(func=_cmd_skills)
+
+    ps_show = sk_sub.add_parser("show", help="Load a single skill or a specific section (1..7 or heading keyword).")
+    ps_show.add_argument("name", help="Skill name (e.g. 'hands-feet').")
+    ps_show.add_argument("--section", default=None, help="Optional section number ('1'..'7') or heading keyword.")
+    ps_show.add_argument("--json", action="store_true", help="Emit JSON output.")
+    ps_show.set_defaults(func=_cmd_skills)
 
     # doctor
     p_doc = sub.add_parser("doctor", help="Check runtime environment and optional preview backends.")
