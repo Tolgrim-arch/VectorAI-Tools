@@ -440,3 +440,106 @@ def _op_prune_details(scene: Scene, op: dict[str, Any]) -> None:
         min_visual_ratio=float(op.get("min_visual_ratio", 0.0015)),
         dry_run=bool(op.get("dry_run", False)),
     )
+
+
+@register_op("organic_curve")
+def _op_organic_curve(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.organic import organic_curve_d
+
+    d = organic_curve_d(
+        op["points"],
+        closed=bool(op.get("closed", True)),
+        smoothness=float(op.get("smoothness", 0.5)),
+        irregularity=float(op.get("irregularity", 0.0)),
+        frequency=float(op.get("frequency", 2.0)),
+        seed=int(op.get("seed", 42)),
+        scale_adaptive=bool(op.get("scale_adaptive", True)),
+        precision=int(op.get("precision", 2)),
+    )
+    node = PathNode(**_common_node_kwargs(scene, op, "organic_curve"), d=d)
+    _attach_node(scene, node, op)
+
+
+@register_op("organic_blob")
+def _op_organic_blob(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.organic import organic_blob_d
+
+    d = organic_blob_d(
+        float(op["cx"]),
+        float(op["cy"]),
+        float(op["rx"]),
+        float(op["ry"]) if op.get("ry") is not None else None,
+        lobes=int(op.get("lobes", 5)),
+        irregularity=float(op.get("irregularity", 0.22)),
+        asymmetry=float(op.get("asymmetry", 0.14)),
+        rotation_deg=float(op.get("rotation_deg", 0.0)),
+        seed=int(op.get("seed", 42)),
+        precision=int(op.get("precision", 2)),
+    )
+    node = PathNode(**_common_node_kwargs(scene, op, "organic_blob"), d=d)
+    _attach_node(scene, node, op)
+
+
+@register_op("handcrafted_contour")
+def _op_handcrafted_contour(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.organic import handcrafted_contour_d
+
+    target_id = str(op["target"])
+    ctx = scene.find_node_with_parent(target_id)
+    if ctx is None:
+        raise ValueError(f"handcrafted_contour target {target_id!r} not found")
+    node, parent = ctx
+    ep = node_to_editable_path(node)
+    d = handcrafted_contour_d(
+        ep.to_svg_d(),
+        mode=str(op.get("mode", "painted")),
+        intensity=float(op.get("intensity", 0.35)),
+        frequency=float(op.get("frequency", 3.0)),
+        seed=int(op.get("seed", 42)),
+        scale_adaptive=bool(op.get("scale_adaptive", True)),
+        samples=int(op.get("samples", 36)),
+        precision=int(op.get("precision", 2)),
+    )
+    _replace_or_attach_path(scene, op, d, "handcrafted_contour", node, parent)
+
+
+@register_op("deform_local")
+def _op_deform_local(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.organic import deform_silhouette_local_d
+
+    target_id = str(op["target"])
+    ctx = scene.find_node_with_parent(target_id)
+    if ctx is None:
+        raise ValueError(f"deform_local target {target_id!r} not found")
+    node, parent = ctx
+    ep = node_to_editable_path(node)
+    d = deform_silhouette_local_d(
+        ep.to_svg_d(),
+        focus_x=float(op["focus_x"]),
+        focus_y=float(op["focus_y"]),
+        radius=float(op["radius"]),
+        dx=float(op["dx"]),
+        dy=float(op["dy"]),
+        samples=int(op.get("samples", 32)),
+        precision=int(op.get("precision", 2)),
+    )
+    _replace_or_attach_path(scene, op, d, "deform_local", node, parent)
+
+
+@register_op("painterly_stroke")
+def _op_painterly_stroke(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.organic import painterly_stroke_d
+
+    d = painterly_stroke_d(
+        op["points"],
+        base_width=float(op.get("base_width", 8.0)),
+        taper_start=float(op.get("taper_start", 0.25)),
+        taper_end=float(op.get("taper_end", 0.25)),
+        cap_style=str(op.get("cap_style", "round")),
+        wobble=float(op.get("wobble", 0.15)),
+        seed=int(op.get("seed", 42)),
+        precision=int(op.get("precision", 2)),
+    )
+    node = PathNode(**_common_node_kwargs(scene, op, "painterly_stroke"), d=d)
+    _attach_node(scene, node, op)
+
