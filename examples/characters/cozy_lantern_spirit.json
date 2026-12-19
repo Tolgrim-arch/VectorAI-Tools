@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "canvas": {"width": 320, "height": 320},
+  "ops": [
+    {"op": "rect", "id": "bg", "x": 0, "y": 0, "width": 320, "height": 320, "fill": "#232946"},
+    {"op": "group", "id": "spirit_root"},
+    {"op": "organic_blob", "id": "spirit_body", "parent": "spirit_root", "cx": 160, "cy": 168, "rx": 64, "ry": 86, "lobes": 5, "irregularity": 0.16, "asymmetry": 0.08, "seed": 14, "fill": "#fffffe"},
+    {"op": "handcrafted_contour", "target": "spirit_body", "mode": "painted", "intensity": 0.22, "seed": 14, "replace": true},
+    {"op": "set_pivot", "target": "spirit_root", "pivot": "center"},
+    {"op": "cartoon_eye_rig", "id": "eye_left", "parent": "spirit_root", "cx": 138, "cy": 148, "rx": 7, "ry": 9, "pupil_rx": 5, "pupil_ry": 6, "sclera_fill": "#232946", "pupil_fill": "#232946", "stroke": null, "highlight": true},
+    {"op": "cartoon_eye_rig", "id": "eye_right", "parent": "spirit_root", "cx": 182, "cy": 148, "rx": 7, "ry": 9, "pupil_rx": 5, "pupil_ry": 6, "sclera_fill": "#232946", "pupil_fill": "#232946", "stroke": null, "highlight": true},
+    {"op": "mouth_rig", "id": "mouth", "parent": "spirit_root", "cx": 160, "cy": 172, "width": 18, "height": 10, "viseme": "open_o", "cavity_fill": "#eebbc3", "stroke": "#232946", "show_tongue": false},
+    {"op": "group", "id": "lantern_accessory", "parent": "spirit_root"},
+    {"op": "circle", "id": "lantern_glow", "parent": "lantern_accessory", "cx": 236, "cy": 186, "r": 24, "fill": "#ffd166", "opacity": 0.35},
+    {"op": "rect", "id": "lantern_box", "parent": "lantern_accessory", "x": 224, "y": 170, "width": 24, "height": 32, "rx": 6, "fill": "#f4a261"},
+    {"op": "set_pivot", "target": "lantern_accessory", "pivot": "top"}
+  ]
+}

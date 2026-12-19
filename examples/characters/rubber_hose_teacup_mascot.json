@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "canvas": {"width": 320, "height": 320},
+  "ops": [
+    {"op": "rect", "id": "bg", "x": 0, "y": 0, "width": 320, "height": 320, "fill": "#fff8eb"},
+    {"op": "group", "id": "character_root"},
+    {"op": "rubber_hose_limb", "id": "leg_left", "parent": "character_root", "start": [135, 220], "end": [120, 285], "bend": 0.25, "bend_side": -1, "thickness": 12, "stroke": "#1e293b", "end_cap_radius": 11, "end_cap_fill": "#e63946"},
+    {"op": "rubber_hose_limb", "id": "leg_right", "parent": "character_root", "start": [185, 220], "end": [205, 285], "bend": 0.25, "bend_side": 1, "thickness": 12, "stroke": "#1e293b", "end_cap_radius": 11, "end_cap_fill": "#e63946"},
+    {"op": "rubber_hose_limb", "id": "arm_left", "parent": "character_root", "start": [105, 165], "end": [52, 128], "bend": 0.4, "bend_side": -1, "thickness": 11, "stroke": "#1e293b", "end_cap_radius": 10, "end_cap_fill": "#ffffff"},
+    {"op": "rubber_hose_limb", "id": "arm_right", "parent": "character_root", "start": [215, 165], "end": [268, 132], "bend": 0.35, "bend_side": 1, "thickness": 11, "stroke": "#1e293b", "end_cap_radius": 10, "end_cap_fill": "#ffffff"},
+    {"op": "group", "id": "body_group", "parent": "character_root"},
+    {"op": "rect", "id": "cup_body", "parent": "body_group", "x": 102, "y": 112, "width": 116, "height": 112, "rx": 28, "fill": "#ffd166", "stroke": "#1e293b", "stroke_width": 4},
+    {"op": "ellipse", "id": "tea_surface", "parent": "body_group", "cx": 160, "cy": 122, "rx": 48, "ry": 11, "fill": "#8d5524"},
+    {"op": "set_pivot", "target": "body_group", "pivot": "bottom"},
+    {"op": "group", "id": "face_group", "parent": "body_group"},
+    {"op": "cartoon_eye_rig", "id": "eye_left", "parent": "face_group", "cx": 138, "cy": 162, "rx": 12, "ry": 16, "gaze_x": 0.2, "gaze_y": -0.1, "lid_fill": "#ffd166"},
+    {"op": "cartoon_eye_rig", "id": "eye_right", "parent": "face_group", "cx": 182, "cy": 162, "rx": 12, "ry": 16, "gaze_x": 0.2, "gaze_y": -0.1, "lid_fill": "#ffd166"},
+    {"op": "expressive_brow", "id": "brow_left", "parent": "face_group", "cx": 138, "cy": 138, "width": 22, "arch": 0.35, "tilt_deg": -6},
+    {"op": "expressive_brow", "id": "brow_right", "parent": "face_group", "cx": 182, "cy": 138, "width": 22, "arch": 0.35, "tilt_deg": 6},
+    {"op": "mouth_rig", "id": "mouth", "parent": "face_group", "cx": 160, "cy": 192, "width": 28, "height": 14, "viseme": "smile"},
+    {"op": "squash_stretch", "target": "body_group", "amount": -0.06, "axis": "vertical", "pivot": "bottom"}
+  ]
+}

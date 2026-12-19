@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "canvas": {"width": 320, "height": 320},
+  "ops": [
+    {"op": "rect", "id": "bg", "x": 0, "y": 0, "width": 320, "height": 320, "fill": "#eef2f6"},
+    {"op": "group", "id": "owl_root"},
+    {"op": "polygon", "id": "wing_left", "parent": "owl_root", "points": [[108, 150], [64, 212], [116, 232]], "fill": "#3b5249"},
+    {"op": "polygon", "id": "wing_right", "parent": "owl_root", "points": [[212, 150], [256, 212], [204, 232]], "fill": "#3b5249"},
+    {"op": "set_pivot", "target": "wing_left", "x": 108, "y": 155},
+    {"op": "set_pivot", "target": "wing_right", "x": 212, "y": 155},
+    {"op": "polygon", "id": "torso", "parent": "owl_root", "points": [[112, 128], [208, 128], [220, 258], [100, 258]], "fill": "#519872"},
+    {"op": "polygon", "id": "belly", "parent": "owl_root", "points": [[132, 156], [188, 156], [194, 248], [126, 248]], "fill": "#dbe7e4"},
+    {"op": "group", "id": "head_group", "parent": "owl_root"},
+    {"op": "polygon", "id": "head_shape", "parent": "head_group", "points": [[108, 72], [134, 92], [186, 92], [212, 72], [214, 146], [106, 146]], "fill": "#3b5249"},
+    {"op": "set_pivot", "target": "head_group", "pivot": "bottom"},
+    {"op": "cartoon_eye_rig", "id": "eye_left", "parent": "head_group", "cx": 136, "cy": 118, "rx": 14, "ry": 14, "gaze_x": -0.3, "blink": 0.2, "lid_fill": "#3b5249", "stroke": "#1e293b"},
+    {"op": "cartoon_eye_rig", "id": "eye_right", "parent": "head_group", "cx": 184, "cy": 118, "rx": 14, "ry": 14, "gaze_x": -0.3, "blink": 0.2, "lid_fill": "#3b5249", "stroke": "#1e293b"},
+    {"op": "circle", "id": "glasses_left", "parent": "head_group", "cx": 136, "cy": 118, "r": 18, "fill": "none", "stroke": "#f4a261", "stroke_width": 3.5},
+    {"op": "circle", "id": "glasses_right", "parent": "head_group", "cx": 184, "cy": 118, "r": 18, "fill": "none", "stroke": "#f4a261", "stroke_width": 3.5},
+    {"op": "polygon", "id": "beak", "parent": "head_group", "points": [[154, 126], [166, 126], [160, 142]], "fill": "#e9c46a"},
+    {"op": "polygon", "id": "bowtie", "parent": "owl_root", "points": [[142, 148], [160, 156], [142, 164], [178, 164], [160, 156], [178, 148]], "fill": "#e76f51"}
+  ]
+}

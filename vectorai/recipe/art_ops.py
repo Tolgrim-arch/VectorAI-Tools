@@ -543,3 +543,124 @@ def _op_painterly_stroke(scene: Scene, op: dict[str, Any]) -> None:
     node = PathNode(**_common_node_kwargs(scene, op, "painterly_stroke"), d=d)
     _attach_node(scene, node, op)
 
+
+@register_op("rubber_hose_limb")
+def _op_rubber_hose_limb(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.character_rig import build_rubber_hose_limb
+
+    limb_id = str(op.get("id") or scene.next_id("limb"))
+    group = build_rubber_hose_limb(
+        limb_id,
+        op["start"],
+        op["end"],
+        bend=float(op.get("bend", 0.35)),
+        bend_side=int(op.get("bend_side", 1)),
+        thickness=float(op.get("thickness", 12.0)),
+        stroke=str(op.get("stroke", "#1e293b")),
+        end_cap_radius=float(op.get("end_cap_radius", 0.0)),
+        end_cap_fill=op.get("end_cap_fill"),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+@register_op("cartoon_eye_rig")
+def _op_cartoon_eye_rig(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.character_rig import build_cartoon_eye_rig
+
+    eye_id = str(op.get("id") or scene.next_id("eye"))
+    group = build_cartoon_eye_rig(
+        eye_id,
+        float(op["cx"]),
+        float(op["cy"]),
+        float(op["rx"]),
+        float(op["ry"]) if op.get("ry") is not None else None,
+        pupil_rx=float(op["pupil_rx"]) if op.get("pupil_rx") is not None else None,
+        pupil_ry=float(op["pupil_ry"]) if op.get("pupil_ry") is not None else None,
+        gaze_x=float(op.get("gaze_x", 0.0)),
+        gaze_y=float(op.get("gaze_y", 0.0)),
+        blink=float(op.get("blink", 0.0)),
+        lid_angle=float(op.get("lid_angle", 0.0)),
+        sclera_fill=str(op.get("sclera_fill", "#ffffff")),
+        pupil_fill=str(op.get("pupil_fill", "#1e293b")),
+        lid_fill=str(op.get("lid_fill", "#f8d8c0")),
+        stroke=op.get("stroke", "#1e293b"),
+        stroke_width=float(op.get("stroke_width", 2.0)),
+        highlight=bool(op.get("highlight", True)),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+@register_op("expressive_brow")
+def _op_expressive_brow(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.character_rig import build_expressive_brow
+
+    brow_id = str(op.get("id") or scene.next_id("brow"))
+    node = build_expressive_brow(
+        brow_id,
+        float(op["cx"]),
+        float(op["cy"]),
+        float(op["width"]),
+        arch=float(op.get("arch", 0.2)),
+        tilt_deg=float(op.get("tilt_deg", 0.0)),
+        stroke=str(op.get("stroke", "#1e293b")),
+        stroke_width=float(op.get("stroke_width", 3.5)),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, node, op)
+
+
+@register_op("mouth_rig")
+def _op_mouth_rig(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.character_rig import build_mouth_rig
+
+    mouth_id = str(op.get("id") or scene.next_id("mouth"))
+    if bool(op.get("replace", False)):
+        existing = scene.find_node_with_parent(mouth_id)
+        if existing is not None:
+            old_node, parent = existing
+            parent.children = [c for c in parent.children if c.id != old_node.id]
+    group = build_mouth_rig(
+        mouth_id,
+        float(op["cx"]),
+        float(op["cy"]),
+        float(op["width"]),
+        float(op.get("height", 12.0)),
+        viseme=str(op.get("viseme", "smile")),
+        cavity_fill=str(op.get("cavity_fill", "#7f1d1d")),
+        tongue_fill=str(op.get("tongue_fill", "#f87171")),
+        stroke=str(op.get("stroke", "#1e293b")),
+        stroke_width=float(op.get("stroke_width", 2.5)),
+        show_tongue=bool(op.get("show_tongue", True)),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+@register_op("squash_stretch")
+def _op_squash_stretch(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.character_rig import apply_squash_stretch
+
+    apply_squash_stretch(
+        scene,
+        str(op["target"]),
+        amount=float(op.get("amount", 0.2)),
+        axis=str(op.get("axis", "vertical")),
+        pivot=str(op.get("pivot", "bottom")),
+    )
+
+
+@register_op("set_pivot")
+def _op_set_pivot(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.character_rig import set_anatomical_pivot
+
+    set_anatomical_pivot(
+        scene,
+        str(op["target"]),
+        pivot=str(op.get("pivot", "center")),
+        x=float(op["x"]) if op.get("x") is not None else None,
+        y=float(op["y"]) if op.get("y") is not None else None,
+    )
+
+

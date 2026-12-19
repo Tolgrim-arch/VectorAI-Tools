@@ -621,6 +621,48 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "optional": ["base_width", "taper_start", "taper_end", "cap_style", "wobble", "seed", "precision", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
         "example": {"op": "painterly_stroke", "id": "brush_accent", "points": [[20, 20], [80, 35], [140, 25]], "base_width": 10, "cap_style": "pointed"},
     },
+    "rubber_hose_limb": {
+        "category": "art",
+        "summary": "Create a flexible rubber-hose limb group with an anatomical pivot at start and optional hand/foot cap.",
+        "required": ["start", "end"],
+        "optional": ["id", "bend", "bend_side", "thickness", "stroke", "end_cap_radius", "end_cap_fill", "precision", "layer", "parent"],
+        "example": {"op": "rubber_hose_limb", "id": "arm_left", "start": [110, 160], "end": [60, 120], "bend": 0.4, "thickness": 10, "end_cap_radius": 9},
+    },
+    "cartoon_eye_rig": {
+        "category": "art",
+        "summary": "Build an independent cartoon eye group with sclera, movable pupil, optional highlight, and eyelid blink.",
+        "required": ["cx", "cy", "rx"],
+        "optional": ["id", "ry", "pupil_rx", "pupil_ry", "gaze_x", "gaze_y", "blink", "lid_angle", "sclera_fill", "pupil_fill", "lid_fill", "stroke", "stroke_width", "highlight", "precision", "layer", "parent"],
+        "example": {"op": "cartoon_eye_rig", "id": "eye_left", "cx": 130, "cy": 110, "rx": 14, "ry": 18, "gaze_x": 0.3, "blink": 0.15},
+    },
+    "expressive_brow": {
+        "category": "art",
+        "summary": "Create an expressive eyebrow curve with controllable arch and emotional tilt.",
+        "required": ["cx", "cy", "width"],
+        "optional": ["id", "arch", "tilt_deg", "stroke", "stroke_width", "precision", "layer", "parent"],
+        "example": {"op": "expressive_brow", "id": "brow_left", "cx": 130, "cy": 86, "width": 24, "arch": 0.3, "tilt_deg": -8},
+    },
+    "mouth_rig": {
+        "category": "art",
+        "summary": "Create an interchangeable mouth group supporting expressions and basic lip-sync visemes.",
+        "required": ["cx", "cy", "width"],
+        "optional": ["id", "height", "viseme", "cavity_fill", "tongue_fill", "stroke", "stroke_width", "show_tongue", "replace", "precision", "layer", "parent"],
+        "example": {"op": "mouth_rig", "id": "mouth", "cx": 150, "cy": 148, "width": 28, "height": 14, "viseme": "open_a"},
+    },
+    "squash_stretch": {
+        "category": "art",
+        "summary": "Apply volume-preserving squash and stretch to any character part or group around a semantic pivot.",
+        "required": ["target"],
+        "optional": ["amount", "axis", "pivot"],
+        "example": {"op": "squash_stretch", "target": "body_group", "amount": -0.18, "axis": "vertical", "pivot": "bottom"},
+    },
+    "set_pivot": {
+        "category": "art",
+        "summary": "Store an explicit anatomical pivot coordinate and transform-origin metadata on a node or group.",
+        "required": ["target"],
+        "optional": ["pivot", "x", "y"],
+        "example": {"op": "set_pivot", "target": "head_group", "pivot": "bottom"},
+    },
 }
 
 
