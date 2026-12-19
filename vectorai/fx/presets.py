@@ -194,7 +194,7 @@ def render_timeline_media(
     if review_sheet_path is not None:
         from vectorai.preview.animation_review import review_animation_frames
 
-        review_report = review_animation_frames(frames, review_sheet_path, max_tiles=12)
+        review_report = review_animation_frames(frames, contact_sheet_path=review_sheet_path, max_sheet_frames=12)
 
     return {
         "ok": True,
