@@ -195,12 +195,15 @@ def apply_artisanal_fx_image(img: Any, config: ArtisanalFXConfig, *, time_sec: f
                 r, g, b, a = px[x, y]
                 if a == 0:
                     continue
-                delta = 0.0
+                factor = 1.0
 
-                # Gouache-like low-frequency brushstroke wash
+                # Gouache-like low-frequency brushstroke wash (multiplicative so saturated colors don't clip)
                 if config.gouache_texture > 0.0:
-                    wash = math.sin(x * 0.09 + config.seed) * math.cos(y * 0.07 - config.seed * 0.5)
-                    delta += wash * 18.0 * min(1.0, config.gouache_texture)
+                    wash = (
+                        0.6 * math.sin(x * 0.09 + config.seed) * math.cos(y * 0.07 - config.seed * 0.5)
+                        + 0.4 * math.sin((x + y) * 0.05 + config.seed * 1.3)
+                    )
+                    factor += wash * 0.14 * min(1.0, config.gouache_texture)
 
                 # Ordered Halftone screen
                 if config.halftone > 0.0:
@@ -210,20 +213,19 @@ def apply_artisanal_fx_image(img: Any, config: ArtisanalFXConfig, *, time_sec: f
                     dist = math.hypot(cx, cy)
                     dot_r = (1.0 - lum) * 0.55
                     if dist < dot_r:
-                        delta -= 28.0 * min(1.0, config.halftone)
+                        factor -= 0.16 * min(1.0, config.halftone)
 
-                # Deterministic Paper Grain & Risograph speckle
+                # Deterministic Paper Grain & Risograph speckle (works evenly on saturated yellows/oranges/greens)
                 grain_strength = max(config.paper_grain, config.risograph_grain * 0.7)
                 if grain_strength > 0.0:
-                    n = _hash_unit(x, y, grain_seed) - 0.5
-                    delta += n * 30.0 * min(1.0, grain_strength)
+                    n = _hash_unit(x, y, grain_seed) - 0.55  # slightly shadow-biased to avoid clipping bright channels
+                    factor += n * 0.24 * min(1.0, grain_strength)
 
-                if delta != 0.0:
-                    d = round(delta)
+                if factor != 1.0:
                     px[x, y] = (
-                        max(0, min(255, r + d)),
-                        max(0, min(255, g + d)),
-                        max(0, min(255, b + d)),
+                        max(0, min(255, round(r * factor))),
+                        max(0, min(255, round(g * factor))),
+                        max(0, min(255, round(b * factor))),
                         a,
                     )
         base = out
