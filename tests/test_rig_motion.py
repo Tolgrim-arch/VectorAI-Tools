@@ -63,6 +63,11 @@ def test_walk_cycle_stance_flat_and_swing_lifted() -> None:
     assert swing["front_leg"]["in_stance"] is False
     assert swing["front_leg"]["foot"][1] < 235.0  # lifted off the ground in swing arc
 
+    # With thick round-capped limbs, ankle is lifted by limb_thickness/2 and foot_d is generated
+    thick = evaluate_walk_cycle(0.25, hip_y=170, ground_y=250, limb_thickness=34.0)
+    assert abs(thick["front_leg"]["ankle"][1] - (250.0 - 17.0)) < 0.5
+    assert "foot_d" in thick["front_leg"] and "Q " in thick["front_leg"]["foot_d"]
+
 
 def test_recipe_ops_and_skill_discovery() -> None:
     recipe = {
