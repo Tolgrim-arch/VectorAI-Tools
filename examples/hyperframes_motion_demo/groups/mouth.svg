@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <g id="mascot_layer_0" data-layer="true">
+    <g id="mascot_mouth" data-tags="mouth face_rig viseme:smile" data-pivot-x="160" data-pivot-y="192" style="transform-origin: 160px 192px;">
+      <path id="mascot_mouth_shape" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M 146 190.6 Q 160 199.7 174 190.6" />
+    </g>
+  </g>
+</svg>
