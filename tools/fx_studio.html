@@ -6,173 +6,244 @@
   <title>VectorAI-Tools — FX & Shader Studio</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --border: #334155;
+      --bg: #0b1120;
+      --panel: #131c31;
+      --card: rgba(11, 17, 32, 0.55);
+      --border: #25334d;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
       --danger: #f43f5e;
       --ok: #10b981;
+      --radius: 10px;
     }
     * { box-sizing: border-box; }
+    *::-webkit-scrollbar { width: 8px; height: 8px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: #2c3e5e; border-radius: 999px; }
+    *::-webkit-scrollbar-thumb:hover { background: #3b5179; }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 332px 1fr;
       height: 100vh;
       overflow: hidden;
     }
     aside {
       background: var(--panel);
       border-right: 1px solid var(--border);
-      padding: 16px;
+      padding: 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
-    h1 { font-size: 16px; margin: 0; letter-spacing: 0.3px; }
-    h2 { font-size: 12px; text-transform: uppercase; color: var(--accent); margin: 0 0 8px 0; letter-spacing: 0.8px; }
+    .brand { padding: 2px 2px 4px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 15px; font-weight: 700; margin: 0 0 2px; letter-spacing: 0.2px; }
+    h2 { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); margin: 0 0 9px; letter-spacing: 0.8px; }
     .section {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      background: rgba(15, 23, 42, 0.45);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      background: var(--card);
     }
     .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-size: 12px;
     }
-    .row label { color: var(--muted); flex: 1; }
-    .row input[type="range"] { width: 120px; accent-color: var(--accent); }
+    .row:last-child { margin-bottom: 0; }
+    .row label { color: var(--muted); flex: 1; user-select: none; }
+    .row input[type="range"] { width: 116px; accent-color: var(--accent); cursor: pointer; }
+    .row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
     .row input[type="number"], .row input[type="text"], .row select {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4px 6px;
+      padding: 5px 7px;
       font-size: 12px;
+      outline: none;
     }
-    .val { width: 34px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+    .row input:focus, .row select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .val {
+      min-width: 36px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 5px;
+    }
     .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
     button {
-      background: #334155;
+      background: #23304a;
       color: var(--text);
-      border: 1px solid #475569;
-      border-radius: 6px;
+      border: 1px solid #354769;
+      border-radius: 7px;
       padding: 6px 10px;
       font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
     }
-    button:hover { background: #475569; }
+    button:hover { background: #2e3f60; border-color: #48608b; }
     button.primary { background: #0284c7; border-color: #38bdf8; }
     button.primary:hover { background: #0369a1; }
-    button.danger { background: #9f1239; border-color: var(--danger); }
+    button.danger { background: #881337; border-color: var(--danger); }
     button.danger:hover { background: #be123c; }
     main {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      gap: 12px;
-      position: relative;
-      overflow: auto;
+      align-items: stretch;
+      justify-content: flex-start;
+      padding: 12px 14px;
+      gap: 10px;
+      height: 100vh;
+      min-width: 0;
+      overflow: hidden;
     }
     .toolbar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
       flex-wrap: wrap;
-      justify-content: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 10px;
+      flex-shrink: 0;
+      width: 100%;
     }
+    .sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
     .canvas-wrap {
-      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+      background: repeating-conic-gradient(#141e33 0% 25%, #0d1424 0% 50%) 50% / 20px 20px;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      max-width: 100%;
-      max-height: calc(100vh - 110px);
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      min-width: 0;
+      overflow: auto;
     }
     .canvas-wrap.dragover {
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
     }
     canvas {
-      max-width: 100%;
-      max-height: calc(100vh - 140px);
       image-rendering: pixelated;
       border-radius: 6px;
+      margin: auto;
+      flex-shrink: 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
     .preset-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 8px;
+      padding: 6px 8px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      margin-bottom: 6px;
+      border-radius: 7px;
+      margin-bottom: 5px;
       font-size: 12px;
     }
+    .preset-item:last-child { margin-bottom: 0; }
     .preset-item span { cursor: pointer; flex: 1; }
     .preset-item span:hover { color: var(--accent); }
     .hint { font-size: 11px; color: var(--muted); }
+    #statusText { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
   </style>
 </head>
 <body>
   <aside>
-    <div>
+    <div class="brand">
       <h1>VectorAI-Tools FX Studio</h1>
-      <div class="hint">Ajusta shaders en vivo y exporta preajustes JSON para tus agentes.</div>
+      <div class="hint">Atajos: <code>Espacio</code> Boil · <code>O</code> Original · <code>+</code>/<code>−</code>/<code>0</code> Zoom</div>
     </div>
 
     <div class="section">
-      <h2>1. Vector SVG</h2>
+      <h2>1. Imagen / Vector</h2>
       <div class="btn-row">
-        <button class="primary" onclick="document.getElementById('svgFile').click()">Cargar SVG</button>
+        <button class="primary" onclick="document.getElementById('svgFile').click()">Cargar SVG / Imagen</button>
         <button onclick="loadSampleSVG()">Usar ejemplo</button>
         <button onclick="downloadPNG()">Guardar PNG</button>
       </div>
-      <input id="svgFile" type="file" accept=".svg,image/svg+xml" style="display:none" />
+      <input id="svgFile" type="file" accept=".svg,.png,.jpg,.jpeg,.webp,.gif,image/*" style="display:none" />
     </div>
 
     <div class="section">
       <h2>2. Artisanal FX (Handmade)</h2>
+      <div class="row"><label>Activar Artisanal FX</label><input id="artisanal_enabled" type="checkbox" checked></div>
       <div class="row"><label>Edge Jitter</label><input id="edge_jitter" type="range" min="0" max="1" step="0.05" value="0.35"><span class="val" id="v_edge_jitter">0.35</span></div>
       <div class="row"><label>Jitter Scale</label><input id="edge_jitter_scale" type="range" min="1.5" max="14" step="0.5" value="6.5"><span class="val" id="v_edge_jitter_scale">6.5</span></div>
       <div class="row"><label>Paper Grain</label><input id="paper_grain" type="range" min="0" max="1" step="0.05" value="0.30"><span class="val" id="v_paper_grain">0.30</span></div>
       <div class="row"><label>Gouache</label><input id="gouache_texture" type="range" min="0" max="1" step="0.05" value="0.25"><span class="val" id="v_gouache_texture">0.25</span></div>
       <div class="row"><label>Halftone</label><input id="halftone" type="range" min="0" max="1" step="0.05" value="0"><span class="val" id="v_halftone">0</span></div>
       <div class="row"><label>Seed</label><input id="seed" type="number" value="42" style="width:70px"></div>
-      <div class="row"><label>Boil FPS</label><input id="boil_fps" type="number" value="8" min="1" max="24" style="width:70px"></div>
+      <div class="row"><label>Velocidad (Boil FPS)</label><input id="boil_fps" type="range" min="1" max="24" step="1" value="8"><span class="val" id="v_boil_fps">8</span></div>
     </div>
 
     <div class="section">
       <h2>3. Pixel-Art FX</h2>
       <div class="row"><label>Activar Pixel-Art</label><input id="pixel_enabled" type="checkbox"></div>
-      <div class="row"><label>Virtual Size</label><input id="virtual_size" type="range" min="24" max="192" step="8" value="96"><span class="val" id="v_virtual_size">96</span></div>
+      <div class="row"><label>Virtual Size</label><input id="virtual_size" type="range" min="24" max="256" step="8" value="96"><span class="val" id="v_virtual_size">96</span></div>
       <div class="row">
-        <label>Bayer Matrix</label>
-        <select id="bayer_size"><option value="2">Bayer 2×2</option><option value="4">Bayer 4×4</option></select>
+        <label>Modo de Paleta</label>
+        <select id="palette_mode">
+          <option value="auto">Auto (de imagen)</option>
+          <option value="pico8">PICO-8 (16)</option>
+          <option value="gameboy">GameBoy (4)</option>
+          <option value="nes">Retro (16)</option>
+          <option value="sunset">Sunset (8)</option>
+          <option value="cyber">Cyberpunk (8)</option>
+          <option value="mono">Monochrome (4)</option>
+          <option value="default">Default (7)</option>
+          <option value="custom">Personalizada</option>
+        </select>
+      </div>
+      <div class="row" id="colorCountRow"><label>N.º Colores (Auto)</label><input id="color_count" type="range" min="2" max="32" step="1" value="12"><span class="val" id="v_color_count">12</span></div>
+      <div class="row" id="customPaletteRow" style="display:none;flex-direction:column;align-items:stretch;gap:4px;">
+        <label>Hex separados por coma</label>
+        <input id="custom_palette" type="text" value="#1e293b,#3d405b,#e07a5f,#f4d35e,#81b29a,#f5ebd2,#ffffff" />
+      </div>
+      <div id="paletteSwatches" style="display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 8px;"></div>
+      <div class="row">
+        <label>Métrica Color</label>
+        <select id="color_metric"><option value="perceptual">Perceptual (Inteligente)</option><option value="rgb">RGB Simple</option></select>
+      </div>
+      <div class="row">
+        <label>Dithering</label>
+        <select id="dither_mode">
+          <option value="bayer2">Bayer 2×2</option>
+          <option value="bayer4">Bayer 4×4</option>
+          <option value="bayer8">Bayer 8×8</option>
+          <option value="floyd">Floyd-Steinberg</option>
+          <option value="none">Ninguno (Plano)</option>
+        </select>
       </div>
       <div class="row"><label>Dither Strength</label><input id="dither_strength" type="range" min="0" max="1" step="0.05" value="0.20"><span class="val" id="v_dither_strength">0.20</span></div>
+      <div class="row"><label>Contraste</label><input id="px_contrast" type="range" min="0.5" max="1.8" step="0.05" value="1"><span class="val" id="v_px_contrast">1</span></div>
+      <div class="row"><label>Saturación</label><input id="px_saturation" type="range" min="0" max="2" step="0.05" value="1"><span class="val" id="v_px_saturation">1</span></div>
+      <div class="row"><label>Nitidez Pre-FX</label><input id="px_sharpness" type="range" min="0" max="1" step="0.05" value="0.2"><span class="val" id="v_px_sharpness">0.2</span></div>
       <div class="row">
         <label>Outline Mode</label>
         <select id="outline_mode"><option value="smart">Smart</option><option value="black">Black</option><option value="none">None</option></select>
       </div>
+      <div class="row"><label>Sensibilidad Borde</label><input id="outline_threshold" type="range" min="0.04" max="0.4" step="0.02" value="0.14"><span class="val" id="v_outline_threshold">0.14</span></div>
       <div class="row"><label>Inner Outline</label><input id="inner_outline" type="checkbox" checked></div>
+      <div class="row"><label>Limpiar píxeles huérfanos</label><input id="clean_orphans" type="checkbox" checked></div>
     </div>
 
     <div class="section">
@@ -194,7 +265,14 @@
     <div class="toolbar">
       <button id="playBtn" onclick="togglePlay()">▶ Animar Boil (8 Hz)</button>
       <button onclick="renderNow()">↻ Actualizar</button>
-      <span class="hint" id="statusText">Listo — arrastra un SVG o ajusta los controles</span>
+      <div class="sep"></div>
+      <button id="compareBtn" onclick="toggleOriginal()">👁 Ver original</button>
+      <div class="sep"></div>
+      <button onclick="setZoom(zoomLevel / 1.25)" title="Alejar (−)">−</button>
+      <span class="val" id="zoomLabel" style="width:46px;text-align:center;">100%</span>
+      <button onclick="setZoom(zoomLevel * 1.25)" title="Acercar (+)">+</button>
+      <button onclick="fitZoom()" title="Ajustar al panel (0)">Ajustar</button>
+      <span class="hint" id="statusText">Listo — arrastra un SVG, PNG o JPG</span>
     </div>
     <div class="canvas-wrap" id="dropZone">
       <canvas id="outCanvas" width="420" height="420"></canvas>
@@ -221,11 +299,89 @@
       [0/16, 8/16, 2/16, 10/16], [12/16, 4/16, 14/16, 6/16],
       [3/16, 11/16, 1/16, 9/16], [15/16, 7/16, 13/16, 5/16],
     ];
+    const BAYER_8 = [
+      [0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
+      [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21],
+    ].map((row) => row.map((v) => v / 64));
     const DEFAULT_PALETTE = ["#1e293b", "#3d405b", "#e07a5f", "#f4d35e", "#81b29a", "#f5ebd2", "#ffffff"];
+    const PALETTES = {
+      default: DEFAULT_PALETTE,
+      pico8: ["#000000","#1d2b53","#7e2553","#008751","#ab5236","#5f574f","#c2c3c7","#fff1e8","#ff004d","#ffa300","#ffec27","#00e436","#29adff","#83769c","#ff77a8","#ffccaa"],
+      gameboy: ["#0f380f","#306230","#8bac0f","#9bbc0f"],
+      nes: ["#000000","#fcfcfc","#f8f8f8","#bcbcbc","#7c7c7c","#a4e4fc","#3cbcfc","#0078f8","#f8b8f8","#d800cc","#e40058","#f83800","#ffa044","#f8d878","#00a800","#b8f818"],
+      sunset: ["#1a1423","#3d314a","#684756","#96705b","#e07a5f","#f2a65a","#f5d76e","#fef3c7"],
+      cyber: ["#0b0c1f","#1e1b4b","#4c1d95","#db2777","#f43f5e","#06b6d4","#22d3ee","#f8fafc"],
+      mono: ["#111827","#4b5563","#9ca3af","#f3f4f6"],
+    };
+
+    function colorDist(r, g, b, p, metric) {
+      if (metric === "perceptual") {
+        const rm = (r + p.r) * 0.5;
+        const dr = r - p.r, dg = g - p.g, db = b - p.b;
+        return (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;
+      }
+      return (r - p.r) ** 2 + (g - p.g) ** 2 + (b - p.b) ** 2;
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+    }
+
+    function extractAutoPalette(data, count) {
+      const pts = [];
+      const stride = Math.max(1, Math.floor((data.length / 4) / 1600));
+      for (let i = 0; i < data.length; i += 4 * stride) {
+        if (data[i + 3] < 128) continue;
+        pts.push([data[i], data[i + 1], data[i + 2]]);
+      }
+      if (!pts.length) return DEFAULT_PALETTE;
+      const k = Math.max(2, Math.min(count, pts.length));
+      const centers = [];
+      for (let c = 0; c < k; c++) {
+        centers.push(pts[Math.floor((c / k) * pts.length)].slice());
+      }
+      for (let iter = 0; iter < 6; iter++) {
+        const sums = centers.map(() => [0, 0, 0, 0]);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          let best = 0, bestD = Infinity;
+          for (let c = 0; c < k; c++) {
+            const ct = centers[c];
+            const d = (p[0] - ct[0]) ** 2 + (p[1] - ct[1]) ** 2 + (p[2] - ct[2]) ** 2;
+            if (d < bestD) { bestD = d; best = c; }
+          }
+          sums[best][0] += p[0]; sums[best][1] += p[1]; sums[best][2] += p[2]; sums[best][3]++;
+        }
+        for (let c = 0; c < k; c++) {
+          if (sums[c][3] > 0) {
+            centers[c][0] = sums[c][0] / sums[c][3];
+            centers[c][1] = sums[c][1] / sums[c][3];
+            centers[c][2] = sums[c][2] / sums[c][3];
+          }
+        }
+      }
+      const seen = new Set();
+      return centers.map((c) => rgbToHex(c[0], c[1], c[2])).filter((h) => !seen.has(h) && seen.add(h));
+    }
+
+    function renderPaletteSwatches(hexList) {
+      const box = document.getElementById("paletteSwatches");
+      if (!box) return;
+      box.innerHTML = "";
+      hexList.forEach((h) => {
+        const s = document.createElement("span");
+        s.title = h;
+        s.style.cssText = `width:14px;height:14px;border-radius:3px;background:${h};border:1px solid rgba(255,255,255,.22);display:inline-block;`;
+        box.appendChild(s);
+      });
+    }
 
     let currentImg = null;
     let playing = false;
+    let showOriginal = false;
+    let zoomLevel = 1;
     let animTime = 0;
+    let lastBoilStep = -1;
     let rafId = null;
 
     function hashUnit(a, b, seed) {
@@ -269,6 +425,7 @@
     function getConfig() {
       return {
         artisanal: {
+          enabled: document.getElementById("artisanal_enabled").checked,
           edge_jitter: parseFloat(document.getElementById("edge_jitter").value),
           edge_jitter_scale: parseFloat(document.getElementById("edge_jitter_scale").value),
           paper_grain: parseFloat(document.getElementById("paper_grain").value),
@@ -281,10 +438,19 @@
           enabled: document.getElementById("pixel_enabled").checked,
           virtual_width: parseInt(document.getElementById("virtual_size").value, 10),
           virtual_height: parseInt(document.getElementById("virtual_size").value, 10),
-          bayer_size: parseInt(document.getElementById("bayer_size").value, 10),
+          palette_mode: document.getElementById("palette_mode").value,
+          color_count: parseInt(document.getElementById("color_count").value, 10),
+          custom_palette: document.getElementById("custom_palette").value,
+          color_metric: document.getElementById("color_metric").value,
+          dither_mode: document.getElementById("dither_mode").value,
           dither_strength: parseFloat(document.getElementById("dither_strength").value),
+          px_contrast: parseFloat(document.getElementById("px_contrast").value),
+          px_saturation: parseFloat(document.getElementById("px_saturation").value),
+          px_sharpness: parseFloat(document.getElementById("px_sharpness").value),
           outline_mode: document.getElementById("outline_mode").value,
+          outline_threshold: parseFloat(document.getElementById("outline_threshold").value),
           inner_outline: document.getElementById("inner_outline").checked,
+          clean_orphans: document.getElementById("clean_orphans").checked,
           outer_outline: true,
           outline_thickness: 1,
           palette: DEFAULT_PALETTE,
@@ -295,24 +461,38 @@
     function applyConfigToUI(cfg) {
       const a = cfg.artisanal || {};
       const p = cfg.pixel_art || {};
+      if (a.enabled !== undefined) document.getElementById("artisanal_enabled").checked = a.enabled;
       ["edge_jitter", "edge_jitter_scale", "paper_grain", "gouache_texture", "halftone", "seed", "boil_fps"].forEach((k) => {
         if (a[k] !== undefined) document.getElementById(k).value = a[k];
       });
       if (p.enabled !== undefined) document.getElementById("pixel_enabled").checked = p.enabled;
       if (p.virtual_width !== undefined) document.getElementById("virtual_size").value = p.virtual_width;
-      if (p.bayer_size !== undefined) document.getElementById("bayer_size").value = p.bayer_size;
+      if (p.palette_mode !== undefined) document.getElementById("palette_mode").value = p.palette_mode;
+      if (p.color_count !== undefined) document.getElementById("color_count").value = p.color_count;
+      if (p.custom_palette !== undefined) document.getElementById("custom_palette").value = p.custom_palette;
+      if (p.color_metric !== undefined) document.getElementById("color_metric").value = p.color_metric;
+      if (p.dither_mode !== undefined) document.getElementById("dither_mode").value = p.dither_mode;
+      else if (p.bayer_size !== undefined) document.getElementById("dither_mode").value = p.bayer_size === 4 ? "bayer4" : "bayer2";
       if (p.dither_strength !== undefined) document.getElementById("dither_strength").value = p.dither_strength;
+      if (p.px_contrast !== undefined) document.getElementById("px_contrast").value = p.px_contrast;
+      if (p.px_saturation !== undefined) document.getElementById("px_saturation").value = p.px_saturation;
+      if (p.px_sharpness !== undefined) document.getElementById("px_sharpness").value = p.px_sharpness;
       if (p.outline_mode !== undefined) document.getElementById("outline_mode").value = p.outline_mode;
+      if (p.outline_threshold !== undefined) document.getElementById("outline_threshold").value = p.outline_threshold;
       if (p.inner_outline !== undefined) document.getElementById("inner_outline").checked = p.inner_outline;
+      if (p.clean_orphans !== undefined) document.getElementById("clean_orphans").checked = p.clean_orphans;
       syncLabels();
       renderNow();
     }
 
     function syncLabels() {
-      ["edge_jitter", "edge_jitter_scale", "paper_grain", "gouache_texture", "halftone", "virtual_size", "dither_strength"].forEach((id) => {
+      ["edge_jitter", "edge_jitter_scale", "paper_grain", "gouache_texture", "halftone", "boil_fps", "virtual_size", "color_count", "dither_strength", "px_contrast", "px_saturation", "px_sharpness", "outline_threshold"].forEach((id) => {
         const el = document.getElementById("v_" + id);
         if (el) el.textContent = document.getElementById(id).value;
       });
+      const pm = document.getElementById("palette_mode").value;
+      document.getElementById("colorCountRow").style.display = pm === "auto" ? "flex" : "none";
+      document.getElementById("customPaletteRow").style.display = pm === "custom" ? "flex" : "none";
     }
 
     function renderNow() {
@@ -322,17 +502,17 @@
       const w = currentImg.naturalWidth || 420;
       const h = currentImg.naturalHeight || 420;
 
-      const workW = cfg.pixel_art.enabled ? cfg.pixel_art.virtual_width : w;
-      const workH = cfg.pixel_art.enabled ? Math.max(16, Math.round(cfg.pixel_art.virtual_height * (h / w))) : h;
+      const workW = (!showOriginal && cfg.pixel_art.enabled) ? cfg.pixel_art.virtual_width : w;
+      const workH = (!showOriginal && cfg.pixel_art.enabled) ? Math.max(16, Math.round(cfg.pixel_art.virtual_height * (h / w))) : h;
       canvas.width = workW;
       canvas.height = workH;
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
+      applyZoom();
 
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      ctx.imageSmoothingEnabled = !cfg.pixel_art.enabled;
+      ctx.imageSmoothingEnabled = showOriginal || !cfg.pixel_art.enabled;
       ctx.clearRect(0, 0, workW, workH);
       ctx.drawImage(currentImg, 0, 0, workW, workH);
+      if (showOriginal) return;
 
       const imgData = ctx.getImageData(0, 0, workW, workH);
       const src = new Uint8ClampedArray(imgData.data);
@@ -341,7 +521,7 @@
       const seed = cfg.artisanal.seed + step * 97;
 
       // 1. Edge Jitter
-      if (cfg.artisanal.edge_jitter > 0) {
+      if (cfg.artisanal.enabled && cfg.artisanal.edge_jitter > 0) {
         const scale = Math.max(1.5, cfg.artisanal.edge_jitter_scale);
         const amp = cfg.artisanal.edge_jitter * 2.6;
         for (let y = 0; y < workH; y++) {
@@ -357,9 +537,9 @@
       }
 
       // 2. Multiplicative Gouache + Halftone + Paper Grain
-      const gStr = cfg.artisanal.gouache_texture;
-      const pStr = cfg.artisanal.paper_grain;
-      const hStr = cfg.artisanal.halftone;
+      const gStr = cfg.artisanal.enabled ? cfg.artisanal.gouache_texture : 0;
+      const pStr = cfg.artisanal.enabled ? cfg.artisanal.paper_grain : 0;
+      const hStr = cfg.artisanal.enabled ? cfg.artisanal.halftone : 0;
       if (gStr > 0 || pStr > 0 || hStr > 0) {
         for (let y = 0; y < workH; y++) {
           for (let x = 0; x < workW; x++) {
@@ -383,39 +563,145 @@
         }
       }
 
-      // 3. Optional Pixel-Art Bayer Quantization + Outer & Pixel-Perfect Inner Outlines
+      // 3. Smart Pixel-Art: Contrast/Sat/Sharpen + Auto/Preset Palette + Bayer/Floyd Dither + Clean + Outlines
       if (cfg.pixel_art.enabled) {
-        const pal = DEFAULT_PALETTE.map(parseHexRGB);
-        const mat = cfg.pixel_art.bayer_size === 4 ? BAYER_4 : BAYER_2;
-        const ms = cfg.pixel_art.bayer_size === 4 ? 4 : 2;
-        const amp = cfg.pixel_art.dither_strength * 64;
-        const quant = new Uint8ClampedArray(workW * workH * 4);
-        for (let y = 0; y < workH; y++) {
-          for (let x = 0; x < workW; x++) {
-            const i = (y * workW + x) * 4;
-            if (dst[i + 3] < 128) { quant[i + 3] = 0; continue; }
-            const bias = Math.round((mat[y % ms][x % ms] - 0.5) * amp);
-            const r = Math.max(0, Math.min(255, dst[i] + bias));
-            const g = Math.max(0, Math.min(255, dst[i + 1] + bias));
-            const b = Math.max(0, Math.min(255, dst[i + 2] + bias));
-            let best = pal[0], bestD = Infinity;
-            for (const p of pal) {
-              const d = (r - p.r) ** 2 + (g - p.g) ** 2 + (b - p.b) ** 2;
-              if (d < bestD) { bestD = d; best = p; }
+        const pa = cfg.pixel_art;
+        // Pre-FX: Contrast & Saturation
+        if (pa.px_contrast !== 1 || pa.px_saturation !== 1) {
+          for (let i = 0; i < dst.length; i += 4) {
+            if (dst[i + 3] < 128) continue;
+            let r = (dst[i] - 128) * pa.px_contrast + 128;
+            let g = (dst[i + 1] - 128) * pa.px_contrast + 128;
+            let b = (dst[i + 2] - 128) * pa.px_contrast + 128;
+            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            r = lum + (r - lum) * pa.px_saturation;
+            g = lum + (g - lum) * pa.px_saturation;
+            b = lum + (b - lum) * pa.px_saturation;
+            dst[i] = Math.max(0, Math.min(255, r));
+            dst[i + 1] = Math.max(0, Math.min(255, g));
+            dst[i + 2] = Math.max(0, Math.min(255, b));
+          }
+        }
+        // Pre-FX: Unsharp / Crisp edges before quantization
+        if (pa.px_sharpness > 0) {
+          const base = new Uint8ClampedArray(dst);
+          const sAmt = pa.px_sharpness * 0.65;
+          for (let y = 1; y < workH - 1; y++) {
+            for (let x = 1; x < workW - 1; x++) {
+              const i = (y * workW + x) * 4;
+              if (base[i + 3] < 128) continue;
+              for (let c = 0; c < 3; c++) {
+                const blur = (base[i + c - 4] + base[i + c + 4] + base[i + c - workW * 4] + base[i + c + workW * 4]) * 0.25;
+                dst[i + c] = Math.max(0, Math.min(255, base[i + c] + (base[i + c] - blur) * sAmt));
+              }
             }
-            quant[i] = best.r; quant[i + 1] = best.g; quant[i + 2] = best.b; quant[i + 3] = 255;
+          }
+        }
+
+        // Resolve Palette
+        let hexPal = DEFAULT_PALETTE;
+        if (pa.palette_mode === "auto") {
+          hexPal = extractAutoPalette(dst, pa.color_count);
+        } else if (pa.palette_mode === "custom") {
+          const parsed = String(pa.custom_palette).split(",").map((s) => s.trim()).filter((s) => /^#?[0-9a-fA-F]{3,6}$/.test(s));
+          hexPal = parsed.length ? parsed.map((s) => (s.startsWith("#") ? s : "#" + s)) : DEFAULT_PALETTE;
+        } else if (PALETTES[pa.palette_mode]) {
+          hexPal = PALETTES[pa.palette_mode];
+        }
+        renderPaletteSwatches(hexPal);
+        const pal = hexPal.map(parseHexRGB);
+
+        const metric = pa.color_metric;
+        const dMode = pa.dither_mode;
+        const quant = new Uint8ClampedArray(workW * workH * 4);
+        const nearest = (r, g, b) => {
+          let best = pal[0], bestD = Infinity;
+          for (let k = 0; k < pal.length; k++) {
+            const p = pal[k];
+            const d = colorDist(r, g, b, p, metric);
+            if (d < bestD) { bestD = d; best = p; }
+          }
+          return best;
+        };
+
+        if (dMode === "floyd") {
+          const buf = new Float32Array(dst.length);
+          for (let i = 0; i < dst.length; i++) buf[i] = dst[i];
+          const eMul = pa.dither_strength;
+          for (let y = 0; y < workH; y++) {
+            for (let x = 0; x < workW; x++) {
+              const i = (y * workW + x) * 4;
+              if (buf[i + 3] < 128) { quant[i + 3] = 0; continue; }
+              const r = Math.max(0, Math.min(255, buf[i]));
+              const g = Math.max(0, Math.min(255, buf[i + 1]));
+              const b = Math.max(0, Math.min(255, buf[i + 2]));
+              const best = nearest(r, g, b);
+              quant[i] = best.r; quant[i + 1] = best.g; quant[i + 2] = best.b; quant[i + 3] = 255;
+              const er = (r - best.r) * eMul, eg = (g - best.g) * eMul, eb = (b - best.b) * eMul;
+              const spread = (nx, ny, w) => {
+                if (nx < 0 || nx >= workW || ny >= workH) return;
+                const ni = (ny * workW + nx) * 4;
+                if (buf[ni + 3] < 128) return;
+                buf[ni] += er * w; buf[ni + 1] += eg * w; buf[ni + 2] += eb * w;
+              };
+              spread(x + 1, y, 7 / 16);
+              spread(x - 1, y + 1, 3 / 16);
+              spread(x, y + 1, 5 / 16);
+              spread(x + 1, y + 1, 1 / 16);
+            }
+          }
+        } else {
+          const mat = dMode === "bayer8" ? BAYER_8 : dMode === "bayer4" ? BAYER_4 : BAYER_2;
+          const ms = dMode === "bayer8" ? 8 : dMode === "bayer4" ? 4 : 2;
+          const amp = dMode === "none" ? 0 : pa.dither_strength * 64;
+          for (let y = 0; y < workH; y++) {
+            for (let x = 0; x < workW; x++) {
+              const i = (y * workW + x) * 4;
+              if (dst[i + 3] < 128) { quant[i + 3] = 0; continue; }
+              const bias = amp ? Math.round((mat[y % ms][x % ms] - 0.5) * amp) : 0;
+              const r = Math.max(0, Math.min(255, dst[i] + bias));
+              const g = Math.max(0, Math.min(255, dst[i + 1] + bias));
+              const b = Math.max(0, Math.min(255, dst[i + 2] + bias));
+              const best = nearest(r, g, b);
+              quant[i] = best.r; quant[i + 1] = best.g; quant[i + 2] = best.b; quant[i + 3] = 255;
+            }
+          }
+        }
+
+        // Clean orphan single-pixel noise
+        if (pa.clean_orphans) {
+          const snap = new Uint8ClampedArray(quant);
+          for (let y = 1; y < workH - 1; y++) {
+            for (let x = 1; x < workW - 1; x++) {
+              const i = (y * workW + x) * 4;
+              if (snap[i + 3] === 0) continue;
+              const nbs = [
+                (y * workW + x - 1) * 4, (y * workW + x + 1) * 4,
+                ((y - 1) * workW + x) * 4, ((y + 1) * workW + x) * 4,
+              ];
+              let same = 0, first = -1;
+              for (let d = 0; d < 4; d++) {
+                const ni = nbs[d];
+                if (snap[ni + 3] === 0) { same = 1; break; }
+                if (snap[ni] === snap[i] && snap[ni + 1] === snap[i + 1] && snap[ni + 2] === snap[i + 2]) same++;
+                else if (first === -1) first = ni;
+              }
+              if (same === 0 && first !== -1) {
+                quant[i] = snap[first]; quant[i + 1] = snap[first + 1]; quant[i + 2] = snap[first + 2];
+              }
+            }
           }
         }
 
         const out = new Uint8ClampedArray(quant);
-        const mode = cfg.pixel_art.outline_mode;
+        const mode = pa.outline_mode;
+        const oThresh = pa.outline_threshold;
         if (mode !== "none") {
           const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
           for (let y = 0; y < workH; y++) {
             for (let x = 0; x < workW; x++) {
               const i = (y * workW + x) * 4;
               if (quant[i + 3] === 0) {
-                // Outer outline
                 let nb = null;
                 for (let d = 0; d < dirs.length && !nb; d++) {
                   const nx = x + dirs[d][0], ny = y + dirs[d][1];
@@ -431,8 +717,7 @@
                   const c = mode === "black" ? { r: 0, g: 0, b: 0 } : smartOutlineColor(nb, pal);
                   out[i] = c.r; out[i + 1] = c.g; out[i + 2] = c.b; out[i + 3] = 255;
                 }
-              } else if (cfg.pixel_art.inner_outline) {
-                // Pixel-perfect 4-connected inner outline
+              } else if (pa.inner_outline) {
                 const r = quant[i], g = quant[i + 1], b = quant[i + 2];
                 const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
                 let isEdge = false;
@@ -444,8 +729,7 @@
                       const nr = quant[ni], ng = quant[ni + 1], nb = quant[ni + 2];
                       if (nr === r && ng === g && nb === b) continue;
                       const nlum = 0.2126 * (nr / 255) + 0.7152 * (ng / 255) + 0.0722 * (nb / 255);
-                      const rgbDiff = Math.abs(r - nr) + Math.abs(g - ng) + Math.abs(b - nb);
-                      if (nlum > lum + 0.08 && (rgbDiff >= 60 || Math.abs(nlum - lum) >= 0.14)) {
+                      if (nlum > lum + 0.05 && Math.abs(nlum - lum) >= oThresh) {
                         isEdge = true;
                         break;
                       }
@@ -466,13 +750,70 @@
       ctx.putImageData(imgData, 0, 0);
     }
 
-    function loadSVGText(svgText) {
+    function loadImageSrc(src, label) {
       const img = new Image();
-      img.onload = () => { currentImg = img; renderNow(); };
-      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+      img.onload = () => {
+        currentImg = img;
+        document.getElementById("statusText").textContent = `${label} (${img.naturalWidth}×${img.naturalHeight}px)`;
+        fitZoom();
+        renderNow();
+      };
+      img.onerror = () => {
+        document.getElementById("statusText").textContent = `Error al cargar "${label}".`;
+      };
+      img.src = src;
     }
 
-    function loadSampleSVG() { loadSVGText(SAMPLE_SVG); }
+    function loadSVGText(svgText, label = "Ejemplo SVG") {
+      loadImageSrc("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText), label);
+    }
+
+    function loadMediaFile(f) {
+      if (!f) return;
+      const isSvg = f.type === "image/svg+xml" || /\.svg$/i.test(f.name);
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (isSvg) loadSVGText(String(reader.result), f.name);
+        else loadImageSrc(String(reader.result), f.name);
+      };
+      if (isSvg) reader.readAsText(f);
+      else reader.readAsDataURL(f);
+    }
+
+    function loadSampleSVG() { loadSVGText(SAMPLE_SVG, "Ejemplo SVG"); }
+
+    function applyZoom() {
+      const canvas = document.getElementById("outCanvas");
+      const baseW = (currentImg && currentImg.naturalWidth) || 420;
+      const baseH = (currentImg && currentImg.naturalHeight) || 420;
+      canvas.style.width = Math.round(baseW * zoomLevel) + "px";
+      canvas.style.height = Math.round(baseH * zoomLevel) + "px";
+      const lbl = document.getElementById("zoomLabel");
+      if (lbl) lbl.textContent = Math.round(zoomLevel * 100) + "%";
+    }
+
+    function setZoom(next) {
+      zoomLevel = Math.max(0.1, Math.min(8, next));
+      applyZoom();
+    }
+
+    function fitZoom() {
+      const wrap = document.getElementById("dropZone");
+      const baseW = (currentImg && currentImg.naturalWidth) || 420;
+      const baseH = (currentImg && currentImg.naturalHeight) || 420;
+      const availW = Math.max(100, wrap.clientWidth - 28);
+      const availH = Math.max(100, wrap.clientHeight - 28);
+      zoomLevel = Math.max(0.1, Math.min(8, Math.min(availW / baseW, availH / baseH)));
+      applyZoom();
+    }
+
+    function toggleOriginal() {
+      showOriginal = !showOriginal;
+      const btn = document.getElementById("compareBtn");
+      btn.textContent = showOriginal ? "👁 Ver con FX" : "👁 Ver original";
+      btn.classList.toggle("primary", showOriginal);
+      renderNow();
+    }
 
     function downloadPNG() {
       const a = document.createElement("a");
@@ -486,12 +827,18 @@
       const fps = parseFloat(document.getElementById("boil_fps").value) || 8;
       document.getElementById("playBtn").textContent = playing ? "⏸ Pausar Boil" : `▶ Animar Boil (${fps} Hz)`;
       if (playing) {
+        lastBoilStep = -1;
         let last = performance.now();
         const tick = (now) => {
           if (!playing) return;
+          const curFps = parseFloat(document.getElementById("boil_fps").value) || 8;
           animTime += (now - last) / 1000;
           last = now;
-          renderNow();
+          const step = Math.floor(animTime * curFps);
+          if (step !== lastBoilStep) {
+            lastBoilStep = step;
+            renderNow();
+          }
           rafId = requestAnimationFrame(tick);
         };
         rafId = requestAnimationFrame(tick);
@@ -507,13 +854,17 @@
         if (raw) return JSON.parse(raw);
       } catch (_) {}
       return {
-        "handmade_cookbook": {
-          artisanal: { edge_jitter: 0.45, edge_jitter_scale: 7.5, paper_grain: 0.35, gouache_texture: 0.25, halftone: 0, seed: 42, boil_fps: 8 },
-          pixel_art: { enabled: false, virtual_width: 96, virtual_height: 96, bayer_size: 2, dither_strength: 0.2, outline_mode: "smart", inner_outline: true, outer_outline: true, outline_thickness: 1, palette: DEFAULT_PALETTE },
+        "pixelart-smart-and-better": {
+          artisanal: { enabled: false, edge_jitter: 0.35, edge_jitter_scale: 6.5, paper_grain: 0.3, gouache_texture: 0.25, halftone: 0, seed: 42, boil_fps: 8 },
+          pixel_art: { enabled: true, virtual_width: 256, virtual_height: 256, palette_mode: "auto", color_count: 16, custom_palette: "#1e293b,#3d405b,#e07a5f,#f4d35e,#81b29a,#f5ebd2,#ffffff", color_metric: "perceptual", dither_mode: "bayer2", dither_strength: 0.2, px_contrast: 1, px_saturation: 1.3, px_sharpness: 0.3, outline_mode: "smart", outline_threshold: 0.16, inner_outline: false, clean_orphans: false, outer_outline: true, outline_thickness: 1, palette: DEFAULT_PALETTE },
         },
-        "retro_pixel_bayer": {
-          artisanal: { edge_jitter: 0, edge_jitter_scale: 4, paper_grain: 0, gouache_texture: 0, halftone: 0, seed: 42, boil_fps: 8 },
-          pixel_art: { enabled: true, virtual_width: 96, virtual_height: 96, bayer_size: 2, dither_strength: 0.2, outline_mode: "smart", inner_outline: true, outer_outline: true, outline_thickness: 1, palette: DEFAULT_PALETTE },
+        "handmade-3fps-mejor-preajuste": {
+          artisanal: { enabled: true, edge_jitter: 0.4, edge_jitter_scale: 3, paper_grain: 0.5, gouache_texture: 0, halftone: 0, seed: 42, boil_fps: 3 },
+          pixel_art: { enabled: false, virtual_width: 96, virtual_height: 96, palette_mode: "auto", color_count: 16, custom_palette: "#1e293b,#3d405b,#e07a5f,#f4d35e,#81b29a,#f5ebd2,#ffffff", color_metric: "perceptual", dither_mode: "bayer2", dither_strength: 0.2, px_contrast: 1, px_saturation: 1.3, px_sharpness: 0.3, outline_mode: "smart", outline_threshold: 0.16, inner_outline: true, clean_orphans: false, outer_outline: true, outline_thickness: 1, palette: DEFAULT_PALETTE },
+        },
+        "handmade-and-pixelart-professional": {
+          artisanal: { enabled: true, edge_jitter: 0.3, edge_jitter_scale: 14, paper_grain: 0, gouache_texture: 0, halftone: 0, seed: 42, boil_fps: 3 },
+          pixel_art: { enabled: true, virtual_width: 256, virtual_height: 256, palette_mode: "auto", color_count: 16, custom_palette: "#1e293b,#3d405b,#e07a5f,#f4d35e,#81b29a,#f5ebd2,#ffffff", color_metric: "perceptual", dither_mode: "bayer2", dither_strength: 0.2, px_contrast: 1, px_saturation: 1.3, px_sharpness: 0.3, outline_mode: "smart", outline_threshold: 0.16, inner_outline: false, clean_orphans: false, outer_outline: true, outline_thickness: 1, palette: DEFAULT_PALETTE },
         },
       };
     }
@@ -572,11 +923,7 @@
     }
 
     document.getElementById("svgFile").addEventListener("change", (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => loadSVGText(String(reader.result));
-      reader.readAsText(f);
+      loadMediaFile(e.target.files[0]);
     });
 
     const dropZone = document.getElementById("dropZone");
@@ -585,14 +932,25 @@
     dropZone.addEventListener("drop", (e) => {
       e.preventDefault();
       dropZone.classList.remove("dragover");
-      const f = e.dataTransfer && e.dataTransfer.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        loadSVGText(String(reader.result));
-        document.getElementById("statusText").textContent = `SVG "${f.name}" cargado.`;
-      };
-      reader.readAsText(f);
+      loadMediaFile(e.dataTransfer && e.dataTransfer.files[0]);
+    });
+    dropZone.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      setZoom(zoomLevel * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+    }, { passive: false });
+    document.getElementById("outCanvas").addEventListener("dblclick", () => {
+      if (Math.abs(zoomLevel - 1) < 0.05) fitZoom();
+      else setZoom(1);
+    });
+    document.addEventListener("keydown", (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === "INPUT" && (e.target.type === "text" || e.target.type === "number")) return;
+      if (e.key === " ") { e.preventDefault(); togglePlay(); }
+      else if (e.key === "o" || e.key === "O") toggleOriginal();
+      else if (e.key === "+" || e.key === "=") setZoom(zoomLevel * 1.25);
+      else if (e.key === "-") setZoom(zoomLevel / 1.25);
+      else if (e.key === "0") fitZoom();
     });
 
     document.getElementById("importJson").addEventListener("change", (e) => {
