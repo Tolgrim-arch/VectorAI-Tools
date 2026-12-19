@@ -779,5 +779,29 @@ def _op_chart_primitive(scene: Scene, op: dict[str, Any]) -> None:
     _attach_node(scene, group, op)
 
 
+@register_op("soften_corners")
+def _op_soften_corners(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.geometry.soft_corners import rounded_polygon_d
+    from vectorai.model.nodes import PolygonNode, PolylineNode
+
+    target_id = str(op["target"])
+    ctx = scene.find_node_with_parent(target_id)
+    if ctx is None:
+        raise ValueError(f"soften_corners target {target_id!r} not found")
+    node, parent = ctx
+    radius = float(op.get("radius", 4.0))
+    precision = int(op.get("precision", 2))
+    if isinstance(node, (PolygonNode, PolylineNode)):
+        pts = node.points
+        closed = isinstance(node, PolygonNode)
+    else:
+        ep = node_to_editable_path(node)
+        sp = ep.subpaths[0]
+        pts = [seg.point_at(0.0) for seg in sp.segments]
+        closed = sp.closed
+    d = rounded_polygon_d(pts, radius=radius, closed=closed, precision=precision)
+    _replace_or_attach_path(scene, op, d, "soften_corners", node, parent)
+
+
 
 

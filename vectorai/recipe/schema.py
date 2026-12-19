@@ -705,6 +705,13 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "optional": ["id", "kind", "x", "y", "width", "height", "colors", "precision", "layer", "parent"],
         "example": {"op": "chart_primitive", "id": "stats", "kind": "bar", "values": [24, 58, 86, 42]},
     },
+    "soften_corners": {
+        "category": "art",
+        "summary": "Convert sharp polygon/path vertices into slightly rounded tips (no razor-sharp corners).",
+        "required": ["target"],
+        "optional": ["id", "radius", "precision", "replace", "style", "layer", "parent"],
+        "example": {"op": "soften_corners", "target": "hair_back", "radius": 4.5, "replace": True},
+    },
 }
 
 
