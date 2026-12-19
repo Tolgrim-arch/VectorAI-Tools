@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <g id="m_layer_0" data-layer="true">
+    <g id="m_eye_l" data-tags="eye face_rig" data-pivot-x="156" data-pivot-y="175" style="transform-origin: 156px 175px;">
+      <ellipse id="m_eye_l_sclera" fill="#ffffff" stroke="#1e293b" stroke-width="2" cx="156" cy="175" rx="10" ry="12" />
+      <g id="m_eye_l_pupil" data-tags="pupil">
+        <ellipse id="m_eye_l_pupil_core" fill="#1e293b" stroke="none" cx="156" cy="175" rx="4.2" ry="5.4" />
+        <circle id="m_eye_l_highlight" fill="#ffffff" stroke="none" cx="154.824" cy="173.488" r="1.344" />
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="180" viewBox="0 0 360 180">
+  <g id="d_main" data-layer="true">
+    <g id="d_flow" data-tags="data_flow_stream tech_diagram">
+      <path id="d_flow_track" data-tags="data_track" fill="none" stroke="#3d405b" stroke-width="3" stroke-linecap="round" d="M 30 90 L 180 50 L 330 90" />
+      <g id="d_flow_packets">
+        <circle id="d_flow_pkt_0" data-tags="data_packet" fill="#e07a5f" stroke="none" cx="67.5" cy="80" r="6" data-pivot-x="67.5" data-pivot-y="80" style="transform-origin: 67.5px 80px;" />
+        <circle id="d_flow_pkt_1" data-tags="data_packet" fill="#e07a5f" stroke="none" cx="142.5" cy="60" r="6" data-pivot-x="142.5" data-pivot-y="60" style="transform-origin: 142.5px 60px;" />
+        <circle id="d_flow_pkt_2" data-tags="data_packet" fill="#e07a5f" stroke="none" cx="217.5" cy="60" r="6" data-pivot-x="217.5" data-pivot-y="60" style="transform-origin: 217.5px 60px;" />
+        <circle id="d_flow_pkt_3" data-tags="data_packet" fill="#e07a5f" stroke="none" cx="292.5" cy="80" r="6" data-pivot-x="292.5" data-pivot-y="80" style="transform-origin: 292.5px 80px;" />
+      </g>
+    </g>
+  </g>
+</svg>

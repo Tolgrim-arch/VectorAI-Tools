@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <g id="m_layer_0" data-layer="true">
+    <g id="m_mouth" data-tags="mouth face_rig viseme:smile" data-pivot-x="180" data-pivot-y="210" style="transform-origin: 180px 210px;">
+      <path id="m_mouth_shape" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M 167 208.8 Q 180 216.6 193 208.8" />
+    </g>
+  </g>
+</svg>

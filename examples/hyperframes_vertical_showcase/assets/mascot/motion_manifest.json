@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "profile": "motion-ready",
+  "id_prefix": "m_",
+  "width": 360.0,
+  "height": 360.0,
+  "view_box": [
+    0.0,
+    0.0,
+    360.0,
+    360.0
+  ],
+  "inline_svg_path": "examples/hyperframes_vertical_showcase/assets/mascot/m_inline.svg",
+  "preview_png_path": "examples/hyperframes_vertical_showcase/assets/mascot/m_preview.png",
+  "layers": [
+    {
+      "id": "main",
+      "prefixed_id": "m_main",
+      "child_count": 1,
+      "visual_bounds": {
+        "min_x": 109.189,
+        "min_y": 106.64,
+        "width": 139.915,
+        "height": 164.638
+      }
+    }
+  ],
+  "animatable_parts": [
+    {
+      "id": "mascot",
+      "prefixed_id": "m_mascot",
+      "parent_id": "main",
+      "kind": "group",
+      "tags": [],
+      "pivot": [
+        179.146,
+        271.278
+      ],
+      "transform_origin": "179.15px 271.28px",
+      "anchors": {
+        "center": [
+          179.146,
+          188.959
+        ],
+        "top": [
+          179.146,
+          106.64
+        ],
+        "bottom": [
+          179.146,
+          271.278
+        ],
+        "left": [
+          109.189,
+          188.959
+        ],
+        "right": [
+          249.104,
+          188.959
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 109.189,
+        "min_y": 106.64,
+        "width": 139.915,
+        "height": 164.638
+      }
+    },
+    {
+      "id": "body",
+      "prefixed_id": "m_body",
+      "parent_id": "mascot",
+      "kind": "path",
+      "tags": [],
+      "pivot": [
+        179.146,
+        188.959
+      ],
+      "transform_origin": "179.15px 188.96px",
+      "anchors": {
+        "center": [
+          179.146,
+          188.959
+        ],
+        "top": [
+          179.146,
+          106.64
+        ],
+        "bottom": [
+          179.146,
+          271.278
+        ],
+        "left": [
+          109.189,
+          188.959
+        ],
+        "right": [
+          249.104,
+          188.959
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 109.189,
+        "min_y": 106.64,
+        "width": 139.915,
+        "height": 164.638
+      }
+    },
+    {
+      "id": "eye_l",
+      "prefixed_id": "m_eye_l",
+      "parent_id": "mascot",
+      "kind": "group",
+      "tags": [
+        "eye",
+        "face_rig"
+      ],
+      "pivot": [
+        156.0,
+        175.0
+      ],
+      "transform_origin": "156px 175px",
+      "anchors": {
+        "center": [
+          156.0,
+          175.0
+        ],
+        "top": [
+          156.0,
+          163.0
+        ],
+        "bottom": [
+          156.0,
+          187.0
+        ],
+        "left": [
+          146.0,
+          175.0
+        ],
+        "right": [
+          166.0,
+          175.0
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 146.0,
+        "min_y": 163.0,
+        "width": 20.0,
+        "height": 24.0
+      }
+    },
+    {
+      "id": "eye_l_sclera",
+      "prefixed_id": "m_eye_l_sclera",
+      "parent_id": "eye_l",
+      "kind": "ellipse",
+      "tags": [],
+      "pivot": [
+        156.0,
+        175.0
+      ],
+      "transform_origin": "156px 175px",
+      "anchors": {
+        "center": [
+          156.0,
+          175.0
+        ],
+        "top": [
+          156.0,
+          163.0
+        ],
+        "bottom": [
+          156.0,
+          187.0
+        ],
+        "left": [
+          146.0,
+          175.0
+        ],
+        "right": [
+          166.0,
+          175.0
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 146.0,
+        "min_y": 163.0,
+        "width": 20.0,
+        "height": 24.0
+      }
+    },
+    {
+      "id": "eye_l_pupil",
+      "prefixed_id": "m_eye_l_pupil",
+      "parent_id": "eye_l",
+      "kind": "group",
+      "tags": [
+        "pupil"
+      ],
+      "pivot": [
+        156.0,
+        175.0
+      ],
+      "transform_origin": "156px 175px",
+      "anchors": {
+        "center": [
+          156.0,
+          175.0
+        ],
+        "top": [
+          156.0,
+          169.6
+        ],
+        "bottom": [
+          156.0,
+          180.4
+        ],
+        "left": [
+          151.8,
+          175.0
+        ],
+        "right": [
+          160.2,
+          175.0
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 151.8,
+        "min_y": 169.6,
+        "width": 8.4,
+        "height": 10.8
+      }
+    },
+    {
+      "id": "eye_l_pupil_core",
+      "prefixed_id": "m_eye_l_pupil_core",
+      "parent_id": "eye_l_pupil",
+      "kind": "ellipse",
+      "tags": [],
+      "pivot": [
+        156.0,
+        175.0
+      ],
+      "transform_origin": "156px 175px",
+      "anchors": {
+        "center": [
+          156.0,
+          175.0
+        ],
+        "top": [
+          156.0,
+          169.6
+        ],
+        "bottom": [
+          156.0,
+          180.4
+        ],
+        "left": [
+          151.8,
+          175.0
+        ],
+        "right": [
+          160.2,
+          175.0
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 151.8,
+        "min_y": 169.6,
+        "width": 8.4,
+        "height": 10.8
+      }
+    },
+    {
+      "id": "eye_l_highlight",
+      "prefixed_id": "m_eye_l_highlight",
+      "parent_id": "eye_l_pupil",
+      "kind": "circle",
+      "tags": [],
+      "pivot": [
+        154.824,
+        173.488
+      ],
+      "transform_origin": "154.82px 173.49px",
+      "anchors": {
+        "center": [
+          154.824,
+          173.488
+        ],
+        "top": [
+          154.824,
+          172.144
+        ],
+        "bottom": [
+          154.824,
+          174.832
+        ],
+        "left": [
+          153.48,
+          173.488
+        ],
+        "right": [
+          156.168,
+          173.488
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 153.48,
+        "min_y": 172.144,
+        "width": 2.688,
+        "height": 2.688
+      }
+    },
+    {
+      "id": "eye_r",
+      "prefixed_id": "m_eye_r",
+      "parent_id": "mascot",
+      "kind": "group",
+      "tags": [
+        "eye",
+        "face_rig"
+      ],
+      "pivot": [
+        204.0,
+        175.0
+      ],
+      "transform_origin": "204px 175px",
+      "anchors": {
+        "center": [
+          204.0,
+          175.0
+        ],
+        "top": [
+          204.0,
+          163.0
+        ],
+        "bottom": [
+          204.0,
+          187.0
+        ],
+        "left": [
+          194.0,
+          175.0
+        ],
+        "right": [
+          214.0,
+          175.0
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 194.0,
+        "min_y": 163.0,
+        "width": 20.0,
+        "height": 24.0
+      }
+    },
+    {
+      "id": "eye_r_sclera",
+      "prefixed_id": "m_eye_r_sclera",
+      "parent_id": "eye_r",
+      "kind": "ellipse",
+      "tags": [],
+      "pivot": [
+        204.0,
+        175.0
+      ],
+      "transform_origin": "204px 175px",
+      "anchors": {
+        "center": [
+          204.0,
+          175.0
+        ],
+        "top": [
+          204.0,
+          163.0
+        ],
+        "bottom": [
+          204.0,
+          187.0
+        ],
+        "left": [
+          194.0,
+          175.0
+        ],
+        "right": [
+          214.0,
+          175.0
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 194.0,
+        "min_y": 163.0,
+        "width": 20.0,
+        "height": 24.0
+      }
+    },
+    {
+      "id": "eye_r_pupil",
+      "prefixed_id": "m_eye_r_pupil",
+      "parent_id": "eye_r",
+      "kind": "group",
+      "tags": [
+        "pupil"
+      ],
+      "pivot": [
+        204.0,
+        175.0
+      ],
+      "transform_origin": "204px 175px",
+      "anchors": {
+        "center": [
+          204.0,
+          175.0
+        ],
+        "top": [
+          204.0,
+          169.6
+        ],
+        "bottom": [
+          204.0,
+          180.4
+        ],
+        "left": [
+          199.8,
+          175.0
+        ],
+        "right": [
+          208.2,
+          175.0
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 199.8,
+        "min_y": 169.6,
+        "width": 8.4,
+        "height": 10.8
+      }
+    },
+    {
+      "id": "eye_r_pupil_core",
+      "prefixed_id": "m_eye_r_pupil_core",
+      "parent_id": "eye_r_pupil",
+      "kind": "ellipse",
+      "tags": [],
+      "pivot": [
+        204.0,
+        175.0
+      ],
+      "transform_origin": "204px 175px",
+      "anchors": {
+        "center": [
+          204.0,
+          175.0
+        ],
+        "top": [
+          204.0,
+          169.6
+        ],
+        "bottom": [
+          204.0,
+          180.4
+        ],
+        "left": [
+          199.8,
+          175.0
+        ],
+        "right": [
+          208.2,
+          175.0
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 199.8,
+        "min_y": 169.6,
+        "width": 8.4,
+        "height": 10.8
+      }
+    },
+    {
+      "id": "eye_r_highlight",
+      "prefixed_id": "m_eye_r_highlight",
+      "parent_id": "eye_r_pupil",
+      "kind": "circle",
+      "tags": [],
+      "pivot": [
+        202.824,
+        173.488
+      ],
+      "transform_origin": "202.82px 173.49px",
+      "anchors": {
+        "center": [
+          202.824,
+          173.488
+        ],
+        "top": [
+          202.824,
+          172.144
+        ],
+        "bottom": [
+          202.824,
+          174.832
+        ],
+        "left": [
+          201.48,
+          173.488
+        ],
+        "right": [
+          204.168,
+          173.488
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 201.48,
+        "min_y": 172.144,
+        "width": 2.688,
+        "height": 2.688
+      }
+    },
+    {
+      "id": "mouth",
+      "prefixed_id": "m_mouth",
+      "parent_id": "mascot",
+      "kind": "group",
+      "tags": [
+        "mouth",
+        "face_rig",
+        "viseme:smile"
+      ],
+      "pivot": [
+        180.0,
+        210.0
+      ],
+      "transform_origin": "180px 210px",
+      "anchors": {
+        "center": [
+          180.0,
+          210.75
+        ],
+        "top": [
+          180.0,
+          208.8
+        ],
+        "bottom": [
+          180.0,
+          212.7
+        ],
+        "left": [
+          167.0,
+          210.75
+        ],
+        "right": [
+          193.0,
+          210.75
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 167.0,
+        "min_y": 208.8,
+        "width": 26.0,
+        "height": 3.9
+      }
+    },
+    {
+      "id": "mouth_shape",
+      "prefixed_id": "m_mouth_shape",
+      "parent_id": "mouth",
+      "kind": "path",
+      "tags": [],
+      "pivot": [
+        180.0,
+        210.75
+      ],
+      "transform_origin": "180px 210.75px",
+      "anchors": {
+        "center": [
+          180.0,
+          210.75
+        ],
+        "top": [
+          180.0,
+          208.8
+        ],
+        "bottom": [
+          180.0,
+          212.7
+        ],
+        "left": [
+          167.0,
+          210.75
+        ],
+        "right": [
+          193.0,
+          210.75
+        ]
+      },
+      "visual_bounds": {
+        "min_x": 167.0,
+        "min_y": 208.8,
+        "width": 26.0,
+        "height": 3.9
+      }
+    }
+  ],
+  "joints": {
+    "mascot": {
+      "prefixed_id": "m_mascot",
+      "parent_id": "main",
+      "pivot": [
+        179.146,
+        271.278
+      ],
+      "end_point": null,
+      "tags": []
+    },
+    "eye_l": {
+      "prefixed_id": "m_eye_l",
+      "parent_id": "mascot",
+      "pivot": [
+        156.0,
+        175.0
+      ],
+      "end_point": null,
+      "tags": [
+        "eye",
+        "face_rig"
+      ]
+    },
+    "eye_r": {
+      "prefixed_id": "m_eye_r",
+      "parent_id": "mascot",
+      "pivot": [
+        204.0,
+        175.0
+      ],
+      "end_point": null,
+      "tags": [
+        "eye",
+        "face_rig"
+      ]
+    },
+    "mouth": {
+      "prefixed_id": "m_mouth",
+      "parent_id": "mascot",
+      "pivot": [
+        180.0,
+        210.0
+      ],
+      "end_point": null,
+      "tags": [
+        "mouth",
+        "face_rig",
+        "viseme:smile"
+      ]
+    }
+  },
+  "exported_groups": {
+    "main": "examples/hyperframes_vertical_showcase/assets/mascot/groups/main.svg",
+    "mascot": "examples/hyperframes_vertical_showcase/assets/mascot/groups/mascot.svg",
+    "eye_l": "examples/hyperframes_vertical_showcase/assets/mascot/groups/eye_l.svg",
+    "eye_l_pupil": "examples/hyperframes_vertical_showcase/assets/mascot/groups/eye_l_pupil.svg",
+    "eye_r": "examples/hyperframes_vertical_showcase/assets/mascot/groups/eye_r.svg",
+    "eye_r_pupil": "examples/hyperframes_vertical_showcase/assets/mascot/groups/eye_r_pupil.svg",
+    "mouth": "examples/hyperframes_vertical_showcase/assets/mascot/groups/mouth.svg"
+  },
+  "variants": {}
+}

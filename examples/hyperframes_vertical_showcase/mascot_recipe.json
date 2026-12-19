@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 360,
+    "height": 360
+  },
+  "ops": [
+    {
+      "op": "group",
+      "id": "mascot"
+    },
+    {
+      "op": "organic_blob",
+      "id": "body",
+      "parent": "mascot",
+      "cx": 180,
+      "cy": 190,
+      "rx": 68,
+      "ry": 74,
+      "lobes": 5,
+      "fill": "#ffd166"
+    },
+    {
+      "op": "cartoon_eye_rig",
+      "id": "eye_l",
+      "parent": "mascot",
+      "cx": 156,
+      "cy": 175,
+      "rx": 10,
+      "ry": 12
+    },
+    {
+      "op": "cartoon_eye_rig",
+      "id": "eye_r",
+      "parent": "mascot",
+      "cx": 204,
+      "cy": 175,
+      "rx": 10,
+      "ry": 12
+    },
+    {
+      "op": "mouth_rig",
+      "id": "mouth",
+      "parent": "mascot",
+      "cx": 180,
+      "cy": 210,
+      "width": 26,
+      "height": 12,
+      "viseme": "smile"
+    },
+    {
+      "op": "set_pivot",
+      "target": "mascot",
+      "pivot": "bottom"
+    }
+  ]
+}
