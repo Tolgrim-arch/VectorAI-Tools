@@ -712,6 +712,27 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "optional": ["id", "radius", "precision", "replace", "style", "layer", "parent"],
         "example": {"op": "soften_corners", "target": "hair_back", "radius": 4.5, "replace": True},
     },
+    "silicone_limb": {
+        "category": "art",
+        "summary": "Build a length-preserving circular-bend silicone-rod limb using 2-bone IK apex control.",
+        "required": ["root", "target"],
+        "optional": ["id", "rest_length", "bend_dir", "roundness", "thickness", "stroke", "precision", "layer", "parent"],
+        "example": {"op": "silicone_limb", "id": "leg_front", "root": [170, 174], "target": [200, 248], "rest_length": 88, "bend_dir": -1},
+    },
+    "pointing_arm": {
+        "category": "art",
+        "summary": "Build a flexible silicone-rod arm with a stylized hand and index finger pointing naturally at a target (e.g., text on a chalkboard).",
+        "required": ["shoulder", "target"],
+        "optional": ["id", "arm_length", "bend_dir", "thickness", "sleeve_color", "hand_color", "hand_size", "precision", "layer", "parent"],
+        "example": {"op": "pointing_arm", "id": "arm_point", "shoulder": [120, 160], "target": [240, 110], "arm_length": 150},
+    },
+    "flexible_tail": {
+        "category": "art",
+        "summary": "Build a C1-smooth flexible tail/ribbon with deterministic travelling follow-through waves.",
+        "required": ["base"],
+        "optional": ["id", "length", "segments", "base_angle_deg", "time_sec", "frequency", "amplitude_deg", "phase_lag", "thickness", "stroke", "precision", "layer", "parent"],
+        "example": {"op": "flexible_tail", "id": "cat_tail", "base": [110, 210], "length": 85, "time_sec": 0.4},
+    },
 }
 
 

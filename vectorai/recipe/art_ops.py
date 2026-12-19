@@ -803,5 +803,66 @@ def _op_soften_corners(scene: Scene, op: dict[str, Any]) -> None:
     _replace_or_attach_path(scene, op, d, "soften_corners", node, parent)
 
 
+@register_op("silicone_limb")
+def _op_silicone_limb(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.rig_motion import build_silicone_limb
+
+    lid = str(op.get("id") or scene.next_id("limb"))
+    group = build_silicone_limb(
+        lid,
+        op["root"],
+        op["target"],
+        rest_length=float(op["rest_length"]) if op.get("rest_length") is not None else None,
+        bend_dir=int(op.get("bend_dir", 1)),
+        roundness=float(op.get("roundness", 0.85)),
+        thickness=float(op.get("thickness", 14.0)),
+        stroke=str(op.get("stroke", "#1e293b")),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+@register_op("pointing_arm")
+def _op_pointing_arm(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.rig_motion import build_pointing_arm
+
+    aid = str(op.get("id") or scene.next_id("arm"))
+    group = build_pointing_arm(
+        aid,
+        op["shoulder"],
+        op["target"],
+        arm_length=float(op["arm_length"]) if op.get("arm_length") is not None else None,
+        bend_dir=int(op.get("bend_dir", 1)),
+        thickness=float(op.get("thickness", 12.0)),
+        sleeve_color=str(op.get("sleeve_color", "#3b82f6")),
+        hand_color=str(op.get("hand_color", "#ffd0c2")),
+        hand_size=float(op.get("hand_size", 10.0)),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+@register_op("flexible_tail")
+def _op_flexible_tail(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.rig_motion import build_flexible_tail
+
+    tid = str(op.get("id") or scene.next_id("tail"))
+    node = build_flexible_tail(
+        tid,
+        op["base"],
+        length=float(op.get("length", 80.0)),
+        segments=int(op.get("segments", 8)),
+        base_angle_deg=float(op.get("base_angle_deg", 180.0)),
+        time_sec=float(op.get("time_sec", 0.0)),
+        frequency=float(op.get("frequency", 1.5)),
+        amplitude_deg=float(op.get("amplitude_deg", 28.0)),
+        phase_lag=float(op.get("phase_lag", 0.65)),
+        thickness=float(op.get("thickness", 10.0)),
+        stroke=str(op.get("stroke", "#1e293b")),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, node, op)
+
+
 
 
