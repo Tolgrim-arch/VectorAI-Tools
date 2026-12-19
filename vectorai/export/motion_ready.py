@@ -110,13 +110,23 @@ def to_dom_inline_svg(scene: Scene, *, id_prefix: str = "", precision: int = 3) 
         node = node_lookup[nid]
         if node.tags:
             el.set("data-tags", " ".join(node.tags))
+        depth = node.metadata.get("depth")
+        if depth is not None:
+            el.set("data-depth", fmt_num(float(depth), 3))
         pv = node.metadata.get("pivot")
         if isinstance(pv, list) and len(pv) == 2:
             px, py = float(pv[0]), float(pv[1])
+        else:
+            bb = node.world_bbox()
+            if bb is not None:
+                px, py = (bb.min_x + bb.max_x) * 0.5, (bb.min_y + bb.max_y) * 0.5
+            else:
+                px, py = None, None
+        if px is not None and py is not None:
             el.set("data-pivot-x", fmt_num(px, 2))
             el.set("data-pivot-y", fmt_num(py, 2))
             existing_style = el.get("style", "").strip()
-            origin_css = f"transform-origin: {fmt_num(px, 2)}px {fmt_num(py, 2)}px;"
+            origin_css = f"transform-box: view-box; transform-origin: {fmt_num(px, 2)}px {fmt_num(py, 2)}px;"
             el.set("style", f"{existing_style} {origin_css}".strip() if existing_style else origin_css)
 
     ET.indent(root, space="  ")
