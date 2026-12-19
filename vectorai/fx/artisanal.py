@@ -52,6 +52,8 @@ class ArtisanalFXConfig:
 
     # Static spatial deformations (constant over time)
     hand_drawn_wobble: float = 0.0
+    edge_jitter: float = 0.0  # pronounced handmade edge/contour roughening (0.0 .. 1.0)
+    edge_jitter_scale: float = 3.5  # cell size in pixels for smooth organic edge displacement
     paper_cutout_shadow: float = 0.0
     shadow_offset: tuple[int, int] = (4, 6)
     shadow_blur: float = 3.0
@@ -148,6 +150,37 @@ def apply_artisanal_fx_image(img: Any, config: ArtisanalFXConfig, *, time_sec: f
     w, h = base.size
     step = quantize_time_step(time_sec, config.boil_fps) if config.animate_grain else 0
     grain_seed = config.seed + step * 131
+
+    # 0. Pronounced handmade edge jitter (smooth 2D value-noise displacement across all contours)
+    if config.edge_jitter > 0.0:
+        cell_sz = max(1.5, float(config.edge_jitter_scale))
+        amp = max(0.0, min(1.0, float(config.edge_jitter))) * 2.6
+        src_px = base.load()
+        displaced = Image.new("RGBA", (w, h))
+        dst_px = displaced.load()
+        j_seed = config.seed + 509
+
+        def _val_noise(gx: float, gy: float, s: int) -> float:
+            ix, iy = int(math.floor(gx)), int(math.floor(gy))
+            fx, fy = gx - ix, gy - iy
+            ux = fx * fx * (3.0 - 2.0 * fx)
+            uy = fy * fy * (3.0 - 2.0 * fy)
+            v00 = _hash_unit(ix, iy, s)
+            v10 = _hash_unit(ix + 1, iy, s)
+            v01 = _hash_unit(ix, iy + 1, s)
+            v11 = _hash_unit(ix + 1, iy + 1, s)
+            return (v00 * (1.0 - ux) + v10 * ux) * (1.0 - uy) + (v01 * (1.0 - ux) + v11 * ux) * uy
+
+        for y in range(h):
+            gy = y / cell_sz
+            for x in range(w):
+                gx = x / cell_sz
+                dx = (_val_noise(gx, gy, j_seed) - 0.5) * 2.0 * amp
+                dy = (_val_noise(gx, gy, j_seed + 71) - 0.5) * 2.0 * amp
+                sx = max(0, min(w - 1, round(x + dx)))
+                sy = max(0, min(h - 1, round(y + dy)))
+                dst_px[x, y] = src_px[sx, sy]
+        base = displaced
 
     # 1. Static Paper Cutout Shadow (drop shadow behind opaque alpha)
     if config.paper_cutout_shadow > 0.0:
