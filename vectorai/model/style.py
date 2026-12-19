@@ -47,6 +47,8 @@ class Style:
     font_size: float | None = None
     font_weight: str | int | None = None
     text_anchor: str | None = None
+    letter_spacing: float | None = None
+    dominant_baseline: str | None = None
     clip_path: str | None = None
     mask: str | None = None
     filter: str | None = None
@@ -123,6 +125,10 @@ class Style:
             attrs["font-weight"] = str(self.font_weight)
         if self.text_anchor is not None:
             attrs["text-anchor"] = self.text_anchor
+        if self.letter_spacing is not None:
+            attrs["letter-spacing"] = fmt_num(self.letter_spacing, precision)
+        if self.dominant_baseline is not None:
+            attrs["dominant-baseline"] = self.dominant_baseline
         if self.clip_path is not None:
             cp = self.clip_path
             attrs["clip-path"] = cp if cp.startswith("url(") else f"url(#{cp})"
@@ -151,6 +157,8 @@ class Style:
             "font_size",
             "font_weight",
             "text_anchor",
+            "letter_spacing",
+            "dominant_baseline",
             "clip_path",
             "mask",
             "filter",
@@ -181,6 +189,8 @@ class Style:
             "font_size",
             "font_weight",
             "text_anchor",
+            "letter_spacing",
+            "dominant_baseline",
             "clip_path",
             "mask",
             "filter",
@@ -369,9 +379,12 @@ class MaskDef:
         )
 
 
+VALID_FILTER_EFFECTS = frozenset({"blur", "drop_shadow", "glow", "neon_glow", "hard_shadow", "chromatic_split"})
+
+
 @dataclass(slots=True)
 class FilterDef:
-    """Deterministic SVG filter preset ('blur' or 'drop_shadow')."""
+    """Deterministic SVG filter preset ('blur', 'drop_shadow', 'glow', 'neon_glow', 'hard_shadow', 'chromatic_split')."""
 
     id: str
     effect: str = "drop_shadow"
@@ -382,8 +395,10 @@ class FilterDef:
     flood_opacity: float = 0.35
 
     def __post_init__(self) -> None:
-        if self.effect not in ("blur", "drop_shadow"):
-            raise ValueError(f"Unsupported filter effect {self.effect!r}; expected 'blur' or 'drop_shadow'")
+        if self.effect not in VALID_FILTER_EFFECTS:
+            raise ValueError(
+                f"Unsupported filter effect {self.effect!r}; expected one of {sorted(VALID_FILTER_EFFECTS)}"
+            )
         if self.std_deviation < 0:
             raise ValueError(f"std_deviation must be >= 0, got {self.std_deviation}")
         if not (0.0 <= self.flood_opacity <= 1.0):
@@ -396,7 +411,7 @@ class FilterDef:
             "effect": self.effect,
             "std_deviation": self.std_deviation,
         }
-        if self.effect == "drop_shadow":
+        if self.effect in ("drop_shadow", "hard_shadow", "chromatic_split"):
             out.update(
                 {
                     "dx": self.dx,
