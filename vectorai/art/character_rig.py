@@ -462,9 +462,9 @@ def build_mouth_rig(
             EllipseNode(
                 id=f"{mouth_id}_tongue",
                 cx=cx,
-                cy=cy + height * 0.28,
-                rx=max(2.0, width * 0.26),
-                ry=max(1.5, height * 0.2),
+                cy=cy + height * 0.04,
+                rx=max(1.5, width * 0.18),
+                ry=max(1.0, height * 0.11),
                 style=Style(fill=tongue_fill, stroke="none"),
             )
         )
