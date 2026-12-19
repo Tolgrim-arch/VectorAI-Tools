@@ -663,6 +663,20 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "optional": ["pivot", "x", "y"],
         "example": {"op": "set_pivot", "target": "head_group", "pivot": "bottom"},
     },
+    "apply_identity_profile": {
+        "category": "color",
+        "summary": "Load an external portable VisualIdentityProfile JSON (or inline dict), register semantic colors, and optionally remap colors in OKLab while preserving brand/logo nodes.",
+        "required": [],
+        "optional": ["profile_path", "profile", "remap_colors", "preserve_colors", "preserve_tags", "preserve_ids"],
+        "example": {"op": "apply_identity_profile", "profile_path": "examples/profiles/cozy_warm_editorial.json", "remap_colors": True},
+    },
+    "remap_palette": {
+        "category": "color",
+        "summary": "Remap scene colors in OKLab to a limited palette (HEX list, JSON, .gpl, .pal, .hex, or local image), preserving official brand/logo colors.",
+        "required": ["palette"],
+        "optional": ["max_colors", "preserve_colors", "preserve_tags", "preserve_ids"],
+        "example": {"op": "remap_palette", "palette": ["#232946", "#eebbc3", "#fffffe", "#ffd166"], "preserve_tags": ["brand"]},
+    },
 }
 
 

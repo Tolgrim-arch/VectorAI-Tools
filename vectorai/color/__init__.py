@@ -9,6 +9,20 @@ from vectorai.color.harmonies import (
     perceptual_variations,
     plan_tonal_planes,
 )
+from vectorai.color.profiles import (
+    DEFAULT_PRESERVE_TAGS,
+    VisualIdentityProfile,
+    apply_identity_profile,
+    clamp_chroma_oklch,
+    cluster_colors_oklab,
+    import_palette,
+    import_palette_from_image,
+    load_identity_profile,
+    nearest_palette_color,
+    normalize_hex,
+    remap_scene_to_palette,
+    save_identity_profile,
+)
 from vectorai.color.spaces import (
     adjust_oklch,
     contrast_ratio,
@@ -31,9 +45,14 @@ from vectorai.color.spaces import (
 )
 
 __all__ = [
+    "DEFAULT_PRESERVE_TAGS",
     "HARMONY_OFFSETS",
+    "VisualIdentityProfile",
     "adjust_oklch",
     "analyze_palette_contrast",
+    "apply_identity_profile",
+    "clamp_chroma_oklch",
+    "cluster_colors_oklab",
     "contrast_ratio",
     "describe_color",
     "format_hex",
@@ -43,7 +62,12 @@ __all__ = [
     "generate_palette",
     "hsl_to_rgb",
     "hsv_to_rgb",
+    "import_palette",
+    "import_palette_from_image",
     "is_in_srgb_gamut",
+    "load_identity_profile",
+    "nearest_palette_color",
+    "normalize_hex",
     "oklab_distance",
     "oklab_to_oklch",
     "oklch_to_hex",
@@ -52,8 +76,10 @@ __all__ = [
     "perceptual_variations",
     "plan_tonal_planes",
     "relative_luminance",
+    "remap_scene_to_palette",
     "rgb_to_hsl",
     "rgb_to_hsv",
     "rgb_to_oklab",
     "rgb_to_oklch",
+    "save_identity_profile",
 ]
