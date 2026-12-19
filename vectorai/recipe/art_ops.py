@@ -703,4 +703,81 @@ def _op_remap_palette(scene: Scene, op: dict[str, Any]) -> None:
     )
 
 
+@register_op("node_graph")
+def _op_node_graph(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.tech_explainer import build_node_graph
+
+    gid = str(op.get("id") or scene.next_id("graph"))
+    group = build_node_graph(
+        gid,
+        op["nodes"],
+        op.get("edges", []),
+        node_radius=float(op.get("node_radius", 14.0)),
+        node_fill=str(op.get("node_fill", "#38bdf8")),
+        edge_stroke=str(op.get("edge_stroke", "#64748b")),
+        edge_width=float(op.get("edge_width", 2.5)),
+        curved=bool(op.get("curved", True)),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+@register_op("git_timeline")
+def _op_git_timeline(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.tech_explainer import build_git_timeline
+
+    tid = str(op.get("id") or scene.next_id("git"))
+    group = build_git_timeline(
+        tid,
+        op["branches"],
+        origin_x=float(op.get("origin_x", 40.0)),
+        origin_y=float(op.get("origin_y", 100.0)),
+        step_x=float(op.get("step_x", 60.0)),
+        lane_gap=float(op.get("lane_gap", 48.0)),
+        commit_radius=float(op.get("commit_radius", 9.0)),
+        stroke_width=float(op.get("stroke_width", 4.0)),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+@register_op("data_flow_stream")
+def _op_data_flow_stream(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.tech_explainer import build_data_flow_stream
+
+    sid = str(op.get("id") or scene.next_id("stream"))
+    group = build_data_flow_stream(
+        sid,
+        op["points"],
+        packet_count=int(op.get("packet_count", 5)),
+        packet_radius=float(op.get("packet_radius", 6.0)),
+        packet_shape=str(op.get("packet_shape", "circle")),
+        track_stroke=str(op.get("track_stroke", "#94a3b8")),
+        track_width=float(op.get("track_width", 3.0)),
+        packet_fill=str(op.get("packet_fill", "#f59e0b")),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+@register_op("chart_primitive")
+def _op_chart_primitive(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.tech_explainer import build_chart_primitive
+
+    cid = str(op.get("id") or scene.next_id("chart"))
+    group = build_chart_primitive(
+        cid,
+        [float(v) for v in op["values"]],
+        kind=str(op.get("kind", "bar")),
+        x=float(op.get("x", 40.0)),
+        y=float(op.get("y", 40.0)),
+        width=float(op.get("width", 240.0)),
+        height=float(op.get("height", 140.0)),
+        colors=op.get("colors"),
+        precision=int(op.get("precision", 2)),
+    )
+    _attach_node(scene, group, op)
+
+
+
 

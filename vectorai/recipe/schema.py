@@ -677,6 +677,34 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "optional": ["max_colors", "preserve_colors", "preserve_tags", "preserve_ids"],
         "example": {"op": "remap_palette", "palette": ["#232946", "#eebbc3", "#fffffe", "#ffd166"], "preserve_tags": ["brand"]},
     },
+    "node_graph": {
+        "category": "art",
+        "summary": "Build an animation-ready node-and-edge graph (neural nets, agent loops, cloud topologies, algorithms) with per-node pivots.",
+        "required": ["nodes"],
+        "optional": ["id", "edges", "node_radius", "node_fill", "edge_stroke", "edge_width", "curved", "precision", "layer", "parent"],
+        "example": {"op": "node_graph", "id": "nn", "nodes": [{"id": "a", "x": 60, "y": 100}, {"id": "b", "x": 180, "y": 100}], "edges": [["a", "b"]]},
+    },
+    "git_timeline": {
+        "category": "art",
+        "summary": "Build an animation-ready Git branch, commit, fork, and merge diagram with semantic commit IDs and pivots.",
+        "required": ["branches"],
+        "optional": ["id", "origin_x", "origin_y", "step_x", "lane_gap", "commit_radius", "stroke_width", "precision", "layer", "parent"],
+        "example": {"op": "git_timeline", "id": "repo_flow", "branches": [{"name": "main", "commits": ["c1", "c2"]}]},
+    },
+    "data_flow_stream": {
+        "category": "art",
+        "summary": "Build a directional data-flow track with evenly distributed animatable packets ('circle', 'pill', 'diamond').",
+        "required": ["points"],
+        "optional": ["id", "packet_count", "packet_radius", "packet_shape", "track_stroke", "track_width", "packet_fill", "precision", "layer", "parent"],
+        "example": {"op": "data_flow_stream", "id": "api_flow", "points": [[30, 120], [150, 80], [270, 120]], "packet_count": 5},
+    },
+    "chart_primitive": {
+        "category": "art",
+        "summary": "Build an editorial, animation-ready chart primitive ('bar', 'sparkline', 'radial_gauge', 'comparison_split').",
+        "required": ["values"],
+        "optional": ["id", "kind", "x", "y", "width", "height", "colors", "precision", "layer", "parent"],
+        "example": {"op": "chart_primitive", "id": "stats", "kind": "bar", "values": [24, 58, 86, 42]},
+    },
 }
 
 
