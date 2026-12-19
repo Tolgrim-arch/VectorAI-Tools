@@ -45,7 +45,7 @@ class PixelArtConfig:
     alpha_threshold: int = 128  # crisp alpha cutoff to prevent semi-transparent halos
     outline_mode: str = "black"  # "none" | "black" | "smart"
     outer_outline: bool = True
-    inner_outline: bool = False
+    inner_outline: bool = True
     outline_thickness: int = 1
     grid_anchor: str = "object"  # "object" | "composition"
     anchor_offset: tuple[int, int] = (0, 0)
@@ -168,14 +168,19 @@ def apply_pixel_art_fx_image(img: Any, config: PixelArtConfig) -> Any:
                         continue
                     cur = grid[y][x][:3]
                     cur_lum = relative_luminance((cur[0] / 255.0, cur[1] / 255.0, cur[2] / 255.0))
-                    # Detect internal edge against right/bottom opaque neighbor with high luminance jump
+                    # Pixel-perfect 4-connected internal boundary detection:
+                    # Place outline on the darker/outer side of a clear color or luminance boundary
+                    # so bright features (like eye sclera) keep their crisp shape.
                     is_edge = False
-                    for dx, dy in ((1, 0), (0, 1)):
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                         nx, ny = x + dx, y + dy
                         if 0 <= nx < vw and 0 <= ny < vh and grid[ny][nx][3] > 0:
                             nb = grid[ny][nx][:3]
+                            if nb == cur:
+                                continue
                             nb_lum = relative_luminance((nb[0] / 255.0, nb[1] / 255.0, nb[2] / 255.0))
-                            if abs(cur_lum - nb_lum) >= 0.25:
+                            rgb_diff = abs(cur[0] - nb[0]) + abs(cur[1] - nb[1]) + abs(cur[2] - nb[2])
+                            if (nb_lum > cur_lum + 0.08) and (rgb_diff >= 60 or abs(nb_lum - cur_lum) >= 0.14):
                                 is_edge = True
                                 break
                     if is_edge:

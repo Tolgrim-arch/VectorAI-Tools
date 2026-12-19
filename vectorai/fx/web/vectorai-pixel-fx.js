@@ -74,7 +74,7 @@
         alphaThreshold: 128,
         outlineMode: "black", // "none" | "black" | "smart"
         outerOutline: true,
-        innerOutline: false,
+        innerOutline: true,
         outlineThickness: 1,
         gridAnchor: "object", // "object" | "composition"
         anchorOffset: [0, 0],
@@ -164,16 +164,26 @@
             let isEdge = false;
             const dirs = [
               [1, 0],
+              [-1, 0],
               [0, 1],
+              [0, -1],
             ];
             for (let d = 0; d < dirs.length; d++) {
               const nx = x + dirs[d][0];
               const ny = y + dirs[d][1];
-              if (nx < w && ny < h) {
+              if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
                 const nidx = (ny * w + nx) * 4;
                 if (quant[nidx + 3] > 0) {
-                  const nlum = 0.2126 * (quant[nidx] / 255) + 0.7152 * (quant[nidx + 1] / 255) + 0.0722 * (quant[nidx + 2] / 255);
-                  if (Math.abs(lum - nlum) >= 0.25) isEdge = true;
+                  const nr = quant[nidx];
+                  const ng = quant[nidx + 1];
+                  const nb = quant[nidx + 2];
+                  if (nr === r && ng === g && nb === b) continue;
+                  const nlum = 0.2126 * (nr / 255) + 0.7152 * (ng / 255) + 0.0722 * (nb / 255);
+                  const rgbDiff = Math.abs(r - nr) + Math.abs(g - ng) + Math.abs(b - nb);
+                  if (nlum > lum + 0.08 && (rgbDiff >= 60 || Math.abs(nlum - lum) >= 0.14)) {
+                    isEdge = true;
+                    break;
+                  }
                 }
               }
             }
