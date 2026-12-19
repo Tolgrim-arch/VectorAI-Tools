@@ -22,6 +22,16 @@ from vectorai.art.silhouette import (
     skeleton_volume_d,
     spine_volume_d,
 )
+from vectorai.art.simplification import (
+    SHAPE_LANGUAGES,
+    abstract_silhouette,
+    analyze_shape_hierarchy,
+    apply_shape_language,
+    exaggerate_proportions,
+    node_to_abstract_path_d,
+    prune_irrelevant_details,
+    unify_masses,
+)
 from vectorai.art.textures import (
     VALID_MATERIALS,
     apply_material_finish,
@@ -31,9 +41,13 @@ from vectorai.art.textures import (
 )
 
 __all__ = [
+    "SHAPE_LANGUAGES",
     "VALID_MATERIALS",
+    "abstract_silhouette",
     "adjust_color",
+    "analyze_shape_hierarchy",
     "apply_material_finish",
+    "apply_shape_language",
     "apply_volume_gradient",
     "brush_stroke_d",
     "build_ambient_occlusion",
@@ -48,8 +62,12 @@ __all__ = [
     "build_stippling",
     "compute_pressure_widths",
     "create_procedural_pattern",
+    "exaggerate_proportions",
     "expressive_silhouette_d",
     "foreshorten_path_d",
+    "node_to_abstract_path_d",
+    "prune_irrelevant_details",
     "skeleton_volume_d",
     "spine_volume_d",
+    "unify_masses",
 ]
