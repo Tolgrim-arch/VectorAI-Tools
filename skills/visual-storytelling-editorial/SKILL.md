@@ -11,6 +11,7 @@ summary: Craft memorable editorial illustrations, graphic metaphors, conceptual 
 ## 1. Principios visuales fundamentales
 - **Una idea clara por plano:** Cada ilustración editorial debe comunicar su tesis en menos de 1.5 segundos mediante silueta, contraste de valores y una metáfora gráfica memorable.
 - **Simplificación conceptual intencional:** Reduce cualquier sujeto a sus atributos distintivos y masas primarias; elimina detalles que no se perciben en un vídeo corto.
+- **Puntas ligeramente redondeadas (regla de acabado):** En ilustraciones *geometric cartoon*, *lineless*, *cozy* y editoriales, **nunca dejes puntas realmente puntiagudas (`0px`)** en cabello, codos, pies o polígonos; usa siempre puntas ligeramente redondeadas (`soften_corners` o curvas `Q` en vértices).
 - **Personajes memorables:** Diferencia personalidad mediante lenguaje de formas (redondo = cálido, cuadrado = estable, triangular = dinámico), proporciones exageradas con intención y asimetría controlada.
 
 ## 2. Descomposicion constructiva
