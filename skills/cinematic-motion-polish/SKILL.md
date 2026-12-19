@@ -21,18 +21,18 @@ summary: Elevate vector animations from mechanical loops to studio-grade 2D moti
 - **Ritmo artesanal ("on twos"):** `step_hold_time(t, hold_fps=12.0)` para estética editorial/anime dentro de vídeos de 30 o 60 fps.
 
 ## 3. Operaciones de VectorAI-Tools
-- `spring_eval(t, stiffness, damping, mass)`: resorte físico determinista.
-- `anticipation_overshoot_ease(u, anticipation, overshoot)`: curva clásica de anticipación, impulso y asentamiento.
-- `motion_arc_point(start, end, u, arc_height)`: trayectoria en arco 2D.
-- `secondary_follow_through(primary_fn, t, lag, damping)`: acción secundaria automática.
-- `deterministic_blink(t)` e `idle_breathe(t)`: micro-vida orgánica determinista.
-- `build_smear_arc_d` y `build_impact_dust_ops`: *smear frames* y polvo de impacto vectoriales.
+- `Timeline`, `Track`, `Keyframe`, `stagger_tracks`: coreografía declarativa multipista (cascadas de tipografía cinética, badges e iconos con `spring` y `anticipation_overshoot`).
+- `CameraShake` y pistas `__camera__` (`cam_x`, `cam_y`, `cam_zoom`, `cam_rot`): cámara virtual 2D con paneo, zoom, inclinación y *shake* de impacto.
+- `trim_path_d`: dibujado progresivo exacto (subdivisión de Casteljau) para *logo reveals*, subrayados y flechas.
+- `morph_paths_d`: interpolación vectorial entre formas topológicamente compatibles.
+- `compile_timeline_to_hyperframes_html`: compila directamente `Scene + Timeline` a HTML/JS seekable de HyperFrames sin escribir JS manual.
+- `spring_eval`, `anticipation_overshoot_ease`, `motion_arc_point`, `secondary_follow_through`, `deterministic_blink`, `idle_breathe`, `build_smear_arc_d`, `build_impact_dust_ops`, `step_hold_time`.
 
 ## 4. Construccion progresiva
-1. Define la acción principal con `spring_eval` o `anticipation_overshoot_ease` (evita linealidad).
-2. Añade `secondary_follow_through` a cabello, orejas, bufandas o extremidades libres.
-3. Incorpora `deterministic_blink` e `idle_breathe` para que las pausas tengan vida.
-4. Añade `build_impact_dust_ops` en pisadas/aterrizajes y `build_smear_arc_d` solo en picos de velocidad.
+1. Construye la escena con pivotes semánticos (`set_pivot`) y organiza la coreografía declarativa en un `Timeline` usando `stagger_tracks` y easings `spring` / `anticipation_overshoot`.
+2. Añade movimientos de cámara virtual (`__camera__` + `CameraShake` en impactos) y revelados de trazos con `trim_end` (`trim_path_d`) o *morphing* (`morph_paths_d`).
+3. Incorpora `secondary_follow_through`, `deterministic_blink` e `idle_breathe` para dar vida orgánica.
+4. Compila directo a HyperFrames con `compile_timeline_to_hyperframes_html` y valida la hoja de contacto con `review_animation_frames`.
 
 ## 5. Errores frecuentes de agentes IA
 - Animar todas las propiedades con la misma fase y el mismo `sin(t)`, haciendo que todo se sienta mecánico.
