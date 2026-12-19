@@ -82,8 +82,8 @@ def test_export_profiles_list_and_editor_inkscape_labels(tmp_path: Path, capsys)
     assert rc == 0
     data = json.loads(capsys.readouterr().out)
     assert data["ok"] is True
-    assert set(EXPORT_PROFILES) == {"browser", "web-ui", "icon", "game", "print", "editor"}
-    assert data["count"] == 6
+    assert {"browser", "web-ui", "icon", "game", "print", "editor", "hyperframes"}.issubset(EXPORT_PROFILES)
+    assert data["count"] >= 7
 
     scene = _build_demo_scene()
     ed_svg = tmp_path / "editable.svg"

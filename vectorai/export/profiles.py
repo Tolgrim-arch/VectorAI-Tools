@@ -130,6 +130,24 @@ EXPORT_PROFILES: dict[str, ExportProfile] = {
             "Illustrator/Figma may ignore SMIL animations and some CSS filter edge cases.",
         ),
     ),
+    "hyperframes": ExportProfile(
+        name="hyperframes",
+        description="Optional motion-graphics profile for HyperFrames (HTML/CSS/GSAP): inline-ready SVG with preserved semantic IDs.",
+        default_format="svg",
+        optimize=True,
+        pretty=False,
+        precision=3,
+        text_to_paths=False,
+        strip_metadata=False,
+        inkscape_labels=False,
+        animation_mode="css",
+        recommended_formats=("svg", "png", "frames"),
+        compatibility_notes=(
+            "Preserves semantic node IDs and group hierarchy for CSS @keyframes or GSAP timeline rigging.",
+            "HyperFrames is strictly optional: exported SVGs remain 100% standard standalone SVG 1.1/2.0.",
+            "For vertical 9:16 (1080x1920) 30-60s videos, keep key subjects inside safe zones (top 14%, bottom 20%, right 15%).",
+        ),
+    ),
 }
 
 
