@@ -586,6 +586,41 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "optional": ["min_visual_ratio", "dry_run"],
         "example": {"op": "prune_details", "min_visual_ratio": 0.0015},
     },
+    "organic_curve": {
+        "category": "art",
+        "summary": "Build a C1-continuous organic curve with optional scale-adaptive low-frequency irregularity.",
+        "required": ["points"],
+        "optional": ["closed", "smoothness", "irregularity", "frequency", "seed", "scale_adaptive", "precision", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "organic_curve", "id": "hill", "points": [[0, 100], [50, 60], [120, 80], [180, 100]], "closed": False, "irregularity": 0.2},
+    },
+    "organic_blob": {
+        "category": "art",
+        "summary": "Generate a customizable, C1-smooth organic blob with natural lobes and controlled asymmetry.",
+        "required": ["cx", "cy", "rx"],
+        "optional": ["ry", "lobes", "irregularity", "asymmetry", "rotation_deg", "seed", "precision", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "organic_blob", "id": "cloud_blob", "cx": 120, "cy": 90, "rx": 60, "ry": 42, "lobes": 5, "irregularity": 0.22},
+    },
+    "handcrafted_contour": {
+        "category": "art",
+        "summary": "Apply intentional handcrafted imperfection ('wobble', 'cutout', or 'painted') to any shape or path.",
+        "required": ["target"],
+        "optional": ["id", "mode", "intensity", "frequency", "seed", "scale_adaptive", "samples", "precision", "replace", "style", "layer", "parent"],
+        "example": {"op": "handcrafted_contour", "target": "plate", "mode": "painted", "intensity": 0.3, "replace": True},
+    },
+    "deform_local": {
+        "category": "art",
+        "summary": "Locally push or pull a silhouette around a focal point with smooth cosine falloff.",
+        "required": ["target", "focus_x", "focus_y", "radius", "dx", "dy"],
+        "optional": ["id", "samples", "precision", "replace", "style", "layer", "parent"],
+        "example": {"op": "deform_local", "target": "cheek", "focus_x": 140, "focus_y": 110, "radius": 30, "dx": 8, "dy": 4, "replace": True},
+    },
+    "painterly_stroke": {
+        "category": "art",
+        "summary": "Convert a spine polyline into a closed variable-width vector brushstroke with rounded or pointed ends.",
+        "required": ["points"],
+        "optional": ["base_width", "taper_start", "taper_end", "cap_style", "wobble", "seed", "precision", *sorted(COMMON_NODE_OP_FIELDS - {"op"})],
+        "example": {"op": "painterly_stroke", "id": "brush_accent", "points": [[20, 20], [80, 35], [140, 25]], "base_width": 10, "cap_style": "pointed"},
+    },
 }
 
 
