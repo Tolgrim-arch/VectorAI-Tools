@@ -397,6 +397,39 @@ def build_flexible_tail(
     )
 
 
+def build_aligned_foot_d(
+    ankle: tuple[float, float] | list[float],
+    *,
+    foot_angle_deg: float = 0.0,
+    limb_thickness: float = 20.0,
+    direction: int = 1,
+    precision: int = 2,
+) -> str:
+    """Build a slightly-rounded geometric foot scaled to limb_thickness so round leg caps never swallow the foot."""
+    from vectorai.geometry.soft_corners import rounded_polygon_d
+
+    ax, ay = float(ankle[0]), float(ankle[1])
+    d_sign = 1.0 if direction >= 0 else -1.0
+    t = max(6.0, float(limb_thickness))
+    half_t = t * 0.5
+    rad = math.radians(float(foot_angle_deg))
+    ca, sa = math.cos(rad), math.sin(rad)
+
+    def _p(lx: float, ly: float) -> list[float]:
+        sx = lx * d_sign
+        return [ax + sx * ca - ly * sa, ay + sx * sa + ly * ca]
+
+    # Sole sits at +half_t (flush with ground_y when ankle is lifted by half_t), toe extends cleanly to +1.15 * t
+    pts = [
+        _p(-half_t, -half_t * 0.25),
+        _p(half_t * 0.85, -half_t * 0.35),
+        _p(t * 1.15, half_t * 0.45),
+        _p(t * 1.08, half_t),
+        _p(-half_t * 0.9, half_t),
+    ]
+    return rounded_polygon_d(pts, radius=max(2.0, t * 0.16), closed=True, precision=precision)
+
+
 def evaluate_walk_cycle(
     phase: float,
     *,
@@ -406,48 +439,43 @@ def evaluate_walk_cycle(
     stride_length: float = 64.0,
     step_height: float = 24.0,
     leg_length: float | None = None,
+    limb_thickness: float = 0.0,
     direction: int = 1,
     hip_offset_x: float = 10.0,
 ) -> dict[str, Any]:
     """Evaluate a natural 2-legged walk cycle at normalized phase in [0, 1).
 
-    Produces:
-    - Pelvis bob (lowest at contact, highest at passing) and subtle forward lean/sway
-    - Flat-ground planted stance phase (0.0..0.5) + smooth parabolic swing lift (0.5..1.0)
-    - Circular-bend silicone-rod knee curves + foot tilt angle for both back and front legs
+    When limb_thickness > 0, the ankle target is automatically elevated by limb_thickness / 2
+    above ground_y so round stroke caps and attached feet sit flush on ground_y without clipping
+    or swallowing the foot.
     """
     p = float(phase) % 1.0
     d_sign = 1.0 if direction >= 0 else -1.0
-    # Two bobs per full walk cycle (lowest at contact p=0, 0.5; highest at passing p=0.25, 0.75)
     bob_y = -math.sin(p * math.tau * 2.0 - math.pi * 0.5) * (step_height * 0.22)
     body_tilt = math.sin(p * math.tau) * 3.5 + d_sign * 2.5
 
     cur_hip_y = hip_y + bob_y
-    vert_span = max(20.0, ground_y - hip_y)
+    ankle_ground_y = ground_y - max(0.0, float(limb_thickness)) * 0.5
+    vert_span = max(20.0, ankle_ground_y - hip_y)
     eff_leg = float(leg_length) if leg_length is not None else math.hypot(vert_span, stride_length * 0.42)
 
     def _eval_leg(leg_phase: float, hx: float) -> dict[str, Any]:
         lp = leg_phase % 1.0
         half_s = stride_length * 0.5
         if lp < 0.5:
-            # Stance phase: foot planted flat on ground, gliding from front (+half_s) to back (-half_s)
             u = lp / 0.5
             fx = hx + d_sign * (half_s - stride_length * u)
-            fy = ground_y
+            fy = ankle_ground_y
             foot_angle = 0.0
             in_stance = True
         else:
-            # Swing phase: foot lifts in smooth parabolic arc from back (-half_s) to front (+half_s)
             u = (lp - 0.5) / 0.5
-            # Smooth ease-in-out horizontal progression
             ease_u = 0.5 - 0.5 * math.cos(u * math.pi)
             fx = hx + d_sign * (-half_s + stride_length * ease_u)
-            fy = ground_y - math.sin(u * math.pi) * step_height
-            # Natural toe-off tilt -> level -> heel-strike tilt
+            fy = ankle_ground_y - math.sin(u * math.pi) * step_height
             foot_angle = d_sign * math.sin(u * math.tau) * -14.0
             in_stance = False
 
-        # Knee bends forward in direction of travel (bend_dir = -1 for +x in SVG y-down coords)
         knee_dir = -1 if d_sign > 0 else 1
         curve_d, kin = silicone_limb_d(
             (hx, cur_hip_y),
@@ -456,14 +484,24 @@ def evaluate_walk_cycle(
             bend_dir=knee_dir,
             roundness=0.92,
         )
-        return {
+        ankle = kin["effector"]
+        res: dict[str, Any] = {
             "hip": (round(hx, 3), round(cur_hip_y, 3)),
             "knee": kin["joint"],
-            "foot": kin["effector"],
+            "ankle": ankle,
+            "foot": ankle,
             "foot_angle_deg": round(foot_angle, 2),
             "in_stance": in_stance,
             "leg_d": curve_d,
         }
+        if limb_thickness > 0.0:
+            res["foot_d"] = build_aligned_foot_d(
+                ankle,
+                foot_angle_deg=foot_angle,
+                limb_thickness=limb_thickness,
+                direction=direction,
+            )
+        return res
 
     front_leg = _eval_leg(p, hip_x + hip_offset_x)
     back_leg = _eval_leg(p + 0.5, hip_x - hip_offset_x)
@@ -472,6 +510,7 @@ def evaluate_walk_cycle(
         "phase": round(p, 4),
         "pelvis_bob_y": round(bob_y, 3),
         "body_tilt_deg": round(body_tilt, 3),
+        "ground_y": round(ground_y, 3),
         "front_leg": front_leg,
         "back_leg": back_leg,
     }

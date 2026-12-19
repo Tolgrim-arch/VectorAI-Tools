@@ -31,14 +31,14 @@ summary: Animate natural walk cycles, circular-bending knees/elbows, silicone-ro
 - `evaluate_walk_cycle(phase, ...)`: evaluador determinista de caminata (apoyo plano, arco de paso, rodilla circular y rebote de pelvis).
 
 ## 4. Construccion progresiva
-1. Fija `ground_y`, `hip_y`, `stride_length` y `step_height` coherentes con las proporciones del personaje.
-2. Evalúa `evaluate_walk_cycle(phase)` para cada fotograma (o `pointing_arm` / `flexible_tail` según la acción).
+1. Fija `ground_y`, `hip_y`, `stride_length`, `step_height` y **`limb_thickness`** coherentes con las proporciones del personaje.
+2. Evalúa `evaluate_walk_cycle(phase, ..., limb_thickness=...)`: el tobillo (`ankle`) se eleva automáticamente `limb_thickness / 2` sobre `ground_y` y devuelve `foot_d` listo para renderizar sin que el extremo redondeado de la pierna se trague el pie.
 3. Adjunta pies o manos alineados con `foot_angle_deg` / `end_tangent_deg` y redondea cualquier esquina aguda (`soften_corners`).
 4. Valida capas con `audit_layer_coherence` y revisa la hoja de contacto con `review_animation_frames`.
 
 ## 5. Errores frecuentes de agentes IA
 - Rotar piernas rígidas como un compás sin doblar rodillas ni levantar el pie en el *swing*.
-- Dejar que el pie atraviese el suelo o flote a alturas inconsistentes durante el apoyo.
+- **Omitir `limb_thickness` en piernas gruesas con `stroke_linecap="round"`:** el semicírculo de radio `thickness / 2` sobresale por debajo del tobillo, atraviesa el suelo y **se traga visualmente el pie**. Pasa siempre `limb_thickness` a `evaluate_walk_cycle` y usa `foot_d` / `build_aligned_foot_d`.
 - Doblar la rodilla hacia atrás (revisa `bend_dir`: en SVG con Y hacia abajo, caminar hacia `+x` usa `bend_dir=-1`).
 - Apuntar con un brazo recto y rígido en lugar de curvarlo suavemente con `pointing_arm`.
 
