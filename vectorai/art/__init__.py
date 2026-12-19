@@ -55,6 +55,14 @@ from vectorai.art.simplification import (
     prune_irrelevant_details,
     unify_masses,
 )
+from vectorai.art.tech_explainer import (
+    VALID_CHART_KINDS,
+    build_asset_kit_plan,
+    build_chart_primitive,
+    build_data_flow_stream,
+    build_git_timeline,
+    build_node_graph,
+)
 from vectorai.art.textures import (
     VALID_MATERIALS,
     apply_material_finish,
@@ -65,6 +73,7 @@ from vectorai.art.textures import (
 
 __all__ = [
     "SHAPE_LANGUAGES",
+    "VALID_CHART_KINDS",
     "VALID_HANDCRAFTED_MODES",
     "VALID_MATERIALS",
     "VALID_VISEMES",
@@ -77,13 +86,18 @@ __all__ = [
     "apply_volume_gradient",
     "brush_stroke_d",
     "build_ambient_occlusion",
+    "build_asset_kit_plan",
     "build_cartoon_eye_rig",
     "build_cast_shadow",
     "build_cel_shading",
+    "build_chart_primitive",
     "build_contact_shadow",
+    "build_data_flow_stream",
     "build_expressive_brow",
+    "build_git_timeline",
     "build_hatching",
     "build_mouth_rig",
+    "build_node_graph",
     "build_procedural_variations",
     "build_projected_3d",
     "build_rim_light",
