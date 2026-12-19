@@ -1670,12 +1670,101 @@ def build_parser() -> AgentArgumentParser:
     pb_rep.add_argument("--json", action="store_true", help="Emit JSON output.")
     pb_rep.set_defaults(func=_cmd_benchmark)
 
+    # motion (Commercial Motion Engine v2)
+    p_mot = sub.add_parser("motion", help="Compile and render Commercial Motion Engine v2 timelines and FX presets.")
+    mot_sub = p_mot.add_subparsers(dest="motion_cmd", metavar="<action>", required=True)
+
+    pm_presets = mot_sub.add_parser("presets", help="List available FX Studio presets (built-in + optional JSON file).")
+    pm_presets.add_argument("--presets-file", default=None, help="Optional vectorai_fx_presets.json path.")
+    pm_presets.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pm_presets.set_defaults(func=_cmd_motion)
+
+    pm_comp = mot_sub.add_parser("compile", help="Compile a Scene + Timeline v2 JSON into a seekable HyperFrames HTML.")
+    pm_comp.add_argument("--scene", required=True, help="Input Scene JSON (or recipe JSON) file.")
+    pm_comp.add_argument("--timeline", required=True, help="Input Timeline v2 JSON file.")
+    pm_comp.add_argument("-o", "--out", required=True, help="Output HTML file path.")
+    pm_comp.add_argument("--title", default="VectorAI-Tools × HyperFrames Motion", help="HTML document title.")
+    pm_comp.add_argument("--composition-id", default="vectorai-motion", help="HyperFrames composition ID.")
+    pm_comp.add_argument("--id-prefix", default="", help="Optional SVG ID prefix.")
+    pm_comp.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pm_comp.set_defaults(func=_cmd_motion)
+
+    pm_ren = mot_sub.add_parser("render", help="Render a Scene + Timeline v2 JSON to GIF, MP4, or PNG frames with optional FX preset.")
+    pm_ren.add_argument("--scene", required=True, help="Input Scene JSON (or recipe JSON) file.")
+    pm_ren.add_argument("--timeline", required=True, help="Input Timeline v2 JSON file.")
+    pm_ren.add_argument("-o", "--out", required=True, help="Output .gif, .mp4, or PNG directory path.")
+    pm_ren.add_argument("--fps", type=int, default=None, help="Override timeline FPS.")
+    pm_ren.add_argument("--scale", type=float, default=1.0, help="Raster zoom scale (default: 1.0).")
+    pm_ren.add_argument("--fx-preset", default=None, help="Optional FX Studio preset name.")
+    pm_ren.add_argument("--presets-file", default=None, help="Optional vectorai_fx_presets.json path.")
+    pm_ren.add_argument("--review-sheet", default=None, help="Optional contact sheet PNG path for visual review.")
+    pm_ren.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pm_ren.set_defaults(func=_cmd_motion)
+
     # doctor
     p_doc = sub.add_parser("doctor", help="Check runtime environment and optional preview backends.")
     p_doc.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_doc.set_defaults(func=_cmd_doctor)
 
     return parser
+
+
+def _cmd_motion(args: argparse.Namespace) -> int:
+    from vectorai.art.motion_engine import Timeline, compile_timeline_to_hyperframes_html
+    from vectorai.fx.presets import load_fx_presets, render_timeline_media
+
+    action = args.motion_cmd
+    if action == "presets":
+        presets = load_fx_presets(args.presets_file)
+        payload = {"ok": True, "count": len(presets), "presets": presets}
+        if args.json:
+            print(format_json(payload))
+        else:
+            for name in sorted(presets):
+                print(name)
+        return 0
+
+    scene_data = json.loads(Path(args.scene).read_text(encoding="utf-8"))
+    if "operations" in scene_data or "ops" in scene_data:
+        scene = run_recipe(scene_data)
+    else:
+        scene = Scene.from_dict(scene_data)
+    tl = Timeline.from_json(Path(args.timeline).read_text(encoding="utf-8"))
+
+    if action == "compile":
+        out_path = compile_timeline_to_hyperframes_html(
+            scene,
+            tl,
+            args.out,
+            composition_id=args.composition_id,
+            title=args.title,
+            id_prefix=args.id_prefix,
+        )
+        payload = {"ok": True, "output": str(out_path.resolve()), "duration": tl.duration, "fps": tl.fps}
+        if args.json:
+            print(format_json(payload))
+        else:
+            print(f"Compiled HyperFrames HTML: {out_path}")
+        return 0
+
+    if action == "render":
+        res = render_timeline_media(
+            scene,
+            tl,
+            args.out,
+            fps=args.fps,
+            scale=args.scale,
+            fx_preset=args.fx_preset,
+            presets_file=args.presets_file,
+            review_sheet_path=args.review_sheet,
+        )
+        if args.json:
+            print(format_json(res))
+        else:
+            print(f"Rendered {res['frames']} frames to {res['output']}")
+        return 0
+
+    raise ValueError(f"Unsupported motion action: {action}")
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -160,3 +160,52 @@ def test_timeline_v2_roundtrip_eval_and_hyperframes_js_syntax(tmp_path: Path) ->
         js_file.write_text(m.group(1), encoding="utf-8")
         proc = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True, check=False)
         assert proc.returncode == 0, proc.stderr
+
+
+def test_rig_tracks_behaviors_breathe_blink_gaze_viseme() -> None:
+    scene = _make_scene()
+    tl = Timeline(
+        duration=2.0,
+        fps=24,
+        behaviors=[
+            {"kind": "breathe", "target": "hero_shape", "rate_hz": 0.5, "amplitude": 0.04},
+            {"kind": "blink", "targets": ["badge"], "interval": 1.0, "duration": 0.2},
+            {"kind": "gaze", "targets": ["bg_dot"], "keyframes": [{"t": 0.0, "dx": -4, "dy": 0}, {"t": 1.0, "dx": 4, "dy": 2}]},
+            {"kind": "viseme_script", "shapes": {"closed": "badge", "ah": "hero_shape"}, "script": [{"t": 0.0, "viseme": "closed"}, {"t": 0.5, "viseme": "ah"}]},
+        ],
+    )
+    ev0 = evaluate_timeline_scene(scene, tl, 0.2)
+    assert ev0.find_node("badge").visible is True  # type: ignore[union-attr]
+    assert ev0.find_node("hero_shape").visible is False  # type: ignore[union-attr]
+    ev1 = evaluate_timeline_scene(scene, tl, 0.7)
+    assert ev1.find_node("hero_shape").visible is True  # type: ignore[union-attr]
+    assert ev1.find_node("badge").visible is False  # type: ignore[union-attr]
+
+
+def test_fx_studio_presets_bridge_and_cli_motion(tmp_path: Path) -> None:
+    import json
+
+    from vectorai.cli.main import main as cli_main
+    from vectorai.fx.presets import load_fx_presets
+
+    presets = load_fx_presets()
+    assert "handmade-3fps-mejor-preajuste" in presets
+    assert "pixelart-smart-and-better" in presets
+    assert "handmade-and-pixelart-professional" in presets
+
+    scene = _make_scene()
+    tl = Timeline(duration=0.4, fps=10)
+    tl.tracks.extend(macro_punch_in("badge", start=0.0, duration=0.3))
+
+    scene_path = tmp_path / "scene.json"
+    tl_path = tmp_path / "timeline.json"
+    html_path = tmp_path / "out.html"
+    gif_path = tmp_path / "out.gif"
+    scene_path.write_text(json.dumps(scene.to_dict()), encoding="utf-8")
+    tl_path.write_text(tl.to_json(), encoding="utf-8")
+
+    assert cli_main(["motion", "presets", "--json"]) == 0
+    assert cli_main(["motion", "compile", "--scene", str(scene_path), "--timeline", str(tl_path), "--out", str(html_path), "--json"]) == 0
+    assert html_path.exists()
+    assert cli_main(["motion", "render", "--scene", str(scene_path), "--timeline", str(tl_path), "--out", str(gif_path), "--fps", "8", "--scale", "0.5", "--fx-preset", "handmade-3fps-mejor-preajuste", "--json"]) == 0
+    assert gif_path.exists() and gif_path.stat().st_size > 100
