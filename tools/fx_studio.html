@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VectorAI-Tools — FX & Shader Studio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f43f5e;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 { font-size: 16px; margin: 0; letter-spacing: 0.3px; }
+    h2 { font-size: 12px; text-transform: uppercase; color: var(--accent); margin: 0 0 8px 0; letter-spacing: 0.8px; }
+    .section {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .row label { color: var(--muted); flex: 1; }
+    .row input[type="range"] { width: 120px; accent-color: var(--accent); }
+    .row input[type="number"], .row input[type="text"], .row select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+    .val { width: 34px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      background: #334155;
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #475569; }
+    button.primary { background: #0284c7; border-color: #38bdf8; }
+    button.primary:hover { background: #0369a1; }
+    button.danger { background: #9f1239; border-color: var(--danger); }
+    button.danger:hover { background: #be123c; }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+      position: relative;
+      overflow: auto;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .canvas-wrap {
+      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: calc(100vh - 110px);
+    }
+    .canvas-wrap.dragover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+    }
+    canvas {
+      max-width: 100%;
+      max-height: calc(100vh - 140px);
+      image-rendering: pixelated;
+      border-radius: 6px;
+    }
+    .preset-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .preset-item span { cursor: pointer; flex: 1; }
+    .preset-item span:hover { color: var(--accent); }
+    .hint { font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>VectorAI-Tools FX Studio</h1>
+      <div class="hint">Ajusta shaders en vivo y exporta preajustes JSON para tus agentes.</div>
+    </div>
+
+    <div class="section">
+      <h2>1. Vector SVG</h2>
+      <div class="btn-row">
+        <button class="primary" onclick="document.getElementById('svgFile').click()">Cargar SVG</button>
+        <button onclick="loadSampleSVG()">Usar ejemplo</button>
+        <button onclick="downloadPNG()">Guardar PNG</button>
+      </div>
+      <input id="svgFile" type="file" accept=".svg,image/svg+xml" style="display:none" />
+    </div>
+
+    <div class="section">
+      <h2>2. Artisanal FX (Handmade)</h2>
+      <div class="row"><label>Edge Jitter</label><input id="edge_jitter" type="range" min="0" max="1" step="0.05" value="0.35"><span class="val" id="v_edge_jitter">0.35</span></div>
+      <div class="row"><label>Jitter Scale</label><input id="edge_jitter_scale" type="range" min="1.5" max="14" step="0.5" value="6.5"><span class="val" id="v_edge_jitter_scale">6.5</span></div>
+      <div class="row"><label>Paper Grain</label><input id="paper_grain" type="range" min="0" max="1" step="0.05" value="0.30"><span class="val" id="v_paper_grain">0.30</span></div>
+      <div class="row"><label>Gouache</label><input id="gouache_texture" type="range" min="0" max="1" step="0.05" value="0.25"><span class="val" id="v_gouache_texture">0.25</span></div>
+      <div class="row"><label>Halftone</label><input id="halftone" type="range" min="0" max="1" step="0.05" value="0"><span class="val" id="v_halftone">0</span></div>
+      <div class="row"><label>Seed</label><input id="seed" type="number" value="42" style="width:70px"></div>
+      <div class="row"><label>Boil FPS</label><input id="boil_fps" type="number" value="8" min="1" max="24" style="width:70px"></div>
+    </div>
+
+    <div class="section">
+      <h2>3. Pixel-Art FX</h2>
+      <div class="row"><label>Activar Pixel-Art</label><input id="pixel_enabled" type="checkbox"></div>
+      <div class="row"><label>Virtual Size</label><input id="virtual_size" type="range" min="24" max="192" step="8" value="96"><span class="val" id="v_virtual_size">96</span></div>
+      <div class="row">
+        <label>Bayer Matrix</label>
+        <select id="bayer_size"><option value="2">Bayer 2×2</option><option value="4">Bayer 4×4</option></select>
+      </div>
+      <div class="row"><label>Dither Strength</label><input id="dither_strength" type="range" min="0" max="1" step="0.05" value="0.20"><span class="val" id="v_dither_strength">0.20</span></div>
+      <div class="row">
+        <label>Outline Mode</label>
+        <select id="outline_mode"><option value="smart">Smart</option><option value="black">Black</option><option value="none">None</option></select>
+      </div>
+      <div class="row"><label>Inner Outline</label><input id="inner_outline" type="checkbox" checked></div>
+    </div>
+
+    <div class="section">
+      <h2>4. Preajustes (para tu agente)</h2>
+      <div class="row">
+        <input id="presetName" type="text" placeholder="Nombre del preajuste..." style="flex:1">
+        <button class="primary" onclick="savePreset()">Guardar</button>
+      </div>
+      <div id="presetList"></div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button onclick="exportPresetsJSON()">Exportar JSON</button>
+        <button onclick="document.getElementById('importJson').click()">Importar JSON</button>
+      </div>
+      <input id="importJson" type="file" accept=".json,application/json" style="display:none" />
+    </div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button id="playBtn" onclick="togglePlay()">▶ Animar Boil (8 Hz)</button>
+      <button onclick="renderNow()">↻ Actualizar</button>
+      <span class="hint" id="statusText">Listo — arrastra un SVG o ajusta los controles</span>
+    </div>
+    <div class="canvas-wrap" id="dropZone">
+      <canvas id="outCanvas" width="420" height="420"></canvas>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "vectorai_fx_studio_presets_v1";
+    const SAMPLE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
+      <rect width="420" height="420" fill="#f5ebd2"/>
+      <circle cx="210" cy="215" r="135" fill="#f4ca71" opacity="0.75"/>
+      <rect x="125" y="135" width="170" height="170" rx="58" fill="#ffd166"/>
+      <ellipse cx="175" cy="200" rx="18" ry="22" fill="#ffffff"/>
+      <ellipse cx="245" cy="200" rx="18" ry="22" fill="#ffffff"/>
+      <circle cx="180" cy="198" r="8" fill="#1e293b"/>
+      <circle cx="250" cy="198" r="8" fill="#1e293b"/>
+      <path d="M 186 244 Q 210 264 234 244" fill="none" stroke="#3d405b" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="115" cy="135" r="30" fill="#e07a5f"/>
+      <circle cx="315" cy="285" r="28" fill="#81b29a"/>
+    </svg>`;
+
+    const BAYER_2 = [[0/4, 2/4], [3/4, 1/4]];
+    const BAYER_4 = [
+      [0/16, 8/16, 2/16, 10/16], [12/16, 4/16, 14/16, 6/16],
+      [3/16, 11/16, 1/16, 9/16], [15/16, 7/16, 13/16, 5/16],
+    ];
+    const DEFAULT_PALETTE = ["#1e293b", "#3d405b", "#e07a5f", "#f4d35e", "#81b29a", "#f5ebd2", "#ffffff"];
+
+    let currentImg = null;
+    let playing = false;
+    let animTime = 0;
+    let rafId = null;
+
+    function hashUnit(a, b, seed) {
+      let h = Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(seed, 1442695041);
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      h = (h ^ (h >>> 16)) >>> 0;
+      return h / 4294967296;
+    }
+
+    function valNoise(gx, gy, s) {
+      const ix = Math.floor(gx), iy = Math.floor(gy);
+      const fx = gx - ix, fy = gy - iy;
+      const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      const v00 = hashUnit(ix, iy, s), v10 = hashUnit(ix + 1, iy, s);
+      const v01 = hashUnit(ix, iy + 1, s), v11 = hashUnit(ix + 1, iy + 1, s);
+      return (v00 * (1 - ux) + v10 * ux) * (1 - uy) + (v01 * (1 - ux) + v11 * ux) * uy;
+    }
+
+    function parseHexRGB(hex) {
+      const c = String(hex).replace(/^#/, "");
+      const full = c.length === 3 ? c.split("").map((ch) => ch + ch).join("") : c;
+      const r = parseInt(full.slice(0, 2), 16);
+      const g = parseInt(full.slice(2, 4), 16);
+      const b = parseInt(full.slice(4, 6), 16);
+      const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
+      return { r, g, b, lum };
+    }
+
+    function smartOutlineColor(nb, palette) {
+      let best = null, bestD = Infinity;
+      for (let i = 0; i < palette.length; i++) {
+        const p = palette[i];
+        if (p.lum < nb.lum - 0.08) {
+          const d = (p.r - nb.r) ** 2 + (p.g - nb.g) ** 2 + (p.b - nb.b) ** 2;
+          if (d < bestD) { bestD = d; best = p; }
+        }
+      }
+      return best || palette.reduce((a, b) => (b.lum < a.lum ? b : a), palette[0]);
+    }
+
+    function getConfig() {
+      return {
+        artisanal: {
+          edge_jitter: parseFloat(document.getElementById("edge_jitter").value),
+          edge_jitter_scale: parseFloat(document.getElementById("edge_jitter_scale").value),
+          paper_grain: parseFloat(document.getElementById("paper_grain").value),
+          gouache_texture: parseFloat(document.getElementById("gouache_texture").value),
+          halftone: parseFloat(document.getElementById("halftone").value),
+          seed: parseInt(document.getElementById("seed").value, 10) || 42,
+          boil_fps: parseFloat(document.getElementById("boil_fps").value) || 8,
+        },
+        pixel_art: {
+          enabled: document.getElementById("pixel_enabled").checked,
+          virtual_width: parseInt(document.getElementById("virtual_size").value, 10),
+          virtual_height: parseInt(document.getElementById("virtual_size").value, 10),
+          bayer_size: parseInt(document.getElementById("bayer_size").value, 10),
+          dither_strength: parseFloat(document.getElementById("dither_strength").value),
+          outline_mode: document.getElementById("outline_mode").value,
+          inner_outline: document.getElementById("inner_outline").checked,
+          outer_outline: true,
+          outline_thickness: 1,
+          palette: DEFAULT_PALETTE,
+        },
+      };
+    }
+
+    function applyConfigToUI(cfg) {
+      const a = cfg.artisanal || {};
+      const p = cfg.pixel_art || {};
+      ["edge_jitter", "edge_jitter_scale", "paper_grain", "gouache_texture", "halftone", "seed", "boil_fps"].forEach((k) => {
+        if (a[k] !== undefined) document.getElementById(k).value = a[k];
+      });
+      if (p.enabled !== undefined) document.getElementById("pixel_enabled").checked = p.enabled;
+      if (p.virtual_width !== undefined) document.getElementById("virtual_size").value = p.virtual_width;
+      if (p.bayer_size !== undefined) document.getElementById("bayer_size").value = p.bayer_size;
+      if (p.dither_strength !== undefined) document.getElementById("dither_strength").value = p.dither_strength;
+      if (p.outline_mode !== undefined) document.getElementById("outline_mode").value = p.outline_mode;
+      if (p.inner_outline !== undefined) document.getElementById("inner_outline").checked = p.inner_outline;
+      syncLabels();
+      renderNow();
+    }
+
+    function syncLabels() {
+      ["edge_jitter", "edge_jitter_scale", "paper_grain", "gouache_texture", "halftone", "virtual_size", "dither_strength"].forEach((id) => {
+        const el = document.getElementById("v_" + id);
+        if (el) el.textContent = document.getElementById(id).value;
+      });
+    }
+
+    function renderNow() {
+      if (!currentImg) return;
+      const cfg = getConfig();
+      const canvas = document.getElementById("outCanvas");
+      const w = currentImg.naturalWidth || 420;
+      const h = currentImg.naturalHeight || 420;
+
+      const workW = cfg.pixel_art.enabled ? cfg.pixel_art.virtual_width : w;
+      const workH = cfg.pixel_art.enabled ? Math.max(16, Math.round(cfg.pixel_art.virtual_height * (h / w))) : h;
+      canvas.width = workW;
+      canvas.height = workH;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.imageSmoothingEnabled = !cfg.pixel_art.enabled;
+      ctx.clearRect(0, 0, workW, workH);
+      ctx.drawImage(currentImg, 0, 0, workW, workH);
+
+      const imgData = ctx.getImageData(0, 0, workW, workH);
+      const src = new Uint8ClampedArray(imgData.data);
+      const dst = imgData.data;
+      const step = playing ? Math.floor(animTime * cfg.artisanal.boil_fps) : 0;
+      const seed = cfg.artisanal.seed + step * 97;
+
+      // 1. Edge Jitter
+      if (cfg.artisanal.edge_jitter > 0) {
+        const scale = Math.max(1.5, cfg.artisanal.edge_jitter_scale);
+        const amp = cfg.artisanal.edge_jitter * 2.6;
+        for (let y = 0; y < workH; y++) {
+          for (let x = 0; x < workW; x++) {
+            const dx = (valNoise(x / scale, y / scale, seed + 509) - 0.5) * 2 * amp;
+            const dy = (valNoise(x / scale, y / scale, seed + 580) - 0.5) * 2 * amp;
+            const sx = Math.max(0, Math.min(workW - 1, Math.round(x + dx)));
+            const sy = Math.max(0, Math.min(workH - 1, Math.round(y + dy)));
+            const si = (sy * workW + sx) * 4, di = (y * workW + x) * 4;
+            dst[di] = src[si]; dst[di + 1] = src[si + 1]; dst[di + 2] = src[si + 2]; dst[di + 3] = src[si + 3];
+          }
+        }
+      }
+
+      // 2. Multiplicative Gouache + Halftone + Paper Grain
+      const gStr = cfg.artisanal.gouache_texture;
+      const pStr = cfg.artisanal.paper_grain;
+      const hStr = cfg.artisanal.halftone;
+      if (gStr > 0 || pStr > 0 || hStr > 0) {
+        for (let y = 0; y < workH; y++) {
+          for (let x = 0; x < workW; x++) {
+            const i = (y * workW + x) * 4;
+            if (dst[i + 3] === 0) continue;
+            let f = 1.0;
+            if (gStr > 0) {
+              const wash = 0.6 * Math.sin(x * 0.09 + seed) * Math.cos(y * 0.07 - seed * 0.5) + 0.4 * Math.sin((x + y) * 0.05 + seed * 1.3);
+              f += wash * 0.14 * gStr;
+            }
+            if (hStr > 0) {
+              const lum = (0.2126 * dst[i] + 0.7152 * dst[i + 1] + 0.0722 * dst[i + 2]) / 255;
+              const cx = ((x % 6) + 0.5) / 6 - 0.5, cy = ((y % 6) + 0.5) / 6 - 0.5;
+              if (Math.hypot(cx, cy) < (1 - lum) * 0.55) f -= 0.16 * hStr;
+            }
+            if (pStr > 0) f += (hashUnit(x, y, seed + 131) - 0.55) * 0.24 * pStr;
+            dst[i] = Math.max(0, Math.min(255, Math.round(dst[i] * f)));
+            dst[i + 1] = Math.max(0, Math.min(255, Math.round(dst[i + 1] * f)));
+            dst[i + 2] = Math.max(0, Math.min(255, Math.round(dst[i + 2] * f)));
+          }
+        }
+      }
+
+      // 3. Optional Pixel-Art Bayer Quantization + Outer & Pixel-Perfect Inner Outlines
+      if (cfg.pixel_art.enabled) {
+        const pal = DEFAULT_PALETTE.map(parseHexRGB);
+        const mat = cfg.pixel_art.bayer_size === 4 ? BAYER_4 : BAYER_2;
+        const ms = cfg.pixel_art.bayer_size === 4 ? 4 : 2;
+        const amp = cfg.pixel_art.dither_strength * 64;
+        const quant = new Uint8ClampedArray(workW * workH * 4);
+        for (let y = 0; y < workH; y++) {
+          for (let x = 0; x < workW; x++) {
+            const i = (y * workW + x) * 4;
+            if (dst[i + 3] < 128) { quant[i + 3] = 0; continue; }
+            const bias = Math.round((mat[y % ms][x % ms] - 0.5) * amp);
+            const r = Math.max(0, Math.min(255, dst[i] + bias));
+            const g = Math.max(0, Math.min(255, dst[i + 1] + bias));
+            const b = Math.max(0, Math.min(255, dst[i + 2] + bias));
+            let best = pal[0], bestD = Infinity;
+            for (const p of pal) {
+              const d = (r - p.r) ** 2 + (g - p.g) ** 2 + (b - p.b) ** 2;
+              if (d < bestD) { bestD = d; best = p; }
+            }
+            quant[i] = best.r; quant[i + 1] = best.g; quant[i + 2] = best.b; quant[i + 3] = 255;
+          }
+        }
+
+        const out = new Uint8ClampedArray(quant);
+        const mode = cfg.pixel_art.outline_mode;
+        if (mode !== "none") {
+          const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+          for (let y = 0; y < workH; y++) {
+            for (let x = 0; x < workW; x++) {
+              const i = (y * workW + x) * 4;
+              if (quant[i + 3] === 0) {
+                // Outer outline
+                let nb = null;
+                for (let d = 0; d < dirs.length && !nb; d++) {
+                  const nx = x + dirs[d][0], ny = y + dirs[d][1];
+                  if (nx >= 0 && nx < workW && ny >= 0 && ny < workH) {
+                    const ni = (ny * workW + nx) * 4;
+                    if (quant[ni + 3] > 0) {
+                      const r = quant[ni], g = quant[ni + 1], b = quant[ni + 2];
+                      nb = { r, g, b, lum: 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255) };
+                    }
+                  }
+                }
+                if (nb) {
+                  const c = mode === "black" ? { r: 0, g: 0, b: 0 } : smartOutlineColor(nb, pal);
+                  out[i] = c.r; out[i + 1] = c.g; out[i + 2] = c.b; out[i + 3] = 255;
+                }
+              } else if (cfg.pixel_art.inner_outline) {
+                // Pixel-perfect 4-connected inner outline
+                const r = quant[i], g = quant[i + 1], b = quant[i + 2];
+                const lum = 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
+                let isEdge = false;
+                for (let d = 0; d < dirs.length; d++) {
+                  const nx = x + dirs[d][0], ny = y + dirs[d][1];
+                  if (nx >= 0 && nx < workW && ny >= 0 && ny < workH) {
+                    const ni = (ny * workW + nx) * 4;
+                    if (quant[ni + 3] > 0) {
+                      const nr = quant[ni], ng = quant[ni + 1], nb = quant[ni + 2];
+                      if (nr === r && ng === g && nb === b) continue;
+                      const nlum = 0.2126 * (nr / 255) + 0.7152 * (ng / 255) + 0.0722 * (nb / 255);
+                      const rgbDiff = Math.abs(r - nr) + Math.abs(g - ng) + Math.abs(b - nb);
+                      if (nlum > lum + 0.08 && (rgbDiff >= 60 || Math.abs(nlum - lum) >= 0.14)) {
+                        isEdge = true;
+                        break;
+                      }
+                    }
+                  }
+                }
+                if (isEdge) {
+                  const c = mode === "black" ? { r: 0, g: 0, b: 0 } : smartOutlineColor({ r, g, b, lum }, pal);
+                  out[i] = c.r; out[i + 1] = c.g; out[i + 2] = c.b; out[i + 3] = 255;
+                }
+              }
+            }
+          }
+        }
+        dst.set(out);
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function loadSVGText(svgText) {
+      const img = new Image();
+      img.onload = () => { currentImg = img; renderNow(); };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+    }
+
+    function loadSampleSVG() { loadSVGText(SAMPLE_SVG); }
+
+    function downloadPNG() {
+      const a = document.createElement("a");
+      a.download = "vectorai_fx_preview.png";
+      a.href = document.getElementById("outCanvas").toDataURL("image/png");
+      a.click();
+    }
+
+    function togglePlay() {
+      playing = !playing;
+      const fps = parseFloat(document.getElementById("boil_fps").value) || 8;
+      document.getElementById("playBtn").textContent = playing ? "⏸ Pausar Boil" : `▶ Animar Boil (${fps} Hz)`;
+      if (playing) {
+        let last = performance.now();
+        const tick = (now) => {
+          if (!playing) return;
+          animTime += (now - last) / 1000;
+          last = now;
+          renderNow();
+          rafId = requestAnimationFrame(tick);
+        };
+        rafId = requestAnimationFrame(tick);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+    }
+
+    // --- Presets Management (localStorage + JSON export/import for AI agents) ---
+    function loadPresets() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return {
+        "handmade_cookbook": {
+          artisanal: { edge_jitter: 0.45, edge_jitter_scale: 7.5, paper_grain: 0.35, gouache_texture: 0.25, halftone: 0, seed: 42, boil_fps: 8 },
+          pixel_art: { enabled: false, virtual_width: 96, virtual_height: 96, bayer_size: 2, dither_strength: 0.2, outline_mode: "smart", inner_outline: true, outer_outline: true, outline_thickness: 1, palette: DEFAULT_PALETTE },
+        },
+        "retro_pixel_bayer": {
+          artisanal: { edge_jitter: 0, edge_jitter_scale: 4, paper_grain: 0, gouache_texture: 0, halftone: 0, seed: 42, boil_fps: 8 },
+          pixel_art: { enabled: true, virtual_width: 96, virtual_height: 96, bayer_size: 2, dither_strength: 0.2, outline_mode: "smart", inner_outline: true, outer_outline: true, outline_thickness: 1, palette: DEFAULT_PALETTE },
+        },
+      };
+    }
+
+    function writePresets(map) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      renderPresetList();
+    }
+
+    function savePreset() {
+      const name = document.getElementById("presetName").value.trim();
+      if (!name) return;
+      const map = loadPresets();
+      map[name] = getConfig();
+      writePresets(map);
+      document.getElementById("presetName").value = "";
+      document.getElementById("statusText").textContent = `Preajuste "${name}" guardado.`;
+    }
+
+    function deletePreset(name) {
+      const map = loadPresets();
+      delete map[name];
+      writePresets(map);
+      document.getElementById("statusText").textContent = `Preajuste "${name}" eliminado.`;
+    }
+
+    function renderPresetList() {
+      const map = loadPresets();
+      const list = document.getElementById("presetList");
+      list.innerHTML = "";
+      Object.keys(map).forEach((name) => {
+        const div = document.createElement("div");
+        div.className = "preset-item";
+        const span = document.createElement("span");
+        span.textContent = name;
+        span.onclick = () => {
+          applyConfigToUI(map[name]);
+          document.getElementById("statusText").textContent = `Preajuste "${name}" aplicado.`;
+        };
+        const del = document.createElement("button");
+        del.className = "danger";
+        del.textContent = "✕";
+        del.style.padding = "2px 6px";
+        del.onclick = () => deletePreset(name);
+        div.append(span, del);
+        list.appendChild(div);
+      });
+    }
+
+    function exportPresetsJSON() {
+      const blob = new Blob([JSON.stringify(loadPresets(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.download = "vectorai_fx_presets.json";
+      a.href = URL.createObjectURL(blob);
+      a.click();
+    }
+
+    document.getElementById("svgFile").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => loadSVGText(String(reader.result));
+      reader.readAsText(f);
+    });
+
+    const dropZone = document.getElementById("dropZone");
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      const f = e.dataTransfer && e.dataTransfer.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        loadSVGText(String(reader.result));
+        document.getElementById("statusText").textContent = `SVG "${f.name}" cargado.`;
+      };
+      reader.readAsText(f);
+    });
+
+    document.getElementById("importJson").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          writePresets(Object.assign(loadPresets(), imported));
+          document.getElementById("statusText").textContent = "Preajustes importados correctamente.";
+        } catch (_) {
+          document.getElementById("statusText").textContent = "Error al leer JSON de preajustes.";
+        }
+      };
+      reader.readAsText(f);
+    });
+
+    document.querySelectorAll("input, select").forEach((el) => {
+      if (el.type === "file" || el.id === "presetName") return;
+      el.addEventListener("input", () => {
+        syncLabels();
+        if (el.id === "boil_fps" && !playing) {
+          document.getElementById("playBtn").textContent = `▶ Animar Boil (${el.value || 8} Hz)`;
+        }
+        renderNow();
+      });
+      el.addEventListener("change", () => { syncLabels(); renderNow(); });
+    });
+
+    renderPresetList();
+    syncLabels();
+    loadSampleSVG();
+  </script>
+</body>
+</html>
