@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <g id="m_layer_0" data-layer="true">
+    <g id="m_main" data-layer="true">
+      <g id="m_mascot" data-pivot-x="179.15" data-pivot-y="271.28" style="transform-origin: 179.15px 271.28px;">
+        <path id="m_body" fill="#ffd166" d="M 249.08 190 C 248.33 200.84 235.5 204.93 232.14 216.66 C 228.78 228.38 236.79 243.96 230.74 253.97 C 224.69 263.98 211.07 272.02 199.15 271.27 C 187.22 270.52 178.12 253.99 165.69 249.88 C 153.25 245.76 141.38 253.73 131.34 248.83 C 121.31 243.92 114.69 233.92 110.95 223.14 C 107.22 212.35 110.48 202.62 110.97 190 C 111.45 177.38 107.24 163.69 113.58 154.29 C 119.91 144.9 135.62 144.55 145.52 138.73 C 155.43 132.91 158.53 128.38 167.6 122.55 C 176.67 116.73 186.41 104.47 194.98 106.97 C 203.55 109.46 206.81 126.9 214.37 136.17 C 221.93 145.45 229.85 147.68 236.22 157.55 C 242.58 167.42 249.82 179.16 249.08 190 Z" />
+        <g id="m_eye_l" data-tags="eye face_rig" data-pivot-x="156" data-pivot-y="175" style="transform-origin: 156px 175px;">
+          <ellipse id="m_eye_l_sclera" fill="#ffffff" stroke="#1e293b" stroke-width="2" cx="156" cy="175" rx="10" ry="12" />
+          <g id="m_eye_l_pupil" data-tags="pupil">
+            <ellipse id="m_eye_l_pupil_core" fill="#1e293b" stroke="none" cx="156" cy="175" rx="4.2" ry="5.4" />
+            <circle id="m_eye_l_highlight" fill="#ffffff" stroke="none" cx="154.824" cy="173.488" r="1.344" />
+          </g>
+        </g>
+        <g id="m_eye_r" data-tags="eye face_rig" data-pivot-x="204" data-pivot-y="175" style="transform-origin: 204px 175px;">
+          <ellipse id="m_eye_r_sclera" fill="#ffffff" stroke="#1e293b" stroke-width="2" cx="204" cy="175" rx="10" ry="12" />
+          <g id="m_eye_r_pupil" data-tags="pupil">
+            <ellipse id="m_eye_r_pupil_core" fill="#1e293b" stroke="none" cx="204" cy="175" rx="4.2" ry="5.4" />
+            <circle id="m_eye_r_highlight" fill="#ffffff" stroke="none" cx="202.824" cy="173.488" r="1.344" />
+          </g>
+        </g>
+        <g id="m_mouth" data-tags="mouth face_rig viseme:smile" data-pivot-x="180" data-pivot-y="210" style="transform-origin: 180px 210px;">
+          <path id="m_mouth_shape" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M 167 208.8 Q 180 216.6 193 208.8" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
