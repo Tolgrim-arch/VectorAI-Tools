@@ -664,3 +664,43 @@ def _op_set_pivot(scene: Scene, op: dict[str, Any]) -> None:
     )
 
 
+@register_op("apply_identity_profile")
+def _op_apply_identity_profile(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.color.profiles import (
+        VisualIdentityProfile,
+        apply_identity_profile,
+        load_identity_profile,
+    )
+
+    if "profile_path" in op and op["profile_path"]:
+        profile = load_identity_profile(str(op["profile_path"]))
+    elif isinstance(op.get("profile"), dict):
+        profile = VisualIdentityProfile.from_dict(op["profile"])
+    else:
+        raise ValueError("apply_identity_profile requires 'profile_path' or 'profile' dict")
+
+    apply_identity_profile(
+        scene,
+        profile,
+        remap_colors=bool(op.get("remap_colors", True)),
+        preserve_colors=op.get("preserve_colors"),
+        preserve_tags=op.get("preserve_tags"),
+        preserve_ids=op.get("preserve_ids"),
+    )
+
+
+@register_op("remap_palette")
+def _op_remap_palette(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.color.profiles import import_palette, remap_scene_to_palette
+
+    palette = import_palette(op["palette"], max_colors=int(op.get("max_colors", 8)))
+    remap_scene_to_palette(
+        scene,
+        palette,
+        preserve_colors=op.get("preserve_colors"),
+        preserve_tags=op.get("preserve_tags"),
+        preserve_ids=op.get("preserve_ids"),
+    )
+
+
+

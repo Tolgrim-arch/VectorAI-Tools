@@ -1,0 +1,58 @@
+{
+  "name": "cozy_warm_editorial",
+  "description": "Warm, tactile cozy editorial identity with lineless organic silhouettes and limited cream/terracotta/sage tones.",
+  "primary_palette": ["#fdf8f0", "#f4d35e", "#e07a5f", "#81b29a", "#3d405b"],
+  "secondary_palettes": {
+    "accents": ["#f2cc8f", "#d66853"],
+    "neutrals": ["#fffdf9", "#e8dfd1", "#2b2d42"]
+  },
+  "semantic_colors": {
+    "background": "#fdf8f0",
+    "surface": "#fffdf9",
+    "focal_primary": "#e07a5f",
+    "focal_secondary": "#81b29a",
+    "ink": "#3d405b"
+  },
+  "outline_colors": ["#3d405b"],
+  "shadow_and_highlight_colors": {
+    "shadow": "#3d405b",
+    "highlight": "#fffdf9"
+  },
+  "contrast_rules": {
+    "min_focal_ratio": 4.5,
+    "min_background_separation": 1.6
+  },
+  "saturation_limits": {
+    "min_chroma": 0.02,
+    "max_chroma": 0.19
+  },
+  "target_color_count": 6,
+  "shape_style": {
+    "language": "organic",
+    "lineless": true,
+    "corner_roundness": 0.65
+  },
+  "stroke_width": {
+    "default": 0.0,
+    "accent": 2.5
+  },
+  "irregularity": {
+    "mode": "painted",
+    "intensity": 0.25,
+    "scale_adaptive": true
+  },
+  "detail_level": "low_to_medium",
+  "shading_techniques": ["flat_value_planes", "soft_contact_shadow"],
+  "material_treatment": {
+    "finish": "matte_paper",
+    "grain_opacity": 0.08
+  },
+  "composition_rules": {
+    "safe_margin_ratio": 0.08,
+    "negative_space_min": 0.3
+  },
+  "constraints_and_exceptions": {
+    "preserve_tags": ["brand", "logo", "official_color"],
+    "preserve_colors": []
+  }
+}
