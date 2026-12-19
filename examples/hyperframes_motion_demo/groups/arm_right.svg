@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <g id="mascot_layer_0" data-layer="true">
+    <g id="mascot_arm_right" data-tags="limb rubber_hose" data-pivot-x="215" data-pivot-y="165" style="transform-origin: 215px 165px;">
+      <path id="mascot_arm_right_path" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M 215 165 C 244.04 172.66 262.06 161.44 268 132" />
+      <circle id="mascot_arm_right_end" fill="#ffffff" stroke="none" cx="268" cy="132" r="10" />
+    </g>
+  </g>
+</svg>

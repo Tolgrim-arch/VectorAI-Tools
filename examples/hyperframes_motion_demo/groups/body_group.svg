@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <g id="mascot_layer_0" data-layer="true">
+    <g id="mascot_body_group" transform="matrix(1.0638 0 0 0.94 -10.2128 13.44)" data-pivot-x="160" data-pivot-y="224" style="transform-origin: 160px 224px;">
+      <rect id="mascot_cup_body" fill="#ffd166" stroke="#1e293b" stroke-width="4" x="102" y="112" width="116" height="112" rx="28" />
+      <ellipse id="mascot_tea_surface" fill="#8d5524" cx="160" cy="122" rx="48" ry="11" />
+      <g id="mascot_face_group">
+        <g id="mascot_eye_left" data-tags="eye face_rig" data-pivot-x="138" data-pivot-y="162" style="transform-origin: 138px 162px;">
+          <ellipse id="mascot_eye_left_sclera" fill="#ffffff" stroke="#1e293b" stroke-width="2" cx="138" cy="162" rx="12" ry="16" />
+          <g id="mascot_eye_left_pupil" data-tags="pupil">
+            <ellipse id="mascot_eye_left_pupil_core" fill="#1e293b" stroke="none" cx="139.192" cy="161.22" rx="5.04" ry="7.2" />
+            <circle id="mascot_eye_left_highlight" fill="#ffffff" stroke="none" cx="137.781" cy="159.204" r="1.613" />
+          </g>
+        </g>
+        <g id="mascot_eye_right" data-tags="eye face_rig" data-pivot-x="182" data-pivot-y="162" style="transform-origin: 182px 162px;">
+          <ellipse id="mascot_eye_right_sclera" fill="#ffffff" stroke="#1e293b" stroke-width="2" cx="182" cy="162" rx="12" ry="16" />
+          <g id="mascot_eye_right_pupil" data-tags="pupil">
+            <ellipse id="mascot_eye_right_pupil_core" fill="#1e293b" stroke="none" cx="183.192" cy="161.22" rx="5.04" ry="7.2" />
+            <circle id="mascot_eye_right_highlight" fill="#ffffff" stroke="none" cx="181.781" cy="159.204" r="1.613" />
+          </g>
+        </g>
+        <path id="mascot_brow_left" data-tags="eyebrow face_rig" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" d="M 127.06 139.15 Q 137.6 134.17 148.94 136.85" data-pivot-x="138" data-pivot-y="138" style="transform-origin: 138px 138px;" />
+        <path id="mascot_brow_right" data-tags="eyebrow face_rig" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" d="M 171.06 136.85 Q 182.4 134.17 192.94 139.15" data-pivot-x="182" data-pivot-y="138" style="transform-origin: 182px 138px;" />
+        <g id="mascot_mouth" data-tags="mouth face_rig viseme:smile" data-pivot-x="160" data-pivot-y="192" style="transform-origin: 160px 192px;">
+          <path id="mascot_mouth_shape" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M 146 190.6 Q 160 199.7 174 190.6" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -17,6 +17,11 @@ from vectorai.export.hyperframes import (
     export_hyperframes_html,
     prefix_svg_ids,
 )
+from vectorai.export.motion_ready import (
+    check_morph_compatibility,
+    export_motion_ready,
+    to_dom_inline_svg,
+)
 from vectorai.export.pdf import export_vector_pdf
 from vectorai.export.pipeline import apply_color_variant, export_illustration, export_variants
 from vectorai.export.profiles import (
@@ -34,12 +39,14 @@ __all__ = [
     "apply_color_variant",
     "audit_export_compatibility",
     "build_hyperframes_scene_html",
+    "check_morph_compatibility",
     "convert_scene_text_to_paths",
     "evaluate_animation_frame_scene",
     "export_animated_svg",
     "export_animation_frames",
     "export_hyperframes_html",
     "export_illustration",
+    "export_motion_ready",
     "export_sprite_sheet",
     "export_variants",
     "export_vector_pdf",
@@ -48,5 +55,6 @@ __all__ = [
     "prefix_svg_ids",
     "probe_external_renderers",
     "text_node_to_outline_group",
+    "to_dom_inline_svg",
     "verify_optimization_equivalence",
 ]

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <g id="mascot_layer_0" data-layer="true">
+    <g id="mascot_eye_left_pupil" data-tags="pupil">
+      <ellipse id="mascot_eye_left_pupil_core" fill="#1e293b" stroke="none" cx="139.192" cy="161.22" rx="5.04" ry="7.2" />
+      <circle id="mascot_eye_left_highlight" fill="#ffffff" stroke="none" cx="137.781" cy="159.204" r="1.613" />
+    </g>
+  </g>
+</svg>
