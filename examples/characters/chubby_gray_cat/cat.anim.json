@@ -1,0 +1,72 @@
+{
+  "duration": 2.4,
+  "iterations": "infinite",
+  "tracks": [
+    {
+      "target": "head_group",
+      "property": "rotate",
+      "keyframes": [
+        {"t": 0.0, "value": 0},
+        {"t": 0.25, "value": 3.5},
+        {"t": 0.5, "value": 0},
+        {"t": 0.75, "value": 3.5},
+        {"t": 1.0, "value": 0}
+      ]
+    },
+    {
+      "target": "tongue_group",
+      "property": "translate_y",
+      "keyframes": [
+        {"t": 0.0, "value": -2},
+        {"t": 0.2, "value": 3},
+        {"t": 0.45, "value": -2},
+        {"t": 0.55, "value": -2},
+        {"t": 0.75, "value": 3},
+        {"t": 1.0, "value": -2}
+      ]
+    },
+    {
+      "target": "tongue_group",
+      "property": "scale_y",
+      "keyframes": [
+        {"t": 0.0, "value": 0.4},
+        {"t": 0.2, "value": 1.15},
+        {"t": 0.45, "value": 0.4},
+        {"t": 0.55, "value": 0.4},
+        {"t": 0.75, "value": 1.15},
+        {"t": 1.0, "value": 0.4}
+      ]
+    },
+    {
+      "target": "paw_group",
+      "property": "translate_y",
+      "keyframes": [
+        {"t": 0.0, "value": 0},
+        {"t": 0.25, "value": -3},
+        {"t": 0.5, "value": 0},
+        {"t": 0.75, "value": -3},
+        {"t": 1.0, "value": 0}
+      ]
+    },
+    {
+      "target": "paw_group",
+      "property": "rotate",
+      "keyframes": [
+        {"t": 0.0, "value": 0},
+        {"t": 0.25, "value": -4},
+        {"t": 0.5, "value": 0},
+        {"t": 0.75, "value": -4},
+        {"t": 1.0, "value": 0}
+      ]
+    },
+    {
+      "target": "tail_group",
+      "property": "rotate",
+      "keyframes": [
+        {"t": 0.0, "value": -3},
+        {"t": 0.5, "value": 5},
+        {"t": 1.0, "value": -3}
+      ]
+    }
+  ]
+}

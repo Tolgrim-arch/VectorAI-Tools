@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 200,
+    "height": 200,
+    "viewBox": "0 0 200 200"
+  },
+  "ops": [
+    {"op": "group", "id": "cat_root"},
+    {"op": "ellipse", "id": "ground_shadow", "parent": "cat_root", "cx": 102, "cy": 172, "rx": 50, "ry": 9, "fill": "#DFE3EA"},
+
+    {"op": "group", "id": "tail_group", "parent": "cat_root"},
+    {"op": "path", "id": "tail", "parent": "tail_group", "d": "M 134 156 C 162 156, 174 132, 166 112 C 162 102, 152 104, 154 114 C 158 128, 150 144, 132 146 Z", "fill": "#7B8390"},
+
+    {"op": "group", "id": "body_group", "parent": "cat_root"},
+    {"op": "ellipse", "id": "body", "parent": "body_group", "cx": 100, "cy": 134, "rx": 42, "ry": 37, "fill": "#8E96A2"},
+    {"op": "ellipse", "id": "belly", "parent": "body_group", "cx": 94, "cy": 141, "rx": 23, "ry": 24, "fill": "#BDC4CE"},
+    {"op": "ellipse", "id": "left_paw", "parent": "body_group", "cx": 76, "cy": 165, "rx": 12, "ry": 7, "fill": "#8E96A2"},
+    {"op": "ellipse", "id": "right_hind_paw", "parent": "body_group", "cx": 124, "cy": 165, "rx": 13, "ry": 7, "fill": "#7B8390"},
+
+    {"op": "group", "id": "head_group", "parent": "cat_root"},
+    {"op": "path", "id": "ear_left", "parent": "head_group", "d": "M 67 64 L 64 38 Q 64 34 68 36 L 86 52 Z", "fill": "#8E96A2"},
+    {"op": "path", "id": "ear_left_inner", "parent": "head_group", "d": "M 70 59 L 68 43 L 80 53 Z", "fill": "#D9A7B0"},
+    {"op": "path", "id": "ear_right", "parent": "head_group", "d": "M 125 64 L 128 38 Q 128 34 124 36 L 106 52 Z", "fill": "#8E96A2"},
+    {"op": "path", "id": "ear_right_inner", "parent": "head_group", "d": "M 122 59 L 124 43 L 112 53 Z", "fill": "#D9A7B0"},
+    {"op": "ellipse", "id": "head", "parent": "head_group", "cx": 96, "cy": 77, "rx": 35, "ry": 29, "fill": "#8E96A2"},
+    {"op": "ellipse", "id": "cheek_left", "parent": "head_group", "cx": 74, "cy": 83, "rx": 6, "ry": 3.5, "fill": "#E8A5B2", "opacity": 0.45},
+    {"op": "ellipse", "id": "cheek_right", "parent": "head_group", "cx": 114, "cy": 83, "rx": 6, "ry": 3.5, "fill": "#E8A5B2", "opacity": 0.45},
+    {"op": "path", "id": "eye_left", "parent": "head_group", "d": "M 74 74 Q 80 69 86 74", "fill": "none", "stroke": "#2E333B", "stroke_width": 2.6, "stroke_linecap": "round"},
+    {"op": "path", "id": "eye_right", "parent": "head_group", "d": "M 102 74 Q 108 69 114 74", "fill": "none", "stroke": "#2E333B", "stroke_width": 2.6, "stroke_linecap": "round"},
+    {"op": "path", "id": "nose", "parent": "head_group", "d": "M 91 80 L 97 80 L 94 84 Z", "fill": "#E08B9B"},
+    {"op": "path", "id": "mouth", "parent": "head_group", "d": "M 88 86 Q 91 89 94 85 Q 97 89 100 86", "fill": "none", "stroke": "#2E333B", "stroke_width": 2.0, "stroke_linecap": "round"},
+
+    {"op": "group", "id": "tongue_group", "parent": "head_group"},
+    {"op": "path", "id": "tongue", "parent": "tongue_group", "d": "M 92 87 C 92 98, 102 100, 104 91 C 104 88, 100 87, 92 87 Z", "fill": "#F08CA0"},
+
+    {"op": "group", "id": "paw_group", "parent": "cat_root"},
+    {"op": "path", "id": "raised_arm", "parent": "paw_group", "d": "M 114 128 C 122 118, 122 104, 112 97 C 105 93, 98 98, 102 106 C 106 113, 106 122, 102 130 Z", "fill": "#9BA3AF"},
+    {"op": "ellipse", "id": "raised_paw_pad", "parent": "paw_group", "cx": 107, "cy": 100, "rx": 4.5, "ry": 3.5, "fill": "#E5A5B0"}
+  ]
+}

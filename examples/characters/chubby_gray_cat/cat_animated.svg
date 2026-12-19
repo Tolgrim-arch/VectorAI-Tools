@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><style>
+@keyframes va_anim_head_group {
+  0% { transform:; }
+  25% { transform:rotate(3.5deg); }
+  50% { transform:; }
+  75% { transform:rotate(3.5deg); }
+  100% { transform:; }
+}
+#head_group { transform-box: fill-box; transform-origin: center; animation: va_anim_head_group 2.4s linear infinite; }
+@keyframes va_anim_tongue_group {
+  0% { transform:translate(0px,-2px) scale(1,0.4); }
+  20% { transform:translate(0px,3px) scale(1,1.15); }
+  45% { transform:translate(0px,-2px) scale(1,0.4); }
+  55% { transform:translate(0px,-2px) scale(1,0.4); }
+  75% { transform:translate(0px,3px) scale(1,1.15); }
+  100% { transform:translate(0px,-2px) scale(1,0.4); }
+}
+#tongue_group { transform-box: fill-box; transform-origin: center; animation: va_anim_tongue_group 2.4s linear infinite; }
+@keyframes va_anim_paw_group {
+  0% { transform:; }
+  25% { transform:translate(0px,-3px) rotate(-4deg); }
+  50% { transform:; }
+  75% { transform:translate(0px,-3px) rotate(-4deg); }
+  100% { transform:; }
+}
+#paw_group { transform-box: fill-box; transform-origin: center; animation: va_anim_paw_group 2.4s linear infinite; }
+@keyframes va_anim_tail_group {
+  0% { transform:rotate(-3deg); }
+  50% { transform:rotate(5deg); }
+  100% { transform:rotate(-3deg); }
+}
+#tail_group { transform-box: fill-box; transform-origin: center; animation: va_anim_tail_group 2.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style><g id="main" data-layer="true"><g id="cat_root"><ellipse id="ground_shadow" fill="#DFE3EA" cx="102" cy="172" rx="50" ry="9" /><g id="tail_group"><path id="tail" fill="#7B8390" d="M 134 156 C 162 156, 174 132, 166 112 C 162 102, 152 104, 154 114 C 158 128, 150 144, 132 146 Z" /></g><g id="body_group"><ellipse id="body" fill="#8E96A2" cx="100" cy="134" rx="42" ry="37" /><ellipse id="belly" fill="#BDC4CE" cx="94" cy="141" rx="23" ry="24" /><ellipse id="left_paw" fill="#8E96A2" cx="76" cy="165" rx="12" ry="7" /><ellipse id="right_hind_paw" fill="#7B8390" cx="124" cy="165" rx="13" ry="7" /></g><g id="head_group"><path id="ear_left" fill="#8E96A2" d="M 67 64 L 64 38 Q 64 34 68 36 L 86 52 Z" /><path id="ear_left_inner" fill="#D9A7B0" d="M 70 59 L 68 43 L 80 53 Z" /><path id="ear_right" fill="#8E96A2" d="M 125 64 L 128 38 Q 128 34 124 36 L 106 52 Z" /><path id="ear_right_inner" fill="#D9A7B0" d="M 122 59 L 124 43 L 112 53 Z" /><ellipse id="head" fill="#8E96A2" cx="96" cy="77" rx="35" ry="29" /><ellipse id="cheek_left" fill="#E8A5B2" opacity="0.45" cx="74" cy="83" rx="6" ry="3.5" /><ellipse id="cheek_right" fill="#E8A5B2" opacity="0.45" cx="114" cy="83" rx="6" ry="3.5" /><path id="eye_left" fill="none" stroke="#2E333B" stroke-width="2.6" stroke-linecap="round" d="M 74 74 Q 80 69 86 74" /><path id="eye_right" fill="none" stroke="#2E333B" stroke-width="2.6" stroke-linecap="round" d="M 102 74 Q 108 69 114 74" /><path id="nose" fill="#E08B9B" d="M 91 80 L 97 80 L 94 84 Z" /><path id="mouth" fill="none" stroke="#2E333B" stroke-width="2" stroke-linecap="round" d="M 88 86 Q 91 89 94 85 Q 97 89 100 86" /><g id="tongue_group"><path id="tongue" fill="#F08CA0" d="M 92 87 C 92 98, 102 100, 104 91 C 104 88, 100 87, 92 87 Z" /></g></g><g id="paw_group"><path id="raised_arm" fill="#9BA3AF" d="M 114 128 C 122 118, 122 104, 112 97 C 105 93, 98 98, 102 106 C 106 113, 106 122, 102 130 Z" /><ellipse id="raised_paw_pad" fill="#E5A5B0" cx="107" cy="100" rx="4.5" ry="3.5" /></g></g></g></svg>
