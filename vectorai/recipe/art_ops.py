@@ -364,3 +364,79 @@ def _op_procedural_variation(scene: Scene, op: dict[str, Any]) -> None:
         seed=int(op.get("seed", 42)),
         id_prefix=op.get("id_prefix"),
     )
+
+
+@register_op("unify_masses")
+def _op_unify_masses(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.simplification import unify_masses
+    from vectorai.model.style import Style
+
+    targets = [str(t) for t in op["targets"]]
+    style = Style.from_dict(op["style"]) if isinstance(op.get("style"), dict) else None
+    unify_masses(
+        scene,
+        targets,
+        str(op["id"]),
+        style=style,
+        remove_sources=bool(op.get("remove_sources", True)),
+        layer_id=op.get("layer"),
+        parent_id=op.get("parent"),
+    )
+
+
+@register_op("abstract_silhouette")
+def _op_abstract_silhouette(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.simplification import node_to_abstract_path_d
+
+    target_id = str(op["target"])
+    ctx = scene.find_node_with_parent(target_id)
+    if ctx is None:
+        raise ValueError(f"abstract_silhouette target {target_id!r} not found")
+    node, parent = ctx
+    d = node_to_abstract_path_d(node, tolerance=float(op.get("tolerance", 3.0)))
+    _replace_or_attach_path(scene, op, d, "abstract_silhouette", node, parent)
+
+
+@register_op("shape_language")
+def _op_shape_language(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.simplification import apply_shape_language
+
+    target_id = str(op["target"])
+    ctx = scene.find_node_with_parent(target_id)
+    if ctx is None:
+        raise ValueError(f"shape_language target {target_id!r} not found")
+    node, parent = ctx
+    ep = node_to_editable_path(node)
+    d = apply_shape_language(
+        ep.to_svg_d(),
+        language=str(op.get("language", "round")),
+        strength=float(op.get("strength", 0.5)),
+        seed=int(op.get("seed", 42)),
+        precision=int(op.get("precision", 2)),
+    )
+    _replace_or_attach_path(scene, op, d, "shape_language", node, parent)
+
+
+@register_op("exaggerate_proportions")
+def _op_exaggerate_proportions(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.simplification import exaggerate_proportions
+
+    exaggerate_proportions(
+        scene,
+        str(op["target"]),
+        scale_x=float(op.get("scale_x", 1.0)),
+        scale_y=float(op.get("scale_y", 1.0)),
+        skew_x=float(op.get("skew_x", 0.0)),
+        pivot=str(op.get("pivot", "center")),
+    )
+
+
+@register_op("prune_details")
+def _op_prune_details(scene: Scene, op: dict[str, Any]) -> None:
+    from vectorai.art.simplification import prune_irrelevant_details
+
+    prune_irrelevant_details(
+        scene,
+        min_visual_ratio=float(op.get("min_visual_ratio", 0.0015)),
+        dry_run=bool(op.get("dry_run", False)),
+    )

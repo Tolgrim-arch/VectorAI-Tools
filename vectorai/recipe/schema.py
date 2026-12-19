@@ -551,6 +551,41 @@ OP_SPECS: dict[str, dict[str, Any]] = {
         "optional": ["count", "spacing", "scale_jitter", "rotate_jitter", "lightness_jitter", "seed", "id_prefix"],
         "example": {"op": "procedural_variation", "target": "leaf", "count": 4, "spacing": [60, 0], "seed": 12},
     },
+    "unify_masses": {
+        "category": "art",
+        "summary": "Merge two or more overlapping shapes into one cohesive silhouette mass.",
+        "required": ["id", "targets"],
+        "optional": ["style", "remove_sources", "layer", "parent"],
+        "example": {"op": "unify_masses", "id": "torso_mass", "targets": ["chest", "hips"], "remove_sources": True},
+    },
+    "abstract_silhouette": {
+        "category": "art",
+        "summary": "Simplify and abstract a node's silhouette while preserving characteristic landmarks.",
+        "required": ["target"],
+        "optional": ["id", "tolerance", "replace", "style", "layer", "parent"],
+        "example": {"op": "abstract_silhouette", "target": "bird_body", "tolerance": 4.0, "replace": True},
+    },
+    "shape_language": {
+        "category": "art",
+        "summary": "Transform a contour toward a cohesive shape language (round, square, triangular, organic).",
+        "required": ["target", "language"],
+        "optional": ["id", "strength", "seed", "precision", "replace", "style", "layer", "parent"],
+        "example": {"op": "shape_language", "target": "mascot_body", "language": "round", "strength": 0.6, "replace": True},
+    },
+    "exaggerate_proportions": {
+        "category": "art",
+        "summary": "Apply intentional proportion exaggeration or caricaturization around a semantic pivot.",
+        "required": ["target"],
+        "optional": ["scale_x", "scale_y", "skew_x", "pivot"],
+        "example": {"op": "exaggerate_proportions", "target": "head_group", "scale_x": 1.25, "scale_y": 1.2, "pivot": "bottom"},
+    },
+    "prune_details": {
+        "category": "art",
+        "summary": "Prune visually irrelevant micro-details below a relative canvas area ratio (no arbitrary node cap).",
+        "required": [],
+        "optional": ["min_visual_ratio", "dry_run"],
+        "example": {"op": "prune_details", "min_visual_ratio": 0.0015},
+    },
 }
 
 
