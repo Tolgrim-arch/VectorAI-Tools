@@ -58,7 +58,8 @@
       const dx = (hashUnit(step, 1, cfg.seed) - 0.5) * 3.0 * amp;
       const dy = (hashUnit(step, 2, cfg.seed) - 0.5) * 3.0 * amp;
       const deg = (hashUnit(step, 3, cfg.seed) - 0.5) * 2.0 * amp;
-      el.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) rotate(${deg.toFixed(2)}deg)`;
+      el.style.translate = `${dx.toFixed(2)}px ${dy.toFixed(2)}px`;
+      el.style.rotate = `${deg.toFixed(2)}deg`;
     }
 
     // 2. SVG Filter chain for static wobble, temporal line boil, cutout shadow & ink bleed
