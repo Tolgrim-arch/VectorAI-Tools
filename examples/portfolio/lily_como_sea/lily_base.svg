@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="325" viewBox="0 0 280 325">
+  <g id="main" data-layer="true">
+    <rect id="bg" fill="#ffffff" x="0" y="0" width="280" height="325" />
+    <g id="lily_root">
+      <g id="hair_back_group">
+        <path id="hair_back" fill="#9357f5" d="M 88 92 L 194 92 L 205.0 199.0 Q 208.0 204.0 202.0 204.0 L 76.0 204.0 Q 70.0 204.0 73.0 199.0 Z" />
+      </g>
+      <rect id="pants" fill="#a56eff" x="122" y="244" width="36" height="54" />
+      <path id="foot_l" fill="#2b2b2b" d="M 134 294 Q 138 294 136 300 L 135 305 Q 134 309 128 309 L 114 309 Q 108 309 112 304 L 122 296 Q 126 294 134 294 Z" />
+      <path id="foot_r" fill="#2b2b2b" d="M 146 294 Q 154 294 158 296 L 168 304 Q 172 309 166 309 L 152 309 Q 146 309 145 305 L 144 300 Q 142 294 146 294 Z" />
+      <path id="sweater" fill="#4b3869" d="M 128 184 L 152 184 Q 166 196 184 232 Q 190 248 172 248 L 108 248 Q 90 248 96 232 Q 114 196 128 184 Z" />
+      <rect id="neck" fill="#4b3869" x="128" y="168" width="24" height="24" rx="6" />
+      <ellipse id="hand_l" fill="#ffd0c2" cx="122" cy="230" rx="9" ry="6" />
+      <ellipse id="hand_r" fill="#ffd0c2" cx="158" cy="230" rx="9" ry="6" />
+      <g id="head_group">
+        <rect id="head" fill="#ffd0c2" x="100" y="82" width="80" height="92" rx="30" />
+        <circle id="ear_r" fill="#ffd0c2" cx="182" cy="128" r="10" />
+        <g id="eye_l" data-tags="eye,face_rig">
+          <ellipse id="eye_l_sclera" fill="#ffffff" stroke="none" cx="128" cy="128" rx="12" ry="13" />
+          <g id="eye_l_pupil" data-tags="pupil">
+            <ellipse id="eye_l_pupil_core" fill="#1e293b" stroke="none" cx="128" cy="128" rx="5.04" ry="5.85" />
+            <circle id="eye_l_highlight" fill="#ffffff" stroke="none" cx="126.589" cy="126.362" r="1.613" />
+          </g>
+          <path id="eye_l_eyelid" data-tags="eyelid" fill="#a56eff" stroke="none" d="M 115 114 L 141 114 L 141 126.44 Q 128 127.31 115 126.44 Z" />
+        </g>
+        <g id="eye_r" data-tags="eye,face_rig">
+          <ellipse id="eye_r_sclera" fill="#ffffff" stroke="none" cx="156" cy="128" rx="12" ry="13" />
+          <g id="eye_r_pupil" data-tags="pupil">
+            <ellipse id="eye_r_pupil_core" fill="#1e293b" stroke="none" cx="156" cy="128" rx="5.04" ry="5.85" />
+            <circle id="eye_r_highlight" fill="#ffffff" stroke="none" cx="154.589" cy="126.362" r="1.613" />
+          </g>
+          <path id="eye_r_eyelid" data-tags="eyelid" fill="#a56eff" stroke="none" d="M 143 114 L 169 114 L 169 126.44 Q 156 127.31 143 126.44 Z" />
+        </g>
+        <circle id="nose" fill="#f2a490" cx="141" cy="146" r="5.5" />
+        <g id="mouth" data-tags="mouth,face_rig,viseme:frown">
+          <path id="mouth_shape" fill="none" stroke="#d87a62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M 136 162.75 Q 146 156.5 156 162.75" />
+        </g>
+        <path id="hair_front" fill="#a56eff" d="M 84 106 Q 84 44 144 48 Q 192 54 194 100 L 124 100 Q 116.0 150 113.0 199.0 Q 112.0 204.0 107.0 204.0 L 76.0 204.0 Q 70.0 204.0 72.0 199.0 Q 76.0 150 84 106 Z" />
+      </g>
+    </g>
+  </g>
+</svg>
