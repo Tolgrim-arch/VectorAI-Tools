@@ -732,7 +732,8 @@ def compile_storyboard_to_hyperframes_html(
     window.hyperframesSeek = seekTo;
     window.__hfSeek = seekTo;
     window.seekTo = seekTo;
-    seekTo(0);
+    const _initT = parseFloat(new URLSearchParams(window.location.search).get("t") || "0");
+    seekTo(Number.isFinite(_initT) ? _initT : 0);
   </script>
 </body>
 </html>
