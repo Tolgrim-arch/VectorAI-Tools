@@ -721,6 +721,18 @@ def _cmd_self_review(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_portability(args: argparse.Namespace) -> int:
+    from vectorai.export.compat import audit_bundle_portability
+
+    report = audit_bundle_portability(args.path, allow_urls=tuple(args.allow_url or ()), git_tracked_only=args.git_tracked)
+    _emit(
+        {"schema_version": 1, **report},
+        as_json=args.json,
+        text=f"Portability: ok={report['ok']}, files={report['files_scanned']}, errors={len(report['errors'])}, warnings={len(report['warnings'])}",
+    )
+    return 0 if report["ok"] else 6
+
+
 def _cmd_color(args: argparse.Namespace) -> int:
     action = args.color_cmd
     if action == "describe":
@@ -1573,6 +1585,14 @@ def build_parser() -> AgentArgumentParser:
     p_crit.add_argument("--sizes", default="16,32,64,128", help="Comma-separated target pixel sizes for legibility analysis.")
     p_crit.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_crit.set_defaults(func=_cmd_critique)
+
+    # portability
+    p_port = sub.add_parser("portability", help="Check a delivery folder works offline elsewhere: no CDN/remote loads, web fonts, absolute local paths or tool-state dirs. Exit 6 on errors.")
+    p_port.add_argument("path", help="Folder or file to scan.")
+    p_port.add_argument("--allow-url", action="append", help="URL prefix allowed to be loaded (repeatable).")
+    p_port.add_argument("--git-tracked", action="store_true", help="Scan only files tracked by git (skip ignored local caches).")
+    p_port.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_port.set_defaults(func=_cmd_portability)
 
     # self-review
     p_sr = sub.add_parser("self-review", help="Run every static audit (composition, art direction, lineless, layers, ids) as one report: objective errors vs heuristics, weakest area, visual-judgement checklist. No scores.")

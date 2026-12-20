@@ -2,6 +2,11 @@
 
 Compact state for resuming work after a context reset. Newest entry first. Keep it short.
 
+## 2026-12-20 — PHASE 09 closed → PHASE 10
+
+- **Phase:** PHASE 09 complete (`vectorai portability`; removed committed HF state; measurements recorded).
+- **Next concrete action:** PHASE 10 — run benchmarks A–D from the directive as *controlled internal validation* (not independent), keep historical benchmarks untouched, write final report.
+
 ## 2026-12-20 — PHASE 08 closed → PHASE 09
 
 - **Phase:** PHASE 08 complete (`self_review` + CLI `self-review`; tangent/z-order false positives fixed; KI-12 resolved).

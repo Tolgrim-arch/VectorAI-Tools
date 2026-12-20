@@ -95,7 +95,8 @@ def main() -> None:
     from vectorai.inspect.art_direction import audit_storyboard_shots
 
     out["audit"] = audit_storyboard_shots(sb)
-    (HERE / "film_report.json").write_text(json.dumps(out, indent=2, default=str), encoding="utf-8")
+    text = json.dumps(out, indent=2, default=str).replace(str(HERE) + "/", "").replace(str(HERE), ".")
+    (HERE / "film_report.json").write_text(text, encoding="utf-8")  # bundle-relative paths only
 
 
 if __name__ == "__main__":

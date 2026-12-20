@@ -13,3 +13,6 @@ venv/
 htmlcov/
 *.swp
 .DS_Store
+
+# HyperFrames CLI local state/history
+.hyperframes/

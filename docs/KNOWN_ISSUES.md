@@ -21,9 +21,10 @@ Issues marked **Needs Investigation** reflect observed symptoms in production ar
 | `KI-13` | Character Views | Alternative views are face turns + offsets; no body turnaround construction (and no 3D reconstruction is promised). | Open | PHASE 05 follow-up / PHASE 07 |
 | `KI-14` | Character Construction | Hands are mittens; no finger/hand-pose primitive. | Open | PHASE 07 |
 | `KI-15` | Environments | `Perspective.box`/`room` are linear-perspective helpers only: no curved surfaces, no 3-point perspective, no automatic occlusion/clipping of props against walls (authors order layers). | Open | Future |
-| `KI-17` | Motion / HyperFrames | HyperFrames warns `composition_file_too_large` for multi-shot storyboards (single-file compile, no sub-compositions); in this container Chrome lacks `HeadlessExperimental` so HF falls back to screenshot capture (correct, slower). | Open | PHASE 09 |
+| `KI-17` | Motion / HyperFrames | HyperFrames warns `composition_file_too_large` for multi-shot storyboards (single-file compile, no sub-compositions); in this container Chrome lacks `HeadlessExperimental` so HF falls back to screenshot capture (correct, slower). | Open (environmental; reviewed in PHASE 09, no engine change needed) | Future |
 | `KI-18` | Motion / Acting | Acting beats animate a character as a whole (squash, hop, lean, nod); pose-to-pose limb acting inside one shot still needs the author to swap poses between shots (no per-limb IK tracks yet). | Open | Future |
 | `KI-19` | Diagnostics | `element_tangent` is still measured on bounding boxes of objects, so intentional rhythm (evenly spaced panels) and grounded contact (trees on a shoreline) are reported as objective defects; the agent must judge them. `self-review` exits 0 (report, not gate). | Open | Future |
+| `KI-20` | Portability | Historical benchmarks `Benchmark-A1/index.html` and `Benchmark-B1/index.html` load GSAP from a CDN (`vectorai portability . --git-tracked` reports them). Kept intact on purpose (historical records must not be rewritten); engine-generated HTML has no remote loads. | Open (by policy) | — |
 | `KI-16` | Environments | Characters placed in environments have no automatic lighting/color integration (rim/ambient tint must be authored); scale comes from `Perspective.scale_at` but the foot anchor is supplied by the author. | Open | PHASE 08 |
 
 ## Maintenance Rule

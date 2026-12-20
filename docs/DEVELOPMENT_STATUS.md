@@ -1,12 +1,20 @@
 # Development Status
 
-**Current State:** PHASE 08 Complete — **PHASE 09** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
+**Current State:** PHASE 09 Complete — **PHASE 10** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
 
-**Next Phase:** `PHASE 09 — Efficiency & Portability`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
+**Next Phase:** `PHASE 10 — Independent Validation`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
 
 ---
 
 ## Phase Log
+
+### PHASE 09 — Efficiency & Portability (`COMPLETE`)
+
+- **Audit first:** scanned the tracked repository for remote loads, web fonts, absolute machine paths and tool-state files. Found (a) a HyperFrames CLI state folder `portfolio/phase07_motion/hyperframes/.hyperframes/` with `/root/...` paths, committed by mistake in PHASE 07; (b) absolute paths in `film_report.json`; (c) GSAP CDN loads in the historical benchmarks A1/B1.
+- **Implemented:** `audit_bundle_portability` in [`vectorai/export/compat.py`](../vectorai/export/compat.py) and CLI `vectorai portability <dir> [--git-tracked] [--allow-url ...] --json` (exit 6 on errors): remote resources loaded by HTML/CSS/JS/SVG, web fonts, absolute local paths, tool/cache folders; plain hyperlinks are warnings. Complements the existing SVG-level `audit_export_compatibility`.
+- **Fixed:** removed the `.hyperframes/` state from git and ignored it; `film.py` writes bundle-relative paths. `vectorai portability portfolio --git-tracked` → ok (221 files). Whole repo → only KI-20 (historical benchmarks, preserved by policy).
+- **Efficiency (measured):** PHASE 06 scenes (110–294 nodes) build in ≤ 0.02 s; `self_review` 0.02–0.13 s; Python storyboard render of the 12 s film ≈ 30 s incl. GIF; HyperFrames render 8.5–9 s (screenshot mode). Re-running the generators gives byte-identical MP4/PNG (determinism). No optimization was warranted by these numbers.
+- **Verified:** `tests/test_phase09_portability.py` (4 tests incl. CLI exit code); full `pytest` and `ruff check .` green.
 
 ### PHASE 08 — Creative Autonomy, Self-Critique & Skills Consolidation (`COMPLETE`)
 
