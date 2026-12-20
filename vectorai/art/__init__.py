@@ -14,6 +14,15 @@ from vectorai.art.character_rig import (
     rubber_hose_limb_d,
     set_anatomical_pivot,
 )
+from vectorai.art.choreography import (
+    BeatGrid,
+    TransitionSpec,
+    build_transition_group,
+    macro_beat_pulse,
+    macro_orbit_float,
+    macro_punch_in,
+    macro_stomp_impact,
+)
 from vectorai.art.motion_dynamics import (
     anticipation_overshoot_ease,
     build_impact_dust_ops,
@@ -46,6 +55,7 @@ from vectorai.art.organic import (
     painterly_stroke_d,
     validate_organic_integrity,
 )
+from vectorai.art.preproduction import CreativeBrief, StyleBible
 from vectorai.art.projection import (
     build_procedural_variations,
     build_projected_3d,
@@ -62,6 +72,7 @@ from vectorai.art.rig_motion import (
     silicone_limb_d,
     solve_two_bone_ik,
 )
+from vectorai.art.rig_tracks import apply_behavior_tracks
 from vectorai.art.shading import (
     adjust_color,
     apply_volume_gradient,
@@ -89,6 +100,13 @@ from vectorai.art.simplification import (
     prune_irrelevant_details,
     unify_masses,
 )
+from vectorai.art.storyboard import (
+    Shot,
+    Storyboard,
+    compile_storyboard_to_hyperframes_html,
+    evaluate_storyboard_scene,
+    render_storyboard_media,
+)
 from vectorai.art.tech_explainer import (
     VALID_CHART_KINDS,
     build_asset_kit_plan,
@@ -111,16 +129,23 @@ __all__ = [
     "VALID_HANDCRAFTED_MODES",
     "VALID_MATERIALS",
     "VALID_VISEMES",
+    "BeatGrid",
     "Bone",
     "CameraShake",
+    "CreativeBrief",
     "Keyframe",
+    "Shot",
     "SkeletonRig",
+    "Storyboard",
+    "StyleBible",
     "Timeline",
     "Track",
+    "TransitionSpec",
     "abstract_silhouette",
     "adjust_color",
     "analyze_shape_hierarchy",
     "anticipation_overshoot_ease",
+    "apply_behavior_tracks",
     "apply_material_finish",
     "apply_shape_language",
     "apply_squash_stretch",
@@ -150,12 +175,15 @@ __all__ = [
     "build_smear_arc_d",
     "build_specular_highlight",
     "build_stippling",
+    "build_transition_group",
+    "compile_storyboard_to_hyperframes_html",
     "compile_timeline_to_hyperframes_html",
     "compute_pressure_widths",
     "create_procedural_pattern",
     "deform_silhouette_local_d",
     "deterministic_blink",
     "evaluate_easing",
+    "evaluate_storyboard_scene",
     "evaluate_timeline_scene",
     "evaluate_walk_cycle",
     "exaggerate_proportions",
@@ -166,6 +194,10 @@ __all__ = [
     "foreshorten_path_d",
     "handcrafted_contour_d",
     "idle_breathe",
+    "macro_beat_pulse",
+    "macro_orbit_float",
+    "macro_punch_in",
+    "macro_stomp_impact",
     "morph_paths_d",
     "motion_arc_point",
     "mouth_viseme_d",
@@ -174,6 +206,7 @@ __all__ = [
     "organic_curve_d",
     "painterly_stroke_d",
     "prune_irrelevant_details",
+    "render_storyboard_media",
     "resolve_semantic_pivot",
     "rubber_hose_limb_d",
     "secondary_follow_through",

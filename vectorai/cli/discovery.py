@@ -275,3 +275,217 @@ def build_command_catalog(
         },
         "command": _describe_parser(node, traversed, summary, recursive=recursive, compact=compact),
     }
+
+
+PYTHON_API_CATEGORIES: dict[str, list[str]] = {
+    "scene": [
+        "Scene",
+        "LayerNode",
+        "GroupNode",
+        "PathNode",
+        "RectNode",
+        "CircleNode",
+        "EllipseNode",
+        "PolygonNode",
+        "PolylineNode",
+        "LineNode",
+        "TextNode",
+        "Style",
+    ],
+    "geometry": [
+        "Point2D",
+        "BBox",
+        "Transform2D",
+        "normalize_point",
+        "normalize_points",
+        "organic_blob_d",
+        "organic_curve_d",
+    ],
+    "export": [
+        "export_svg",
+        "write_svg",
+        "export_hyperframes_html",
+        "build_hyperframes_scene_html",
+        "MOTION_SAFE_ZONES",
+    ],
+    "preproduction": ["CreativeBrief", "StyleBible"],
+    "storyboard": [
+        "Storyboard",
+        "Shot",
+        "evaluate_storyboard_scene",
+        "render_storyboard_media",
+        "compile_storyboard_to_hyperframes_html",
+    ],
+    "motion": [
+        "Timeline",
+        "Track",
+        "Keyframe",
+        "CameraShake",
+        "BeatGrid",
+        "TransitionSpec",
+        "evaluate_timeline_scene",
+        "compile_timeline_to_hyperframes_html",
+        "macro_punch_in",
+        "macro_stomp_impact",
+        "macro_beat_pulse",
+        "macro_orbit_float",
+        "apply_behavior_tracks",
+    ],
+    "rigging": [
+        "SkeletonRig",
+        "Bone",
+        "solve_two_bone_ik",
+        "build_cartoon_eye_rig",
+        "build_expressive_brow",
+        "build_mouth_rig",
+        "build_rubber_hose_limb",
+        "apply_squash_stretch",
+        "set_anatomical_pivot",
+    ],
+    "workflow": ["Production"],
+}
+
+_API_EXAMPLES: dict[str, str] = {
+    "Scene": "import vectorai as va\ns = va.Scene(width=512, height=512, background='#faf7f2')\ns.add_layer('main')\ns.add_node(va.CircleNode(id='dot', cx=256, cy=256, r=80, style=va.Style(fill='#e76f51')))\nva.export_svg(s, 'out.svg')",
+    "export_svg": "import vectorai as va\nsvg_text = va.export_svg(scene, 'out.svg')  # writes file and returns SVG string",
+    "Production": "import vectorai as va\np = va.Production('demo', width=1080, height=1920, fps=24)\ns = p.create_scene('s1', background='#faf7f2')\np.add_shot('shot_1', s, duration=2.0)\nhtml = p.compile_hyperframes('index.html')",
+    "Storyboard": "import vectorai as va\nsb = va.Storyboard(name='spot', shots=[va.Shot(id='s1', scene=scene, duration=2.0)], width=1080, height=1920, fps=24)\nhtml = va.compile_storyboard_to_hyperframes_html(sb)",
+    "SkeletonRig": "import vectorai as va\nrig = va.SkeletonRig()\nrig.add_bone(va.Bone(name='root', x=256, y=300, length=80, angle_deg=-90))",
+}
+
+
+def _describe_callable(obj: Any) -> dict[str, Any]:
+    import inspect
+
+    sig = inspect.signature(obj)
+    params: list[dict[str, Any]] = []
+    for p in sig.parameters.values():
+        entry: dict[str, Any] = {
+            "name": p.name,
+            "kind": p.kind.name.lower(),
+            "required": p.default is inspect.Parameter.empty
+            and p.kind not in (inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.VAR_KEYWORD),
+        }
+        if p.annotation is not inspect.Parameter.empty:
+            entry["type"] = str(p.annotation)
+        if p.default is not inspect.Parameter.empty:
+            entry["default"] = repr(p.default)
+        params.append(entry)
+    out: dict[str, Any] = {
+        "signature": str(sig),
+        "parameters": params,
+    }
+    if sig.return_annotation is not inspect.Signature.empty:
+        out["returns"] = str(sig.return_annotation)
+    return out
+
+
+def inspect_python_api_symbol(symbol_name: str) -> dict[str, Any]:
+    """Introspect a live public symbol (or Class.method) from the top-level vectorai package."""
+    import inspect
+
+    import vectorai
+
+    parts = symbol_name.split(".")
+    root_name = parts[0]
+    if not hasattr(vectorai, root_name):
+        available = sorted(getattr(vectorai, "__all__", []))
+        raise ValueError(
+            f"Unknown public API symbol {symbol_name!r}. "
+            f"Run 'vectorai api --json --compact' to list all {len(available)} public symbols."
+        )
+    obj: Any = getattr(vectorai, root_name)
+    for attr in parts[1:]:
+        if not hasattr(obj, attr):
+            public_methods = sorted(
+                m for m in dir(obj) if not m.startswith("_") and callable(getattr(obj, m, None))
+            )
+            raise ValueError(
+                f"Symbol {root_name!r} has no attribute {attr!r}. "
+                f"Public methods: {public_methods[:15]}."
+            )
+        obj = getattr(obj, attr)
+
+    doc = inspect.getdoc(obj) or ""
+    info: dict[str, Any] = {
+        "ok": True,
+        "schema_version": 1,
+        "symbol": symbol_name,
+        "import": f"from vectorai import {root_name}",
+        "kind": "class" if inspect.isclass(obj) else ("function" if callable(obj) else "constant"),
+        "module": getattr(obj, "__module__", "vectorai"),
+        "summary": doc.splitlines()[0] if doc else "",
+        "doc": doc,
+    }
+    if callable(obj):
+        try:
+            info.update(_describe_callable(obj))
+        except (TypeError, ValueError):
+            pass
+    if inspect.isclass(obj):
+        methods: dict[str, str] = {}
+        for m_name in sorted(dir(obj)):
+            if m_name.startswith("_"):
+                continue
+            member = getattr(obj, m_name, None)
+            if callable(member):
+                try:
+                    methods[m_name] = str(inspect.signature(member))
+                except (TypeError, ValueError):
+                    methods[m_name] = "(...)"
+        info["methods"] = methods
+    if symbol_name in _API_EXAMPLES:
+        info["example"] = _API_EXAMPLES[symbol_name]
+    return info
+
+
+def build_python_api_catalog(
+    *,
+    category: str | None = None,
+    compact: bool = False,
+) -> dict[str, Any]:
+    """Return a live, introspected catalog of VectorAI-Tools' public Python API."""
+    import inspect
+
+    import vectorai
+
+    if category is not None and category not in PYTHON_API_CATEGORIES:
+        raise ValueError(
+            f"Unknown API category {category!r}. "
+            f"Available categories: {sorted(PYTHON_API_CATEGORIES.keys())}."
+        )
+    selected = (
+        {category: PYTHON_API_CATEGORIES[category]}
+        if category is not None
+        else PYTHON_API_CATEGORIES
+    )
+    categories_out: dict[str, list[dict[str, Any]]] = {}
+    for cat, names in selected.items():
+        entries: list[dict[str, Any]] = []
+        for name in names:
+            obj = getattr(vectorai, name, None)
+            if obj is None:
+                continue
+            doc = inspect.getdoc(obj) or ""
+            entry: dict[str, Any] = {
+                "symbol": name,
+                "kind": "class" if inspect.isclass(obj) else ("function" if callable(obj) else "constant"),
+                "summary": doc.splitlines()[0] if doc else "",
+            }
+            if callable(obj) and not compact:
+                try:
+                    entry["signature"] = str(inspect.signature(obj))
+                except (TypeError, ValueError):
+                    pass
+            entries.append(entry)
+        categories_out[cat] = entries
+
+    return {
+        "ok": True,
+        "schema_version": 1,
+        "program": "vectorai",
+        "version": __version__,
+        "import_hint": "import vectorai as va",
+        "inspect_hint": "vectorai api <SymbolName> --json --compact",
+        "categories": categories_out,
+    }

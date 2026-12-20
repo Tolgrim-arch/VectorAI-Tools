@@ -36,18 +36,51 @@ class Point2D:
     def to_list(self) -> list[float]:
         return [float(self.x), float(self.y)]
 
+    def __iter__(self):
+        yield self.x
+        yield self.y
+
+    def __len__(self) -> int:
+        return 2
+
+    def __getitem__(self, index: int) -> float:
+        if index == 0:
+            return self.x
+        if index == 1:
+            return self.y
+        raise IndexError(f"Point2D index out of range: {index} (expected 0 for x or 1 for y)")
+
     @classmethod
     def from_any(cls, value: Point2D | Sequence[float] | dict[str, Any]) -> Point2D:
         if isinstance(value, Point2D):
             return value
         if isinstance(value, dict):
+            if "x" not in value or "y" not in value:
+                raise ValueError(
+                    f"Invalid point dict {value!r}: expected keys 'x' and 'y' "
+                    "(or pass a Point2D(x, y) or a 2-tuple (x, y))."
+                )
             return cls(float(value["x"]), float(value["y"]))
         if isinstance(value, (list, tuple)) and len(value) == 2:
             return cls(float(value[0]), float(value[1]))
-        raise ValueError(f"Invalid point specification: {value!r}")
+        raise ValueError(
+            f"Invalid point specification: {value!r}. "
+            "Expected Point2D(x, y), a 2-element tuple/list (x, y), or {'x': x, 'y': y}."
+        )
 
-    def distance_to(self, other: Point2D) -> float:
-        return math.hypot(self.x - other.x, self.y - other.y)
+    def distance_to(self, other: Point2D | Sequence[float] | dict[str, Any]) -> float:
+        target = Point2D.from_any(other)
+        return math.hypot(self.x - target.x, self.y - target.y)
+
+
+def normalize_point(value: Point2D | Sequence[float] | dict[str, Any]) -> Point2D:
+    """Normalize a Point2D, (x, y) tuple/list, or {'x': x, 'y': y} dict into a Point2D."""
+    return Point2D.from_any(value)
+
+
+def normalize_points(values: Iterable[Point2D | Sequence[float] | dict[str, Any]]) -> list[Point2D]:
+    """Normalize an iterable of point specifications into a list of Point2D instances."""
+    return [Point2D.from_any(v) for v in values]
 
 
 @dataclass(frozen=True, slots=True)

@@ -16,6 +16,7 @@ Always update `docs/DEVELOPMENT_STATUS.md` (and `docs/KNOWN_ISSUES.md` when appl
 ## Discover On Demand (Low-Token)
 Pass `--json --compact` on any command for single-line machine-readable output:
 - CLI tree & error codes: `vectorai commands --json --compact` (or `vectorai commands <cmd> --json --compact`)
+- Live Python API & signatures: `vectorai api [Symbol] --json --compact` (or `import vectorai as va`)
 - Recipe & edit op schema: `vectorai schema [op] --json --compact`
 - Minimal runnable examples: `vectorai examples [name] --json --compact`
 - Artistic skills (load only what you need): `vectorai skills list --json --compact`, `vectorai skills recommend "<task>" --json`, `vectorai skills read <name> [--section 1..7]`
