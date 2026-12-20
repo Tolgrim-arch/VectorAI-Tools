@@ -1740,6 +1740,27 @@ def build_parser() -> AgentArgumentParser:
     pm_ren.add_argument("--json", action="store_true", help="Emit JSON output.")
     pm_ren.set_defaults(func=_cmd_motion)
 
+    pm_bird = mot_sub.add_parser(
+        "bird",
+        help="Generate a seamless-loop flapping-flight shot of a lineless flat bird rig (dove, pigeon).",
+    )
+    pm_bird.add_argument("-o", "--out", required=True, help="Output .gif, .mp4, or PNG directory path.")
+    pm_bird.add_argument("--species", default="dove", help="Bird species preset (dove, pigeon). Default: dove.")
+    pm_bird.add_argument("--cycles", type=int, default=6, help="Flap cycles in the loop (default: 6).")
+    pm_bird.add_argument("--period", type=float, default=None, help="Seconds per flap (default: species preset).")
+    pm_bird.add_argument("--width", type=int, default=800, help="Canvas width (default: 800).")
+    pm_bird.add_argument("--height", type=int, default=500, help="Canvas height (default: 500).")
+    pm_bird.add_argument("--fps", type=int, default=30, help="Frames per second (default: 30).")
+    pm_bird.add_argument("--bird-scale", type=float, default=1.2, help="Bird rig scale (default: 1.2).")
+    pm_bird.add_argument("--scale", type=float, default=1.0, help="Raster zoom scale (default: 1.0).")
+    pm_bird.add_argument("--scene-out", default=None, help="Optional path to save the editable Scene JSON.")
+    pm_bird.add_argument("--timeline-out", default=None, help="Optional path to save the Timeline v2 JSON.")
+    pm_bird.add_argument("--html-out", default=None, help="Optional HyperFrames HTML output path.")
+    pm_bird.add_argument("--review-sheet", default=None, help="Optional contact sheet PNG path for visual review.")
+    pm_bird.add_argument("--no-render", action="store_true", help="Only write scene/timeline/html; skip raster rendering.")
+    pm_bird.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pm_bird.set_defaults(func=_cmd_motion)
+
     # art-direct (Art Direction, Layout Grids & Anti-PowerPoint Audit)
     p_ad = sub.add_parser("art-direct", help="Compute editorial layout grids, 60-30-10 palette roles, type scales, and run art-direction audits.")
     ad_sub = p_ad.add_subparsers(dest="ad_cmd", metavar="<action>", required=True)
@@ -1845,6 +1866,9 @@ def _cmd_motion(args: argparse.Namespace) -> int:
                 print(name)
         return 0
 
+    if action == "bird":
+        return _cmd_motion_bird(args)
+
     scene_data = json.loads(Path(args.scene).read_text(encoding="utf-8"))
     if "operations" in scene_data or "ops" in scene_data:
         scene = run_recipe(scene_data)
@@ -1886,6 +1910,64 @@ def _cmd_motion(args: argparse.Namespace) -> int:
         return 0
 
     raise ValueError(f"Unsupported motion action: {action}")
+
+
+def _cmd_motion_bird(args: argparse.Namespace) -> int:
+    from vectorai.art.birds import build_bird_flight_scene
+    from vectorai.art.motion_engine import compile_timeline_to_hyperframes_html
+
+    scene, tl = build_bird_flight_scene(
+        species=args.species,
+        width=args.width,
+        height=args.height,
+        cycles=args.cycles,
+        period=args.period,
+        fps=args.fps,
+        bird_scale=args.bird_scale,
+    )
+    payload: dict[str, Any] = {
+        "ok": True,
+        "species": args.species,
+        "duration": tl.duration,
+        "fps": tl.fps,
+        "loop": True,
+        "rig_ids": sorted(
+            n.id for n in scene.iter_nodes() if n.id and n.id.startswith(args.species.strip().lower())
+            and isinstance(n.metadata.get("pivot"), list)
+        ),
+    }
+    if args.scene_out:
+        Path(args.scene_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.scene_out).write_text(json.dumps(scene.to_dict(), indent=2), encoding="utf-8")
+        payload["scene_output"] = args.scene_out
+    if args.timeline_out:
+        Path(args.timeline_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.timeline_out).write_text(tl.to_json(), encoding="utf-8")
+        payload["timeline_output"] = args.timeline_out
+    if args.html_out:
+        out_html = compile_timeline_to_hyperframes_html(
+            scene, tl, args.html_out, composition_id=f"{args.species}-flight", title=f"{args.species} flight loop"
+        )
+        payload["html_output"] = str(out_html)
+    if not args.no_render:
+        from vectorai.fx.presets import render_timeline_media
+        from vectorai.preview.rasterizer import detect_rasterizer
+
+        if detect_rasterizer() != "resvg_py":
+            raise RuntimeError(
+                "No SVG rasterizer backend found. Install the preview extra with: "
+                "pip install 'vectorai-tools[preview]' (or pass --no-render)."
+            )
+        res = render_timeline_media(scene, tl, args.out, scale=args.scale, review_sheet_path=args.review_sheet)
+        payload["output"] = res["output"]
+        payload["frames"] = res["frames"]
+        if "review" in res:
+            payload["review"] = res["review"]
+    if args.json:
+        print(format_json(payload))
+    else:
+        print(f"Bird flight loop ({args.species}, {tl.duration}s) -> {payload.get('output', 'not rendered')}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
