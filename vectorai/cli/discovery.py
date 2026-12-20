@@ -400,6 +400,16 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "spine_volume_d",
         "skeleton_volume_d",
     ],
+    "environment": [
+        "Perspective",
+        "build_depth_stage",
+        "scatter_points",
+        "ground_node",
+        "polygon_d",
+        "face_node",
+        "build_depth_plane_colors",
+        "build_projected_3d",
+    ],
     "creature": [
         "build_bird",
         "bird_flap_tracks",

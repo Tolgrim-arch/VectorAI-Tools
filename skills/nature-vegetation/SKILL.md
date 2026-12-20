@@ -29,6 +29,7 @@ activation_conditions: [naturaleza, vegetacion, arboles]
 - Formas organicas: `organic_shape` (`blob`, `wave`, `branch`), `skeleton_volume`, `expressive_silhouette`.
 - Distribucion natural: `procedural_variation`, `repeat_along_path` (hojas a lo largo de tallos).
 - Materiales: `material_finish` (`foliage`, `wood`, `stone`, `water`), `stippling`, `cel_shade`.
+- Profundidad y dispersion (API Python): `va.build_depth_stage` (planos atmosfericos con `depth` para parallax), `va.scatter_points` (semilla, distancia minima, zonas a evitar, orden de atras a delante).
 
 ## 4. Construccion progresiva
 1. Establece paleta atmosferica con `vectorai color planes --planes 4`.

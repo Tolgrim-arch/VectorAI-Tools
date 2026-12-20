@@ -28,6 +28,7 @@ activation_conditions: [arquitectura, edificios, fachadas]
 ## 3. Operaciones de VectorAI-Tools
 - Estructura: `project_3d`, `foreshorten`, `rect`, `polygon`, `extrude`, `grid_array`, `linear_array`, `use`.
 - Materiales y luz: `material_finish` (`stone`, `wood`, `glass`, `metal`), `cast_shadow`, `ambient_occlusion` bajo aleros y cornisas.
+- Perspectiva lineal (API Python): `va.Perspective` (`room` 1 punto, `box` 2 puntos, `face_point_proj` para ventanas/puertas), `va.ground_node` + `scale_at(y)` para integrar personajes a escala; ejemplo en `portfolio/phase06_environments/scenes.py`.
 
 ## 4. Construccion progresiva
 1. Define linea de horizonte/proyeccion y bloquea las masas principales del edificio.

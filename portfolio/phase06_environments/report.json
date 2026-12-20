@@ -1,0 +1,51 @@
+{
+  "01_cafe_interior": {
+    "layers": [
+      "room",
+      "back",
+      "props",
+      "lamps",
+      "stools",
+      "actors_back",
+      "counter",
+      "actors_front",
+      "fx"
+    ],
+    "nodes": 214
+  },
+  "02_fantasy_village": {
+    "layers": [
+      "sky",
+      "far_hills",
+      "mid_hills",
+      "near_ground",
+      "houses",
+      "near_trees",
+      "props",
+      "actors",
+      "fx"
+    ],
+    "nodes": 294
+  },
+  "03_tech_workshop": {
+    "layers": [
+      "room",
+      "screens",
+      "benches",
+      "fx",
+      "actors"
+    ],
+    "nodes": 110
+  },
+  "04_lake_tower": {
+    "layers": [
+      "mountains_far",
+      "mountains_mid",
+      "forest_far",
+      "forest_near",
+      "trees_front",
+      "actors"
+    ],
+    "nodes": 206
+  }
+}

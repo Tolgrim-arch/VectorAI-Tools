@@ -20,6 +20,8 @@ Issues marked **Needs Investigation** reflect observed symptoms in production ar
 | `KI-12` | Diagnostics | `review_animation_frames` reports `edge_clipping_frames` on every frame whenever the background is a full-bleed gradient (it compares edge pixels to one background sample). False positive, not a clipping error. | Open | PHASE 08 |
 | `KI-13` | Character Views | Alternative views are face turns + offsets; no body turnaround construction (and no 3D reconstruction is promised). | Open | PHASE 05 follow-up / PHASE 07 |
 | `KI-14` | Character Construction | Hands are mittens; no finger/hand-pose primitive. | Open | PHASE 07 |
+| `KI-15` | Environments | `Perspective.box`/`room` are linear-perspective helpers only: no curved surfaces, no 3-point perspective, no automatic occlusion/clipping of props against walls (authors order layers). | Open | Future |
+| `KI-16` | Environments | Characters placed in environments have no automatic lighting/color integration (rim/ambient tint must be authored); scale comes from `Perspective.scale_at` but the foot anchor is supplied by the author. | Open | PHASE 08 |
 
 ## Maintenance Rule
 
