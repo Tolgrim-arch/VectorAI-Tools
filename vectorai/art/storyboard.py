@@ -723,6 +723,14 @@ def compile_storyboard_to_hyperframes_html(
         const dx = W * 0.5 - cam.x, dy = H * 0.5 - cam.y;
         rig.style.transform = `scale(${{cam.zoom.toFixed(4)}}) rotate(${{(-cam.rot).toFixed(2)}}deg) translate(${{dx.toFixed(2)}}px, ${{dy.toFixed(2)}}px)`;
       }}
+      // 2.5D parallax (same rule as Python: translate(cam_d * (1 - depth)) prepended to the node transform)
+      if (rig) {{
+        const camDx = cam.x - W * 0.5, camDy = cam.y - H * 0.5;
+        rig.querySelectorAll("[data-depth]").forEach((el) => {{
+          const d = parseFloat(el.getAttribute("data-depth") || "1");
+          el.style.translate = Math.abs(d - 1) > 1e-4 ? `${{(camDx * (1 - d)).toFixed(2)}}px ${{(camDy * (1 - d)).toFixed(2)}}px` : "";
+        }});
+      }}
       for (const [tid, p] of Object.entries(byTarget)) {{
         const el = document.getElementById(PREFIX + tid);
         if (!el) continue;
@@ -737,7 +745,17 @@ def compile_storyboard_to_hyperframes_html(
         if (p.squash !== undefined) {{ sy *= (1 + p.squash); sx /= (1 + p.squash); }}
         const skx = p.skew_x || 0, sky = p.skew_y || 0;
         const skewStr = (Math.abs(skx) > 1e-4 || Math.abs(sky) > 1e-4) ? ` skew(${{skx.toFixed(2)}}deg, ${{sky.toFixed(2)}}deg)` : "";
-        el.style.transform = `translate(${{(p.tx || 0).toFixed(2)}}px, ${{(p.ty || 0).toFixed(2)}}px) rotate(${{(p.rotation_deg || 0).toFixed(2)}}deg)${{skewStr}} scale(${{sx.toFixed(4)}}, ${{sy.toFixed(4)}})`;
+        // Compose like Python: base(node.transform) · T(pivot + t) · R · K · S · T(-pivot).
+        // A CSS transform replaces the SVG transform attribute, so the base matrix is re-applied explicitly.
+        if (el.__vaiBase === undefined) {{
+          const bv = el.transform && el.transform.baseVal;
+          const bm = bv && bv.numberOfItems ? bv.consolidate().matrix : null;
+          el.__vaiBase = bm ? `matrix(${{bm.a}},${{bm.b}},${{bm.c}},${{bm.d}},${{bm.e}},${{bm.f}}) ` : "";
+        }}
+        const pvx = parseFloat(el.dataset.pivotX || "0"), pvy = parseFloat(el.dataset.pivotY || "0");
+        el.style.transformBox = "view-box";
+        el.style.transformOrigin = "0px 0px";
+        el.style.transform = `${{el.__vaiBase}}translate(${{(pvx + (p.tx || 0)).toFixed(3)}}px, ${{(pvy + (p.ty || 0)).toFixed(3)}}px) rotate(${{(p.rotation_deg || 0).toFixed(3)}}deg)${{skewStr}} scale(${{sx.toFixed(5)}}, ${{sy.toFixed(5)}}) translate(${{(-pvx).toFixed(3)}}px, ${{(-pvy).toFixed(3)}}px)`;
       }}
       for (const ct of TL.color_tracks || []) {{
         const col = evalColorTrack(ct, t);
@@ -790,7 +808,7 @@ def compile_storyboard_to_hyperframes_html(
           if (el && frames.length) el.style.display = _lookup(frames) ? "" : "none";
         }}
       }}
-      const svgRoot = document.querySelector(`#shot_cam_${{idx}} svg`);
+      const svgRoot = document.querySelector("#shot_cam_" + idx + " svg");
       if (svgRoot && TL.particle_emitters && TL.particle_emitters.length) {{
         renderParticles(svgRoot, TL.particle_emitters, t);
       }}
@@ -812,6 +830,32 @@ def compile_storyboard_to_hyperframes_html(
       renderTransitions(gt);
     }}
 
+    // HyperFrames drives GSAP-style timelines registered in window.__timelines.
+    // This dependency-free adapter exposes the subset it calls and forwards to seekTo (no GSAP/CDN needed).
+    (function () {{
+      const D = {storyboard.total_duration};
+      let _t = 0;
+      const adapter = {{
+        seek(t) {{ _t = Math.max(0, Math.min(D, Number(t) || 0)); seekTo(_t); return adapter; }},
+        totalTime(t) {{ return t === undefined ? _t : adapter.seek(t); }},
+        time(t) {{ return t === undefined ? _t : adapter.seek(t); }},
+        progress(p) {{ return p === undefined ? (D ? _t / D : 0) : adapter.seek(p * D); }},
+        totalProgress(p) {{ return adapter.progress(p); }},
+        duration() {{ return D; }},
+        totalDuration() {{ return D; }},
+        pause(t) {{ if (t !== undefined) adapter.seek(t); return adapter; }},
+        play() {{ return adapter; }},
+        paused() {{ return true; }},
+        isActive() {{ return false; }},
+        timeScale() {{ return 1; }},
+        getChildren() {{ return []; }},
+        eventCallback() {{ return adapter; }},
+        invalidate() {{ return adapter; }},
+        kill() {{ return adapter; }},
+      }};
+      window.__timelines = window.__timelines || {{}};
+      window.__timelines["{composition_id}"] = adapter;
+    }})();
     window.hyperframesSeek = seekTo;
     window.__hfSeek = seekTo;
     window.seekTo = seekTo;

@@ -1,0 +1,834 @@
+{
+  "python_mp4": {
+    "ok": true,
+    "output": "/home/user/VectorAI-Tools/portfolio/phase07_motion/film_python.mp4",
+    "frames": 288,
+    "fps": 24,
+    "duration": 12.0,
+    "shots": 4,
+    "review": {
+      "frame_count": 288,
+      "size": [
+        960,
+        540
+      ],
+      "median_delta": 0.05135,
+      "frozen_frame_pairs": [
+        [
+          77,
+          78
+        ],
+        [
+          78,
+          79
+        ],
+        [
+          79,
+          80
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          81,
+          82
+        ],
+        [
+          203,
+          204
+        ],
+        [
+          204,
+          205
+        ],
+        [
+          205,
+          206
+        ],
+        [
+          206,
+          207
+        ],
+        [
+          207,
+          208
+        ],
+        [
+          208,
+          209
+        ],
+        [
+          279,
+          280
+        ],
+        [
+          280,
+          281
+        ],
+        [
+          281,
+          282
+        ],
+        [
+          282,
+          283
+        ],
+        [
+          283,
+          284
+        ],
+        [
+          284,
+          285
+        ],
+        [
+          285,
+          286
+        ],
+        [
+          286,
+          287
+        ]
+      ],
+      "sudden_jumps": [
+        {
+          "from": 82,
+          "to": 83,
+          "delta": 0.86522
+        },
+        {
+          "from": 83,
+          "to": 84,
+          "delta": 0.99984
+        },
+        {
+          "from": 84,
+          "to": 85,
+          "delta": 0.80203
+        },
+        {
+          "from": 85,
+          "to": 86,
+          "delta": 0.99927
+        },
+        {
+          "from": 86,
+          "to": 87,
+          "delta": 0.99977
+        },
+        {
+          "from": 148,
+          "to": 149,
+          "delta": 0.92488
+        },
+        {
+          "from": 198,
+          "to": 199,
+          "delta": 0.19926
+        },
+        {
+          "from": 199,
+          "to": 200,
+          "delta": 0.32862
+        },
+        {
+          "from": 200,
+          "to": 201,
+          "delta": 0.32213
+        },
+        {
+          "from": 201,
+          "to": 202,
+          "delta": 0.27624
+        },
+        {
+          "from": 211,
+          "to": 212,
+          "delta": 0.28118
+        },
+        {
+          "from": 212,
+          "to": 213,
+          "delta": 0.32676
+        },
+        {
+          "from": 213,
+          "to": 214,
+          "delta": 0.26823
+        },
+        {
+          "from": 249,
+          "to": 250,
+          "delta": 0.18197
+        }
+      ],
+      "edge_clipping_frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287
+      ],
+      "contact_sheet_path": "/home/user/VectorAI-Tools/portfolio/phase07_motion/review_sheet.png"
+    }
+  },
+  "hyperframes_html": "hyperframes/index.html",
+  "audit": {
+    "ok": true,
+    "shot_count": 4,
+    "total_duration": 12.0,
+    "objective_errors": [],
+    "sequence_warnings": [],
+    "transition_checks": [],
+    "shots": [
+      {
+        "shot_id": "cafe_establish",
+        "narrative_role": "establish",
+        "archetype": "",
+        "window": {
+          "index": 0,
+          "id": "cafe_establish",
+          "start_t": 0.0,
+          "end_t": 3.6,
+          "duration": 3.6,
+          "narrative_role": "establish",
+          "archetype": ""
+        },
+        "samples": [
+          {
+            "sample": "entry",
+            "t": 0.432,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 44,
+              "centered_ratio": 0.295,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          },
+          {
+            "sample": "mid",
+            "t": 1.8,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 65,
+              "centered_ratio": 0.108,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          },
+          {
+            "sample": "exit",
+            "t": 3.168,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 79,
+              "centered_ratio": 0.025,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          }
+        ]
+      },
+      {
+        "shot_id": "mina_hop",
+        "narrative_role": "action",
+        "archetype": "",
+        "window": {
+          "index": 1,
+          "id": "mina_hop",
+          "start_t": 3.6,
+          "end_t": 6.2,
+          "duration": 2.6,
+          "narrative_role": "action",
+          "archetype": ""
+        },
+        "samples": [
+          {
+            "sample": "entry",
+            "t": 3.912,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 80,
+              "centered_ratio": 0.113,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          },
+          {
+            "sample": "mid",
+            "t": 4.9,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 81,
+              "centered_ratio": 0.111,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          },
+          {
+            "sample": "exit",
+            "t": 5.888,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 86,
+              "centered_ratio": 0.105,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          }
+        ]
+      },
+      {
+        "shot_id": "puff_reaction",
+        "narrative_role": "reaction",
+        "archetype": "",
+        "window": {
+          "index": 2,
+          "id": "puff_reaction",
+          "start_t": 6.2,
+          "end_t": 8.6,
+          "duration": 2.4,
+          "narrative_role": "reaction",
+          "archetype": ""
+        },
+        "samples": [
+          {
+            "sample": "entry",
+            "t": 6.488,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 108,
+              "centered_ratio": 0.009,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          },
+          {
+            "sample": "mid",
+            "t": 7.4,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 113,
+              "centered_ratio": 0.009,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          },
+          {
+            "sample": "exit",
+            "t": 8.312,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 115,
+              "centered_ratio": 0.026,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 4,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          }
+        ]
+      },
+      {
+        "shot_id": "lake_finale",
+        "narrative_role": "resolution",
+        "archetype": "",
+        "window": {
+          "index": 3,
+          "id": "lake_finale",
+          "start_t": 8.6,
+          "end_t": 12.0,
+          "duration": 3.4,
+          "narrative_role": "resolution",
+          "archetype": ""
+        },
+        "samples": [
+          {
+            "sample": "entry",
+            "t": 9.008,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 33,
+              "centered_ratio": 0.152,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 2,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          },
+          {
+            "sample": "mid",
+            "t": 10.3,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 45,
+              "centered_ratio": 0.067,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 2,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          },
+          {
+            "sample": "exit",
+            "t": 11.592,
+            "objective_error_count": 0,
+            "heuristic_warning_count": 0,
+            "objective_errors": [],
+            "heuristic_warnings": [],
+            "observations": {
+              "significant_elements": 46,
+              "centered_ratio": 0.109,
+              "powerpoint_risk": false,
+              "font_size_tiers": [],
+              "typography_scale_ratio": 1.0,
+              "vivid_hue_count": 2,
+              "negative_space_ratio": 0.5,
+              "safe_zone": {
+                "x": 57.6,
+                "y": 37.8,
+                "width": 844.8,
+                "height": 448.2,
+                "cx": 480.0,
+                "cy": 261.9
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

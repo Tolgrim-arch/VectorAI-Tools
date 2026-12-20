@@ -252,6 +252,21 @@ def audit_storyboard_shots(
     for idx, win in enumerate(windows):
         sh = storyboard.shots[idx]
         d = win["duration"]
+        # Duplicate ids are an objective error: DOM exporters (HyperFrames) resolve them differently from Python.
+        seen: set[str] = set()
+        dups: set[str] = set()
+        for n in sh.scene.iter_nodes():
+            if n.id in seen:
+                dups.add(n.id)
+            seen.add(n.id)
+        if dups:
+            all_objective_errors.append(
+                {
+                    "code": "duplicate_node_ids",
+                    "shot": sh.id,
+                    "message": f"Shot {sh.id!r} has {len(dups)} duplicated node id(s) (e.g. {sorted(dups)[:5]}); namespace instanced characters (ground_node(namespace=...)).",
+                }
+            )
         sample_points = [
             ("entry", round(win["start_t"] + d * 0.12, 4)),
             ("mid", round(win["start_t"] + d * 0.50, 4)),

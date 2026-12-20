@@ -28,6 +28,7 @@ activation_conditions: [motion, vertical, 9:16]
 ## 3. Operaciones de VectorAI-Tools
 - Rigging estructural: `layer`, `group`, `clip_path`, `anchors`, `transform`.
 - Exportacion opcional: `export --profile hyperframes`, `export --animation spec.json --anim-mode css`, `export --format frames`, `export --format spritesheet`.
+- Verificado con la CLI real (`npx hyperframes@0.10.58 lint` → 0 errores, `render` → MP4) y paridad por fotograma con Python (`portfolio/phase07_motion/parity.py`, MAE < 0.01). Personajes repetidos en una escena: `ground_node(namespace=...)` para ids unicos (el audit los marca como error objetivo).
 
 ## 4. Construccion progresiva
 1. Define el lienzo (`1080x1920` o `540x960` borrador) respetando zonas seguras verticales.

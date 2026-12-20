@@ -2,6 +2,13 @@
 
 Compact state for resuming work after a context reset. Newest entry first. Keep it short.
 
+## 2026-12-20 — PHASE 07 closed → PHASE 08
+
+- **Phase:** PHASE 07 complete (cinematography/acting helpers; real HyperFrames CLI lint+render verified; 5 compiler/runtime parity bugs fixed).
+- **How to re-verify HF:** `python portfolio/phase07_motion/film.py && (cd portfolio/phase07_motion/hyperframes && npx -y hyperframes@0.10.58 lint && npx -y hyperframes@0.10.58 render -o ../film_hyperframes.mp4 --quality draft) && python portfolio/phase07_motion/parity.py`.
+- **Open:** KI-12..18.
+- **Next concrete action:** PHASE 08 — fix KI-12 (edge-clipping false positive on gradients), review self-critique tooling and skills index for consolidation (no mass new skills).
+
 ## 2026-12-20 — PHASE 06 closed → PHASE 07
 
 - **Phase:** PHASE 06 complete (environment primitives + 4 validation scenes); next: PHASE 07 — Motion, Acting & Cinematography.

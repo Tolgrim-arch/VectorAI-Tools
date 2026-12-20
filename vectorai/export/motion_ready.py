@@ -104,6 +104,9 @@ def to_dom_inline_svg(scene: Scene, *, id_prefix: str = "", precision: int = 3) 
     node_lookup = {n.id: n for n in scene.iter_nodes()}
 
     for el in root.iter():
+        # HyperFrames reserves data-layer (deprecated alias of data-track-index); keep our marker under a private name
+        if el.get("data-layer") is not None:
+            el.set("data-vai-layer", el.attrib.pop("data-layer"))
         nid = el.get("id")
         if not nid or nid not in node_lookup:
             continue
@@ -127,7 +130,10 @@ def to_dom_inline_svg(scene: Scene, *, id_prefix: str = "", precision: int = 3) 
             el.set("data-pivot-y", fmt_num(py, 2))
             existing_style = el.get("style", "").strip()
             origin_css = f"transform-box: view-box; transform-origin: {fmt_num(px, 2)}px {fmt_num(py, 2)}px;"
-            el.set("style", f"{existing_style} {origin_css}".strip() if existing_style else origin_css)
+            # CSS transform-origin also re-centres an element's own SVG `transform` attribute in browsers,
+            # which would rotate/scale static parts around the wrong point; only add it where no attribute exists.
+            if el.get("transform") is None:
+                el.set("style", f"{existing_style} {origin_css}".strip() if existing_style else origin_css)
 
     ET.indent(root, space="  ")
     inline_svg = ET.tostring(root, encoding="unicode") + "\n"

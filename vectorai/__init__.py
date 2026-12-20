@@ -35,6 +35,14 @@ from vectorai.art.choreography import (
     macro_punch_in,
     macro_stomp_impact,
 )
+from vectorai.art.cinematography import (
+    ACTING_BEATS,
+    SHOT_SIZES,
+    acting_beat,
+    camera_move,
+    frame_subject,
+    merge_tracks,
+)
 from vectorai.art.composition import (
     ESSENTIAL_INFO_ROLES,
     FULL_BLEED_ART_ROLES,
@@ -53,6 +61,7 @@ from vectorai.art.environment import (
     build_depth_stage,
     face_node,
     ground_node,
+    namespace_ids,
     polygon_d,
     scatter_points,
 )
@@ -168,9 +177,16 @@ __all__ = [
     "FaceStyle",
     "build_face",
     "Perspective",
+    "ACTING_BEATS",
+    "SHOT_SIZES",
+    "acting_beat",
+    "camera_move",
+    "frame_subject",
+    "merge_tracks",
     "build_depth_stage",
     "face_node",
     "ground_node",
+    "namespace_ids",
     "polygon_d",
     "scatter_points",
     "face_style_variant",

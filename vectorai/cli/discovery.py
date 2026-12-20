@@ -400,7 +400,18 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "spine_volume_d",
         "skeleton_volume_d",
     ],
+    "cinematography": [
+        "frame_subject",
+        "camera_move",
+        "acting_beat",
+        "merge_tracks",
+        "SHOT_SIZES",
+        "ACTING_BEATS",
+        "Storyboard",
+        "compile_storyboard_to_hyperframes_html",
+    ],
     "environment": [
+        "namespace_ids",
         "Perspective",
         "build_depth_stage",
         "scatter_points",
