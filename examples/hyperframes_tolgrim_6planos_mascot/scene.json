@@ -1,0 +1,1289 @@
+{
+  "schema_version": 1,
+  "width": 540.0,
+  "height": 960.0,
+  "view_box": [
+    0.0,
+    0.0,
+    540.0,
+    960.0
+  ],
+  "background": "#111827",
+  "title": "Tolgrim-arch \u2014 6-Plane Brand Spot + Mascot",
+  "defs": [
+    {
+      "kind": "filter",
+      "id": "glow_lime",
+      "effect": "neon_glow",
+      "std_deviation": 4.0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "layer",
+      "id": "planos",
+      "children": [
+        {
+          "kind": "group",
+          "id": "plano1",
+          "children": [
+            {
+              "kind": "text",
+              "id": "p1_l1",
+              "style": {
+                "fill": "#faf7f0",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 96,
+                "font_weight": "900"
+              },
+              "x": 44.0,
+              "y": 340.0,
+              "text": "MEET"
+            },
+            {
+              "kind": "rect",
+              "id": "p1_bar",
+              "style": {
+                "fill": "#58cc02"
+              },
+              "x": 44.0,
+              "y": 372.0,
+              "width": 452.0,
+              "height": 18.0,
+              "rx": 9.0,
+              "ry": 9.0
+            },
+            {
+              "kind": "text",
+              "id": "p1_l2",
+              "style": {
+                "fill": "#ffc800",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 82,
+                "font_weight": "900"
+              },
+              "x": 44.0,
+              "y": 480.0,
+              "text": "A BUILDER."
+            },
+            {
+              "kind": "text",
+              "id": "p1_tag",
+              "style": {
+                "fill": "#94a3b8",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 22,
+                "font_weight": "700"
+              },
+              "x": 44.0,
+              "y": 545.0,
+              "text": "@TOLGRIM-ARCH  //  GITHUB"
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "plano2",
+          "children": [
+            {
+              "kind": "text",
+              "id": "p2_h",
+              "style": {
+                "fill": "#111827",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 96,
+                "font_weight": "900"
+              },
+              "x": 44.0,
+              "y": 220.0,
+              "text": "CODE."
+            },
+            {
+              "kind": "group",
+              "id": "p2_code",
+              "transform": {
+                "matrix": [
+                  0.9990482215818578,
+                  -0.043619387365336,
+                  0.043619387365336,
+                  0.9990482215818578,
+                  -17.081726304822666,
+                  12.155566509852235
+                ]
+              },
+              "metadata": {
+                "pivot": [
+                  270.0,
+                  397.5
+                ]
+              },
+              "children": [
+                {
+                  "kind": "rect",
+                  "id": "p2_code_b",
+                  "style": {
+                    "fill": "#020617"
+                  },
+                  "x": 44.0,
+                  "y": 285.0,
+                  "width": 452.0,
+                  "height": 245.0,
+                  "rx": 24.0,
+                  "ry": 24.0
+                },
+                {
+                  "kind": "rect",
+                  "id": "p2_code_f",
+                  "style": {
+                    "fill": "#111827"
+                  },
+                  "x": 44.0,
+                  "y": 275.0,
+                  "width": 452.0,
+                  "height": 245.0,
+                  "rx": 24.0,
+                  "ry": 24.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "p2_d1",
+                  "style": {
+                    "fill": "#ff4b4b"
+                  },
+                  "cx": 76.0,
+                  "cy": 309.0,
+                  "r": 8.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "p2_d2",
+                  "style": {
+                    "fill": "#ffc800"
+                  },
+                  "cx": 102.0,
+                  "cy": 309.0,
+                  "r": 8.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "p2_d3",
+                  "style": {
+                    "fill": "#58cc02"
+                  },
+                  "cx": 128.0,
+                  "cy": 309.0,
+                  "r": 8.0
+                },
+                {
+                  "kind": "path",
+                  "id": "p2_c1",
+                  "style": {
+                    "fill": "none",
+                    "stroke": "#58cc02",
+                    "stroke_width": 14,
+                    "stroke_linecap": "round"
+                  },
+                  "d": "M 76 358 L 280 358"
+                },
+                {
+                  "kind": "path",
+                  "id": "p2_c2",
+                  "style": {
+                    "fill": "none",
+                    "stroke": "#ffc800",
+                    "stroke_width": 14,
+                    "stroke_linecap": "round"
+                  },
+                  "d": "M 104 396 L 410 396"
+                },
+                {
+                  "kind": "path",
+                  "id": "p2_c3",
+                  "style": {
+                    "fill": "none",
+                    "stroke": "#ff4b4b",
+                    "stroke_width": 14,
+                    "stroke_linecap": "round"
+                  },
+                  "d": "M 104 434 L 340 434"
+                },
+                {
+                  "kind": "path",
+                  "id": "p2_c4",
+                  "style": {
+                    "fill": "none",
+                    "stroke": "#faf7f0",
+                    "stroke_width": 14,
+                    "stroke_linecap": "round"
+                  },
+                  "d": "M 76 472 L 250 472"
+                }
+              ]
+            },
+            {
+              "kind": "rect",
+              "id": "p2_rib_bg",
+              "style": {
+                "fill": "#111827"
+              },
+              "x": -40.0,
+              "y": 585.0,
+              "width": 620.0,
+              "height": 56.0
+            },
+            {
+              "kind": "text",
+              "id": "p2_rib_txt",
+              "style": {
+                "fill": "#58cc02",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 24,
+                "font_weight": "900"
+              },
+              "x": 0.0,
+              "y": 622.0,
+              "text": "PYTHON  \u2022  SYSTEMS  \u2022  AI  \u2022  CLI  \u2022  PYTHON  \u2022  SYSTEMS"
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "plano3",
+          "children": [
+            {
+              "kind": "rect",
+              "id": "p3_top",
+              "style": {
+                "fill": "#58cc02"
+              },
+              "x": 0.0,
+              "y": 0.0,
+              "width": 540.0,
+              "height": 440.0
+            },
+            {
+              "kind": "rect",
+              "id": "p3_bot",
+              "style": {
+                "fill": "#111827"
+              },
+              "x": 0.0,
+              "y": 440.0,
+              "width": 540.0,
+              "height": 520.0
+            },
+            {
+              "kind": "text",
+              "id": "p3_h",
+              "style": {
+                "fill": "#111827",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 96,
+                "font_weight": "900",
+                "text_anchor": "middle"
+              },
+              "x": 270.0,
+              "y": 240.0,
+              "text": "GAMES."
+            },
+            {
+              "kind": "group",
+              "id": "p3_gp",
+              "metadata": {
+                "pivot": [
+                  270.0,
+                  535.0
+                ]
+              },
+              "children": [
+                {
+                  "kind": "path",
+                  "id": "g3_b",
+                  "style": {
+                    "fill": "#020617"
+                  },
+                  "transform": {
+                    "matrix": [
+                      1.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0,
+                      12.0
+                    ]
+                  },
+                  "d": "M 110 510 Q 110 440 185 440 L 355 440 Q 430 440 430 510 Q 450 605 398 630 Q 355 648 328 594 L 212 594 Q 185 648 142 630 Q 90 605 110 510 Z"
+                },
+                {
+                  "kind": "path",
+                  "id": "g3_f",
+                  "style": {
+                    "fill": "#faf7f0"
+                  },
+                  "d": "M 110 510 Q 110 440 185 440 L 355 440 Q 430 440 430 510 Q 450 605 398 630 Q 355 648 328 594 L 212 594 Q 185 648 142 630 Q 90 605 110 510 Z"
+                },
+                {
+                  "kind": "rect",
+                  "id": "g3_dh",
+                  "style": {
+                    "fill": "#111827"
+                  },
+                  "x": 152.0,
+                  "y": 508.0,
+                  "width": 58.0,
+                  "height": 18.0,
+                  "rx": 8.0,
+                  "ry": 8.0
+                },
+                {
+                  "kind": "rect",
+                  "id": "g3_dv",
+                  "style": {
+                    "fill": "#111827"
+                  },
+                  "x": 172.0,
+                  "y": 488.0,
+                  "width": 18.0,
+                  "height": 58.0,
+                  "rx": 8.0,
+                  "ry": 8.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "g3_a",
+                  "style": {
+                    "fill": "#58cc02"
+                  },
+                  "cx": 360.0,
+                  "cy": 542.0,
+                  "r": 13.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "g3_b2",
+                  "style": {
+                    "fill": "#ff4b4b"
+                  },
+                  "cx": 386.0,
+                  "cy": 518.0,
+                  "r": 13.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "g3_y",
+                  "style": {
+                    "fill": "#ffc800"
+                  },
+                  "cx": 360.0,
+                  "cy": 494.0,
+                  "r": 13.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "g3_x",
+                  "style": {
+                    "fill": "#111827"
+                  },
+                  "cx": 334.0,
+                  "cy": 518.0,
+                  "r": 13.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "plano4",
+          "children": [
+            {
+              "kind": "text",
+              "id": "p4_h",
+              "style": {
+                "fill": "#faf7f0",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 84,
+                "font_weight": "900"
+              },
+              "x": 44.0,
+              "y": 210.0,
+              "text": "AI TOOLS."
+            },
+            {
+              "kind": "group",
+              "id": "p4_c1",
+              "transform": {
+                "matrix": [
+                  0.9993908270190958,
+                  -0.03489949670250097,
+                  0.03489949670250097,
+                  0.9993908270190958,
+                  -12.137595882787423,
+                  9.637597585444041
+                ]
+              },
+              "metadata": {
+                "pivot": [
+                  270.0,
+                  352.5
+                ]
+              },
+              "children": [
+                {
+                  "kind": "rect",
+                  "id": "p4_c1_b",
+                  "style": {
+                    "fill": "#d6d3c9"
+                  },
+                  "x": 44.0,
+                  "y": 285.0,
+                  "width": 452.0,
+                  "height": 155.0,
+                  "rx": 24.0,
+                  "ry": 24.0
+                },
+                {
+                  "kind": "rect",
+                  "id": "p4_c1_f",
+                  "style": {
+                    "fill": "#faf7f0"
+                  },
+                  "x": 44.0,
+                  "y": 275.0,
+                  "width": 452.0,
+                  "height": 155.0,
+                  "rx": 24.0,
+                  "ry": 24.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "p4_d1",
+                  "style": {
+                    "fill": "#58cc02"
+                  },
+                  "cx": 82.0,
+                  "cy": 320.0,
+                  "r": 14.0
+                },
+                {
+                  "kind": "text",
+                  "id": "p4_n1",
+                  "style": {
+                    "fill": "#111827",
+                    "font_family": "DejaVu Sans, sans-serif",
+                    "font_size": 30,
+                    "font_weight": "900"
+                  },
+                  "x": 108.0,
+                  "y": 329.0,
+                  "text": "VectorAI-Tools"
+                },
+                {
+                  "kind": "text",
+                  "id": "p4_s1",
+                  "style": {
+                    "fill": "#475569",
+                    "font_family": "DejaVu Sans, sans-serif",
+                    "font_size": 19,
+                    "font_weight": "700"
+                  },
+                  "x": 72.0,
+                  "y": 378.0,
+                  "text": "SVG + Motion Engine for AI Agents"
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "p4_c2",
+              "transform": {
+                "matrix": [
+                  0.9993908270190958,
+                  0.03489949670250097,
+                  -0.03489949670250097,
+                  0.9993908270190958,
+                  19.202152156058446,
+                  -9.090560248592055
+                ]
+              },
+              "metadata": {
+                "pivot": [
+                  270.0,
+                  545.5
+                ]
+              },
+              "children": [
+                {
+                  "kind": "rect",
+                  "id": "p4_c2_b",
+                  "style": {
+                    "fill": "#020617"
+                  },
+                  "x": 44.0,
+                  "y": 478.0,
+                  "width": 452.0,
+                  "height": 155.0,
+                  "rx": 24.0,
+                  "ry": 24.0
+                },
+                {
+                  "kind": "rect",
+                  "id": "p4_c2_f",
+                  "style": {
+                    "fill": "#111827"
+                  },
+                  "x": 44.0,
+                  "y": 468.0,
+                  "width": 452.0,
+                  "height": 155.0,
+                  "rx": 24.0,
+                  "ry": 24.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "p4_d2",
+                  "style": {
+                    "fill": "#ffc800"
+                  },
+                  "cx": 82.0,
+                  "cy": 513.0,
+                  "r": 14.0
+                },
+                {
+                  "kind": "text",
+                  "id": "p4_n2",
+                  "style": {
+                    "fill": "#faf7f0",
+                    "font_family": "DejaVu Sans, sans-serif",
+                    "font_size": 30,
+                    "font_weight": "900"
+                  },
+                  "x": 108.0,
+                  "y": 522.0,
+                  "text": "PixelAI-Tools"
+                },
+                {
+                  "kind": "text",
+                  "id": "p4_s2",
+                  "style": {
+                    "fill": "#94a3b8",
+                    "font_family": "DejaVu Sans, sans-serif",
+                    "font_size": 19,
+                    "font_weight": "700"
+                  },
+                  "x": 72.0,
+                  "y": 571.0,
+                  "text": "Deterministic Pixel-Art & Sprites"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "plano5",
+          "children": [
+            {
+              "kind": "text",
+              "id": "p5_h1",
+              "style": {
+                "fill": "#111827",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 92,
+                "font_weight": "900"
+              },
+              "x": 44.0,
+              "y": 220.0,
+              "text": "OPEN"
+            },
+            {
+              "kind": "text",
+              "id": "p5_h2",
+              "style": {
+                "fill": "#ff4b4b",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 92,
+                "font_weight": "900"
+              },
+              "x": 44.0,
+              "y": 314.0,
+              "text": "SOURCE."
+            },
+            {
+              "kind": "path",
+              "id": "p5_main",
+              "style": {
+                "fill": "none",
+                "stroke": "#111827",
+                "stroke_width": 14,
+                "stroke_linecap": "round"
+              },
+              "d": "M 90 500 L 450 500"
+            },
+            {
+              "kind": "path",
+              "id": "p5_feat",
+              "style": {
+                "fill": "none",
+                "stroke": "#ff4b4b",
+                "stroke_width": 12,
+                "stroke_linecap": "round"
+              },
+              "d": "M 160 500 Q 200 400 270 400 L 370 400 Q 420 400 450 500"
+            },
+            {
+              "kind": "circle",
+              "id": "p5_n1",
+              "style": {
+                "fill": "#111827"
+              },
+              "cx": 90.0,
+              "cy": 500.0,
+              "r": 18.0
+            },
+            {
+              "kind": "circle",
+              "id": "p5_n2",
+              "style": {
+                "fill": "#ff4b4b"
+              },
+              "cx": 270.0,
+              "cy": 400.0,
+              "r": 18.0
+            },
+            {
+              "kind": "circle",
+              "id": "p5_n3",
+              "style": {
+                "fill": "#58cc02"
+              },
+              "cx": 450.0,
+              "cy": 500.0,
+              "r": 22.0
+            },
+            {
+              "kind": "text",
+              "id": "p5_sub",
+              "style": {
+                "fill": "#111827",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 22,
+                "font_weight": "900",
+                "text_anchor": "middle"
+              },
+              "x": 270.0,
+              "y": 600.0,
+              "text": "MIT LICENSED  \u2022  FOR AI & HUMANS"
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "plano6",
+          "children": [
+            {
+              "kind": "group",
+              "id": "p6_a",
+              "tags": [
+                "kinetic_text"
+              ],
+              "metadata": {
+                "pivot": [
+                  270.0,
+                  281.44
+                ]
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "p6_a_c0",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#faf7f0",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      93.93,
+                      281.44
+                    ],
+                    "glyph_index": 0
+                  },
+                  "x": 93.93,
+                  "y": 310.0,
+                  "text": "T"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_a_c1",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#faf7f0",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      155.59,
+                      281.44
+                    ],
+                    "glyph_index": 1
+                  },
+                  "x": 155.59,
+                  "y": 310.0,
+                  "text": "O"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_a_c2",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#faf7f0",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      214.58,
+                      281.44
+                    ],
+                    "glyph_index": 2
+                  },
+                  "x": 214.58,
+                  "y": 310.0,
+                  "text": "L"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_a_c3",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#faf7f0",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      272.67,
+                      281.44
+                    ],
+                    "glyph_index": 3
+                  },
+                  "x": 272.67,
+                  "y": 310.0,
+                  "text": "G"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_a_c4",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#faf7f0",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      336.11,
+                      281.44
+                    ],
+                    "glyph_index": 4
+                  },
+                  "x": 336.11,
+                  "y": 310.0,
+                  "text": "R"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_a_c5",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#faf7f0",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      380.85,
+                      281.44
+                    ],
+                    "glyph_index": 5
+                  },
+                  "x": 380.85,
+                  "y": 310.0,
+                  "text": "I"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_a_c6",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#faf7f0",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      434.49,
+                      281.44
+                    ],
+                    "glyph_index": 6
+                  },
+                  "x": 434.49,
+                  "y": 310.0,
+                  "text": "M"
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "p6_b",
+              "tags": [
+                "kinetic_text"
+              ],
+              "metadata": {
+                "pivot": [
+                  270.0,
+                  375.44
+                ]
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "p6_b_c0",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#58cc02",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle",
+                    "filter": "glow_lime"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      144.91,
+                      375.44
+                    ],
+                    "glyph_index": 0
+                  },
+                  "x": 144.91,
+                  "y": 404.0,
+                  "text": "-"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_b_c1",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#58cc02",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle",
+                    "filter": "glow_lime"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      194.1,
+                      375.44
+                    ],
+                    "glyph_index": 1
+                  },
+                  "x": 194.1,
+                  "y": 404.0,
+                  "text": "A"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_b_c2",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#58cc02",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle",
+                    "filter": "glow_lime"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      255.75,
+                      375.44
+                    ],
+                    "glyph_index": 2
+                  },
+                  "x": 255.75,
+                  "y": 404.0,
+                  "text": "R"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_b_c3",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#58cc02",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle",
+                    "filter": "glow_lime"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      317.41,
+                      375.44
+                    ],
+                    "glyph_index": 3
+                  },
+                  "x": 317.41,
+                  "y": 404.0,
+                  "text": "C"
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_b_c4",
+                  "tags": [
+                    "kinetic_glyph"
+                  ],
+                  "style": {
+                    "fill": "#58cc02",
+                    "font_family": "DejaVu Sans, Inter, sans-serif",
+                    "font_size": 84,
+                    "font_weight": "900",
+                    "text_anchor": "middle",
+                    "filter": "glow_lime"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      380.85,
+                      375.44
+                    ],
+                    "glyph_index": 4
+                  },
+                  "x": 380.85,
+                  "y": 404.0,
+                  "text": "H"
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "p6_cta",
+              "metadata": {
+                "pivot": [
+                  270.0,
+                  522.0
+                ]
+              },
+              "children": [
+                {
+                  "kind": "rect",
+                  "id": "p6_cta_b",
+                  "style": {
+                    "fill": "#c28e00"
+                  },
+                  "x": 58.0,
+                  "y": 492.0,
+                  "width": 424.0,
+                  "height": 84.0,
+                  "rx": 28.0,
+                  "ry": 28.0
+                },
+                {
+                  "kind": "rect",
+                  "id": "p6_cta_f",
+                  "style": {
+                    "fill": "#ffc800"
+                  },
+                  "x": 58.0,
+                  "y": 480.0,
+                  "width": 424.0,
+                  "height": 84.0,
+                  "rx": 28.0,
+                  "ry": 28.0
+                },
+                {
+                  "kind": "text",
+                  "id": "p6_url",
+                  "style": {
+                    "fill": "#111827",
+                    "font_family": "DejaVu Sans, sans-serif",
+                    "font_size": 27,
+                    "font_weight": "900",
+                    "text_anchor": "middle"
+                  },
+                  "x": 270.0,
+                  "y": 532.0,
+                  "text": "github.com/Tolgrim-arch"
+                }
+              ]
+            },
+            {
+              "kind": "text",
+              "id": "p6_sub",
+              "style": {
+                "fill": "#94a3b8",
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 22,
+                "font_weight": "900",
+                "text_anchor": "middle",
+                "letter_spacing": 3.0
+              },
+              "x": 270.0,
+              "y": 625.0,
+              "text": "FOLLOW  \u2022  STAR  \u2022  FORK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "layer",
+      "id": "mascot_layer",
+      "children": [
+        {
+          "kind": "group",
+          "id": "mascot_walker",
+          "metadata": {
+            "pivot": [
+              270.0,
+              790.0
+            ]
+          },
+          "children": [
+            {
+              "kind": "path",
+              "id": "m_leg_l",
+              "style": {
+                "fill": "none",
+                "stroke": "#475569",
+                "stroke_width": 14,
+                "stroke_linecap": "round"
+              },
+              "d": "M 254.0 804.0 L 254.0 864.0"
+            },
+            {
+              "kind": "path",
+              "id": "m_foot_l",
+              "style": {
+                "fill": "#38bdf8"
+              },
+              "d": "M 246.0 864.0 L 274.0 864.0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "m_leg_r",
+              "style": {
+                "fill": "none",
+                "stroke": "#64748b",
+                "stroke_width": 14,
+                "stroke_linecap": "round"
+              },
+              "d": "M 286.0 804.0 L 286.0 864.0"
+            },
+            {
+              "kind": "path",
+              "id": "m_foot_r",
+              "style": {
+                "fill": "#38bdf8"
+              },
+              "d": "M 278.0 864.0 L 306.0 864.0 Z"
+            },
+            {
+              "kind": "group",
+              "id": "m_upper",
+              "metadata": {
+                "pivot": [
+                  270.0,
+                  770.0
+                ]
+              },
+              "children": [
+                {
+                  "kind": "path",
+                  "id": "m_sprout",
+                  "style": {
+                    "fill": "none",
+                    "stroke": "#58cc02",
+                    "stroke_width": 8,
+                    "stroke_linecap": "round"
+                  },
+                  "d": "M 270.0 718.0 Q 278.0 694.0 292.0 698.0"
+                },
+                {
+                  "kind": "circle",
+                  "id": "m_sprout_tip",
+                  "style": {
+                    "fill": "#ffc800"
+                  },
+                  "cx": 292.0,
+                  "cy": 698.0,
+                  "r": 7.0
+                },
+                {
+                  "kind": "rect",
+                  "id": "m_body_lip",
+                  "style": {
+                    "fill": "#3d9900"
+                  },
+                  "x": 228.0,
+                  "y": 724.0,
+                  "width": 84.0,
+                  "height": 92.0,
+                  "rx": 42.0,
+                  "ry": 42.0
+                },
+                {
+                  "kind": "rect",
+                  "id": "m_body_main",
+                  "style": {
+                    "fill": "#58cc02"
+                  },
+                  "x": 228.0,
+                  "y": 718.0,
+                  "width": 84.0,
+                  "height": 92.0,
+                  "rx": 42.0,
+                  "ry": 42.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "m_eye_l",
+                  "style": {
+                    "fill": "#ffffff"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      254.0,
+                      756.0
+                    ]
+                  },
+                  "cx": 254.0,
+                  "cy": 756.0,
+                  "r": 15.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "m_eye_r",
+                  "style": {
+                    "fill": "#ffffff"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      286.0,
+                      756.0
+                    ]
+                  },
+                  "cx": 286.0,
+                  "cy": 756.0,
+                  "r": 15.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "m_pup_l",
+                  "style": {
+                    "fill": "#111827"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      256.0,
+                      756.0
+                    ]
+                  },
+                  "cx": 256.0,
+                  "cy": 756.0,
+                  "r": 7.5
+                },
+                {
+                  "kind": "circle",
+                  "id": "m_pup_r",
+                  "style": {
+                    "fill": "#111827"
+                  },
+                  "metadata": {
+                    "pivot": [
+                      288.0,
+                      756.0
+                    ]
+                  },
+                  "cx": 288.0,
+                  "cy": 756.0,
+                  "r": 7.5
+                },
+                {
+                  "kind": "circle",
+                  "id": "m_hl_l",
+                  "style": {
+                    "fill": "#ffffff"
+                  },
+                  "cx": 259.0,
+                  "cy": 753.0,
+                  "r": 2.6
+                },
+                {
+                  "kind": "circle",
+                  "id": "m_hl_r",
+                  "style": {
+                    "fill": "#ffffff"
+                  },
+                  "cx": 291.0,
+                  "cy": 753.0,
+                  "r": 2.6
+                },
+                {
+                  "kind": "path",
+                  "id": "m_smile",
+                  "style": {
+                    "fill": "none",
+                    "stroke": "#111827",
+                    "stroke_width": 4.2,
+                    "stroke_linecap": "round"
+                  },
+                  "d": "M 260.0 780.0 Q 270.0 790.0 280.0 780.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

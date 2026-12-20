@@ -8,6 +8,23 @@ VectorAI-Tools is built for AI agents such as **ChatGPT Codex**, **Claude Code**
 
 ## Visual Portfolio
 
+### Commercial Motion Graphics & Character Animation (9:16 Vertical)
+
+`VectorAI-Tools` includes **Commercial Motion Engine v2**—a deterministic timeline, kinetic typography, stateless vector particle, universal path morphing, OKLab color-transition, and declarative mascot rigging engine that compiles directly to both **GIF/MP4** and seekable **HyperFrames HTML**:
+
+<p align="center">
+  <a href="examples/hyperframes_tolgrim_6planos_mascot/tolgrim_6planos_mascot.gif">
+    <img src="examples/hyperframes_tolgrim_6planos_mascot/tolgrim_6planos_mascot.gif" alt="6-Plane Dynamic Commercial Spot with Walking Lineless Mascot created with VectorAI-Tools" width="320" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="examples/hyperframes_tolgrim_6planos_mascot/tolgrim_6planos_mascot.gif"><strong>Animated GIF (9:16)</strong></a> ·
+  <a href="examples/hyperframes_tolgrim_6planos_mascot/index.html"><strong>Seekable HyperFrames HTML</strong></a> ·
+  <a href="examples/hyperframes_tolgrim_6planos_mascot/scene.json"><strong>Scene JSON</strong></a> ·
+  <a href="examples/hyperframes_tolgrim_6planos_mascot/timeline.json"><strong>Timeline v2 JSON</strong></a>
+</p>
+
 ### Character Illustration & Scene Composition (100% Pure Vector SVG, Lineless Style)
 
 `VectorAI-Tools` excels at **creating expressive characters in general**—combining layered anatomy, stylized hair, detailed eyes, and full architectural environments in a clean **lineless vector** aesthetic. Authored from scratch from a natural-language description, visually inspected with `vectorai preview`, and iteratively refined with **zero diagnostic errors** and **zero embedded rasters**:
