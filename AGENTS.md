@@ -2,6 +2,17 @@
 
 `VectorAI-Tools` is a deterministic, offline-capable Python CLI and vector scene engine for autonomous AI coding agents. Do **not** build chatbots, web UIs, servers, human editors, or mandatory AI API integrations.
 
+## Canonical Project Context (Read On Demand)
+Consult these canonical docs before planning or modifying the engine (do not duplicate them):
+- Vision & constraints: `docs/PROJECT_VISION.md`
+- Default art direction (**professional lineless flat art**): `docs/ART_DIRECTION.md`
+- Active phase & completion log: `docs/DEVELOPMENT_STATUS.md`
+- Permanent roadmap (`PHASE 00`–`PHASE 10`) & phase-closure convention: `docs/DEVELOPMENT_ROADMAP.md`
+- Known issues & open investigations: `docs/KNOWN_ISSUES.md`
+- Historical independent benchmark findings: `docs/BENCHMARK_FINDINGS.md`
+
+Always update `docs/DEVELOPMENT_STATUS.md` (and `docs/KNOWN_ISSUES.md` when applicable) upon completing a roadmap phase, and never auto-start the next phase without explicit authorization.
+
 ## Discover On Demand (Low-Token)
 Pass `--json --compact` on any command for single-line machine-readable output:
 - CLI tree & error codes: `vectorai commands --json --compact` (or `vectorai commands <cmd> --json --compact`)
