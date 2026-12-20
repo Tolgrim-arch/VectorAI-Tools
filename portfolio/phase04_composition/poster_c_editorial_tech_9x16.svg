@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <title>C: Editorial Tech Poster (9:16)</title>
+  <defs>
+    <clipPath id="clip_prism_core">
+      <path id="clip_prism_core_geom" d="M 830 1040 L 826.349 1077.067 L 815.537 1112.71 L 797.979 1145.558 L 774.35 1174.35 L 745.558 1197.979 L 712.71 1215.537 L 677.067 1226.349 L 640 1230 L 602.933 1226.349 L 567.29 1215.537 L 534.442 1197.979 L 505.65 1174.35 L 482.021 1145.558 L 464.463 1112.71 L 453.651 1077.067 L 450 1040 L 453.651 1002.933 L 464.463 967.29 L 482.021 934.442 L 505.65 905.65 L 534.442 882.021 L 567.29 864.463 L 602.933 853.651 L 640 850 L 677.067 853.651 L 712.71 864.463 L 745.558 882.021 L 774.35 905.65 L 797.979 934.442 L 815.537 967.29 L 826.349 1002.933 L 830 1040 Z" />
+    </clipPath>
+  </defs>
+  <rect id="__background__" x="0" y="0" width="1080" height="1920" fill="#111827" />
+  <g id="art" data-layer="true">
+    <rect id="editorial_bg" data-tags="role:background" fill="#111827" x="-20" y="-20" width="1120" height="1960" />
+    <path id="optical_ribbon_1" data-tags="role:hero,intentional_crop" fill="#e76f51" d="M 1.8 1581.04 C 73.42 1530.42 294.63 1370.46 431.53 1277.29 C 568.42 1184.12 690.67 1120.73 823.16 1022.03 C 955.66 923.33 1159.28 741.25 1226.5 685.1 L 1133.5 554.9 C 1060.72 598.75 844.34 743.33 696.84 817.97 C 549.33 892.6 391.58 909.21 248.47 1002.71 C 105.37 1096.21 -93.42 1316.25 -161.8 1378.96 L 1.8 1581.04 Z" />
+    <path id="optical_ribbon_2" data-tags="role:secondary,intentional_crop" fill="#f4a261" d="M -16.8 1697.6 C 65.84 1643.47 331.69 1461.82 479.06 1372.8 C 626.42 1283.78 748.83 1241.12 867.39 1163.49 C 985.95 1085.86 1136.58 949.76 1190.42 907.02 L 1129.58 812.98 C 1070.08 843.57 900.72 934.14 772.61 996.51 C 644.51 1058.88 506.91 1089.55 360.94 1187.2 C 214.97 1284.85 -25.84 1516.53 -103.2 1582.4 L -16.8 1697.6 Z" />
+    <circle id="prism_core" data-tags="role:focal" fill="#2a9d8f" cx="640" cy="1040" r="190" />
+    <g id="prism_core_plane_1" clip-path="url(#clip_prism_core)">
+      <path id="prism_core_plane_1_shape" fill="#1d6f66" opacity="1" d="M 640 840 L 860 840 L 860 1240 L 560 1240 L 640 840 Z" />
+    </g>
+  </g>
+  <g id="typography" data-layer="true">
+    <g id="issue_kicker" data-tags="role:brand">
+      <text id="issue_kicker_line_0" fill="#f4a261" font-family="DejaVu Sans, Inter, sans-serif" font-size="26" font-weight="700" text-anchor="start" letter-spacing="3.5" x="100" y="242.1">ISSUE 04 — COMPUTATIONAL CRAFT</text>
+    </g>
+    <g id="editorial_headline" data-tags="role:headline">
+      <text id="editorial_headline_line_0" fill="#f8fafc" font-family="DejaVu Sans, Inter, sans-serif" font-size="86" font-weight="700" text-anchor="start" x="100" y="368.1">DETERMINISTIC</text>
+      <text id="editorial_headline_line_1" fill="#f8fafc" font-family="DejaVu Sans, Inter, sans-serif" font-size="86" font-weight="700" text-anchor="start" x="100" y="460.98">IMAGINATION</text>
+    </g>
+    <g id="editorial_sub" data-tags="role:subhead">
+      <text id="editorial_sub_line_0" fill="#cbd5e1" font-family="DejaVu Sans, Inter, sans-serif" font-size="36" font-weight="500" text-anchor="start" x="100" y="1510.6">How autonomous vector geometry turns</text>
+      <text id="editorial_sub_line_1" fill="#cbd5e1" font-family="DejaVu Sans, Inter, sans-serif" font-size="36" font-weight="500" text-anchor="start" x="100" y="1557.4">intent into expressive visual systems.</text>
+    </g>
+  </g>
+</svg>

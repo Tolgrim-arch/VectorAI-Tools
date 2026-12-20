@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <title>D: Poster A Adapted to 1:1 (Semantic)</title>
+  <defs>
+    <clipPath id="clip_mochi_body">
+      <path id="clip_mochi_body_geom" d="M 310 1246 C 272 1150 294 1020 402 988 C 464 968 502 996 540 996 C 578 996 616 968 678 988 C 786 1020 808 1150 770 1246 C 732 1298 348 1298 310 1246 Z" />
+    </clipPath>
+  </defs>
+  <rect id="__background__" x="0" y="0" width="1080" height="1080" fill="#f6efe3" />
+  <g id="background" data-layer="true">
+    <path id="bg_diagonal" data-tags="role:background" transform="matrix(0.9655 0 0 0.9655 18.6207 -577.5862)" fill="#222c38" d="M -40 1260 L 1120 1080 L 1120 1960 L -40 1960 L -40 1260 Z" />
+    <circle id="bg_sun_disc" data-tags="role:decoration,intentional_crop" transform="matrix(0.7778 0 0 0.7778 202.2222 -195.5556)" fill="#eadbc4" cx="820" cy="920" r="360" />
+  </g>
+  <g id="hero" data-layer="true">
+    <g id="hero_dessert" data-tags="role:hero" transform="matrix(0.8529 0 0 0.8529 249.4118 -359.7481)">
+      <ellipse id="plate_rim" fill="#4a515f" cx="540" cy="1290" rx="340" ry="88" />
+      <ellipse id="plate_well" fill="#273240" cx="540" cy="1284" rx="275" ry="62" />
+      <path id="mochi_body" fill="#7fa470" d="M 310 1246 C 272 1150 294 1020 402 988 C 464 968 502 996 540 996 C 578 996 616 968 678 988 C 786 1020 808 1150 770 1246 C 732 1298 348 1298 310 1246 Z" />
+      <path id="berry_body" fill="#d1495b" d="M 544 738 C 543.33 737.98 550.67 724.13 540 737.9 C 529.34 751.68 495.68 790.46 480.01 820.64 C 464.35 850.81 447.01 888.73 446.01 918.96 C 445 949.18 458.33 988.16 474 1002 C 489.67 1015.84 529 1002 540 1002 C 551 1002 590.33 1015.49 606 1002 C 621.67 988.51 634.33 950.82 633.99 921.04 C 633.66 891.27 618.32 853.85 603.99 823.36 C 589.65 792.87 558 752.32 548 738.1 C 538 723.87 544.67 738.02 544 738 Z" />
+      <ellipse id="seed_0" fill="#f4d58d" cx="506" cy="836" rx="5" ry="8" />
+      <ellipse id="seed_1" fill="#f4d58d" cx="552" cy="822" rx="5" ry="8" />
+      <ellipse id="seed_2" fill="#f4d58d" cx="488" cy="902" rx="5" ry="8" />
+      <ellipse id="seed_3" fill="#f4d58d" cx="536" cy="892" rx="5" ry="8" />
+      <ellipse id="seed_4" fill="#f4d58d" cx="586" cy="906" rx="5" ry="8" />
+      <ellipse id="seed_5" fill="#f4d58d" cx="514" cy="956" rx="5" ry="8" />
+      <ellipse id="seed_6" fill="#f4d58d" cx="566" cy="958" rx="5" ry="8" />
+      <path id="calyx_0" fill="#3b6642" d="M 520 990 C 520.36 988.72 533.03 988.96 522.14 982.29 C 511.24 975.62 475.55 949.01 454.64 950 C 433.73 950.99 406.12 981.23 396.68 988.23 C 387.24 995.23 397.78 991.37 398 992 C 398.22 992.63 389.76 995.44 399.32 995.77 C 408.88 996.11 435.6 993.67 455.36 994 C 475.12 994.32 507.09 998.38 517.86 997.71 C 528.64 997.04 519.64 991.28 520 990 Z" />
+      <path id="calyx_1" fill="#3b6642" d="M 560 990 C 560.43 991.26 551.67 997.58 562.56 997.58 C 573.46 997.58 605.68 990.96 625.36 990 C 645.05 989.03 671.24 992.11 680.68 991.77 C 690.12 991.44 681.78 988.63 682 988 C 682.22 987.37 692.88 991.23 683.32 984.23 C 673.76 977.23 645.62 946.3 624.64 946 C 603.66 945.7 568.21 975.09 557.44 982.42 C 546.66 989.76 559.57 988.74 560 990 Z" />
+    </g>
+    <g id="mochi_body_plane_1" clip-path="url(#clip_mochi_body)">
+      <path id="mochi_body_plane_1_shape" fill="#647737" opacity="1" d="M 260 1170 C 410 1240 660 1228 820 1110 L 820 1340 L 260 1340 L 260 1170 Z" />
+    </g>
+  </g>
+  <g id="typography" data-layer="true">
+    <g id="brand_kicker" data-tags="role:brand" transform="matrix(1.6429 0 0 1.6429 -42.8857 -277.7286)">
+      <text id="brand_kicker_line_0" fill="#a84432" font-family="DejaVu Sans, Inter, sans-serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="4" x="100" y="243.8">KYOTO HANDCRAFTED</text>
+    </g>
+    <g id="headline" data-tags="role:headline" transform="matrix(1.0787 0 0 1.0787 -6.5351 -174.6624)">
+      <text id="headline_line_0" fill="#1e2630" font-family="DejaVu Sans, Inter, sans-serif" font-size="108" font-weight="700" text-anchor="start" x="100" y="381.8">MATCHA</text>
+      <text id="headline_line_1" fill="#1e2630" font-family="DejaVu Sans, Inter, sans-serif" font-size="108" font-weight="700" text-anchor="start" x="100" y="496.28">DAIFUKU</text>
+    </g>
+    <g id="subhead" data-tags="role:subhead" transform="matrix(0.8635 0 0 0.8635 114.9746 -404.1743)">
+      <text id="subhead_line_0" fill="#f0e6d6" font-family="DejaVu Sans, Inter, sans-serif" font-size="34" font-weight="500" text-anchor="start" x="100" y="1473.9">Stone-milled Uji matcha &amp; fresh spring</text>
+      <text id="subhead_line_1" fill="#f0e6d6" font-family="DejaVu Sans, Inter, sans-serif" font-size="34" font-weight="500" text-anchor="start" x="100" y="1514.02">strawberry</text>
+    </g>
+    <g id="cta_line" data-tags="role:cta" transform="matrix(1.6447 0 0 1.6447 -78.4737 -1646.7237)">
+      <text id="cta_line_line_0" fill="#e8b85a" font-family="DejaVu Sans, Inter, sans-serif" font-size="24" font-weight="700" text-anchor="start" letter-spacing="2.5" x="100" y="1585.4">LIMITED SPRING EDITION • DAILY AT 10AM</text>
+    </g>
+  </g>
+</svg>

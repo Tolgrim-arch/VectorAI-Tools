@@ -1,0 +1,124 @@
+{
+  "compositions": [
+    {
+      "name": "poster_a_dessert_9x16",
+      "canvas": [
+        1080,
+        1920
+      ],
+      "safe_zone_profile": {
+        "name": "vertical_9_16",
+        "width": 1080.0,
+        "height": 1920.0,
+        "spec_status": "guidance_preset",
+        "bleed_px": 0.0,
+        "canvas_box": [
+          0.0,
+          0.0,
+          1080.0,
+          1920.0
+        ],
+        "info_safe_box": [
+          86.4,
+          192.0,
+          993.6,
+          1651.2
+        ],
+        "notes": "Guidance preset for vertical 9:16 posters/reels; artwork is full-bleed, essential text stays inside info_safe_box."
+      },
+      "safe_zone_audit_ok": true,
+      "intentional_decisions": 2,
+      "lineless_audit_ok": true
+    },
+    {
+      "name": "poster_b_cozy_game_9x16",
+      "canvas": [
+        1080,
+        1920
+      ],
+      "safe_zone_profile": {
+        "name": "vertical_9_16",
+        "width": 1080.0,
+        "height": 1920.0,
+        "spec_status": "guidance_preset",
+        "bleed_px": 0.0,
+        "canvas_box": [
+          0.0,
+          0.0,
+          1080.0,
+          1920.0
+        ],
+        "info_safe_box": [
+          86.4,
+          192.0,
+          993.6,
+          1651.2
+        ],
+        "notes": "Guidance preset for vertical 9:16 posters/reels; artwork is full-bleed, essential text stays inside info_safe_box."
+      },
+      "safe_zone_audit_ok": true,
+      "intentional_decisions": 4,
+      "lineless_audit_ok": true
+    },
+    {
+      "name": "poster_c_editorial_tech_9x16",
+      "canvas": [
+        1080,
+        1920
+      ],
+      "safe_zone_profile": {
+        "name": "vertical_9_16",
+        "width": 1080.0,
+        "height": 1920.0,
+        "spec_status": "guidance_preset",
+        "bleed_px": 0.0,
+        "canvas_box": [
+          0.0,
+          0.0,
+          1080.0,
+          1920.0
+        ],
+        "info_safe_box": [
+          86.4,
+          192.0,
+          993.6,
+          1651.2
+        ],
+        "notes": "Guidance preset for vertical 9:16 posters/reels; artwork is full-bleed, essential text stays inside info_safe_box."
+      },
+      "safe_zone_audit_ok": true,
+      "intentional_decisions": 3,
+      "lineless_audit_ok": true
+    },
+    {
+      "name": "poster_a_dessert_1x1",
+      "canvas": [
+        1080,
+        1080
+      ],
+      "safe_zone_profile": {
+        "name": "square_1_1",
+        "width": 1080.0,
+        "height": 1080.0,
+        "spec_status": "guidance_preset",
+        "bleed_px": 0.0,
+        "canvas_box": [
+          0.0,
+          0.0,
+          1080.0,
+          1080.0
+        ],
+        "info_safe_box": [
+          75.6,
+          75.6,
+          1004.4,
+          1004.4
+        ],
+        "notes": "Guidance preset for 1:1 square format."
+      },
+      "safe_zone_audit_ok": true,
+      "intentional_decisions": 2,
+      "lineless_audit_ok": true
+    }
+  ]
+}
