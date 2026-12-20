@@ -343,6 +343,15 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "set_anatomical_pivot",
     ],
     "workflow": ["Production"],
+    "lineless": [
+        "lineless_flat_profile",
+        "build_material_ramp",
+        "build_depth_plane_colors",
+        "build_semantic_flat_palette",
+        "build_flat_volume",
+        "audit_lineless_coherence",
+        "audit_storyboard_lineless_coherence",
+    ],
 }
 
 _API_EXAMPLES: dict[str, str] = {
