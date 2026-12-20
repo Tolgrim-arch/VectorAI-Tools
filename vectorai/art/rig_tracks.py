@@ -131,42 +131,52 @@ def apply_behavior_tracks(scene: Scene, behaviors: list[dict[str, Any]], t: floa
         elif kind == "walk_cycle":
             # Live silicone walk cycle updating left/right legs, aligned feet, and optional body bob
             phase = (t * float(bh.get("cycles_per_sec", 1.4))) % 1.0
-            hip_l = bh.get("hip_left", [250.0, 500.0])
-            hip_r = bh.get("hip_right", [290.0, 500.0])
+            hip_l = bh.get("hip_left")
+            hip_r = bh.get("hip_right")
+            if isinstance(hip_l, list) and isinstance(hip_r, list):
+                hip_x = (float(hip_l[0]) + float(hip_r[0])) * 0.5
+                hip_y = (float(hip_l[1]) + float(hip_r[1])) * 0.5
+                hip_off = abs(float(hip_r[0]) - float(hip_l[0])) * 0.5
+            else:
+                hip_x = float(bh.get("hip_x", 270.0))
+                hip_y = float(bh.get("hip_y", 500.0))
+                hip_off = float(bh.get("hip_offset_x", 14.0))
             limb_th = float(bh.get("limb_thickness", 16.0))
+            direction = int(bh.get("facing", bh.get("direction", 1)))
             wc = evaluate_walk_cycle(
                 phase,
-                hip_left=(float(hip_l[0]), float(hip_l[1])),
-                hip_right=(float(hip_r[0]), float(hip_r[1])),
+                hip_x=hip_x,
+                hip_y=hip_y,
                 ground_y=float(bh.get("ground_y", 620.0)),
                 stride_length=float(bh.get("stride_length", 56.0)),
                 step_height=float(bh.get("step_height", 26.0)),
                 limb_thickness=limb_th,
+                direction=direction,
+                hip_offset_x=hip_off,
             )
             for side, leg_key, foot_key in (
-                ("left", "leg_left_id", "foot_left_id"),
-                ("right", "leg_right_id", "foot_right_id"),
+                ("left_leg", "leg_left_id", "foot_left_id"),
+                ("right_leg", "leg_right_id", "foot_right_id"),
             ):
+                leg_data = wc.get(side) or wc.get(side.replace("_leg", ""), {})
                 leg_node = scene.find_node(str(bh.get(leg_key, "")))
-                if isinstance(leg_node, PathNode):
-                    leg_node.d = silicone_limb_d(
-                        wc[side]["hip"],
-                        wc[side]["ankle"],
-                        bend_amount=float(wc[side]["bend"]),
-                        bend_dir=int(bh.get("bend_dir", 1)),
+                if isinstance(leg_node, PathNode) and "hip" in leg_data and "ankle" in leg_data:
+                    leg_d, _ = silicone_limb_d(
+                        leg_data["hip"],
+                        leg_data["ankle"],
+                        bend_dir=int(bh.get("bend_dir", direction)),
                     )
+                    leg_node.d = leg_d
                 foot_node = scene.find_node(str(bh.get(foot_key, "")))
-                if isinstance(foot_node, PathNode):
+                if isinstance(foot_node, PathNode) and "ankle" in leg_data:
                     foot_node.d = build_aligned_foot_d(
-                        wc[side]["ankle"],
-                        facing=int(bh.get("facing", 1)),
-                        foot_length=float(bh.get("foot_length", 34.0)),
-                        foot_height=float(bh.get("foot_height", 14.0)),
-                        angle_deg=float(wc[side]["foot_angle_deg"]),
-                        ankle_offset_y=limb_th * 0.5,
+                        leg_data["ankle"],
+                        foot_angle_deg=float(leg_data.get("foot_angle_deg", 0.0)),
+                        limb_thickness=limb_th,
+                        direction=direction,
                     )
             body_id = bh.get("body_id")
             if body_id:
                 body_node = scene.find_node(str(body_id))
                 if body_node is not None:
-                    body_node.transform = body_node.transform.compose(Transform2D.translate(0.0, float(wc["pelvis_bob_y"])))
+                    body_node.transform = body_node.transform.compose(Transform2D.translate(0.0, float(wc.get("pelvis_bob_y", 0.0))))
