@@ -1,0 +1,182 @@
+<template>
+  <style>
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #FAF5EC;
+      font-family: 'Outfit', 'Inter', sans-serif;
+      color: #1B3022;
+    }
+    .poster-frame {
+      position: absolute;
+      inset: 36px;
+      border: 2px solid rgba(27, 48, 34, 0.10);
+      border-radius: 36px;
+      pointer-events: none;
+    }
+    .washi-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(168, 198, 134, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(242, 167, 181, 0.18) 0%, transparent 48%),
+        linear-gradient(to right, rgba(27, 48, 34, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 48, 34, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+      pointer-events: none;
+    }
+    .kanji-bg {
+      position: absolute;
+      right: 42px;
+      top: 120px;
+      writing-mode: vertical-rl;
+      font-family: 'Noto Sans JP', serif;
+      font-size: 132px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: rgba(27, 48, 34, 0.055);
+      user-select: none;
+      pointer-events: none;
+    }
+    .safe-stage {
+      position: absolute;
+      left: 120px;
+      top: 288px;
+      width: 660px;
+      height: 960px;
+    }
+    .kicker {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5C8D4E;
+    }
+    .serif-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.02;
+      color: #1B3022;
+    }
+    .jp-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      color: #3D2314;
+    }
+
+    #root { background: #F5ECD9; }
+    .masc-header {
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 660px;
+      text-align: center;
+    }
+    .masc-title {
+      font-size: 68px;
+      margin-top: 10px;
+    }
+    .masc-hero {
+      position: absolute;
+      left: 50px;
+      top: 230px;
+      width: 560px;
+      height: 560px;
+    }
+    .masc-pill {
+      position: absolute;
+      left: 70px;
+      bottom: 28px;
+      width: 520px;
+      text-align: center;
+      background: #1B3022;
+      color: #FAF5EC;
+      padding: 18px 28px;
+      border-radius: 20px;
+      font-size: 30px;
+      font-weight: 600;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-mascot" data-width="1080" data-height="1920">
+    <div class="washi-grid"></div>
+    <div class="poster-frame"></div>
+    <div class="kanji-bg" data-layout-ignore="true">手作り</div>
+    <div class="safe-stage">
+      <div id="ms-header-clip" class="clip" data-start="0" data-duration="4.0">
+        <div id="ms-header-inner" class="masc-header">
+          <div class="kicker" style="color:#3D2314;">TRADICIÓN VIVA · 手作り</div>
+          <h2 class="serif-title masc-title">Hecho a Mano<br />Cada Mañana</h2>
+        </div>
+      </div>
+
+      <div id="ms-hero-clip" class="clip" data-start="0" data-duration="4.0">
+        <div id="ms-hero-inner" class="masc-hero">
+          <svg style="width:560px;height:560px;display:block;" xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="ms_kumo_body_grad" cx="0.42" cy="0.32" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F9F1E4" />
+      <stop offset="100%" stop-color="#E4D5BE" />
+    </radialGradient>
+    <linearGradient id="ms_cedar_tray_grad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#B87E48" />
+      <stop offset="50%" stop-color="#D9A066" />
+      <stop offset="100%" stop-color="#9E6633" />
+    </linearGradient>
+  </defs>
+  <g id="ms_kumo_mascot">
+    <g id="ms_cedar_tray">
+      <ellipse id="ms_tray_shadow" fill="#1B3022" fill-opacity="0.18" cx="300" cy="488" rx="220" ry="32" />
+      <rect id="ms_tray_board" fill="url(#ms_cedar_tray_grad)" stroke="#3D2314" stroke-width="3" x="92" y="435" width="416" height="44" rx="14" />
+    </g>
+    <g id="ms_kumo_character">
+      <ellipse id="ms_kumo_contact" fill="#3D2314" fill-opacity="0.22" cx="300" cy="435" rx="120" ry="16" />
+      <path id="ms_kumo_body" fill="url(#ms_kumo_body_grad)" stroke="#1B3022" stroke-width="3.2" d="M 170,350 C 162,272 205,212 248,202 C 262,174 338,174 352,202 C 395,212 438,272 430,350 C 424,412 372,434 300,434 C 228,434 176,412 170,350 Z" />
+      <path id="ms_kumo_stem" fill="none" stroke="#1B3022" stroke-width="3" stroke-linecap="round" d="M 300,180 Q 302,152 316,136" />
+      <path id="ms_kumo_sprout_l" fill="#7AB85C" stroke="#1B3022" stroke-width="2.4" d="M 304,154 C 276,136 254,148 264,168 C 276,178 296,170 304,154 Z" />
+      <path id="ms_kumo_sprout_r" fill="#5C8D4E" stroke="#1B3022" stroke-width="2.4" d="M 308,148 C 334,126 360,136 350,158 C 338,170 318,162 308,148 Z" />
+      <g id="ms_kumo_face">
+        <ellipse id="ms_eye_left" fill="#1B3022" cx="258" cy="305" rx="10" ry="13" />
+        <circle id="ms_eye_left_glint" fill="#FFFFFF" cx="254" cy="300" r="3.5" />
+        <ellipse id="ms_eye_right" fill="#1B3022" cx="342" cy="305" rx="10" ry="13" />
+        <circle id="ms_eye_right_glint" fill="#FFFFFF" cx="338" cy="300" r="3.5" />
+        <ellipse id="ms_cheek_left" fill="#F2A7B5" opacity="0.85" cx="228" cy="325" rx="18" ry="10" />
+        <ellipse id="ms_cheek_right" fill="#F2A7B5" opacity="0.85" cx="372" cy="325" rx="18" ry="10" />
+        <path id="ms_kumo_mouth" fill="none" stroke="#1B3022" stroke-width="3" stroke-linecap="round" d="M 284,322 Q 292,334 300,324 Q 308,334 316,322" />
+      </g>
+      <path id="ms_arm_right" fill="#F9F1E4" stroke="#1B3022" stroke-width="2.8" stroke-linecap="round" d="M 418,335 C 446,328 456,352 432,366" />
+      <rect id="ms_mini_hanko" fill="#C83E37" stroke="#3D2314" stroke-width="2.2" x="436" y="318" width="22" height="44" rx="5" />
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </div>
+
+      <div id="ms-pill-clip" class="clip" data-start="0.7" data-duration="3.3">
+        <div id="ms-pill-inner" class="masc-pill">100% Artesanal · Sin Conservantes</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ms-header-inner", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    // Kumo-chan bouncy entrance onto cedar tray
+    tl.fromTo("#ms_kumo_character", { y: -90, scaleY: 1.08, scaleX: 0.94, transformOrigin: "50% 90%" }, { y: 0, scaleY: 1, scaleX: 1, duration: 0.85, ease: "elastic.out(1, 0.52)" }, 0.15);
+    // Blink at 1.4s and 2.8s
+    tl.fromTo(["#ms_eye_left", "#ms_eye_right"], { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.12, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.4);
+    tl.fromTo(["#ms_eye_left", "#ms_eye_right"], { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.12, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut", immediateRender: false }, 2.75);
+    // Sprout wiggle
+    tl.fromTo(["#ms_kumo_sprout_l", "#ms_kumo_sprout_r"], { rotation: -6, transformOrigin: "50% 100%" }, { rotation: 6, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.6);
+    // Pill reveal
+    tl.fromTo("#ms-pill-inner", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.7);
+    // Smooth exit
+    tl.fromTo(".safe-stage", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.in" }, 3.7);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-mascot"] = tl;
+  </script>
+</template>

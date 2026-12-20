@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+  <defs>
+    <linearGradient id="tart_crust_grad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#C78E48" />
+      <stop offset="45%" stop-color="#E8B671" />
+      <stop offset="100%" stop-color="#9E6728" />
+    </linearGradient>
+    <radialGradient id="yuzu_curd_grad" cx="0.4" cy="0.35" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFF28E" />
+      <stop offset="55%" stop-color="#F2C94C" />
+      <stop offset="100%" stop-color="#D99B26" />
+    </radialGradient>
+  </defs>
+  <g id="yuzu_tart" data-layer="true">
+    <g id="tart_group">
+      <ellipse id="tart_shadow" fill="#1B3022" fill-opacity="0.18" cx="260" cy="402" rx="168" ry="36" />
+      <path id="tart_base" fill="url(#tart_crust_grad)" stroke="#3D2314" stroke-width="3" d="M 110,275 L 136,378 C 145,402 375,402 384,378 L 410,275 Z" />
+      <line id="rib_0" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="135" y1="285" x2="152.5" y2="376" />
+      <line id="rib_1" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="167" y1="285" x2="180.02" y2="376" />
+      <line id="rib_2" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="199" y1="285" x2="207.54" y2="376" />
+      <line id="rib_3" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="231" y1="285" x2="235.06" y2="376" />
+      <line id="rib_4" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="263" y1="285" x2="262.58" y2="376" />
+      <line id="rib_5" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="295" y1="285" x2="290.1" y2="376" />
+      <line id="rib_6" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="327" y1="285" x2="317.62" y2="376" />
+      <line id="rib_7" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="359" y1="285" x2="345.14" y2="376" />
+      <line id="rib_8" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="391" y1="285" x2="372.66" y2="376" />
+      <ellipse id="yuzu_curd_rim" fill="url(#yuzu_curd_grad)" stroke="#3D2314" stroke-width="2.8" cx="260" cy="275" rx="150" ry="46" />
+      <path id="meringue_swirl" fill="#FFFDF7" stroke="#3D2314" stroke-width="2.4" d="M 185,260 C 185,218 225,196 260,196 C 295,196 335,218 335,260 C 335,282 298,292 260,292 C 222,292 185,282 185,260 Z" />
+      <path id="meringue_peak" fill="#FFFDF7" stroke="#3D2314" stroke-width="2.2" d="M 225,242 C 232,210 255,172 262,158 C 272,180 292,208 295,242 C 278,254 242,254 225,242 Z" />
+      <polygon id="gold_leaf" fill="#FFD966" stroke="#B8860B" stroke-width="1.4" points="268,178 288,168 296,186 274,194" />
+      <path id="yuzu_slice" fill="#F7D046" stroke="#3D2314" stroke-width="2.2" d="M 328,248 A 36,36 0 1,1 372,212 Z" />
+    </g>
+  </g>
+</svg>

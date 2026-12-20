@@ -1,0 +1,223 @@
+<template>
+  <style>
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #FAF5EC;
+      font-family: 'Outfit', 'Inter', sans-serif;
+      color: #1B3022;
+    }
+    .poster-frame {
+      position: absolute;
+      inset: 36px;
+      border: 2px solid rgba(27, 48, 34, 0.10);
+      border-radius: 36px;
+      pointer-events: none;
+    }
+    .washi-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(168, 198, 134, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(242, 167, 181, 0.18) 0%, transparent 48%),
+        linear-gradient(to right, rgba(27, 48, 34, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 48, 34, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+      pointer-events: none;
+    }
+    .kanji-bg {
+      position: absolute;
+      right: 42px;
+      top: 120px;
+      writing-mode: vertical-rl;
+      font-family: 'Noto Sans JP', serif;
+      font-size: 132px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: rgba(27, 48, 34, 0.055);
+      user-select: none;
+      pointer-events: none;
+    }
+    .safe-stage {
+      position: absolute;
+      left: 120px;
+      top: 288px;
+      width: 660px;
+      height: 960px;
+    }
+    .kicker {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5C8D4E;
+    }
+    .serif-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.02;
+      color: #1B3022;
+    }
+    .jp-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      color: #3D2314;
+    }
+
+    #root { background: #FFF5F7; }
+    .anat-header {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 660px;
+    }
+    .anat-title {
+      font-size: 72px;
+      margin-top: 10px;
+    }
+    .anat-title span { color: #C83E37; }
+    .anat-hero {
+      position: absolute;
+      left: -20px;
+      top: 230px;
+      width: 520px;
+      height: 590px;
+    }
+    .callout {
+      position: absolute;
+      left: 390px;
+      width: 270px;
+      background: #FFFFFF;
+      border: 2px solid #3D2314;
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 20px rgba(61, 35, 20, 0.08);
+    }
+    .callout-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #C83E37;
+      letter-spacing: 0.1em;
+    }
+    .callout-label {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1B3022;
+      margin-top: 2px;
+    }
+    .c1 { top: 270px; }
+    .c2 { top: 545px; }
+    .c3 { top: 670px; }
+  </style>
+  <div id="root" data-composition-id="scene-anatomy" data-width="1080" data-height="1920">
+    <div class="washi-grid"></div>
+    <div class="poster-frame"></div>
+    <div class="kanji-bg" data-layout-ignore="true" style="color: rgba(200, 62, 55, 0.06);">苺大福</div>
+    <div class="safe-stage">
+      <div id="an-header-clip" class="clip" data-start="0" data-duration="4.5">
+        <div id="an-header-inner" class="anat-header">
+          <div class="kicker" style="color:#C83E37;">TRES CAPAS · 苺大福</div>
+          <h2 class="serif-title anat-title">Anatomía del <span>Daifuku</span></h2>
+        </div>
+      </div>
+
+      <div id="an-hero-clip" class="clip" data-start="0" data-duration="4.5">
+        <div id="an-hero-inner" class="anat-hero">
+          <svg style="width:520px;height:590px;display:block;" xmlns="http://www.w3.org/2000/svg" width="600" height="680" viewBox="0 0 600 680">
+  <defs>
+    <radialGradient id="an_sakura_mochi_shell" cx="0.4" cy="0.35" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFE4EA" />
+      <stop offset="55%" stop-color="#F6B8C6" />
+      <stop offset="100%" stop-color="#DE8298" />
+    </radialGradient>
+    <radialGradient id="an_anko_grad" cx="0.45" cy="0.4" r="0.6" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#6E4029" />
+      <stop offset="65%" stop-color="#4B2817" />
+      <stop offset="100%" stop-color="#2E160B" />
+    </radialGradient>
+    <radialGradient id="an_strawberry_grad" cx="0.38" cy="0.32" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FF6B6B" />
+      <stop offset="50%" stop-color="#D9383A" />
+      <stop offset="100%" stop-color="#961B22" />
+    </radialGradient>
+  </defs>
+  <g id="an_ichigo_anatomy">
+    <g id="an_mochi_bottom_half">
+      <ellipse id="an_bot_shadow" fill="#1B3022" fill-opacity="0.16" cx="300" cy="560" rx="155" ry="28" />
+      <path id="an_bot_shell" fill="url(#an_sakura_mochi_shell)" stroke="#3D2314" stroke-width="3" d="M 155,445 C 155,525 215,552 300,552 C 385,552 445,525 445,445 Z" />
+      <ellipse id="an_bot_rim" fill="#FCE8ED" stroke="#3D2314" stroke-width="2.5" cx="300" cy="445" rx="145" ry="34" />
+    </g>
+    <g id="an_anko_layer">
+      <path id="an_anko_cup" fill="url(#an_anko_grad)" stroke="#2E160B" stroke-width="2.5" d="M 192,355 C 192,418 238,442 300,442 C 362,442 408,418 408,355 Z" />
+      <ellipse id="an_anko_rim" fill="#7A4830" stroke="#2E160B" stroke-width="2" cx="300" cy="355" rx="108" ry="26" />
+    </g>
+    <g id="an_strawberry_core">
+      <path id="an_berry_body" fill="url(#an_strawberry_grad)" stroke="#3D2314" stroke-width="2.8" d="M 300,210 C 345,210 374,248 362,292 C 350,332 320,358 300,362 C 280,358 250,332 238,292 C 226,248 255,210 300,210 Z" />
+      <path id="an_berry_calyx" fill="#5C8D4E" stroke="#1B3022" stroke-width="2" d="M 262,216 Q 282,202 300,212 Q 318,202 338,216 Q 316,228 300,222 Q 284,228 262,216 Z" />
+      <ellipse id="an_seed_0" fill="#FFE18D" cx="274" cy="255" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_1" fill="#FFE18D" cx="300" cy="248" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_2" fill="#FFE18D" cx="326" cy="255" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_3" fill="#FFE18D" cx="262" cy="285" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_4" fill="#FFE18D" cx="288" cy="282" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_5" fill="#FFE18D" cx="314" cy="282" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_6" fill="#FFE18D" cx="336" cy="285" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_7" fill="#FFE18D" cx="280" cy="315" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_8" fill="#FFE18D" cx="302" cy="322" rx="2.2" ry="3.6" />
+      <ellipse id="an_seed_9" fill="#FFE18D" cx="320" cy="315" rx="2.2" ry="3.6" />
+      <path id="an_berry_shine" fill="none" stroke="#FFD2D2" stroke-width="4.5" stroke-linecap="round" opacity="0.75" d="M 254,252 C 252,272 258,288 266,298" />
+    </g>
+    <g id="an_mochi_top_half">
+      <path id="an_top_dome" fill="url(#an_sakura_mochi_shell)" stroke="#3D2314" stroke-width="3" d="M 162,165 C 168,90 225,58 300,58 C 375,58 432,90 438,165 C 390,188 210,188 162,165 Z" />
+      <path id="an_top_specular" fill="none" stroke="#FFF5F7" stroke-width="6" stroke-linecap="round" opacity="0.75" d="M 196,132 C 206,96 238,80 268,76" />
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </div>
+
+      <div id="an-c1-clip" class="clip" data-start="0.7" data-duration="3.8">
+        <div id="an-c1-inner" class="callout c1">
+          <div class="callout-num">01 · NUBE</div>
+          <div class="callout-label">Mochi de Arroz</div>
+        </div>
+      </div>
+
+      <div id="an-c2-clip" class="clip" data-start="1.2" data-duration="3.3">
+        <div id="an-c2-inner" class="callout c2">
+          <div class="callout-num">02 · CORAZÓN</div>
+          <div class="callout-label">Fresa Amaou</div>
+        </div>
+      </div>
+
+      <div id="an-c3-clip" class="clip" data-start="1.7" data-duration="2.8">
+        <div id="an-c3-inner" class="callout c3">
+          <div class="callout-num">03 · TERCIOPELO</div>
+          <div class="callout-label">Anko de Kioto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#an-header-inner", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 0.05);
+    tl.fromTo("#an-hero-inner", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.1);
+    // Exploded separation of layers
+    tl.fromTo("#an_mochi_top_half", { y: 75 }, { y: -12, duration: 0.9, ease: "expo.out" }, 0.4);
+    tl.fromTo("#an_strawberry_core", { y: 20, scale: 0.86, transformOrigin: "50% 50%" }, { y: -6, scale: 1.05, duration: 0.9, ease: "elastic.out(1, 0.65)" }, 0.55);
+    tl.fromTo("#an_anko_layer", { y: -25 }, { y: 8, duration: 0.85, ease: "expo.out" }, 0.45);
+    tl.fromTo("#an_mochi_bottom_half", { y: -40 }, { y: 18, duration: 0.85, ease: "expo.out" }, 0.4);
+    // Callouts stagger
+    tl.fromTo("#an-c1-inner", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.7);
+    tl.fromTo("#an-c2-inner", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.2);
+    tl.fromTo("#an-c3-inner", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.7);
+    // Exit whip up
+    tl.fromTo(".safe-stage", { y: 0, opacity: 1 }, { y: -90, opacity: 0, duration: 0.32, ease: "power3.in" }, 4.15);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-anatomy"] = tl;
+  </script>
+</template>
