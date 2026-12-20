@@ -1,12 +1,23 @@
 # Development Status
 
-**Current State:** PHASE 05 Complete (corrective revision merged) — **PHASE 06** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
+**Current State:** PHASE 06 Complete — **PHASE 07** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
 
-**Next Phase:** `PHASE 06 — Environments, Perspective & Depth`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
+**Next Phase:** `PHASE 07 — Motion, Acting & Cinematography`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
 
 ---
 
 ## Phase Log
+
+### PHASE 06 — Environments, Perspective & Depth (`COMPLETE`)
+
+- **Gap found:** the engine had 3D solid projection (`build_projected_3d`), depth colors (`build_depth_plane_colors`) and camera parallax (`metadata["depth"]`), but nothing for *drawing* a scene in linear perspective (horizon, vanishing points, rooms, facades), placing figures at perspective-correct scale, or scattering repeated elements deterministically.
+- **Implemented** ([`vectorai/art/environment.py`](../vectorai/art/environment.py), exported at top level, `vectorai api --category environment`):
+  - `Perspective` (one-/two-point): `scale_at`/`height_at` (figure scale from foot y), `room` (one-point room planes to the canvas edges), `floor_grid`, `box` (two-point box with top/bottom faces), `face_point`/`face_point_proj` (projectively spaced windows/doors/screens on receding walls).
+  - `build_depth_stage` (far→near layers with atmospheric flat colors and parallax `depth`), `scatter_points` (seeded min-distance scatter with avoid boxes, back-to-front order), `ground_node` (anchor feet on a ground point + flat contact shadow), `polygon_d`, `face_node`.
+- **Validation** ([`portfolio/phase06_environments/`](../portfolio/phase06_environments/), generator `scenes.py`): Japanese café interior (one-point; Mina + Puff), cozy fantasy village at dusk (two-point houses, depth stage, scatter, lanterns; Mina + Mossling), tech workshop (two-point corner, projective wall screens/pegboard, benches, crates; Nibs), lake tower (four-plane atmospheric depth, scattered pines; Mina + Mossling). `contact_sheet.png` shows all four.
+- **Self-critique & fixes applied:** Puff initially invisible (placed at a far ground point → scale ≈ 0.12) → floating height decoupled from its scale; floor boards spilled onto the café wall → span clamped to the floor wedge; lake reflection streaks collided with a head → moved; crates undersized; `floor_grid(rows=0)` crashed → fixed in the engine.
+- **Remaining weaknesses (honest):** workshop floor lines are dense/busy; distant village trees are very small; no lighting integration of characters into environments (KI-16); perspective helpers are linear only (KI-15).
+- **Verified:** `tests/test_phase06_environment.py` (9 tests: vanishing-point convergence, verticals, projective spacing, scale, determinism); full `pytest` and `ruff check .` green; `vectorai validate` on the café SVG valid. Visual review of all four PNGs.
 
 ### PHASE 05 — Corrective Revision (`COMPLETE`)
 

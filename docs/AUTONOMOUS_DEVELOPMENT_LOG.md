@@ -2,6 +2,13 @@
 
 Compact state for resuming work after a context reset. Newest entry first. Keep it short.
 
+## 2026-12-20 — PHASE 06 closed → PHASE 07
+
+- **Phase:** PHASE 06 complete (environment primitives + 4 validation scenes); next: PHASE 07 — Motion, Acting & Cinematography.
+- **Evidence:** `vectorai/art/environment.py`, `tests/test_phase06_environment.py`, `portfolio/phase06_environments/*`.
+- **Open:** KI-12..16; HyperFrames CLI end-to-end still unverified (PHASE 07 target).
+- **Next concrete action:** inspect `motion_engine.py`, `storyboard.py`, HyperFrames compiler; check whether `hyperframes`/`npx` exists offline.
+
 ## 2026-12-20 — PHASE 05 corrective revision → PHASE 06
 
 - **Phase:** PHASE 05 closed (corrective revision); next: PHASE 06 — Environments, Perspective & Depth.

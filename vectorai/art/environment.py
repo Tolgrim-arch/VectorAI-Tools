@@ -22,9 +22,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from vectorai.color.lineless import build_depth_plane_colors
+from vectorai.model.geometry import Transform2D
 from vectorai.model.nodes import EllipseNode, GroupNode, LayerNode, PathNode, VectorNode
 from vectorai.model.style import Style
-from vectorai.model.geometry import Transform2D
 
 Pt = tuple[float, float]
 
@@ -163,7 +163,7 @@ class Perspective:
         d_near = y_near - vp[1]
         d_far = y_far - vp[1]
         inv_n, inv_f = 1.0 / d_near, 1.0 / d_far
-        for j in range(rows + 1):
+        for j in range(rows + 1 if rows > 0 else 0):
             d = 1.0 / (inv_n + (inv_f - inv_n) * j / rows)
             t = 1 - d / d_near
             lines.append((_lerp((xa, y_near), vp, t), _lerp((xb, y_near), vp, t)))
