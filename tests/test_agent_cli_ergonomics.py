@@ -5,8 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from vectorai.cli.discovery import EXIT_CODES
 from vectorai.cli.main import main
+from vectorai.preview.rasterizer import detect_rasterizer
 
 
 def test_commands_discovery_compact_and_contract(capsys) -> None:
@@ -82,6 +85,8 @@ def test_skills_read_alias_and_doctor_metadata(capsys) -> None:
 
 
 def test_create_and_export_svg_png_and_scene(tmp_path: Path, capsys) -> None:
+    if detect_rasterizer() is None:
+        pytest.skip("requires an SVG rasterizer backend (vectorai-tools[preview])")
     recipe_path = tmp_path / "icon.recipe.json"
     rc = main(["create", str(recipe_path), "--from-example", "minimal-icon", "--json", "--compact"])
     assert rc == 0
@@ -204,3 +209,20 @@ def test_consistent_error_codes_and_actionable_hints(tmp_path: Path, capsys) -> 
     err_ve = json.loads(capsys.readouterr().err)
     assert err_ve["error_code"] == "validation_error"
     assert err_ve["hint"]
+
+
+def test_every_builtin_example_recipe_renders(tmp_path: Path, capsys) -> None:
+    from vectorai.cli.examples import list_examples
+
+    for entry in list_examples():
+        name = entry["name"] if isinstance(entry, dict) else entry
+        recipe_path = tmp_path / f"{name}.recipe.json"
+        rc = main(["create", str(recipe_path), "--from-example", name, "--json", "--compact"])
+        assert rc == 0, name
+        data = json.loads(recipe_path.read_text(encoding="utf-8"))
+        if "ops" not in data or "canvas" not in data:
+            continue  # batch manifests / patches are not standalone recipes
+        if any(op.get("op") == "boolean" for op in data["ops"]):
+            pytest.importorskip("shapely")
+        rc = main(["render", str(recipe_path), "-o", str(tmp_path / f"{name}.svg"), "--json", "--compact"])
+        assert rc == 0, f"builtin example {name!r} failed to render: {capsys.readouterr().err}"

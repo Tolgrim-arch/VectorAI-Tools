@@ -7,15 +7,14 @@ import math
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/antigravity/Tolgrim-arch/VectorAI-Tools")
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repository root
 
 from vectorai.art.preproduction import CreativeBrief, StyleBible
-from vectorai.model.geometry import Transform2D, Point2D
+from vectorai.model.geometry import Point2D, Transform2D
 from vectorai.model.nodes import (
     CircleNode,
     EllipseNode,
     GroupNode,
-    LayerNode,
     LineNode,
     PathNode,
     PolygonNode,
@@ -26,8 +25,7 @@ from vectorai.model.scene import Scene
 from vectorai.model.style import GradientStop, LinearGradientDef, RadialGradientDef, Style
 from vectorai.svg.exporter import export_svg
 
-
-OUT_DIR = Path("/home/antigravity/kumo-mame-spot/assets/svg")
+OUT_DIR = Path(__file__).resolve().parents[1] / "assets" / "svg"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

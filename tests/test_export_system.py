@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from vectorai.cli.main import main
 from vectorai.export import (
     EXPORT_PROFILES,
@@ -17,6 +19,7 @@ from vectorai.export import (
 from vectorai.model.nodes import CircleNode, GroupNode, PathNode, RectNode, TextNode
 from vectorai.model.scene import Scene
 from vectorai.model.style import GradientStop, LinearGradientDef, Style
+from vectorai.preview.rasterizer import detect_rasterizer
 
 
 def _build_demo_scene(*, with_gradient: bool = False) -> Scene:
@@ -96,6 +99,8 @@ def test_export_profiles_list_and_editor_inkscape_labels(tmp_path: Path, capsys)
 
 
 def test_production_optimization_perceptual_equivalence(tmp_path: Path) -> None:
+    if detect_rasterizer() is None:
+        pytest.skip("requires an SVG rasterizer backend (vectorai-tools[preview])")
     scene = _build_demo_scene()
     out_svg = tmp_path / "prod.svg"
     res = export_illustration(

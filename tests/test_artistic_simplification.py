@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from vectorai.art import (
     SHAPE_LANGUAGES,
     abstract_silhouette,
@@ -35,6 +37,7 @@ def test_shape_languages_and_silhouette_abstraction() -> None:
 
 
 def test_unify_masses_exaggerate_proportions_and_prune_details() -> None:
+    pytest.importorskip("shapely")
     scene = Scene(width=200, height=200)
     layer = scene.ensure_layer("main")
     layer.children.append(CircleNode(id="head", cx=100, cy=70, r=32, style=Style(fill="#c4533c")))
@@ -74,6 +77,7 @@ def test_shape_hierarchy_detects_primitive_assembly_risk() -> None:
 
 
 def test_simplification_recipe_ops_and_skill_discovery() -> None:
+    pytest.importorskip("shapely")
     recipe = {
         "schema_version": 1,
         "canvas": {"width": 200, "height": 200},
