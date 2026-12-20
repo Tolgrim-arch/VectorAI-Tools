@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>B: Stylized Character (Phase 03)</title>
+  <defs>
+    <clipPath id="clip_coat_torso">
+      <path id="clip_coat_torso_geom" d="M 116 456 C 122 376 154 342 208 332 L 304 332 C 358 342 390 376 396 456 L 116 456 Z" />
+    </clipPath>
+    <clipPath id="clip_neck">
+      <path id="clip_neck_geom" d="M 229.25 289.98 Q 230 278 242 278 L 270 278 Q 282 278 282.75 289.98 L 285.25 330.02 Q 286 342 274 342 L 238 342 Q 226 342 226.75 330.02 L 229.25 289.98 Z" />
+    </clipPath>
+    <clipPath id="clip_head_shape">
+      <path id="clip_head_shape_geom" d="M 186 186 C 184 134 214 114 256 114 C 298 114 328 134 326 186 C 324 236 312 268 286 286 C 268 298 244 298 226 286 C 200 268 188 236 186 186 Z" />
+    </clipPath>
+  </defs>
+  <rect id="__background__" x="0" y="0" width="512" height="512" fill="#f4efe6" />
+  <g id="backdrop" data-layer="true">
+    <path id="bg_arch" fill="#e7decb" d="M 84 120 Q 84 72 132 72 L 380 72 Q 428 72 428 120 L 428 408 Q 428 456 380 456 L 132 456 Q 84 456 84 408 Z" />
+  </g>
+  <g id="torso" data-layer="true">
+    <path id="coat_torso" fill="#c85a3a" d="M 116 456 C 122 376 154 342 208 332 L 304 332 C 358 342 390 376 396 456 L 116 456 Z" />
+    <g id="coat_torso_plane_1" clip-path="url(#clip_coat_torso)">
+      <path id="coat_torso_plane_1_shape" fill="#9e212a" opacity="1" d="M 266 330 L 410 330 L 410 460 L 284 460 L 266 330 Z" />
+    </g>
+    <path id="shirt_v" fill="#f2ece1" d="M 216 332 L 296 332 L 256 412 L 216 332 Z" />
+    <path id="lapel_left" fill="#e38b5a" d="M 212 330 L 254 412 L 206 400 L 186 344 L 212 330 Z" />
+    <path id="lapel_right" fill="#72001e" d="M 300 330 L 258 412 L 306 400 L 326 344 L 300 330 Z" />
+  </g>
+  <g id="head" data-layer="true">
+    <path id="hair_back" fill="#020e1b" d="M 166 220 C 158 124 206 90 262 92 C 328 94 358 146 346 232 C 336 272 176 272 166 220 Z" />
+    <path id="neck" fill="#f0b596" d="M 229.25 289.98 Q 230 278 242 278 L 270 278 Q 282 278 282.75 289.98 L 285.25 330.02 Q 286 342 274 342 L 238 342 Q 226 342 226.75 330.02 Z" />
+    <g id="neck_plane_2" clip-path="url(#clip_neck)">
+      <path id="neck_plane_2_shape" fill="#c88574" opacity="1" d="M 224 276 L 288 276 L 288 314 C 262 326 236 318 224 304 L 224 276 Z" />
+    </g>
+    <ellipse id="ear_left" fill="#c88574" cx="180" cy="224" rx="14" ry="20" />
+    <ellipse id="ear_right" fill="#c88574" cx="332" cy="224" rx="14" ry="20" />
+    <path id="head_shape" fill="#f0b596" d="M 186 186 C 184 134 214 114 256 114 C 298 114 328 134 326 186 C 324 236 312 268 286 286 C 268 298 244 298 226 286 C 200 268 188 236 186 186 Z" />
+    <g id="head_shape_plane_3" clip-path="url(#clip_head_shape)">
+      <path id="head_shape_plane_3_shape" fill="#c88574" opacity="0.65" d="M 290 120 C 302 185 294 250 246 302 L 340 302 L 340 120 L 290 120 Z" />
+    </g>
+    <path id="nose_plane" fill="#c88574" d="M 256 206 L 265 234 L 250 238 L 256 206 Z" />
+    <ellipse id="sclera_left" fill="#ffffff" cx="224" cy="210" rx="13" ry="10" />
+    <circle id="iris_left" fill="#242e3e" cx="226" cy="210" r="7.5" />
+    <circle id="catchlight_left" fill="#ffffff" cx="228.5" cy="207" r="2.2" />
+    <path id="brow_left" fill="#242e3e" d="M 206 192 C 206.08 192.24 203.46 193.79 206.47 193.42 C 209.49 193.06 218.25 189.96 224.11 189.8 C 229.96 189.64 238.62 192.25 241.6 192.45 C 244.58 192.65 241.93 191.24 242 191 C 242.07 190.76 245.42 191.02 242.4 189.55 C 239.38 188.09 230.04 182.03 223.89 182.2 C 217.75 182.37 208.51 188.94 205.53 190.58 C 202.54 192.21 205.92 191.76 206 192 Z" />
+    <ellipse id="sclera_right" fill="#ffffff" cx="288" cy="210" rx="13" ry="10" />
+    <circle id="iris_right" fill="#242e3e" cx="290" cy="210" r="7.5" />
+    <circle id="catchlight_right" fill="#ffffff" cx="292.5" cy="207" r="2.2" />
+    <path id="brow_right" fill="#242e3e" d="M 270 192 C 270.08 192.24 267.46 193.79 270.47 193.42 C 273.49 193.06 282.25 189.96 288.11 189.8 C 293.96 189.64 302.62 192.25 305.6 192.45 C 308.58 192.65 305.93 191.24 306 191 C 306.07 190.76 309.42 191.02 306.4 189.55 C 303.38 188.09 294.04 182.03 287.89 182.2 C 281.75 182.37 272.51 188.94 269.53 190.58 C 266.54 192.21 269.92 191.76 270 192 Z" />
+    <path id="mouth_smile" fill="none" stroke="#7c362c" stroke-width="4" stroke-linecap="round" d="M 236 254 Q 258 270 280 252" />
+  </g>
+  <g id="hair" data-layer="true">
+    <path id="bang_main" fill="#242e3e" d="M 256 102 C 254.22 99.58 254.6 85.55 245.32 87.51 C 236.05 89.47 210.79 99.03 200.35 113.74 C 189.91 128.45 185.06 165.07 182.67 175.78 C 180.28 186.49 185.45 177.63 186 178 C 186.83 178.55 181.98 185.94 190.99 181.33 C 200 176.72 226.86 160.33 240.07 150.32 C 253.27 140.32 267.58 129.38 270.24 121.32 C 272.89 113.27 258.37 105.22 256 102 Z" />
+    <path id="bang_sweep" fill="#242e3e" d="M 252 104 C 250.18 107.18 236.98 115.88 241.08 123.1 C 245.19 130.33 262.34 138.46 276.63 147.35 C 290.93 156.24 317.96 172.02 326.85 176.47 C 335.74 180.91 329.47 174.41 330 174 C 330.79 173.38 338.5 180.45 334.73 170.3 C 330.95 160.15 319.82 126.48 307.36 113.12 C 294.89 99.75 269.16 91.63 259.94 90.11 C 250.71 88.59 253.32 101.68 252 104 Z" />
+    <path id="bang_accent" fill="#474c5c" d="M 246 114 C 244.63 114.94 236.04 113.89 237.76 119.67 C 239.48 125.44 252.91 139.34 256.29 148.64 C 259.68 157.95 257.45 170.93 258.07 175.48 C 258.69 180.04 259.68 175.91 260 176 C 260.48 176.13 259.29 182.29 262.9 176.77 C 266.51 171.26 282.55 154.7 281.66 142.92 C 280.76 131.13 263.48 110.89 257.54 106.07 C 251.59 101.25 247.92 112.68 246 114 Z" />
+  </g>
+</svg>

@@ -617,3 +617,38 @@ def build_flat_volume(
             layer_id=layer_id,
         )
     return cel_group
+
+
+def add_clipped_shadow_plane(
+    scene: Scene,
+    target_id: str,
+    plane_d: str,
+    *,
+    fill: str,
+    opacity: float = 1.0,
+    plane_id: str | None = None,
+    layer_id: str | None = None,
+) -> GroupNode:
+    """Clip a custom flat shadow, highlight, or occlusion path cleanly to ``target_id``'s silhouette.
+
+    Enables structure-dependent flat shading (custom plane breaks, cast occlusions,
+    rim accents) without imposing uniform top-light/bottom-shadow bands.
+    """
+    target = scene.find_node(target_id)
+    if target is None:
+        raise ValueError(f"Target node {target_id!r} not found in scene")
+    clip_id = ensure_target_clip_path(scene, target)
+    gid = plane_id or scene.next_id(f"{target_id}_plane")
+    grp = GroupNode(
+        id=gid,
+        style=Style(clip_path=f"url(#{clip_id})"),
+        children=[
+            PathNode(
+                id=f"{gid}_shape",
+                d=plane_d,
+                style=Style(fill=fill, opacity=opacity),
+            )
+        ],
+    )
+    scene.add_node(grp, layer_id=layer_id or "main")
+    return grp
