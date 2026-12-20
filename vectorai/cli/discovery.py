@@ -400,6 +400,10 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "spine_volume_d",
         "skeleton_volume_d",
     ],
+    "portability": [
+        "audit_bundle_portability",
+        "audit_export_compatibility",
+    ],
     "self_review": [
         "self_review",
         "VISUAL_JUDGEMENT_CHECKLIST",

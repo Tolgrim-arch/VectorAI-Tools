@@ -278,3 +278,86 @@ def probe_external_renderers(svg_path: str | Path) -> dict[str, Any]:
         results["browser_chromium"] = {"installed": False, "ok": None, "reason": "chrome/chromium not found on PATH"}
 
     return results
+
+
+# --------------------------------------------------------------------------- #
+# PHASE 09: delivery-bundle portability (HTML/JS/CSS/JSON/SVG folders)
+# --------------------------------------------------------------------------- #
+_TEXT_SUFFIXES = {".html", ".htm", ".svg", ".css", ".js", ".mjs", ".json", ".md", ".txt"}
+_NAMESPACE_PREFIXES = (
+    "http://www.w3.org/",
+    "https://www.w3.org/",
+    "http://www.inkscape.org/namespaces/",
+    "http://sodipodi.sourceforge.net/",
+    "http://purl.org/dc/",
+    "http://creativecommons.org/ns",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns",
+)
+_TOOL_STATE_DIRS = {".hyperframes", "__pycache__", ".pytest_cache", ".ruff_cache", "node_modules", ".DS_Store"}
+
+
+def audit_bundle_portability(
+    root: str | Path,
+    *,
+    allow_urls: tuple[str, ...] = (),
+    git_tracked_only: bool = False,
+) -> dict[str, Any]:
+    """Check that a delivery folder works offline on another machine.
+
+    Objective errors: remote resources loaded by HTML/CSS/JS (`src=`, `href=` on
+    link/script, `url(...)`, `@import`), web fonts, absolute local paths
+    (`/home/…`, `/root/…`, `/Users/…`, `C:\\…`, `file://`), and tool-state folders
+    shipped by accident. Plain hyperlinks in Markdown/text are warnings only.
+    """
+    base = Path(root)
+    if not base.exists():
+        raise FileNotFoundError(str(base))
+    if base.is_file():
+        files = [base]
+    elif git_tracked_only:
+        # only what would actually ship from the repository (ignores local caches covered by .gitignore)
+        out = subprocess.run(["git", "ls-files", "-z", "--", "."], cwd=base, capture_output=True, check=True).stdout
+        files = sorted(base / p for p in out.decode("utf-8").split("\0") if p and (base / p).is_file())
+    else:
+        files = sorted(p for p in base.rglob("*") if p.is_file())
+    errors: list[dict[str, Any]] = []
+    warnings: list[dict[str, Any]] = []
+    load_re = re.compile(r"""(?:\bsrc\s*=\s*|<link[^>]*\bhref\s*=\s*|url\(\s*|@import\s+(?:url\()?)["']?(https?:)?//([^"')\s>]+)""", re.I)
+    url_re = re.compile(r"""https?://[^\s"'<>()]+""")
+    abs_re = re.compile(r"""(?:file://|(?<![\w.])/(?:home|root|Users|tmp)/[\w.\-]+|\b[A-Za-z]:\\\\?(?:Users|Documents)\b)""")
+    font_re = re.compile(r"""@font-face|fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit\.net""", re.I)
+
+    for f in files:
+        rel = f.relative_to(base).as_posix() if base.is_dir() else f.name
+        parts = set(Path(rel).parts)
+        state = parts & _TOOL_STATE_DIRS
+        if state:
+            errors.append({"code": "tool_state_in_bundle", "file": rel, "message": f"Tool/cache state ({', '.join(sorted(state))}) should not ship; add it to .gitignore."})
+            continue
+        if f.suffix.lower() not in _TEXT_SUFFIXES or f.stat().st_size > 8_000_000:
+            continue
+        text = f.read_text(encoding="utf-8", errors="replace")
+        loaded = set()
+        if f.suffix.lower() in {".html", ".htm", ".css", ".js", ".mjs", ".svg"}:
+            for m in load_re.finditer(text):
+                url = ("https:" if m.group(1) is None else m.group(1)) + "//" + m.group(2)
+                if url.startswith(_NAMESPACE_PREFIXES) or url.startswith(allow_urls):
+                    continue
+                loaded.add(url)
+                errors.append({"code": "remote_resource", "file": rel, "url": url, "message": f"{rel} loads {url}; bundle it locally for offline use."})
+            if font_re.search(text):
+                errors.append({"code": "web_font", "file": rel, "message": f"{rel} depends on a web font; outline text or ship the font file."})
+        for m in abs_re.finditer(text):
+            errors.append({"code": "absolute_local_path", "file": rel, "path": m.group(0), "message": f"{rel} contains machine-specific path {m.group(0)!r}; use paths relative to the bundle."})
+            break  # one per file is enough to act on
+        for u in url_re.findall(text):
+            if u.startswith(_NAMESPACE_PREFIXES) or u.startswith(allow_urls) or any(u.startswith(x) for x in loaded):
+                continue
+            warnings.append({"code": "url_reference", "file": rel, "url": u, "message": f"{rel} mentions {u} (not loaded; check it is only a link)."})
+    return {
+        "ok": not errors,
+        "root": base.name,
+        "files_scanned": len(files),
+        "errors": errors,
+        "warnings": warnings,
+    }
