@@ -1,12 +1,19 @@
 # Development Status
 
-**Current State:** PHASE 09 Complete — **PHASE 10** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
+**Current State:** PHASE 10 Complete — roadmap PHASE 00–10 executed. Final report: [`PHASE_05_10_REPORT.md`](PHASE_05_10_REPORT.md). under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
 
-**Next Phase:** `PHASE 10 — Independent Validation`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
+**Next Phase:** none authorized. Recommended next step: a truly independent validation run (different operator/session, frozen engine) — see the final report. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
 
 ---
 
 ## Phase Log
+
+### PHASE 10 — Validation (`COMPLETE` as controlled demonstrations; independence NOT achieved)
+
+- **Ran** briefs A–D from the directive with four isolated sub-agents (own worktree, engine frozen at `f04e215`, brief + repo only, no human intervention). All four produced real 1080×1920 (A: 540×960) MP4s through the HyperFrames CLI with 0 lint errors. Results, timings, descriptive evaluation and exclusions: [`benchmarks/phase10/README.md`](../benchmarks/phase10/README.md). Classified as **controlled internal demonstrations**, not independent benchmarks (same model family, container and developing session).
+- **Engine findings → fixes after the frozen run:** `export_hyperframes_html` still emitted `data-layer` (fixed + test; minimal export lint 0/0 and render verified); 2/4 agents bypassed the Storyboard compiler because the HyperFrames skill never mentioned it (skill fixed; KI-21 until re-measured); agents could not measure parity numerically (KI-22).
+- **Not committed:** third-party GSAP and font binaries copied by agents B and C (licences unreviewed).
+- **Verified:** full `pytest` and `ruff check .` green; real HF CLI lint/render on a minimal export; frames of all four MP4s inspected (`overview.png`).
 
 ### PHASE 09 — Efficiency & Portability (`COMPLETE`)
 

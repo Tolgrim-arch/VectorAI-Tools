@@ -1,0 +1,38 @@
+{
+  "brief": {
+    "goal": "Explicar qué es una API en un vídeo vertical 9:16 de 45 s, entretenido, para personas que no programan.",
+    "subject": "Analogía del restaurante: cliente (tú/app), camarero (API), cocina (servidor); ejemplo del tiempo; APIs cotidianas.",
+    "audience": "Público general sin conocimientos de programación, consumo móvil (Reels/Shorts/TikTok).",
+    "core_promise": "Una API es el camarero que lleva tu pedido a otra app y te trae la respuesta, sin que entres en la cocina.",
+    "hook_concept": "Pregunta directa '¿Qué es una API?' sobre un móvil lleno de apps que 'hablan' entre sí.",
+    "tone": "Cercano, divertido, claro.",
+    "format_aspect": "vertical_9_16",
+    "target_duration_sec": 45.0,
+    "cta": "La próxima vez que una app 'sepa' algo… piensa en el camarero.",
+    "anti_cliche_notes": [
+      "Nada de código ni pantallas de terminal",
+      "Arte plano sin contornos (lineless flat)"
+    ],
+    "assumptions": []
+  },
+  "style_bible": {
+    "name": "API Camarero Flat",
+    "aesthetic_direction": "Flat art profesional sin líneas, formas redondeadas, paleta cálida de alto contraste.",
+    "palette": [
+      "#FFF6E9",
+      "#1F2A44",
+      "#FF6B5B",
+      "#1FB5A8",
+      "#FFC53D",
+      "#8E7CF0"
+    ],
+    "font_family": "DejaVu Sans, Inter, sans-serif",
+    "type_scale_ratio": "perfect_fourth",
+    "shape_language": "organic_bezier_lineless",
+    "corner_radius_policy": "slightly_rounded_tips",
+    "motion_personality": "snappy_spring",
+    "fx_preset": null,
+    "intentional_exceptions": [],
+    "notes": []
+  }
+}

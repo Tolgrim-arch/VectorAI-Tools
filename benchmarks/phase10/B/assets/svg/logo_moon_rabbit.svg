@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="640" viewBox="0 0 600 640">
+  <g id="art" data-layer="true">
+    <g id="logo">
+      <g id="logo_ears">
+        <g id="ear_l">
+          <path id="ear_l_outer" fill="#FFF0CF" d="M 182,330 C 170,200 190,90 230,70 C 270,90 290,200 278,330 Z" />
+          <path id="ear_l_inner" fill="#FF9FB7" d="M 206,300 C 200,210 210,130 230,115 C 250,130 260,210 254,300 Z" />
+        </g>
+        <g id="ear_r">
+          <path id="ear_r_outer" fill="#FFF0CF" d="M 322,330 C 310,200 330,90 370,70 C 410,90 430,200 418,330 Z" />
+          <path id="ear_r_inner" fill="#FF9FB7" d="M 346,300 C 340,210 350,130 370,115 C 390,130 400,210 394,300 Z" />
+        </g>
+      </g>
+      <g id="logo_moon">
+        <circle id="moon_shade" fill="#F6DDA8" cx="300" cy="420" r="200" />
+        <circle id="moon_disc" fill="#FFF0CF" cx="286" cy="404" r="186" />
+        <circle id="crater_0" fill="#F6DDA8" cx="210" cy="360" r="26" />
+        <circle id="crater_1" fill="#F6DDA8" cx="380" cy="470" r="18" />
+        <circle id="crater_2" fill="#F6DDA8" cx="330" cy="330" r="12" />
+      </g>
+      <circle id="logo_dot" fill="#FF7A3D" cx="520" cy="250" r="24" />
+    </g>
+  </g>
+</svg>

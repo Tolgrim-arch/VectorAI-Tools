@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="200" viewBox="0 0 160 200">
+  <g id="ticket_layer" data-layer="true">
+    <path id="ticket" fill="#FFFFFF" d="M 20,10 L 140,10 L 140,180 L 120,192 L 100,180 L 80,192 L 60,180 L 40,192 L 20,180 Z" />
+    <rect id="ticket_line_0" fill="#FF6B5B" x="38" y="40" width="84" height="12" rx="6" />
+    <rect id="ticket_line_1" fill="#D9DEE8" x="38" y="70" width="60" height="12" rx="6" />
+    <rect id="ticket_line_2" fill="#D9DEE8" x="38" y="100" width="84" height="12" rx="6" />
+    <rect id="ticket_line_3" fill="#D9DEE8" x="38" y="130" width="60" height="12" rx="6" />
+  </g>
+</svg>

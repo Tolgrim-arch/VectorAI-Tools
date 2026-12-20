@@ -49,6 +49,8 @@ addopts = "-q"
 [tool.ruff]
 target-version = "py311"
 line-length = 100
+# Benchmark-run code is preserved verbatim as produced by the evaluated agents; agent worktrees are local only.
+extend-exclude = ["benchmarks/phase10", ".claude"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

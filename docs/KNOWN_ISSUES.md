@@ -25,6 +25,8 @@ Issues marked **Needs Investigation** reflect observed symptoms in production ar
 | `KI-18` | Motion / Acting | Acting beats animate a character as a whole (squash, hop, lean, nod); pose-to-pose limb acting inside one shot still needs the author to swap poses between shots (no per-limb IK tracks yet). | Open | Future |
 | `KI-19` | Diagnostics | `element_tangent` is still measured on bounding boxes of objects, so intentional rhythm (evenly spaced panels) and grounded contact (trees on a shoreline) are reported as objective defects; the agent must judge them. `self-review` exits 0 (report, not gate). | Open | Future |
 | `KI-20` | Portability | Historical benchmarks `Benchmark-A1/index.html` and `Benchmark-B1/index.html` load GSAP from a CDN (`vectorai portability . --git-tracked` reports them). Kept intact on purpose (historical records must not be rewritten); engine-generated HTML has no remote loads. | Open (by policy) | — |
+| `KI-21` | Adoption | In PHASE 10, 2/4 agents bypassed `Storyboard` → `compile_storyboard_to_hyperframes_html` and hand-wrote GSAP (skill section 3 never mentioned it). Skill fixed; effect not yet re-measured. | Partially Resolved | Next validation run |
+| `KI-22` | Validation | Numeric Python↔HyperFrames parity exists only as a portfolio script (`portfolio/phase07_motion/parity.py`), so agents compared by eye. | Open | Future |
 | `KI-16` | Environments | Characters placed in environments have no automatic lighting/color integration (rim/ambient tint must be authored); scale comes from `Perspective.scale_at` but the foot anchor is supplied by the author. | Open | PHASE 08 |
 
 ## Maintenance Rule

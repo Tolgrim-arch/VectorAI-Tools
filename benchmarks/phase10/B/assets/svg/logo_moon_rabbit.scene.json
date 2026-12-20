@@ -1,0 +1,141 @@
+{
+ "schema_version": 1,
+ "width": 600.0,
+ "height": 640.0,
+ "view_box": [
+  0.0,
+  0.0,
+  600.0,
+  640.0
+ ],
+ "layers": [
+  {
+   "kind": "layer",
+   "id": "art",
+   "children": [
+    {
+     "kind": "group",
+     "id": "logo",
+     "children": [
+      {
+       "kind": "group",
+       "id": "logo_ears",
+       "children": [
+        {
+         "kind": "group",
+         "id": "ear_l",
+         "children": [
+          {
+           "kind": "path",
+           "id": "ear_l_outer",
+           "style": {
+            "fill": "#FFF0CF"
+           },
+           "d": "M 182,330 C 170,200 190,90 230,70 C 270,90 290,200 278,330 Z"
+          },
+          {
+           "kind": "path",
+           "id": "ear_l_inner",
+           "style": {
+            "fill": "#FF9FB7"
+           },
+           "d": "M 206,300 C 200,210 210,130 230,115 C 250,130 260,210 254,300 Z"
+          }
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "ear_r",
+         "children": [
+          {
+           "kind": "path",
+           "id": "ear_r_outer",
+           "style": {
+            "fill": "#FFF0CF"
+           },
+           "d": "M 322,330 C 310,200 330,90 370,70 C 410,90 430,200 418,330 Z"
+          },
+          {
+           "kind": "path",
+           "id": "ear_r_inner",
+           "style": {
+            "fill": "#FF9FB7"
+           },
+           "d": "M 346,300 C 340,210 350,130 370,115 C 390,130 400,210 394,300 Z"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "logo_moon",
+       "children": [
+        {
+         "kind": "circle",
+         "id": "moon_shade",
+         "style": {
+          "fill": "#F6DDA8"
+         },
+         "cx": 300.0,
+         "cy": 420.0,
+         "r": 200.0
+        },
+        {
+         "kind": "circle",
+         "id": "moon_disc",
+         "style": {
+          "fill": "#FFF0CF"
+         },
+         "cx": 286.0,
+         "cy": 404.0,
+         "r": 186.0
+        },
+        {
+         "kind": "circle",
+         "id": "crater_0",
+         "style": {
+          "fill": "#F6DDA8"
+         },
+         "cx": 210.0,
+         "cy": 360.0,
+         "r": 26.0
+        },
+        {
+         "kind": "circle",
+         "id": "crater_1",
+         "style": {
+          "fill": "#F6DDA8"
+         },
+         "cx": 380.0,
+         "cy": 470.0,
+         "r": 18.0
+        },
+        {
+         "kind": "circle",
+         "id": "crater_2",
+         "style": {
+          "fill": "#F6DDA8"
+         },
+         "cx": 330.0,
+         "cy": 330.0,
+         "r": 12.0
+        }
+       ]
+      },
+      {
+       "kind": "circle",
+       "id": "logo_dot",
+       "style": {
+        "fill": "#FF7A3D"
+       },
+       "cx": 520.0,
+       "cy": 250.0,
+       "r": 24.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

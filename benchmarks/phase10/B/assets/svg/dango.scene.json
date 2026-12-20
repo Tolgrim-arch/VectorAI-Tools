@@ -1,0 +1,157 @@
+{
+ "schema_version": 1,
+ "width": 400.0,
+ "height": 1000.0,
+ "view_box": [
+  0.0,
+  0.0,
+  400.0,
+  1000.0
+ ],
+ "layers": [
+  {
+   "kind": "layer",
+   "id": "art",
+   "children": [
+    {
+     "kind": "group",
+     "id": "dango",
+     "children": [
+      {
+       "kind": "rect",
+       "id": "skewer",
+       "style": {
+        "fill": "#E9C27A"
+       },
+       "x": 192.0,
+       "y": 60.0,
+       "width": 16.0,
+       "height": 900.0,
+       "rx": 8.0
+      },
+      {
+       "kind": "rect",
+       "id": "skewer_shade",
+       "style": {
+        "fill": "#C99A4E"
+       },
+       "x": 200.0,
+       "y": 60.0,
+       "width": 8.0,
+       "height": 900.0,
+       "rx": 4.0
+      },
+      {
+       "kind": "group",
+       "id": "dango_0",
+       "children": [
+        {
+         "kind": "circle",
+         "id": "dango_0_body",
+         "style": {
+          "fill": "#FF9FB7"
+         },
+         "cx": 200.0,
+         "cy": 230.0,
+         "r": 120.0
+        },
+        {
+         "kind": "path",
+         "id": "dango_0_shade",
+         "style": {
+          "fill": "#F27A9A"
+         },
+         "d": "M 80,230 A 120,120 0 0 0 320,230 C 300,290 240,325 170,318 C 120,310 90,270 80,230 Z"
+        },
+        {
+         "kind": "ellipse",
+         "id": "dango_0_hi",
+         "style": {
+          "fill": "#FFD0DC",
+          "fill_opacity": 0.9
+         },
+         "cx": 150.0,
+         "cy": 175.0,
+         "rx": 34.0,
+         "ry": 20.0
+        }
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "dango_1",
+       "children": [
+        {
+         "kind": "circle",
+         "id": "dango_1_body",
+         "style": {
+          "fill": "#FFFBF2"
+         },
+         "cx": 200.0,
+         "cy": 450.0,
+         "r": 120.0
+        },
+        {
+         "kind": "path",
+         "id": "dango_1_shade",
+         "style": {
+          "fill": "#EDE2CF"
+         },
+         "d": "M 80,450 A 120,120 0 0 0 320,450 C 300,510 240,545 170,538 C 120,530 90,490 80,450 Z"
+        },
+        {
+         "kind": "ellipse",
+         "id": "dango_1_hi",
+         "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 0.9
+         },
+         "cx": 150.0,
+         "cy": 395.0,
+         "rx": 34.0,
+         "ry": 20.0
+        }
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "dango_2",
+       "children": [
+        {
+         "kind": "circle",
+         "id": "dango_2_body",
+         "style": {
+          "fill": "#7FB24E"
+         },
+         "cx": 200.0,
+         "cy": 670.0,
+         "r": 120.0
+        },
+        {
+         "kind": "path",
+         "id": "dango_2_shade",
+         "style": {
+          "fill": "#5E9137"
+         },
+         "d": "M 80,670 A 120,120 0 0 0 320,670 C 300,730 240,765 170,758 C 120,750 90,710 80,670 Z"
+        },
+        {
+         "kind": "ellipse",
+         "id": "dango_2_hi",
+         "style": {
+          "fill": "#B5DB86",
+          "fill_opacity": 0.9
+         },
+         "cx": 150.0,
+         "cy": 615.0,
+         "rx": 34.0,
+         "ry": 20.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

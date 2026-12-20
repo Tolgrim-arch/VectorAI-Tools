@@ -42,3 +42,20 @@ def test_cli_exit_code(tmp_path):
     _bundle(tmp_path, '<script src="https://cdn.example/x.js"></script>')
     r = subprocess.run([sys.executable, "-m", "vectorai", "portability", str(tmp_path), "--json"], capture_output=True, text=True)
     assert r.returncode == 6 and json.loads(r.stdout)["ok"] is False
+
+
+def test_export_hyperframes_html_has_no_reserved_data_layer(tmp_path):
+    import vectorai as va
+    from vectorai.export.hyperframes import export_hyperframes_html
+
+    sc = va.Scene(width=64, height=64)
+    sc.add_layer("bg")
+    sc.add_node(va.CircleNode(id="c", cx=32, cy=32, r=10), layer_id="bg")
+    export_hyperframes_html(sc, tmp_path / "index.html", duration=1.0)
+    html = (tmp_path / "index.html").read_text()
+    assert 'data-layer="true"' not in html and 'data-vai-layer="true"' in html
+
+
+def test_absolute_path_in_markdown_is_only_a_warning(tmp_path):
+    rep = audit_bundle_portability(_bundle(tmp_path, "<p>ok</p>", {"NOTES.md": "state lived in /root/.cache/tool"}))
+    assert rep["ok"] and any(w["code"] == "absolute_local_path" for w in rep["warnings"])

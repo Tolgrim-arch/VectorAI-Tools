@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="330" viewBox="0 0 360 330">
+  <g id="weather_layer" data-layer="true">
+    <g id="weather">
+      <g id="wx_sun">
+        <rect id="wx_ray_0" transform="translate(140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_1" transform="matrix(0.809 0.5878 -0.5878 0.809 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_2" transform="matrix(0.309 0.9511 -0.9511 0.309 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_3" transform="matrix(-0.309 0.9511 -0.9511 -0.309 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_4" transform="matrix(-0.809 0.5878 -0.5878 -0.809 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_5" transform="matrix(-1 0 0 -1 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_6" transform="matrix(-0.809 -0.5878 0.5878 -0.809 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_7" transform="matrix(-0.309 -0.9511 0.9511 -0.309 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_8" transform="matrix(0.309 -0.9511 0.9511 0.309 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="wx_ray_9" transform="matrix(0.809 -0.5878 0.5878 0.809 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <circle id="wx_sun_core" fill="#FFC53D" cx="140" cy="150" r="72" />
+      </g>
+      <path id="wx_cloud" fill="#FFFFFF" d="M 150,300 C 110,300 104,246 146,242 C 150,200 214,190 230,230 C 262,210 310,230 300,268 C 330,272 330,300 300,300 Z" />
+    </g>
+  </g>
+</svg>

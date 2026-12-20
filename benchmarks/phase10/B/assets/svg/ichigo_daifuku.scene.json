@@ -1,0 +1,205 @@
+{
+ "schema_version": 1,
+ "width": 800.0,
+ "height": 600.0,
+ "view_box": [
+  0.0,
+  0.0,
+  800.0,
+  600.0
+ ],
+ "layers": [
+  {
+   "kind": "layer",
+   "id": "art",
+   "children": [
+    {
+     "kind": "group",
+     "id": "daifuku",
+     "children": [
+      {
+       "kind": "group",
+       "id": "half_l",
+       "children": [
+        {
+         "kind": "path",
+         "id": "half_l_mochi",
+         "style": {
+          "fill": "#FFFBF2"
+         },
+         "d": "M 400,80 A 240,240 0 0 0 400,560 Z"
+        },
+        {
+         "kind": "path",
+         "id": "half_l_anko",
+         "style": {
+          "fill": "#5A2E2A"
+         },
+         "d": "M 400,140 A 180,180 0 0 0 400,520 Z"
+        },
+        {
+         "kind": "path",
+         "id": "half_l_berry",
+         "style": {
+          "fill": "#F0384B"
+         },
+         "d": "M 400,170 C 340,170 250,250 260,350 C 270,430 340,480 400,490 Z"
+        },
+        {
+         "kind": "path",
+         "id": "half_l_berry_core",
+         "style": {
+          "fill": "#FF8A8F"
+         },
+         "d": "M 400,220 C 360,230 320,290 330,350 C 340,400 370,430 400,440 Z"
+        },
+        {
+         "kind": "path",
+         "id": "half_l_leaf",
+         "style": {
+          "fill": "#7FB24E"
+         },
+         "d": "M 400,170 C 370,150 350,158 342,176 C 365,182 385,180 400,178 Z"
+        },
+        {
+         "kind": "ellipse",
+         "id": "half_l_seed0",
+         "style": {
+          "fill": "#FFE38A"
+         },
+         "cx": 340.0,
+         "cy": 280.0,
+         "rx": 5.0,
+         "ry": 8.0
+        },
+        {
+         "kind": "ellipse",
+         "id": "half_l_seed1",
+         "style": {
+          "fill": "#FFE38A"
+         },
+         "cx": 305.0,
+         "cy": 340.0,
+         "rx": 5.0,
+         "ry": 8.0
+        },
+        {
+         "kind": "ellipse",
+         "id": "half_l_seed2",
+         "style": {
+          "fill": "#FFE38A"
+         },
+         "cx": 330.0,
+         "cy": 400.0,
+         "rx": 5.0,
+         "ry": 8.0
+        },
+        {
+         "kind": "ellipse",
+         "id": "half_l_seed3",
+         "style": {
+          "fill": "#FFE38A"
+         },
+         "cx": 290.0,
+         "cy": 280.0,
+         "rx": 5.0,
+         "ry": 8.0
+        }
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "half_r",
+       "children": [
+        {
+         "kind": "path",
+         "id": "half_r_mochi",
+         "style": {
+          "fill": "#FFFBF2"
+         },
+         "d": "M 400,80 A 240,240 0 0 1 400,560 Z"
+        },
+        {
+         "kind": "path",
+         "id": "half_r_anko",
+         "style": {
+          "fill": "#5A2E2A"
+         },
+         "d": "M 400,140 A 180,180 0 0 1 400,520 Z"
+        },
+        {
+         "kind": "path",
+         "id": "half_r_berry",
+         "style": {
+          "fill": "#F0384B"
+         },
+         "d": "M 400,170 C 460,170 550,250 540,350 C 530,430 460,480 400,490 Z"
+        },
+        {
+         "kind": "path",
+         "id": "half_r_berry_core",
+         "style": {
+          "fill": "#FF8A8F"
+         },
+         "d": "M 400,220 C 440,230 480,290 470,350 C 460,400 430,430 400,440 Z"
+        },
+        {
+         "kind": "path",
+         "id": "half_r_leaf",
+         "style": {
+          "fill": "#7FB24E"
+         },
+         "d": "M 400,170 C 430,150 450,158 458,176 C 435,182 415,180 400,178 Z"
+        },
+        {
+         "kind": "ellipse",
+         "id": "half_r_seed0",
+         "style": {
+          "fill": "#FFE38A"
+         },
+         "cx": 460.0,
+         "cy": 280.0,
+         "rx": 5.0,
+         "ry": 8.0
+        },
+        {
+         "kind": "ellipse",
+         "id": "half_r_seed1",
+         "style": {
+          "fill": "#FFE38A"
+         },
+         "cx": 495.0,
+         "cy": 340.0,
+         "rx": 5.0,
+         "ry": 8.0
+        },
+        {
+         "kind": "ellipse",
+         "id": "half_r_seed2",
+         "style": {
+          "fill": "#FFE38A"
+         },
+         "cx": 470.0,
+         "cy": 400.0,
+         "rx": 5.0,
+         "ry": 8.0
+        },
+        {
+         "kind": "ellipse",
+         "id": "half_r_seed3",
+         "style": {
+          "fill": "#FFE38A"
+         },
+         "cx": 510.0,
+         "cy": 280.0,
+         "rx": 5.0,
+         "ry": 8.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1000" viewBox="0 0 700 1000">
+  <g id="art" data-layer="true">
+    <g id="kakigori">
+      <path id="bowl" fill="#9FD7E8" d="M 120,640 L 580,640 C 570,780 480,840 350,840 C 220,840 130,780 120,640 Z" />
+      <path id="bowl_shade" fill="#73B9D0" d="M 350,840 C 480,840 570,780 580,640 L 540,640 C 520,760 450,810 350,815 Z" />
+      <rect id="bowl_foot" fill="#73B9D0" x="270" y="830" width="160" height="50" rx="14" />
+      <rect id="bowl_rim" fill="#C6ECF5" x="105" y="620" width="490" height="36" rx="18" />
+      <g id="ice">
+        <path id="ice_mound" fill="#FFFFFF" d="M 130,630 C 140,470 230,300 350,270 C 470,300 560,470 570,630 Z" />
+        <path id="ice_shade" fill="#E3ECF6" d="M 350,270 C 470,300 560,470 570,630 L 470,630 C 470,500 430,360 350,270 Z" />
+        <g id="syrup">
+          <path id="syrup_cap" fill="#7FB24E" d="M 220,420 C 260,320 300,282 350,272 C 400,282 450,330 480,420 C 470,470 450,430 440,480 C 430,520 410,450 395,470 C 380,540 360,460 345,500 C 330,560 315,450 300,480 C 285,510 270,440 255,470 C 240,500 230,450 220,420 Z" />
+          <path id="syrup_shade" fill="#5E9137" d="M 350,272 C 400,282 450,330 480,420 C 470,470 450,430 440,480 C 430,430 420,340 350,272 Z" />
+        </g>
+      </g>
+      <g id="kaki_top">
+        <circle id="anko_ball_0" fill="#5A2E2A" cx="330" cy="262" r="24" />
+        <circle id="anko_ball_1" fill="#5A2E2A" cx="372" cy="258" r="24" />
+        <circle id="anko_ball_2" fill="#5A2E2A" cx="352" cy="236" r="24" />
+      </g>
+      <circle id="shiratama_0" fill="#FF9FB7" cx="250" cy="585" r="30" />
+      <circle id="shiratama_0_hi" fill="#FFFFFF" cx="240" cy="575" r="8" />
+      <circle id="shiratama_1" fill="#FF9FB7" cx="300" cy="600" r="30" />
+      <circle id="shiratama_1_hi" fill="#FFFFFF" cx="290" cy="590" r="8" />
+    </g>
+  </g>
+</svg>

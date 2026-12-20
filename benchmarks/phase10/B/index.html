@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>TSUKI USAGI 月うさぎ — 20s vertical spot</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face { font-family:"TU Display"; src:url("assets/fonts/InterDisplay-Black.otf"); font-weight:900; }
+  @font-face { font-family:"TU Sans"; src:url("assets/fonts/Inter-ExtraBold.otf"); font-weight:800; }
+  @font-face { font-family:"TU JP"; src:url("assets/fonts/ipag.ttf"); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#1D2550; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#1D2550;
+          font-family:"TU Sans",sans-serif; }
+  .layer { position:absolute; inset:0; }
+  .art { position:absolute; overflow:visible; }
+  .iris { position:absolute; left:540px; top:960px; width:200px; height:200px; margin:-100px 0 0 -100px;
+           border-radius:50%; transform:scale(0); }
+  .star { position:absolute; border-radius:50%; background:#FFF0CF; opacity:.55; }
+  .petal { position:absolute; width:34px; height:22px; background:#FF9FB7; border-radius:70% 0 70% 0; }
+  .flake { position:absolute; width:12px; height:12px; background:#fff; border-radius:3px; opacity:.85; }
+  .h-en { position:absolute; left:0; width:1080px; text-align:center; font-weight:900; letter-spacing:-2px;
+           line-height:.9; font-family:"TU Display",sans-serif; }
+  .h-jp { position:absolute; left:0; width:1080px; text-align:center; font-family:"TU JP",sans-serif; }
+  .chip { position:absolute; left:50%; transform:translateX(-50%); padding:22px 46px; border-radius:999px;
+           font-weight:800; font-size:44px; white-space:nowrap; font-family:"TU Sans",sans-serif; }
+  .line { display:block; overflow:hidden; }
+  .line > span { display:inline-block; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920" data-fps="30">
+
+  <!-- persistent sky -->
+  <div id="sky" class="layer"><i class="star" style="left:214px;top:613px;width:6px;height:6px"></i><i class="star" style="left:621px;top:483px;width:14px;height:14px"></i><i class="star" style="left:51px;top:1254px;width:10px;height:10px"></i><i class="star" style="left:69px;top:1510px;width:8px;height:8px"></i><i class="star" style="left:501px;top:387px;width:10px;height:10px"></i><i class="star" style="left:541px;top:489px;width:14px;height:14px"></i><i class="star" style="left:1014px;top:169px;width:8px;height:8px"></i><i class="star" style="left:274px;top:1501px;width:8px;height:8px"></i><i class="star" style="left:485px;top:1649px;width:8px;height:8px"></i><i class="star" style="left:74px;top:105px;width:8px;height:8px"></i><i class="star" style="left:1040px;top:162px;width:10px;height:10px"></i><i class="star" style="left:131px;top:1376px;width:8px;height:8px"></i><i class="star" style="left:546px;top:1559px;width:8px;height:8px"></i><i class="star" style="left:772px;top:552px;width:6px;height:6px"></i><i class="star" style="left:681px;top:334px;width:8px;height:8px"></i><i class="star" style="left:44px;top:1148px;width:14px;height:14px"></i><i class="star" style="left:509px;top:1610px;width:14px;height:14px"></i><i class="star" style="left:217px;top:246px;width:14px;height:14px"></i><i class="star" style="left:257px;top:382px;width:10px;height:10px"></i><i class="star" style="left:586px;top:636px;width:14px;height:14px"></i><i class="star" style="left:74px;top:488px;width:14px;height:14px"></i><i class="star" style="left:304px;top:1099px;width:14px;height:14px"></i><i class="star" style="left:833px;top:1116px;width:10px;height:10px"></i><i class="star" style="left:753px;top:231px;width:8px;height:8px"></i><i class="star" style="left:746px;top:1187px;width:8px;height:8px"></i><i class="star" style="left:97px;top:1494px;width:8px;height:8px"></i><i class="star" style="left:519px;top:431px;width:8px;height:8px"></i><i class="star" style="left:760px;top:59px;width:6px;height:6px"></i><i class="star" style="left:971px;top:213px;width:8px;height:8px"></i><i class="star" style="left:1050px;top:647px;width:8px;height:8px"></i><i class="star" style="left:657px;top:923px;width:6px;height:6px"></i><i class="star" style="left:603px;top:624px;width:8px;height:8px"></i><i class="star" style="left:914px;top:1365px;width:14px;height:14px"></i><i class="star" style="left:924px;top:787px;width:6px;height:6px"></i><i class="star" style="left:652px;top:994px;width:6px;height:6px"></i><i class="star" style="left:192px;top:174px;width:14px;height:14px"></i><i class="star" style="left:361px;top:265px;width:14px;height:14px"></i><i class="star" style="left:173px;top:474px;width:14px;height:14px"></i><i class="star" style="left:246px;top:301px;width:10px;height:10px"></i><i class="star" style="left:788px;top:99px;width:8px;height:8px"></i><i class="star" style="left:460px;top:903px;width:6px;height:6px"></i><i class="star" style="left:710px;top:1427px;width:10px;height:10px"></i><i class="star" style="left:1004px;top:913px;width:8px;height:8px"></i><i class="star" style="left:886px;top:22px;width:6px;height:6px"></i><i class="star" style="left:718px;top:636px;width:10px;height:10px"></i><i class="star" style="left:615px;top:296px;width:10px;height:10px"></i></div>
+
+  <!-- S1 HOOK: moon rises, grows rabbit ears -->
+  <div id="s1" class="layer">
+    <svg id="moon1" class="art" style="left:160px;top:440px;width:760px;height:810px" xmlns="http://www.w3.org/2000/svg" width="600" height="640" viewBox="0 0 600 640">
+  <g id="a_art">
+    <g id="a_logo">
+      <g id="a_logo_ears">
+        <g id="a_ear_l">
+          <path id="a_ear_l_outer" fill="#FFF0CF" d="M 182,330 C 170,200 190,90 230,70 C 270,90 290,200 278,330 Z" />
+          <path id="a_ear_l_inner" fill="#FF9FB7" d="M 206,300 C 200,210 210,130 230,115 C 250,130 260,210 254,300 Z" />
+        </g>
+        <g id="a_ear_r">
+          <path id="a_ear_r_outer" fill="#FFF0CF" d="M 322,330 C 310,200 330,90 370,70 C 410,90 430,200 418,330 Z" />
+          <path id="a_ear_r_inner" fill="#FF9FB7" d="M 346,300 C 340,210 350,130 370,115 C 390,130 400,210 394,300 Z" />
+        </g>
+      </g>
+      <g id="a_logo_moon">
+        <circle id="a_moon_shade" fill="#F6DDA8" cx="300" cy="420" r="200" />
+        <circle id="a_moon_disc" fill="#FFF0CF" cx="286" cy="404" r="186" />
+        <circle id="a_crater_0" fill="#F6DDA8" cx="210" cy="360" r="26" />
+        <circle id="a_crater_1" fill="#F6DDA8" cx="380" cy="470" r="18" />
+        <circle id="a_crater_2" fill="#F6DDA8" cx="330" cy="330" r="12" />
+      </g>
+      <circle id="a_logo_dot" fill="#FF7A3D" cx="520" cy="250" r="24" />
+    </g>
+  </g>
+</svg>
+
+    <div id="s1_kicker" class="h-jp" style="top:300px;font-size:64px;color:#FFF0CF;letter-spacing:18px">今夜の、おやつ。</div>
+    <div id="s1_en" class="h-en" style="top:1380px;font-size:96px;color:#FFF0CF"><span class="line"><span>TONIGHT'S</span></span><span class="line"><span>SWEET RITUAL</span></span></div>
+  </div>
+  <div id="iris1" class="iris" style="background:#FFF0CF"></div>
+
+  <!-- S2 DANGO on moon-cream -->
+  <div id="s2" class="layer" style="background:#FFF0CF;opacity:0">
+    <div id="s2_disc" style="position:absolute;left:140px;top:420px;width:800px;height:800px;border-radius:50%;background:#FF9FB7;opacity:.35"></div>
+    <svg id="dango" class="art" style="left:340px;top:330px;width:400px;height:1000px" xmlns="http://www.w3.org/2000/svg" width="400" height="1000" viewBox="0 0 400 1000">
+  <g id="d_art">
+    <g id="d_dango">
+      <rect id="d_skewer" fill="#E9C27A" x="192" y="60" width="16" height="900" rx="8" />
+      <rect id="d_skewer_shade" fill="#C99A4E" x="200" y="60" width="8" height="900" rx="4" />
+      <g id="d_dango_0">
+        <circle id="d_dango_0_body" fill="#FF9FB7" cx="200" cy="230" r="120" />
+        <path id="d_dango_0_shade" fill="#F27A9A" d="M 80,230 A 120,120 0 0 0 320,230 C 300,290 240,325 170,318 C 120,310 90,270 80,230 Z" />
+        <ellipse id="d_dango_0_hi" fill="#FFD0DC" fill-opacity="0.9" cx="150" cy="175" rx="34" ry="20" />
+      </g>
+      <g id="d_dango_1">
+        <circle id="d_dango_1_body" fill="#FFFBF2" cx="200" cy="450" r="120" />
+        <path id="d_dango_1_shade" fill="#EDE2CF" d="M 80,450 A 120,120 0 0 0 320,450 C 300,510 240,545 170,538 C 120,530 90,490 80,450 Z" />
+        <ellipse id="d_dango_1_hi" fill="#FFFFFF" fill-opacity="0.9" cx="150" cy="395" rx="34" ry="20" />
+      </g>
+      <g id="d_dango_2">
+        <circle id="d_dango_2_body" fill="#7FB24E" cx="200" cy="670" r="120" />
+        <path id="d_dango_2_shade" fill="#5E9137" d="M 80,670 A 120,120 0 0 0 320,670 C 300,730 240,765 170,758 C 120,750 90,710 80,670 Z" />
+        <ellipse id="d_dango_2_hi" fill="#B5DB86" fill-opacity="0.9" cx="150" cy="615" rx="34" ry="20" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+    <div id="s2_jp" class="h-jp" style="top:150px;font-size:120px;color:#1D2550;font-weight:bold">花見だんご</div>
+    <div id="s2_en" class="h-en" style="top:1400px;font-size:132px;color:#1D2550"><span class="line"><span>HANAMI</span></span><span class="line"><span>DANGO</span></span></div>
+    <div id="s2_chip" class="chip" style="top:1680px;background:#1D2550;color:#FFF0CF">rolled by hand at dawn</div>
+    <div id="petals" class="layer"><i class="petal" style="left:836px;top:-251px;transform:rotate(120deg)"></i><i class="petal" style="left:196px;top:-53px;transform:rotate(0deg)"></i><i class="petal" style="left:698px;top:-253px;transform:rotate(64deg)"></i><i class="petal" style="left:851px;top:-176px;transform:rotate(48deg)"></i><i class="petal" style="left:653px;top:-41px;transform:rotate(17deg)"></i><i class="petal" style="left:426px;top:-254px;transform:rotate(44deg)"></i><i class="petal" style="left:526px;top:-148px;transform:rotate(42deg)"></i><i class="petal" style="left:1015px;top:-190px;transform:rotate(9deg)"></i><i class="petal" style="left:412px;top:-240px;transform:rotate(41deg)"></i><i class="petal" style="left:644px;top:-171px;transform:rotate(161deg)"></i><i class="petal" style="left:47px;top:-47px;transform:rotate(346deg)"></i><i class="petal" style="left:35px;top:-254px;transform:rotate(158deg)"></i><i class="petal" style="left:942px;top:-87px;transform:rotate(155deg)"></i><i class="petal" style="left:213px;top:-238px;transform:rotate(350deg)"></i><i class="petal" style="left:786px;top:-256px;transform:rotate(296deg)"></i><i class="petal" style="left:494px;top:-257px;transform:rotate(339deg)"></i><i class="petal" style="left:119px;top:-182px;transform:rotate(80deg)"></i><i class="petal" style="left:416px;top:-112px;transform:rotate(34deg)"></i><i class="petal" style="left:441px;top:-73px;transform:rotate(58deg)"></i><i class="petal" style="left:828px;top:-210px;transform:rotate(89deg)"></i><i class="petal" style="left:620px;top:-240px;transform:rotate(155deg)"></i><i class="petal" style="left:996px;top:-78px;transform:rotate(89deg)"></i></div>
+  </div>
+  <div id="iris2" class="iris" style="background:#1D2550"></div>
+
+  <!-- S3 ICHIGO DAIFUKU cut reveal on night -->
+  <div id="s3" class="layer" style="opacity:0">
+    <div id="s3_glow" style="position:absolute;left:190px;top:560px;width:700px;height:700px;border-radius:50%;background:#FFF0CF"></div>
+    <svg id="daifuku" class="art" style="left:140px;top:610px;width:800px;height:600px" xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <g id="f_art">
+    <g id="f_daifuku">
+      <g id="f_half_l">
+        <path id="f_half_l_mochi" fill="#FFFBF2" d="M 400,80 A 240,240 0 0 0 400,560 Z" />
+        <path id="f_half_l_anko" fill="#5A2E2A" d="M 400,140 A 180,180 0 0 0 400,520 Z" />
+        <path id="f_half_l_berry" fill="#F0384B" d="M 400,170 C 340,170 250,250 260,350 C 270,430 340,480 400,490 Z" />
+        <path id="f_half_l_berry_core" fill="#FF8A8F" d="M 400,220 C 360,230 320,290 330,350 C 340,400 370,430 400,440 Z" />
+        <path id="f_half_l_leaf" fill="#7FB24E" d="M 400,170 C 370,150 350,158 342,176 C 365,182 385,180 400,178 Z" />
+        <ellipse id="f_half_l_seed0" fill="#FFE38A" cx="340" cy="280" rx="5" ry="8" />
+        <ellipse id="f_half_l_seed1" fill="#FFE38A" cx="305" cy="340" rx="5" ry="8" />
+        <ellipse id="f_half_l_seed2" fill="#FFE38A" cx="330" cy="400" rx="5" ry="8" />
+        <ellipse id="f_half_l_seed3" fill="#FFE38A" cx="290" cy="280" rx="5" ry="8" />
+      </g>
+      <g id="f_half_r">
+        <path id="f_half_r_mochi" fill="#FFFBF2" d="M 400,80 A 240,240 0 0 1 400,560 Z" />
+        <path id="f_half_r_anko" fill="#5A2E2A" d="M 400,140 A 180,180 0 0 1 400,520 Z" />
+        <path id="f_half_r_berry" fill="#F0384B" d="M 400,170 C 460,170 550,250 540,350 C 530,430 460,480 400,490 Z" />
+        <path id="f_half_r_berry_core" fill="#FF8A8F" d="M 400,220 C 440,230 480,290 470,350 C 460,400 430,430 400,440 Z" />
+        <path id="f_half_r_leaf" fill="#7FB24E" d="M 400,170 C 430,150 450,158 458,176 C 435,182 415,180 400,178 Z" />
+        <ellipse id="f_half_r_seed0" fill="#FFE38A" cx="460" cy="280" rx="5" ry="8" />
+        <ellipse id="f_half_r_seed1" fill="#FFE38A" cx="495" cy="340" rx="5" ry="8" />
+        <ellipse id="f_half_r_seed2" fill="#FFE38A" cx="470" cy="400" rx="5" ry="8" />
+        <ellipse id="f_half_r_seed3" fill="#FFE38A" cx="510" cy="280" rx="5" ry="8" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+    <div id="s3_slash" style="position:absolute;left:536px;top:520px;width:8px;height:0;background:#fff;border-radius:4px"></div>
+    <div id="s3_jp" class="h-jp" style="top:200px;font-size:120px;color:#FF9FB7;font-weight:bold">苺大福</div>
+    <div id="s3_en" class="h-en" style="top:1360px;font-size:132px;color:#FFF0CF"><span class="line"><span>ICHIGO</span></span><span class="line"><span>DAIFUKU</span></span></div>
+    <div id="s3_chip" class="chip" style="top:1650px;background:#FF9FB7;color:#1D2550">one whole strawberry inside</div>
+  </div>
+  <div id="iris3" class="iris" style="background:#7FB24E"></div>
+
+  <!-- S4 MATCHA KAKIGORI on matcha -->
+  <div id="s4" class="layer" style="background:#7FB24E;opacity:0">
+    <div id="s4_disc" style="position:absolute;left:115px;top:430px;width:850px;height:850px;border-radius:50%;background:#FFF0CF"></div>
+    <svg id="kakigori" class="art" style="left:190px;top:330px;width:700px;height:1000px" xmlns="http://www.w3.org/2000/svg" width="700" height="1000" viewBox="0 0 700 1000">
+  <g id="k_art">
+    <g id="k_kakigori">
+      <path id="k_bowl" fill="#9FD7E8" d="M 120,640 L 580,640 C 570,780 480,840 350,840 C 220,840 130,780 120,640 Z" />
+      <path id="k_bowl_shade" fill="#73B9D0" d="M 350,840 C 480,840 570,780 580,640 L 540,640 C 520,760 450,810 350,815 Z" />
+      <rect id="k_bowl_foot" fill="#73B9D0" x="270" y="830" width="160" height="50" rx="14" />
+      <rect id="k_bowl_rim" fill="#C6ECF5" x="105" y="620" width="490" height="36" rx="18" />
+      <g id="k_ice">
+        <path id="k_ice_mound" fill="#FFFFFF" d="M 130,630 C 140,470 230,300 350,270 C 470,300 560,470 570,630 Z" />
+        <path id="k_ice_shade" fill="#E3ECF6" d="M 350,270 C 470,300 560,470 570,630 L 470,630 C 470,500 430,360 350,270 Z" />
+        <g id="k_syrup">
+          <path id="k_syrup_cap" fill="#7FB24E" d="M 220,420 C 260,320 300,282 350,272 C 400,282 450,330 480,420 C 470,470 450,430 440,480 C 430,520 410,450 395,470 C 380,540 360,460 345,500 C 330,560 315,450 300,480 C 285,510 270,440 255,470 C 240,500 230,450 220,420 Z" />
+          <path id="k_syrup_shade" fill="#5E9137" d="M 350,272 C 400,282 450,330 480,420 C 470,470 450,430 440,480 C 430,430 420,340 350,272 Z" />
+        </g>
+      </g>
+      <g id="k_kaki_top">
+        <circle id="k_anko_ball_0" fill="#5A2E2A" cx="330" cy="262" r="24" />
+        <circle id="k_anko_ball_1" fill="#5A2E2A" cx="372" cy="258" r="24" />
+        <circle id="k_anko_ball_2" fill="#5A2E2A" cx="352" cy="236" r="24" />
+      </g>
+      <circle id="k_shiratama_0" fill="#FF9FB7" cx="250" cy="585" r="30" />
+      <circle id="k_shiratama_0_hi" fill="#FFFFFF" cx="240" cy="575" r="8" />
+      <circle id="k_shiratama_1" fill="#FF9FB7" cx="300" cy="600" r="30" />
+      <circle id="k_shiratama_1_hi" fill="#FFFFFF" cx="290" cy="590" r="8" />
+    </g>
+  </g>
+</svg>
+
+    <div id="flakes" class="layer"><i class="flake" style="left:406px;top:337px"></i><i class="flake" style="left:840px;top:403px"></i><i class="flake" style="left:559px;top:-22px"></i><i class="flake" style="left:710px;top:-193px"></i><i class="flake" style="left:991px;top:0px"></i><i class="flake" style="left:832px;top:795px"></i><i class="flake" style="left:195px;top:273px"></i><i class="flake" style="left:866px;top:-5px"></i><i class="flake" style="left:697px;top:271px"></i><i class="flake" style="left:716px;top:235px"></i><i class="flake" style="left:785px;top:746px"></i><i class="flake" style="left:168px;top:678px"></i><i class="flake" style="left:896px;top:110px"></i><i class="flake" style="left:911px;top:776px"></i><i class="flake" style="left:397px;top:-44px"></i><i class="flake" style="left:323px;top:761px"></i><i class="flake" style="left:934px;top:113px"></i><i class="flake" style="left:740px;top:340px"></i><i class="flake" style="left:205px;top:474px"></i><i class="flake" style="left:873px;top:482px"></i><i class="flake" style="left:660px;top:514px"></i><i class="flake" style="left:962px;top:59px"></i><i class="flake" style="left:619px;top:452px"></i><i class="flake" style="left:229px;top:707px"></i><i class="flake" style="left:309px;top:439px"></i><i class="flake" style="left:213px;top:537px"></i><i class="flake" style="left:719px;top:63px"></i><i class="flake" style="left:743px;top:888px"></i><i class="flake" style="left:280px;top:217px"></i><i class="flake" style="left:899px;top:886px"></i><i class="flake" style="left:338px;top:169px"></i><i class="flake" style="left:946px;top:651px"></i><i class="flake" style="left:900px;top:108px"></i><i class="flake" style="left:603px;top:701px"></i><i class="flake" style="left:721px;top:769px"></i><i class="flake" style="left:240px;top:421px"></i><i class="flake" style="left:699px;top:826px"></i><i class="flake" style="left:929px;top:-112px"></i><i class="flake" style="left:737px;top:799px"></i><i class="flake" style="left:288px;top:728px"></i></div>
+    <div id="s4_jp" class="h-jp" style="top:160px;font-size:120px;color:#1D2550;font-weight:bold">抹茶かき氷</div>
+    <div id="s4_en" class="h-en" style="top:1400px;font-size:132px;color:#1D2550"><span class="line"><span>MATCHA</span></span><span class="line"><span>KAKIGORI</span></span></div>
+    <div id="s4_chip" class="chip" style="top:1680px;background:#1D2550;color:#FFF0CF">Uji matcha · hand-shaved ice</div>
+  </div>
+  <div id="iris4" class="iris" style="background:#1D2550"></div>
+
+  <!-- S5 END CARD -->
+  <div id="s5" class="layer" style="opacity:0">
+    <svg id="moon5" class="art" style="left:240px;top:250px;width:600px;height:640px" xmlns="http://www.w3.org/2000/svg" width="600" height="640" viewBox="0 0 600 640">
+  <g id="b_art">
+    <g id="b_logo">
+      <g id="b_logo_ears">
+        <g id="b_ear_l">
+          <path id="b_ear_l_outer" fill="#FFF0CF" d="M 182,330 C 170,200 190,90 230,70 C 270,90 290,200 278,330 Z" />
+          <path id="b_ear_l_inner" fill="#FF9FB7" d="M 206,300 C 200,210 210,130 230,115 C 250,130 260,210 254,300 Z" />
+        </g>
+        <g id="b_ear_r">
+          <path id="b_ear_r_outer" fill="#FFF0CF" d="M 322,330 C 310,200 330,90 370,70 C 410,90 430,200 418,330 Z" />
+          <path id="b_ear_r_inner" fill="#FF9FB7" d="M 346,300 C 340,210 350,130 370,115 C 390,130 400,210 394,300 Z" />
+        </g>
+      </g>
+      <g id="b_logo_moon">
+        <circle id="b_moon_shade" fill="#F6DDA8" cx="300" cy="420" r="200" />
+        <circle id="b_moon_disc" fill="#FFF0CF" cx="286" cy="404" r="186" />
+        <circle id="b_crater_0" fill="#F6DDA8" cx="210" cy="360" r="26" />
+        <circle id="b_crater_1" fill="#F6DDA8" cx="380" cy="470" r="18" />
+        <circle id="b_crater_2" fill="#F6DDA8" cx="330" cy="330" r="12" />
+      </g>
+      <circle id="b_logo_dot" fill="#FF7A3D" cx="520" cy="250" r="24" />
+    </g>
+  </g>
+</svg>
+
+    <svg id="usagi" class="art" style="left:390px;top:700px;width:300px;height:300px" xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <g id="u_art">
+    <g id="u_usagi">
+      <ellipse id="u_usagi_shadow" fill="#141A3D" fill-opacity="0.55" cx="300" cy="520" rx="200" ry="26" />
+      <g id="u_usagi_body">
+        <g id="u_usagi_ear_l">
+          <path id="u_usagi_ear_l_o" fill="#FFFBF2" d="M 196,300 C 180,200 200,110 230,100 C 260,110 280,200 264,300 Z" />
+          <path id="u_usagi_ear_l_i" fill="#FF9FB7" d="M 215,280 C 208,210 218,150 230,140 C 242,150 252,210 245,280 Z" />
+        </g>
+        <g id="u_usagi_ear_r">
+          <path id="u_usagi_ear_r_o" fill="#FFFBF2" d="M 336,300 C 320,200 340,110 370,100 C 400,110 420,200 404,300 Z" />
+          <path id="u_usagi_ear_r_i" fill="#FF9FB7" d="M 355,280 C 348,210 358,150 370,140 C 382,150 392,210 385,280 Z" />
+        </g>
+        <path id="u_usagi_dome" fill="#FFFBF2" d="M 90,500 C 90,330 190,250 300,250 C 410,250 510,330 510,500 Z" />
+        <path id="u_usagi_dome_shade" fill="#EDE2CF" d="M 510,500 C 510,380 450,290 370,258 C 440,320 470,400 462,500 Z" />
+        <g id="u_usagi_face">
+          <ellipse id="u_usagi_eye_l" fill="#F0384B" cx="245" cy="385" rx="13" ry="16" />
+          <ellipse id="u_usagi_blush_l" fill="#FF9FB7" fill-opacity="0.7" cx="220" cy="425" rx="24" ry="12" />
+          <ellipse id="u_usagi_eye_r" fill="#F0384B" cx="355" cy="385" rx="13" ry="16" />
+          <ellipse id="u_usagi_blush_r" fill="#FF9FB7" fill-opacity="0.7" cx="380" cy="425" rx="24" ry="12" />
+          <path id="u_usagi_mouth" fill="#5A2E2A" d="M 286,412 Q 300,426 314,412 Q 300,420 286,412 Z" />
+        </g>
+        <ellipse id="u_usagi_hi" fill="#FFFFFF" fill-opacity="0.9" cx="200" cy="320" rx="40" ry="18" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+    <div id="s5_name" class="h-en" style="top:1050px;font-size:150px;color:#FFF0CF;letter-spacing:-4px">TSUKI USAGI</div>
+    <div id="s5_jp" class="h-jp" style="top:1220px;font-size:92px;color:#FF9FB7;letter-spacing:24px;font-weight:bold">月うさぎ</div>
+    <div id="s5_tag" class="h-en" style="top:1390px;font-size:56px;color:#FFF0CF;font-weight:600;letter-spacing:0">Wagashi made under the moon.</div>
+    <div id="s5_sub" class="h-en" style="top:1470px;font-size:40px;color:#FFF0CF;opacity:.7;font-weight:500;letter-spacing:6px">KYOTO · SINCE TONIGHT</div>
+    <div id="s5_chip" class="chip" style="top:1620px;background:#FF7A3D;color:#1D2550">@tsukiusagi.wagashi</div>
+  </div>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+const S = (sel) => document.querySelectorAll(sel);
+
+// sky twinkle (deterministic stagger)
+tl.fromTo(".star", { scale: 0 }, { scale: 1, duration: 0.6, stagger: { each: 0.03, from: "center" }, ease: "back.out(3)" }, 0);
+tl.to(".star", { opacity: 0.2, duration: 1.2, yoyo: true, repeat: 15, stagger: { each: 0.07 }, ease: "sine.inOut" }, 0.6);
+
+// ---- S1 HOOK 0 - 3.2
+tl.from("#moon1", { y: 1200, duration: 1.1, ease: "power4.out" }, 0.05);
+tl.fromTo("#a_ear_l, #a_ear_r", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.55, ease: "back.out(3)", stagger: 0.12 }, 1.0);
+tl.fromTo("#a_ear_l", { rotation: 0, svgOrigin: "230 330" }, { rotation: -10, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.7);
+tl.fromTo("#a_ear_r", { rotation: 0, svgOrigin: "370 330" }, { rotation: 10, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.75);
+tl.fromTo("#a_logo_dot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(4)" }, 1.35);
+tl.from("#s1_kicker", { opacity: 0, y: -40, duration: 0.6 }, 0.4);
+tl.from("#s1_en .line > span", { yPercent: 110, duration: 0.6, stagger: 0.12 }, 1.3);
+tl.to("#iris1", { scale: 22, duration: 0.7, ease: "power2.in" }, 2.55);
+tl.set("#s1", { opacity: 0 }, 3.25);
+tl.set("#s2", { opacity: 1 }, 3.25);
+tl.set("#iris1", { opacity: 0 }, 3.25);
+
+// ---- S2 DANGO 3.25 - 7.5
+tl.from("#s2_disc", { scale: 0.2, duration: 0.8, ease: "back.out(1.6)" }, 3.25);
+tl.from("#d_skewer, #d_skewer_shade", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.5 }, 3.3);
+["#d_dango_2", "#d_dango_1", "#d_dango_0"].forEach((id, i) => {
+  const t = 3.55 + i * 0.42;
+  tl.from(id, { y: -1400, duration: 0.42, ease: "power2.in" }, t);
+  tl.fromTo(id, { scaleX: 1.25, scaleY: 0.78, transformOrigin: "50% 100%" }, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "elastic.out(1.1,0.35)" }, t + 0.42);
+});
+tl.from("#s2_jp", { opacity: 0, y: 60, duration: 0.6 }, 3.6);
+tl.from("#s2_en .line > span", { yPercent: 110, duration: 0.55, stagger: 0.1 }, 4.6);
+tl.from("#s2_chip", { scale: 0, duration: 0.45, ease: "back.out(2.5)" }, 5.3);
+tl.to(".petal", { y: 2300, rotation: "+=420", duration: 3.6, stagger: { each: 0.09 }, ease: "none" }, 3.5);
+tl.to("#dango", { rotation: 6, transformOrigin: "50% 100%", duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 5.0);
+tl.to("#iris2", { scale: 22, duration: 0.65, ease: "power2.in" }, 7.0);
+tl.set("#s2", { opacity: 0 }, 7.65);
+tl.set("#s3", { opacity: 1 }, 7.65);
+tl.set("#iris2", { opacity: 0 }, 7.65);
+
+// ---- S3 DAIFUKU 7.65 - 11.9
+tl.from("#s3_glow", { scale: 0, duration: 0.7, ease: "back.out(1.4)" }, 7.65);
+tl.from("#daifuku", { scale: 0.4, opacity: 0, duration: 0.6, ease: "back.out(2)" }, 7.8);
+tl.fromTo("#s3_slash", { height: 0 }, { height: 880, duration: 0.28, ease: "power4.in" }, 8.6);
+tl.to("#s3_slash", { opacity: 0, duration: 0.2 }, 8.95);
+tl.fromTo("#f_half_l", { x: 0 }, { x: -110, rotation: -8, svgOrigin: "400 560", duration: 0.7, ease: "back.out(2)" }, 8.92);
+tl.fromTo("#f_half_r", { x: 0 }, { x: 110, rotation: 8, svgOrigin: "400 560", duration: 0.7, ease: "back.out(2)" }, 8.92);
+tl.from("#s3_jp", { opacity: 0, scale: 1.4, duration: 0.5 }, 9.1);
+tl.from("#s3_en .line > span", { yPercent: 110, duration: 0.55, stagger: 0.1 }, 9.3);
+tl.from("#s3_chip", { scale: 0, duration: 0.45, ease: "back.out(2.5)" }, 9.9);
+tl.to("#daifuku", { y: -18, duration: 0.7, yoyo: true, repeat: 2, ease: "sine.inOut" }, 9.7);
+tl.to("#iris3", { scale: 22, duration: 0.65, ease: "power2.in" }, 11.25);
+tl.set("#s3", { opacity: 0 }, 11.9);
+tl.set("#s4", { opacity: 1 }, 11.9);
+tl.set("#iris3", { opacity: 0 }, 11.9);
+
+// ---- S4 KAKIGORI 11.9 - 15.7
+tl.from("#s4_disc", { scale: 0, duration: 0.7, ease: "back.out(1.4)" }, 11.9);
+tl.from("#k_bowl, #k_bowl_shade, #k_bowl_foot, #k_bowl_rim", { y: 700, duration: 0.6, ease: "back.out(1.5)" }, 12.0);
+tl.from("#k_ice", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.8, ease: "elastic.out(1,0.5)" }, 12.45);
+tl.fromTo(".flake", { y: -300, opacity: 0 }, { y: 700, opacity: 0.9, duration: 1.6, stagger: { each: 0.025 }, ease: "none" }, 12.2);
+tl.to(".flake", { opacity: 0, duration: 0.3 }, 14.1);
+tl.from("#k_syrup", { scaleY: 0, transformOrigin: "50% 0%", duration: 0.9, ease: "power2.out" }, 13.2);
+tl.from("#k_anko_ball_0, #k_anko_ball_1, #k_anko_ball_2", { y: -900, duration: 0.45, stagger: 0.12, ease: "bounce.out" }, 13.9);
+tl.from("#k_shiratama_0, #k_shiratama_0_hi, #k_shiratama_1, #k_shiratama_1_hi", { scale: 0, transformOrigin: "50% 50%", duration: 0.4, stagger: 0.06, ease: "back.out(3)" }, 14.3);
+tl.from("#s4_jp", { opacity: 0, y: 60, duration: 0.6 }, 12.3);
+tl.from("#s4_en .line > span", { yPercent: 110, duration: 0.55, stagger: 0.1 }, 13.0);
+tl.from("#s4_chip", { scale: 0, duration: 0.45, ease: "back.out(2.5)" }, 13.7);
+tl.to("#iris4", { scale: 22, duration: 0.45, ease: "power2.in" }, 15.05);
+tl.set("#s4", { opacity: 0 }, 15.5);
+tl.set("#s5", { opacity: 1 }, 15.5);
+tl.set("#iris4", { opacity: 0 }, 15.5);
+
+// ---- S5 END CARD 15.7 - 20
+tl.from("#moon5", { scale: 0.3, opacity: 0, transformOrigin: "50% 65%", duration: 0.8, ease: "back.out(1.8)" }, 15.5);
+tl.fromTo("#b_ear_l, #b_ear_r", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "back.out(3)", stagger: 0.1 }, 16.2);
+tl.fromTo("#b_logo_dot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(4)" }, 16.5);
+tl.from("#usagi", { y: 500, opacity: 0, duration: 0.5, ease: "power2.out" }, 16.4);
+tl.fromTo("#u_usagi_body", { scaleX: 1.2, scaleY: 0.8, transformOrigin: "50% 100%" }, { scaleX: 1, scaleY: 1, duration: 0.6, ease: "elastic.out(1.2,0.35)" }, 16.9);
+tl.to("#u_usagi_body", { y: -40, duration: 0.28, yoyo: true, repeat: 5, ease: "power1.out" }, 17.8);
+tl.to("#u_usagi_eye_l, #u_usagi_eye_r", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.08, yoyo: true, repeat: 1 }, 18.0);
+tl.to("#u_usagi_eye_l, #u_usagi_eye_r", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.08, yoyo: true, repeat: 1 }, 19.2);
+tl.from("#s5_name", { opacity: 0, y: 80, duration: 0.6 }, 16.6);
+tl.from("#s5_jp", { opacity: 0, scale: 1.25, duration: 0.7 }, 16.9);
+tl.from("#s5_tag", { opacity: 0, y: 30, duration: 0.5 }, 17.4);
+tl.from("#s5_sub", { opacity: 0, duration: 0.5 }, 17.7);
+tl.from("#s5_chip", { scale: 0, duration: 0.5, ease: "back.out(2.5)" }, 18.0);
+tl.to("#s5_chip", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 18.6);
+tl.to({}, { duration: 0.01 }, 19.99);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

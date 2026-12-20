@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="1000" viewBox="0 0 400 1000">
+  <g id="art" data-layer="true">
+    <g id="dango">
+      <rect id="skewer" fill="#E9C27A" x="192" y="60" width="16" height="900" rx="8" />
+      <rect id="skewer_shade" fill="#C99A4E" x="200" y="60" width="8" height="900" rx="4" />
+      <g id="dango_0">
+        <circle id="dango_0_body" fill="#FF9FB7" cx="200" cy="230" r="120" />
+        <path id="dango_0_shade" fill="#F27A9A" d="M 80,230 A 120,120 0 0 0 320,230 C 300,290 240,325 170,318 C 120,310 90,270 80,230 Z" />
+        <ellipse id="dango_0_hi" fill="#FFD0DC" fill-opacity="0.9" cx="150" cy="175" rx="34" ry="20" />
+      </g>
+      <g id="dango_1">
+        <circle id="dango_1_body" fill="#FFFBF2" cx="200" cy="450" r="120" />
+        <path id="dango_1_shade" fill="#EDE2CF" d="M 80,450 A 120,120 0 0 0 320,450 C 300,510 240,545 170,538 C 120,530 90,490 80,450 Z" />
+        <ellipse id="dango_1_hi" fill="#FFFFFF" fill-opacity="0.9" cx="150" cy="395" rx="34" ry="20" />
+      </g>
+      <g id="dango_2">
+        <circle id="dango_2_body" fill="#7FB24E" cx="200" cy="670" r="120" />
+        <path id="dango_2_shade" fill="#5E9137" d="M 80,670 A 120,120 0 0 0 320,670 C 300,730 240,765 170,758 C 120,750 90,710 80,670 Z" />
+        <ellipse id="dango_2_hi" fill="#B5DB86" fill-opacity="0.9" cx="150" cy="615" rx="34" ry="20" />
+      </g>
+    </g>
+  </g>
+</svg>

@@ -16,3 +16,6 @@ htmlcov/
 
 # HyperFrames CLI local state/history
 .hyperframes/
+
+# local agent worktrees
+.claude/worktrees/

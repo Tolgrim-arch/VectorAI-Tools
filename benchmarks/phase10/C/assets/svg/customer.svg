@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+  <g id="customer_layer" data-layer="true">
+    <g id="customer">
+      <ellipse id="cust_shadow" fill="#1F2A44" fill-opacity="0.12" cx="150" cy="405" rx="90" ry="12" />
+      <path id="cust_body" fill="#1FB5A8" d="M 70,400 C 70,250 100,210 150,210 C 200,210 230,250 230,400 Z" />
+      <path id="cust_arm" fill="#1FB5A8" d="M 200,250 C 250,230 262,190 250,160 L 268,152 C 286,196 264,252 210,280 Z" />
+      <circle id="cust_hand" fill="#F4B58A" cx="258" cy="150" r="16" />
+      <rect id="cust_neck" fill="#E09A6E" x="136" y="186" width="28" height="30" />
+      <circle id="cust_head" fill="#F4B58A" cx="150" cy="150" r="46" />
+      <path id="cust_hair" fill="#1F2A44" d="M 102,146 C 100,90 200,88 198,144 C 180,120 130,116 102,146 Z" />
+      <circle id="cust_eye_l" fill="#1F2A44" cx="134" cy="156" r="5" />
+      <circle id="cust_eye_r" fill="#1F2A44" cx="166" cy="156" r="5" />
+      <path id="cust_smile" fill="#1F2A44" d="M 138,170 Q 150,182 162,170 Q 150,176 138,170 Z" />
+      <circle id="cust_cheek" fill="#FF6B5B" fill-opacity="0.35" cx="178" cy="168" r="7" />
+    </g>
+  </g>
+</svg>

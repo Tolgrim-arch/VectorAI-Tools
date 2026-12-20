@@ -348,7 +348,9 @@ def audit_bundle_portability(
             if font_re.search(text):
                 errors.append({"code": "web_font", "file": rel, "message": f"{rel} depends on a web font; outline text or ship the font file."})
         for m in abs_re.finditer(text):
-            errors.append({"code": "absolute_local_path", "file": rel, "path": m.group(0), "message": f"{rel} contains machine-specific path {m.group(0)!r}; use paths relative to the bundle."})
+            finding = {"code": "absolute_local_path", "file": rel, "path": m.group(0), "message": f"{rel} contains machine-specific path {m.group(0)!r}; use paths relative to the bundle."}
+            # prose (Markdown/text) may legitimately describe a path; only data/code files break portability
+            (warnings if f.suffix.lower() in {".md", ".txt"} else errors).append(finding)
             break  # one per file is enough to act on
         for u in url_re.findall(text):
             if u.startswith(_NAMESPACE_PREFIXES) or u.startswith(allow_urls) or any(u.startswith(x) for x in loaded):

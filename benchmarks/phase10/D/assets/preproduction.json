@@ -1,0 +1,44 @@
+{
+  "brief": {
+    "goal": "Tráiler publicitario vertical 9:16 de 25 s para un videojuego cozy ficticio: CAFÉ BOO — Turno de Noche.",
+    "subject": "Boo, un pequeño fantasma barista que administra una cafetería durante la noche.",
+    "audience": "Jugadores de juegos cozy/gestión en redes verticales (Reels, Shorts, TikTok).",
+    "core_promise": "Gestión tranquila y adorable: preparar cafés, atender clientes nocturnos y decorar.",
+    "hook_concept": "La ciudad duerme; el letrero de neón CAFÉ BOO parpadea y un fantasmita se asoma por la ventana.",
+    "tone": "Cálido, tierno, nocturno, relajado.",
+    "format_aspect": "vertical_9_16",
+    "target_duration_sec": 25.0,
+    "cta": "AÑÁDELO A TU WISHLIST · Próximamente",
+    "anti_cliche_notes": [
+      "Fantasma tierno, nunca terrorífico: sin calaveras ni verdes tóxicos.",
+      "Noche índigo cálida con luz ámbar, no negro puro.",
+      "Arte plano sin contornos (lineless flat art)."
+    ],
+    "assumptions": []
+  },
+  "style": {
+    "name": "Café Boo Moonlit Cozy",
+    "aesthetic_direction": "Lineless flat art cozy: formas redondeadas, índigo nocturno + ámbar/miel + rosa rubor.",
+    "palette": [
+      "#1F1B3D",
+      "#2E2754",
+      "#FCEBC2",
+      "#FFB65C",
+      "#F7C873",
+      "#FFF4E0",
+      "#C98B5B",
+      "#8A5A3C",
+      "#8FBF95",
+      "#FF9FB2",
+      "#EEF3FF"
+    ],
+    "font_family": "Inter, DejaVu Sans, sans-serif",
+    "type_scale_ratio": "perfect_fourth",
+    "shape_language": "soft_rounded",
+    "corner_radius_policy": "slightly_rounded_tips",
+    "motion_personality": "floaty_spring",
+    "fx_preset": "clean-commercial",
+    "intentional_exceptions": [],
+    "notes": []
+  }
+}

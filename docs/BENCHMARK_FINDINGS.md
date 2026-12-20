@@ -52,3 +52,11 @@ An independent external review of the Test B production artifacts identified the
 > The findings above are **observations of production artifacts**, not yet root-cause diagnoses of `VectorAI-Tools` internals.
 >
 > Do **not** automatically assume that bypassed subsystems (`Storyboard`, `Shot`, `Timeline`, `Camera2D`, `BehaviorTracks`, procedural rigging, HyperFrames compiler) are broken. **PHASE 01** must investigate whether the root causes lie in discovery friction, documentation gaps, API ergonomics, integration seams, or functional insufficiency.
+
+
+## PHASE 10 controlled runs A–D (2026-12-20) — not independent
+
+Four isolated sub-agent productions (engine frozen at `main@f04e215`) are recorded in
+[`benchmarks/phase10/README.md`](../benchmarks/phase10/README.md). They are **controlled internal
+demonstrations**: same operator model family and container as the session that developed PHASE 05–09.
+Historical A1/B1 findings above remain unchanged; C and D have no historical baseline.
