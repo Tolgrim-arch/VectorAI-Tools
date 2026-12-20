@@ -1,0 +1,136 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Marca","default":"VectorAI-Tools"},
+    {"id":"repo","type":"string","label":"Repositorio GitHub","default":"github.com/Tolgrim-arch/VectorAI-Tools"},
+    {"id":"accent","type":"color","label":"Acento Principal","default":"#58CC02"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>VectorAI-Tools — Spot Vertical 30s con BEZ</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b101e;
+        --paper: #faf7f0;
+        --ink: #f8fafc;
+        --accent: #58cc02;
+        --amber: #ffc800;
+        --cyan: #38bdf8;
+        --coral: #ff4b4b;
+        --font-display: "Outfit", "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", "Space Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div
+        id="scene-hook"
+        class="clip"
+        data-composition-id="scene-hook"
+        data-composition-src="compositions/scene-hook.html"
+        data-start="0"
+        data-duration="4.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-cli"
+        class="clip"
+        data-composition-id="scene-cli"
+        data-composition-src="compositions/scene-cli.html"
+        data-start="4.5"
+        data-duration="5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-craft"
+        class="clip"
+        data-composition-id="scene-craft"
+        data-composition-src="compositions/scene-craft.html"
+        data-start="9.5"
+        data-duration="5.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-agents"
+        class="clip"
+        data-composition-id="scene-agents"
+        data-composition-src="compositions/scene-agents.html"
+        data-start="15"
+        data-duration="5.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-motion"
+        class="clip"
+        data-composition-id="scene-motion"
+        data-composition-src="compositions/scene-motion.html"
+        data-start="20.5"
+        data-duration="5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-cta"
+        class="clip"
+        data-composition-id="scene-cta"
+        data-composition-src="compositions/scene-cta.html"
+        data-start="25.5"
+        data-duration="4.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

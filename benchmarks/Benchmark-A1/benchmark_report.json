@@ -1,0 +1,39 @@
+{
+  "benchmark_id": "Benchmark-A1",
+  "date": "2026-12-20",
+  "agent": {
+    "model": "Gemini Hydrogen",
+    "platform": "Google Antigravity",
+    "effort": "medium"
+  },
+  "execution": {
+    "duration_minutes": 10,
+    "usage_5h_percent": 6
+  },
+  "evaluation": {
+    "general": {
+      "spot_original": 2.6,
+      "prueba_a": 4.3,
+      "scale": 10
+    },
+    "breakdown": {
+      "autonomia_creativa": 9.0,
+      "diseno_de_mascota": 5.5,
+      "direccion_artistica": 4.0,
+      "composicion_grafica": 3.5,
+      "tipografia": 5.0,
+      "identidad_de_marca": 4.5,
+      "narrativa_publicitaria": 5.0,
+      "variedad_visual": 3.0,
+      "originalidad": 3.5,
+      "impacto_publicitario": 3.5
+    },
+    "expert_note": "Evaluación artística subjetiva. La nota global no incluye la autonomía técnica y no representa una medición estadística."
+  },
+  "deliverables": {
+    "video": "vectorai-promo-30s.mp4",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "duration_sec": 30.0
+  }
+}

@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0b101e;
+      overflow: hidden;
+      font-family: "Outfit", "Inter", sans-serif;
+    }
+    .s1-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .s1-glow {
+      position: absolute;
+      left: 160px;
+      top: 520px;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 75, 75, 0.22) 0%, rgba(11, 16, 30, 0) 70%);
+    }
+    #s1-hook-wrap {
+      position: absolute;
+      left: 132px;
+      top: 300px;
+      width: 636px;
+    }
+    .s1-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #ff4b4b;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .s1-title {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 0.96;
+      color: #faf7f0;
+      letter-spacing: -0.03em;
+    }
+    .s1-title span {
+      color: #ff4b4b;
+    }
+    #s1-sub-wrap {
+      position: absolute;
+      left: 132px;
+      top: 515px;
+      width: 636px;
+    }
+    .s1-sub {
+      font-size: 40px;
+      font-weight: 700;
+      color: #94a3b8;
+      line-height: 1.2;
+    }
+    .s1-sub strong {
+      color: #58cc02;
+    }
+    #s1-spaghetti-wrap {
+      position: absolute;
+      left: 132px;
+      top: 635px;
+      width: 636px;
+      height: 170px;
+    }
+    .s1-code-pill {
+      position: absolute;
+      background: rgba(19, 27, 46, 0.92);
+      border: 2px solid #ff4b4b;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 600;
+      color: #fca5a5;
+      white-space: nowrap;
+    }
+    #s1-pill-1 { left: 0px; top: 8px; }
+    #s1-pill-2 { left: 56px; top: 88px; border-color: #f59e0b; color: #fde68a; }
+    #s1-mascot-wrap {
+      position: absolute;
+      left: 265px;
+      top: 800px;
+      width: 370px;
+      height: 414px;
+    }
+    #s1-cta-chip {
+      position: absolute;
+      left: 150px;
+      top: 1140px;
+      width: 600px;
+    }
+    .s1-chip-inner {
+      background: #58cc02;
+      color: #0b101e;
+      border-radius: 24px;
+      padding: 20px 30px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 34px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(88, 204, 2, 0.35);
+    }
+  </style>
+  <div id="root" data-composition-id="scene-hook" data-width="1080" data-height="1920">
+    <div class="s1-grid"></div>
+    <div class="s1-glow"></div>
+
+    <div id="s1-hook-wrap" class="clip" data-start="0" data-duration="4.5" data-track-index="1">
+      <div id="s1-hook-inner">
+        <div class="s1-kicker">DEV ALERT // RAW SVG</div>
+        <h1 class="s1-title">¿SVG <span>a mano</span>?</h1>
+      </div>
+    </div>
+
+    <div id="s1-sub-wrap" class="clip" data-start="1.1" data-duration="3.4" data-track-index="2">
+      <div id="s1-sub-inner">
+        <p class="s1-sub">Coordenadas rotas.<br /><strong>¡Basta de sufrir!</strong></p>
+      </div>
+    </div>
+
+    <div id="s1-spaghetti-wrap" class="clip" data-start="0" data-duration="3.1" data-track-index="3">
+      <div id="s1-spaghetti-inner">
+        <div id="s1-pill-1" class="s1-code-pill">&lt;path d="M14.2 88.9 C..."/&gt;</div>
+        <div id="s1-pill-2" class="s1-code-pill">ERR: viewBox mismatch</div>
+      </div>
+    </div>
+
+    <div id="s1-mascot-wrap" class="clip" data-start="0" data-duration="4.5" data-track-index="4" data-layout-allow-overflow>
+      <div id="s1-mascot-inner" style="width:100%;height:100%;">
+        <svg style="overflow:visible;" viewBox="0 0 500 560" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s1_bez_head_grad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#24324D" /><stop offset="100%" stop-color="#111827" /></linearGradient><linearGradient id="s1_bez_body_grad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#1E293B" /><stop offset="100%" stop-color="#0F172A" /></linearGradient><linearGradient id="s1_bez_lime_grad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#78F01A" /><stop offset="100%" stop-color="#58CC02" /></linearGradient><linearGradient id="s1_bez_amber_grad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#FFE047" /><stop offset="100%" stop-color="#F59E0B" /></linearGradient></defs><g id="s1_mascot_root" data-name="BEZ Mascot"><ellipse id="s1_bez_shadow" style="transform-box: view-box; transform-origin: 250px 524px;" fill="#04070F" opacity="0.45" cx="250" cy="524" rx="106" ry="18" /><g id="s1_bez_tail" style="transform-box: view-box; transform-origin: 300px 420px;"><path id="s1_bez_tail_curve" fill="url(#s1_bez_lime_grad)" d="M 296 420 C 378 424 432 365 408 308 C 394 276 355 290 364 318 C 372 342 350 375 302 388 Z" /><line id="s1_bez_tail_handle_line" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 5" x1="408" y1="308" x2="442" y2="268" /><circle id="s1_bez_tail_node" fill="#38BDF8" stroke="#0B101E" stroke-width="3" cx="442" cy="268" r="9" /></g><g id="s1_bez_leg_l" style="transform-box: view-box; transform-origin: 210px 452px;"><rect id="s1_bez_leg_l_shin" fill="#111827" x="192" y="444" width="36" height="54" rx="18" /><rect id="s1_bez_foot_l" fill="#334155" x="176" y="484" width="58" height="28" rx="14" /><rect id="s1_bez_foot_l_sole" fill="#58CC02" x="180" y="504" width="50" height="8" rx="4" /></g><g id="s1_bez_leg_r" style="transform-box: view-box; transform-origin: 290px 452px;"><rect id="s1_bez_leg_r_shin" fill="#111827" x="272" y="444" width="36" height="54" rx="18" /><rect id="s1_bez_foot_r" fill="#334155" x="266" y="484" width="58" height="28" rx="14" /><rect id="s1_bez_foot_r_sole" fill="#58CC02" x="270" y="504" width="50" height="8" rx="4" /></g><g id="s1_bez_arm_l" style="transform-box: view-box; transform-origin: 170px 344px;"><path id="s1_bez_arm_l_limb" fill="#1E293B" d="M 172 340 C 130 348 112 385 124 416 C 132 436 160 432 162 408 C 164 388 176 374 186 364 Z" /><circle id="s1_bez_hand_l" fill="#FAF7F0" cx="140" cy="416" r="20" /><circle id="s1_bez_hand_l_node" fill="#58CC02" cx="140" cy="416" r="7" /></g><g id="s1_bez_body" style="transform-box: view-box; transform-origin: 250px 385px;"><rect id="s1_bez_torso" fill="url(#s1_bez_body_grad)" x="172" y="318" width="156" height="144" rx="64" /><path id="s1_bez_chest_plate" fill="#FAF7F0" d="M 204 334 L 296 334 C 308 386 286 436 250 444 C 214 436 192 386 204 334 Z" /><path id="s1_bez_chest_emblem" fill="url(#s1_bez_lime_grad)" d="M 230 356 L 250 412 L 270 356 L 258 356 L 250 382 L 242 356 Z" /><circle id="s1_bez_chest_dot" fill="#0B101E" cx="250" cy="350" r="5" /></g><g id="s1_bez_arm_r" style="transform-box: view-box; transform-origin: 330px 344px;"><path id="s1_bez_arm_r_limb" fill="#24324D" d="M 328 340 C 370 348 388 385 376 416 C 368 436 340 432 338 408 C 336 388 324 374 314 364 Z" /><circle id="s1_bez_hand_r" fill="#FAF7F0" cx="360" cy="416" r="20" /><circle id="s1_bez_hand_r_node" fill="#FFC800" cx="360" cy="416" r="7" /></g><g id="s1_bez_head" style="transform-box: view-box; transform-origin: 250px 235px;"><g id="s1_bez_ear_l" style="transform-box: view-box; transform-origin: 168px 152px;"><path id="s1_bez_ear_l_outer" fill="#1E293B" d="M 136 168 L 118 66 C 116 54 128 48 138 56 L 198 122 Z" /><path id="s1_bez_ear_l_inner" fill="#58CC02" d="M 144 152 L 132 82 L 180 128 Z" /><line id="s1_bez_ear_l_stem" stroke="#58CC02" stroke-width="4" stroke-linecap="round" x1="128" y1="56" x2="116" y2="26" /><polygon id="s1_bez_ear_l_node" fill="url(#s1_bez_lime_grad)" stroke="#0B101E" stroke-width="3" points="128,24 116,36 104,24 116,12" /></g><g id="s1_bez_ear_r" style="transform-box: view-box; transform-origin: 332px 152px;"><path id="s1_bez_ear_r_outer" fill="#1E293B" d="M 364 168 L 382 66 C 384 54 372 48 362 56 L 302 122 Z" /><path id="s1_bez_ear_r_inner" fill="#FFC800" d="M 356 152 L 368 82 L 320 128 Z" /><line id="s1_bez_ear_r_stem" stroke="#FFC800" stroke-width="4" stroke-linecap="round" x1="372" y1="56" x2="384" y2="28" /><polygon id="s1_bez_ear_r_node" fill="url(#s1_bez_amber_grad)" stroke="#0B101E" stroke-width="3" points="396,24 384,36 372,24 384,12" /></g><path id="s1_bez_head_base" fill="url(#s1_bez_head_grad)" d="M 134 222 C 134 152 182 118 250 118 C 318 118 366 152 366 222 C 366 286 322 332 250 332 C 178 332 134 286 134 222 Z" /><path id="s1_bez_head_rim" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity="0.55" d="M 164 166 C 188 134 220 126 250 126 C 280 126 312 134 336 166" /><path id="s1_bez_face_mask" fill="#FAF7F0" d="M 142 232 C 142 204 172 192 206 206 C 228 214 240 226 250 226 C 260 226 272 214 294 206 C 328 192 358 204 358 232 C 358 286 314 326 250 326 C 186 326 142 286 142 232 Z" /><rect id="s1_bez_visor" fill="#090D16" x="164" y="192" width="172" height="74" rx="36" /><g id="s1_bez_eyes" style="transform-box: view-box; transform-origin: 250px 229px;"><ellipse id="s1_bez_eye_l" fill="#58CC02" cx="208" cy="229" rx="20" ry="24" /><circle id="s1_bez_pupil_l" fill="#090D16" cx="211" cy="229" r="10" /><circle id="s1_bez_catch_l" fill="#FFFFFF" cx="216" cy="219" r="6" /><ellipse id="s1_bez_eye_r" fill="#58CC02" cx="292" cy="229" rx="20" ry="24" /><circle id="s1_bez_pupil_r" fill="#090D16" cx="295" cy="229" r="10" /><circle id="s1_bez_catch_r" fill="#FFFFFF" cx="300" cy="219" r="6" /></g><path id="s1_bez_nose" fill="#0B101E" d="M 239 272 Q 250 268 261 272 Q 258 284 250 286 Q 242 284 239 272 Z" /><path id="s1_bez_mouth" fill="none" stroke="#0B101E" stroke-width="5" stroke-linecap="round" d="M 232 294 Q 250 310 268 294" /><ellipse id="s1_bez_cheek_l" fill="#FF6B6B" opacity="0.45" cx="176" cy="278" rx="12" ry="7" /><ellipse id="s1_bez_cheek_r" fill="#FF6B6B" opacity="0.45" cx="324" cy="278" rx="12" ry="7" /></g></g></svg>
+      </div>
+    </div>
+
+    <div id="s1-cta-chip" class="clip" data-start="2.7" data-duration="1.8" data-track-index="5">
+      <div id="s1-cta-chip-inner" class="s1-chip-inner">$ vectorai create</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s1-hook-inner", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.4 }, 0);
+    tl.fromTo("#s1-sub-inner", { opacity: 0, filter: "blur(8px)", y: 16 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, ease: "power3.out" }, 1.15);
+
+    tl.fromTo("#s1_bez_head", { rotation: -6, y: 4, svgOrigin: "250 235" }, { rotation: 6, y: -2, svgOrigin: "250 235", duration: 0.45, ease: "power1.inOut" }, 0.1);
+    tl.to("#s1_bez_head", { rotation: -5, y: 3, svgOrigin: "250 235", duration: 0.45, ease: "power1.inOut" }, 0.55);
+    tl.to("#s1_bez_head", { rotation: 0, y: 0, svgOrigin: "250 235", duration: 0.35, ease: "back.out(1.6)" }, 1.0);
+
+    tl.fromTo("#s1_bez_eyes", { scaleY: 1, svgOrigin: "250 229" }, { scaleY: 0.1, svgOrigin: "250 229", duration: 0.08 }, 0.9);
+    tl.to("#s1_bez_eyes", { scaleY: 1, svgOrigin: "250 229", duration: 0.1 }, 0.98);
+
+    tl.fromTo("#s1_bez_ear_l", { rotation: -12, svgOrigin: "168 152" }, { rotation: -16, svgOrigin: "168 152", duration: 0.5 }, 0.1);
+    tl.fromTo("#s1_bez_ear_r", { rotation: 12, svgOrigin: "332 152" }, { rotation: 16, svgOrigin: "332 152", duration: 0.5 }, 0.1);
+    tl.to("#s1_bez_ear_l", { rotation: 4, svgOrigin: "168 152", duration: 0.35, ease: "back.out(1.8)" }, 2.65);
+    tl.to("#s1_bez_ear_r", { rotation: -4, svgOrigin: "332 152", duration: 0.35, ease: "back.out(1.8)" }, 2.7);
+
+    tl.fromTo("#s1-pill-1", { x: 0, rotation: -2 }, { x: -420, opacity: 0, rotation: -14, duration: 0.35, ease: "power3.in" }, 2.45);
+    tl.fromTo("#s1-pill-2", { x: 0, rotation: 2 }, { x: 420, opacity: 0, rotation: 14, duration: 0.35, ease: "power3.in" }, 2.52);
+
+    tl.fromTo("#s1_bez_arm_l", { rotation: 0, svgOrigin: "170 344" }, { rotation: 38, svgOrigin: "170 344", duration: 0.4, ease: "back.out(1.6)" }, 2.6);
+    tl.fromTo("#s1_bez_arm_r", { rotation: 0, svgOrigin: "330 344" }, { rotation: -38, svgOrigin: "330 344", duration: 0.4, ease: "back.out(1.6)" }, 2.64);
+    tl.fromTo("#s1-cta-chip-inner", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.5)" }, 2.72);
+
+    tl.to("#s1-cta-chip-inner", { scale: 1.15, opacity: 0, duration: 0.28, ease: "power3.in" }, 4.15);
+    tl.to("#s1-mascot-inner", { y: -40, opacity: 0, duration: 0.28, ease: "power3.in" }, 4.15);
+    tl.to("#s1-hook-inner", { opacity: 0, filter: "blur(8px)", duration: 0.25 }, 4.15);
+
+    window.__timelines["scene-hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

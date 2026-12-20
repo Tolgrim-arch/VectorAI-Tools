@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "width": 500.0,
+  "height": 560.0,
+  "view_box": [
+    0.0,
+    0.0,
+    500.0,
+    560.0
+  ],
+  "defs": [
+    {
+      "kind": "linear_gradient",
+      "id": "bez_head_grad",
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 0.0,
+      "y2": 1.0,
+      "units": "objectBoundingBox",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#24324D"
+        },
+        {
+          "offset": 1.0,
+          "color": "#111827"
+        }
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "bez_body_grad",
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 0.0,
+      "y2": 1.0,
+      "units": "objectBoundingBox",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#1E293B"
+        },
+        {
+          "offset": 1.0,
+          "color": "#0F172A"
+        }
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "bez_lime_grad",
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 1.0,
+      "y2": 1.0,
+      "units": "objectBoundingBox",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#78F01A"
+        },
+        {
+          "offset": 1.0,
+          "color": "#58CC02"
+        }
+      ]
+    },
+    {
+      "kind": "linear_gradient",
+      "id": "bez_amber_grad",
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 1.0,
+      "y2": 1.0,
+      "units": "objectBoundingBox",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#FFE047"
+        },
+        {
+          "offset": 1.0,
+          "color": "#F59E0B"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "layer",
+      "id": "mascot_root",
+      "name": "BEZ Mascot",
+      "children": [
+        {
+          "kind": "ellipse",
+          "id": "bez_shadow",
+          "style": {
+            "fill": "#04070F",
+            "opacity": 0.45
+          },
+          "cx": 250.0,
+          "cy": 524.0,
+          "rx": 106.0,
+          "ry": 18.0
+        },
+        {
+          "kind": "group",
+          "id": "bez_tail",
+          "pivot": [
+            300.0,
+            420.0
+          ],
+          "children": [
+            {
+              "kind": "path",
+              "id": "bez_tail_curve",
+              "style": {
+                "fill": "url(#bez_lime_grad)"
+              },
+              "d": "M 296 420 C 378 424 432 365 408 308 C 394 276 355 290 364 318 C 372 342 350 375 302 388 Z"
+            },
+            {
+              "kind": "line",
+              "id": "bez_tail_handle_line",
+              "style": {
+                "stroke": "#38BDF8",
+                "stroke_width": 3,
+                "stroke_dasharray": "6 5"
+              },
+              "x1": 408.0,
+              "y1": 308.0,
+              "x2": 442.0,
+              "y2": 268.0
+            },
+            {
+              "kind": "circle",
+              "id": "bez_tail_node",
+              "style": {
+                "fill": "#38BDF8",
+                "stroke": "#0B101E",
+                "stroke_width": 3
+              },
+              "cx": 442.0,
+              "cy": 268.0,
+              "r": 9.0
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "bez_leg_l",
+          "pivot": [
+            210.0,
+            452.0
+          ],
+          "children": [
+            {
+              "kind": "rect",
+              "id": "bez_leg_l_shin",
+              "style": {
+                "fill": "#111827"
+              },
+              "x": 192.0,
+              "y": 444.0,
+              "width": 36.0,
+              "height": 54.0,
+              "rx": 18.0
+            },
+            {
+              "kind": "rect",
+              "id": "bez_foot_l",
+              "style": {
+                "fill": "#334155"
+              },
+              "x": 176.0,
+              "y": 484.0,
+              "width": 58.0,
+              "height": 28.0,
+              "rx": 14.0
+            },
+            {
+              "kind": "rect",
+              "id": "bez_foot_l_sole",
+              "style": {
+                "fill": "#58CC02"
+              },
+              "x": 180.0,
+              "y": 504.0,
+              "width": 50.0,
+              "height": 8.0,
+              "rx": 4.0
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "bez_leg_r",
+          "pivot": [
+            290.0,
+            452.0
+          ],
+          "children": [
+            {
+              "kind": "rect",
+              "id": "bez_leg_r_shin",
+              "style": {
+                "fill": "#111827"
+              },
+              "x": 272.0,
+              "y": 444.0,
+              "width": 36.0,
+              "height": 54.0,
+              "rx": 18.0
+            },
+            {
+              "kind": "rect",
+              "id": "bez_foot_r",
+              "style": {
+                "fill": "#334155"
+              },
+              "x": 266.0,
+              "y": 484.0,
+              "width": 58.0,
+              "height": 28.0,
+              "rx": 14.0
+            },
+            {
+              "kind": "rect",
+              "id": "bez_foot_r_sole",
+              "style": {
+                "fill": "#58CC02"
+              },
+              "x": 270.0,
+              "y": 504.0,
+              "width": 50.0,
+              "height": 8.0,
+              "rx": 4.0
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "bez_arm_l",
+          "pivot": [
+            170.0,
+            344.0
+          ],
+          "children": [
+            {
+              "kind": "path",
+              "id": "bez_arm_l_limb",
+              "style": {
+                "fill": "#1E293B"
+              },
+              "d": "M 172 340 C 130 348 112 385 124 416 C 132 436 160 432 162 408 C 164 388 176 374 186 364 Z"
+            },
+            {
+              "kind": "circle",
+              "id": "bez_hand_l",
+              "style": {
+                "fill": "#FAF7F0"
+              },
+              "cx": 140.0,
+              "cy": 416.0,
+              "r": 20.0
+            },
+            {
+              "kind": "circle",
+              "id": "bez_hand_l_node",
+              "style": {
+                "fill": "#58CC02"
+              },
+              "cx": 140.0,
+              "cy": 416.0,
+              "r": 7.0
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "bez_body",
+          "pivot": [
+            250.0,
+            385.0
+          ],
+          "children": [
+            {
+              "kind": "rect",
+              "id": "bez_torso",
+              "style": {
+                "fill": "url(#bez_body_grad)"
+              },
+              "x": 172.0,
+              "y": 318.0,
+              "width": 156.0,
+              "height": 144.0,
+              "rx": 64.0
+            },
+            {
+              "kind": "path",
+              "id": "bez_chest_plate",
+              "style": {
+                "fill": "#FAF7F0"
+              },
+              "d": "M 204 334 L 296 334 C 308 386 286 436 250 444 C 214 436 192 386 204 334 Z"
+            },
+            {
+              "kind": "path",
+              "id": "bez_chest_emblem",
+              "style": {
+                "fill": "url(#bez_lime_grad)"
+              },
+              "d": "M 230 356 L 250 412 L 270 356 L 258 356 L 250 382 L 242 356 Z"
+            },
+            {
+              "kind": "circle",
+              "id": "bez_chest_dot",
+              "style": {
+                "fill": "#0B101E"
+              },
+              "cx": 250.0,
+              "cy": 350.0,
+              "r": 5.0
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "bez_arm_r",
+          "pivot": [
+            330.0,
+            344.0
+          ],
+          "children": [
+            {
+              "kind": "path",
+              "id": "bez_arm_r_limb",
+              "style": {
+                "fill": "#24324D"
+              },
+              "d": "M 328 340 C 370 348 388 385 376 416 C 368 436 340 432 338 408 C 336 388 324 374 314 364 Z"
+            },
+            {
+              "kind": "circle",
+              "id": "bez_hand_r",
+              "style": {
+                "fill": "#FAF7F0"
+              },
+              "cx": 360.0,
+              "cy": 416.0,
+              "r": 20.0
+            },
+            {
+              "kind": "circle",
+              "id": "bez_hand_r_node",
+              "style": {
+                "fill": "#FFC800"
+              },
+              "cx": 360.0,
+              "cy": 416.0,
+              "r": 7.0
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "bez_head",
+          "pivot": [
+            250.0,
+            235.0
+          ],
+          "children": [
+            {
+              "kind": "group",
+              "id": "bez_ear_l",
+              "pivot": [
+                168.0,
+                152.0
+              ],
+              "children": [
+                {
+                  "kind": "path",
+                  "id": "bez_ear_l_outer",
+                  "style": {
+                    "fill": "#1E293B"
+                  },
+                  "d": "M 136 168 L 118 66 C 116 54 128 48 138 56 L 198 122 Z"
+                },
+                {
+                  "kind": "path",
+                  "id": "bez_ear_l_inner",
+                  "style": {
+                    "fill": "#58CC02"
+                  },
+                  "d": "M 144 152 L 132 82 L 180 128 Z"
+                },
+                {
+                  "kind": "line",
+                  "id": "bez_ear_l_stem",
+                  "style": {
+                    "stroke": "#58CC02",
+                    "stroke_width": 4,
+                    "stroke_linecap": "round"
+                  },
+                  "x1": 128.0,
+                  "y1": 56.0,
+                  "x2": 116.0,
+                  "y2": 26.0
+                },
+                {
+                  "kind": "polygon",
+                  "id": "bez_ear_l_node",
+                  "style": {
+                    "fill": "url(#bez_lime_grad)",
+                    "stroke": "#0B101E",
+                    "stroke_width": 3
+                  },
+                  "points": [
+                    [
+                      128.0,
+                      24.0
+                    ],
+                    [
+                      116.0,
+                      36.0
+                    ],
+                    [
+                      104.0,
+                      24.0
+                    ],
+                    [
+                      116.0,
+                      12.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "bez_ear_r",
+              "pivot": [
+                332.0,
+                152.0
+              ],
+              "children": [
+                {
+                  "kind": "path",
+                  "id": "bez_ear_r_outer",
+                  "style": {
+                    "fill": "#1E293B"
+                  },
+                  "d": "M 364 168 L 382 66 C 384 54 372 48 362 56 L 302 122 Z"
+                },
+                {
+                  "kind": "path",
+                  "id": "bez_ear_r_inner",
+                  "style": {
+                    "fill": "#FFC800"
+                  },
+                  "d": "M 356 152 L 368 82 L 320 128 Z"
+                },
+                {
+                  "kind": "line",
+                  "id": "bez_ear_r_stem",
+                  "style": {
+                    "stroke": "#FFC800",
+                    "stroke_width": 4,
+                    "stroke_linecap": "round"
+                  },
+                  "x1": 372.0,
+                  "y1": 56.0,
+                  "x2": 384.0,
+                  "y2": 28.0
+                },
+                {
+                  "kind": "polygon",
+                  "id": "bez_ear_r_node",
+                  "style": {
+                    "fill": "url(#bez_amber_grad)",
+                    "stroke": "#0B101E",
+                    "stroke_width": 3
+                  },
+                  "points": [
+                    [
+                      396.0,
+                      24.0
+                    ],
+                    [
+                      384.0,
+                      36.0
+                    ],
+                    [
+                      372.0,
+                      24.0
+                    ],
+                    [
+                      384.0,
+                      12.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "path",
+              "id": "bez_head_base",
+              "style": {
+                "fill": "url(#bez_head_grad)"
+              },
+              "d": "M 134 222 C 134 152 182 118 250 118 C 318 118 366 152 366 222 C 366 286 322 332 250 332 C 178 332 134 286 134 222 Z"
+            },
+            {
+              "kind": "path",
+              "id": "bez_head_rim",
+              "style": {
+                "fill": "none",
+                "stroke": "#38BDF8",
+                "stroke_width": 4,
+                "stroke_linecap": "round",
+                "opacity": 0.55
+              },
+              "d": "M 164 166 C 188 134 220 126 250 126 C 280 126 312 134 336 166"
+            },
+            {
+              "kind": "path",
+              "id": "bez_face_mask",
+              "style": {
+                "fill": "#FAF7F0"
+              },
+              "d": "M 142 232 C 142 204 172 192 206 206 C 228 214 240 226 250 226 C 260 226 272 214 294 206 C 328 192 358 204 358 232 C 358 286 314 326 250 326 C 186 326 142 286 142 232 Z"
+            },
+            {
+              "kind": "rect",
+              "id": "bez_visor",
+              "style": {
+                "fill": "#090D16"
+              },
+              "x": 164.0,
+              "y": 192.0,
+              "width": 172.0,
+              "height": 74.0,
+              "rx": 36.0
+            },
+            {
+              "kind": "group",
+              "id": "bez_eyes",
+              "pivot": [
+                250.0,
+                229.0
+              ],
+              "children": [
+                {
+                  "kind": "ellipse",
+                  "id": "bez_eye_l",
+                  "style": {
+                    "fill": "#58CC02"
+                  },
+                  "cx": 208.0,
+                  "cy": 229.0,
+                  "rx": 20.0,
+                  "ry": 24.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "bez_pupil_l",
+                  "style": {
+                    "fill": "#090D16"
+                  },
+                  "cx": 211.0,
+                  "cy": 229.0,
+                  "r": 10.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "bez_catch_l",
+                  "style": {
+                    "fill": "#FFFFFF"
+                  },
+                  "cx": 216.0,
+                  "cy": 219.0,
+                  "r": 6.0
+                },
+                {
+                  "kind": "ellipse",
+                  "id": "bez_eye_r",
+                  "style": {
+                    "fill": "#58CC02"
+                  },
+                  "cx": 292.0,
+                  "cy": 229.0,
+                  "rx": 20.0,
+                  "ry": 24.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "bez_pupil_r",
+                  "style": {
+                    "fill": "#090D16"
+                  },
+                  "cx": 295.0,
+                  "cy": 229.0,
+                  "r": 10.0
+                },
+                {
+                  "kind": "circle",
+                  "id": "bez_catch_r",
+                  "style": {
+                    "fill": "#FFFFFF"
+                  },
+                  "cx": 300.0,
+                  "cy": 219.0,
+                  "r": 6.0
+                }
+              ]
+            },
+            {
+              "kind": "path",
+              "id": "bez_nose",
+              "style": {
+                "fill": "#0B101E"
+              },
+              "d": "M 239 272 Q 250 268 261 272 Q 258 284 250 286 Q 242 284 239 272 Z"
+            },
+            {
+              "kind": "path",
+              "id": "bez_mouth",
+              "style": {
+                "fill": "none",
+                "stroke": "#0B101E",
+                "stroke_width": 5,
+                "stroke_linecap": "round"
+              },
+              "d": "M 232 294 Q 250 310 268 294"
+            },
+            {
+              "kind": "ellipse",
+              "id": "bez_cheek_l",
+              "style": {
+                "fill": "#FF6B6B",
+                "opacity": 0.45
+              },
+              "cx": 176.0,
+              "cy": 278.0,
+              "rx": 12.0,
+              "ry": 7.0
+            },
+            {
+              "kind": "ellipse",
+              "id": "bez_cheek_r",
+              "style": {
+                "fill": "#FF6B6B",
+                "opacity": 0.45
+              },
+              "cx": 324.0,
+              "cy": 278.0,
+              "rx": 12.0,
+              "ry": 7.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "title": "BEZ \u2014 VectorAI-Tools Mascot",
+    "author": "VectorAI-Tools",
+    "style": "lineless-geometric"
+  }
+}
