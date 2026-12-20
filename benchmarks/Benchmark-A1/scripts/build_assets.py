@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VECTORAI_REPO = Path("/home/antigravity/Tolgrim-arch/VectorAI-Tools")
+VECTORAI_REPO = ROOT.parent.parent  # repository root (benchmarks/Benchmark-A1/..)
 RECIPES_DIR = ROOT / "assets" / "recipes"
 SVG_DIR = ROOT / "assets" / "svg"
 PREVIEW_DIR = ROOT / "assets" / "previews"

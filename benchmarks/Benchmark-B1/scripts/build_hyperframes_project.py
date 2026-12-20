@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-ROOT = Path("/home/antigravity/kumo-mame-spot")
+ROOT = Path(__file__).resolve().parent.parent  # benchmarks/Benchmark-B1
 SVG_DIR = ROOT / "assets" / "svg"
 COMP_DIR = ROOT / "compositions"
 COMP_DIR.mkdir(parents=True, exist_ok=True)
@@ -743,4 +743,4 @@ if __name__ == "__main__":
     write_scene_trio()
     write_scene_mascot()
     write_scene_finale()
-    print("Built HyperFrames 20s vertical project in /home/antigravity/kumo-mame-spot")
+    print(f"Built HyperFrames 20s vertical project in {ROOT}")
