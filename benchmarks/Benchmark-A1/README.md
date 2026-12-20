@@ -1,6 +1,12 @@
 # Benchmark-A1
 
-Registro de prueba de benchmark de generación autónoma de un spot publicitario vertical de 30 segundos (`1080×1920`, `30 fps`) usando **VectorAI-Tools** + **HyperFrames**.
+Registro de prueba de benchmark de generación autónoma de un spot publicitario vertical de 30 segundos (`9:16`) usando **VectorAI-Tools** + **HyperFrames**.
+
+<p align="center">
+  <a href="vectorai-promo-30s.gif">
+    <img src="vectorai-promo-30s.gif" alt="Benchmark-A1 — Spot Vertical 30s VectorAI-Tools con BEZ" width="320" />
+  </a>
+</p>
 
 ## Configuración y Consumo de Ejecución
 
@@ -36,7 +42,7 @@ Registro de prueba de benchmark de generación autónoma de un spot publicitario
 
 ## Artefactos incluidos
 
-- [`vectorai-promo-30s.mp4`](vectorai-promo-30s.mp4) — Spot vertical renderizado (30.0 s, 1080×1920, 30 fps)
+- [`vectorai-promo-30s.gif`](vectorai-promo-30s.gif) — Spot vertical animado (30.0 s, 540×960, 15 fps, 2.0 MB)
 - [`index.html`](index.html) & [`compositions/`](compositions/) — Composición raíz y 6 escenas modulares en HyperFrames
 - [`assets/`](assets/) — Recetas JSON, SVGs validados (`bez_mascot.svg`, `showcase_emblem.svg`) y previews PNG de VectorAI-Tools
 - [`scripts/`](scripts/) — Scripts de generación de activos y escenas
