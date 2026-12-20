@@ -1,50 +1,50 @@
 # Benchmark-A1
 
-Registro de prueba de benchmark de generación autónoma de un spot publicitario vertical de 30 segundos (`9:16`) usando **VectorAI-Tools** + **HyperFrames**.
+Benchmark test record for the autonomous generation of a 30-second vertical promotional spot (`9:16`) using **VectorAI-Tools** + **HyperFrames**.
 
 <p align="center">
   <a href="vectorai-promo-30s.gif">
-    <img src="vectorai-promo-30s.gif" alt="Benchmark-A1 — Spot Vertical 30s VectorAI-Tools con BEZ" width="320" />
+    <img src="vectorai-promo-30s.gif" alt="Benchmark-A1 — 30s Vertical Spot for VectorAI-Tools featuring BEZ" width="320" />
   </a>
 </p>
 
-## Configuración y Consumo de Ejecución
+## Execution Setup & Usage
 
-- **Modelo / Agente**: Gemini Hydrogen (Google Antigravity)
-- **Nivel de esfuerzo**: `medium`
-- **Tiempo de trabajo**: `10 minutos`
-- **Consumo de cuota**: `6%` del usage de 5 horas
-- **Fecha**: `2026-12-20`
+- **Model / Agent**: Gemini Hydrogen (Google Antigravity)
+- **Effort level**: `medium`
+- **Working time**: `10 minutes`
+- **Quota usage**: `6%` of the 5-hour usage window
+- **Date**: `2026-12-20`
 
-## Evaluación General
+## General Evaluation
 
-| Métrica | Puntaje |
+| Metric | Score |
 | :--- | :--- |
-| **Spot original** | `2.6 / 10` |
-| **Prueba A (Benchmark-A1)** | `4.3 / 10` |
+| **Original spot** | `2.6 / 10` |
+| **Test A (Benchmark-A1)** | `4.3 / 10` |
 
-## Desglose de Evaluación
+## Evaluation Breakdown
 
-| Criterio | Puntaje |
+| Criterion | Score |
 | :--- | :--- |
-| **Autonomía creativa** | `9 / 10` |
-| **Diseño de mascota** | `5.5 / 10` |
-| **Dirección artística** | `4 / 10` |
-| **Composición gráfica** | `3.5 / 10` |
-| **Tipografía** | `5 / 10` |
-| **Identidad de marca** | `4.5 / 10` |
-| **Narrativa publicitaria** | `5 / 10` |
-| **Variedad visual** | `3 / 10` |
-| **Originalidad** | `3.5 / 10` |
-| **Impacto publicitario** | `3.5 / 10` |
+| **Creative autonomy** | `9 / 10` |
+| **Mascot design** | `5.5 / 10` |
+| **Art direction** | `4 / 10` |
+| **Graphic composition** | `3.5 / 10` |
+| **Typography** | `5 / 10` |
+| **Brand identity** | `4.5 / 10` |
+| **Advertising narrative** | `5 / 10` |
+| **Visual variety** | `3 / 10` |
+| **Originality** | `3.5 / 10` |
+| **Advertising impact** | `3.5 / 10` |
 
-> **OPINIÓN EXPERTA:** Evaluación artística subjetiva. La nota global no incluye la autonomía técnica y no representa una medición estadística.
+> **EXPERT OPINION:** Subjective artistic evaluation. The overall score does not include technical autonomy and does not represent a statistical measurement.
 
-## Artefactos incluidos
+## Included Artifacts
 
-- [`vectorai-promo-30s.gif`](vectorai-promo-30s.gif) — Spot vertical animado (30.0 s, 540×960, 15 fps, 2.0 MB)
-- [`index.html`](index.html) & [`compositions/`](compositions/) — Composición raíz y 6 escenas modulares en HyperFrames
-- [`assets/`](assets/) — Recetas JSON, SVGs validados (`bez_mascot.svg`, `showcase_emblem.svg`) y previews PNG de VectorAI-Tools
-- [`scripts/`](scripts/) — Scripts de generación de activos y escenas
-- [`REVIEW.md`](REVIEW.md) — Notas técnicas de revisión y validación
-- [`benchmark_report.json`](benchmark_report.json) — Reporte estructurado en JSON
+- [`vectorai-promo-30s.gif`](vectorai-promo-30s.gif) — Animated vertical spot (30.0 s, 540×960, 15 fps, 2.0 MB)
+- [`index.html`](index.html) & [`compositions/`](compositions/) — Root composition and 6 modular HyperFrames scenes
+- [`assets/`](assets/) — JSON recipes, validated SVGs (`bez_mascot.svg`, `showcase_emblem.svg`), and VectorAI-Tools PNG previews
+- [`scripts/`](scripts/) — Asset and scene generation scripts
+- [`REVIEW.md`](REVIEW.md) — Technical review and validation notes
+- [`benchmark_report.json`](benchmark_report.json) — Structured JSON report
