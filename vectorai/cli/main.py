@@ -703,6 +703,24 @@ def _cmd_critique(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_self_review(args: argparse.Namespace) -> int:
+    from vectorai.inspect.self_review import self_review
+
+    result = _load_scene_or_recipe(args.source)
+    exc = [e.strip() for e in (args.exceptions or "").split(",") if e.strip()]
+    report = self_review(result.scene, intentional_exceptions=exc)
+    _emit(
+        {"schema_version": 1, **report},
+        as_json=args.json,
+        text=(
+            f"Self-review: objective_errors={len(report['objective_errors'])}, "
+            f"heuristic_warnings={len(report['heuristic_warnings'])}, weakest_area={report['weakest_area']}. "
+            "No score is computed; render and look before delivering."
+        ),
+    )
+    return 0
+
+
 def _cmd_color(args: argparse.Namespace) -> int:
     action = args.color_cmd
     if action == "describe":
@@ -1555,6 +1573,13 @@ def build_parser() -> AgentArgumentParser:
     p_crit.add_argument("--sizes", default="16,32,64,128", help="Comma-separated target pixel sizes for legibility analysis.")
     p_crit.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_crit.set_defaults(func=_cmd_critique)
+
+    # self-review
+    p_sr = sub.add_parser("self-review", help="Run every static audit (composition, art direction, lineless, layers, ids) as one report: objective errors vs heuristics, weakest area, visual-judgement checklist. No scores.")
+    p_sr.add_argument("source", help="Path to project, scene, recipe JSON, or SVG.")
+    p_sr.add_argument("--exceptions", default=None, help="Comma-separated intentional exception codes (e.g. 'asymmetric_balance').")
+    p_sr.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_sr.set_defaults(func=_cmd_self_review)
 
     # color
     p_col = sub.add_parser("color", help="Perceptual color theory tools (RGB/HSL/HSV/OKLab/OKLCH, harmonies, palettes, ramps, gamut, contrast).")

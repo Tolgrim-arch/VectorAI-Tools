@@ -32,6 +32,7 @@ activation_conditions: [evaluacion, critica, correccion]
 - Diagnostico: `vectorai validate --strict`, `vectorai inspect --nodes`, `vectorai critique`.
 - Revision visual: `vectorai preview --eval` (claro, oscuro, grises, silueta, miniaturas) y `vectorai preview --against prev` (antes/despues).
 - Correccion segura: `vectorai query --group <id>`, `vectorai project apply --scope <id>`, `project diff`, `project undo`.
+- Punto de entrada unico: `vectorai self-review <escena|svg> --json --compact` / `va.self_review(scene)` agrupa critica de composicion, direccion de arte, coherencia lineless, capas e ids duplicados; separa errores objetivos de heuristicas, indica `weakest_area` y devuelve la lista `needs_visual_judgement`. No calcula puntuaciones: renderiza y mira antes de entregar.
 
 ## 4. Construccion progresiva
 1. Tras cada hito importante, genera `preview --eval` y revisa silueta, valores en grises y miniaturas.

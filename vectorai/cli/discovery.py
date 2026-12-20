@@ -400,6 +400,12 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "spine_volume_d",
         "skeleton_volume_d",
     ],
+    "self_review": [
+        "self_review",
+        "VISUAL_JUDGEMENT_CHECKLIST",
+        "audit_storyboard_shots",
+        "review_animation_frames",
+    ],
     "cinematography": [
         "frame_subject",
         "camera_move",
