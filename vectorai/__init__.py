@@ -1,5 +1,15 @@
 """VectorAI-Tools: deterministic vector graphics engine and CLI for AI agents."""
 
+from vectorai.art.character_design import (
+    EXPRESSION_PRESETS,
+    AnchorSpec,
+    CharacterIdentity,
+    CharacterModel,
+    CharacterPose,
+    ExpressionSpec,
+    PartSpec,
+    audit_character_structure,
+)
 from vectorai.art.character_rig import (
     apply_squash_stretch,
     build_cartoon_eye_rig,
@@ -104,22 +114,29 @@ __version__ = "0.1.0"
 
 __all__ = [
     "ESSENTIAL_INFO_ROLES",
+    "EXPRESSION_PRESETS",
     "FULL_BLEED_ART_ROLES",
     "MOTION_SAFE_ZONES",
     "SEMANTIC_ROLES",
+    "AnchorSpec",
     "BBox",
     "BeatGrid",
     "Bone",
     "CameraShake",
+    "CharacterIdentity",
+    "CharacterModel",
+    "CharacterPose",
     "CircleNode",
     "CompositionGrid",
     "CreativeBrief",
     "EllipseNode",
+    "ExpressionSpec",
     "GroupNode",
     "Keyframe",
     "LayerNode",
     "LayoutBox",
     "LineNode",
+    "PartSpec",
     "PathBuilder",
     "PathNode",
     "Point2D",
@@ -146,6 +163,7 @@ __all__ = [
     "analyze_path",
     "apply_behavior_tracks",
     "apply_squash_stretch",
+    "audit_character_structure",
     "audit_composition_safe_zones",
     "audit_lineless_coherence",
     "audit_storyboard_lineless_coherence",

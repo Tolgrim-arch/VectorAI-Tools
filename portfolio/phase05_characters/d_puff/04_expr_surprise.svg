@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Puff (float)</title>
+  <rect id="__background__" x="0" y="0" width="512" height="512" fill="#f6f1e7" />
+  <g id="character" data-layer="true">
+    <g id="char_puff">
+      <g id="char_puff_body">
+        <g id="puff_body_g">
+          <ellipse id="puff_shadow" fill="#d8d0c2" cx="256" cy="448" rx="72" ry="14" />
+          <path id="puff_sheet" fill="#eef2f6" d="M 166 396 C 162 264 176 186 256 186 C 336 186 350 264 346 396 Q 326 422 304 398 Q 280 428 256 400 Q 232 428 208 398 Q 186 422 166 396 Z" />
+          <path id="puff_apron" fill="#d95d70" d="M 204.01 331.89 Q 206 314 224 314 L 288 314 Q 306 314 307.99 331.89 L 312.01 368.11 Q 314 386 296 386 L 216 386 Q 198 386 199.99 368.11 Z" />
+          <g id="puff_face_surprise">
+            <ellipse id="puff_sc_l" fill="#ffffff" cx="233.12" cy="256" rx="10.56" ry="12.32" />
+            <circle id="puff_eye_l" fill="#1e2630" cx="233.12" cy="256" r="5.28" />
+            <circle id="puff_hl_l" fill="#ffffff" cx="235.32" cy="253.8" r="2.112" />
+            <path id="puff_brow_l" fill="none" stroke="#1e2630" stroke-width="3.52" stroke-linecap="round" d="M 221.68 236.64 Q 233.12 231.36 244.56 233.12" />
+            <ellipse id="puff_chk_l" fill="#e88d7a" opacity="0.25" cx="224.32" cy="270.08" rx="8.8" ry="5.28" />
+            <ellipse id="puff_sc_r" fill="#ffffff" cx="278.88" cy="256" rx="10.56" ry="12.32" />
+            <circle id="puff_eye_r" fill="#1e2630" cx="278.88" cy="256" r="5.28" />
+            <circle id="puff_hl_r" fill="#ffffff" cx="281.08" cy="253.8" r="2.112" />
+            <path id="puff_brow_r" fill="none" stroke="#1e2630" stroke-width="3.52" stroke-linecap="round" d="M 267.44 233.12 Q 278.88 231.36 290.32 236.64" />
+            <ellipse id="puff_chk_r" fill="#e88d7a" opacity="0.25" cx="287.68" cy="270.08" rx="8.8" ry="5.28" />
+            <ellipse id="puff_mouth" fill="#7c362c" cx="256" cy="280.64" rx="7.04" ry="9.68" />
+          </g>
+        </g>
+        <g id="char_puff_arm_l">
+          <path id="puff_arm_l" fill="#bfc5c8" d="M 178 286 C 177.27 283.09 180.87 269.13 173.63 268.54 C 166.4 267.94 140.54 277.84 134.6 282.42 C 128.67 287 137.43 293.74 138 296 C 138.57 298.26 134 308.34 141.4 309.58 C 148.79 310.83 176.26 307.39 182.37 303.46 C 188.47 299.53 178.73 288.91 178 286 Z" />
+        </g>
+        <g id="char_puff_hat">
+          <g id="puff_hat_g">
+            <circle id="toque_l" fill="#ffffff" cx="222" cy="124" r="32" />
+            <circle id="toque_c" fill="#ffffff" cx="256" cy="108" r="38" />
+            <circle id="toque_r" fill="#ffffff" cx="290" cy="124" r="32" />
+            <rect id="toque_band" fill="#bfc5c8" x="204" y="148" width="104" height="34" rx="10" />
+            <rect id="toque_ribbon" fill="#d95d70" x="204" y="168" width="104" height="10" rx="4" />
+          </g>
+        </g>
+        <g id="char_puff_arm_r">
+          <path id="puff_arm_r" fill="#eef2f6" d="M 334 286 C 333.27 288.91 323.53 299.53 329.63 303.46 C 335.74 307.39 363.21 310.83 370.6 309.58 C 378 308.34 373.43 298.26 374 296 C 374.57 293.74 383.33 287 377.4 282.42 C 371.46 277.84 345.6 267.94 338.37 268.54 C 331.13 269.13 334.73 283.09 334 286 Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

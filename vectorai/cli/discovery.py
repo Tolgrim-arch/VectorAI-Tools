@@ -383,6 +383,16 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "ESSENTIAL_INFO_ROLES",
         "FULL_BLEED_ART_ROLES",
     ],
+    "character": [
+        "CharacterIdentity",
+        "CharacterModel",
+        "CharacterPose",
+        "ExpressionSpec",
+        "EXPRESSION_PRESETS",
+        "AnchorSpec",
+        "PartSpec",
+        "audit_character_structure",
+    ],
 }
 
 _API_EXAMPLES: dict[str, str] = {
