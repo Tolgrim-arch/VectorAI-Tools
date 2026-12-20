@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "width": 800.0,
+  "height": 500.0,
+  "view_box": [
+    0.0,
+    0.0,
+    800.0,
+    500.0
+  ],
+  "background": "#e8f3fb",
+  "defs": [
+    {
+      "kind": "linear_gradient",
+      "id": "sky_grad",
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 0.0,
+      "y2": 1.0,
+      "units": "objectBoundingBox",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#8fc3ea"
+        },
+        {
+          "offset": 1.0,
+          "color": "#e8f3fb"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "kind": "layer",
+      "id": "sky",
+      "children": [
+        {
+          "kind": "rect",
+          "id": "sky_fill",
+          "style": {
+            "fill": "url(#sky_grad)"
+          },
+          "x": 0.0,
+          "y": 0.0,
+          "width": 800.0,
+          "height": 500.0
+        }
+      ]
+    },
+    {
+      "kind": "layer",
+      "id": "clouds_far",
+      "children": [
+        {
+          "kind": "group",
+          "id": "clouds_far_drift",
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "metadata": {
+            "pivot": [
+              0.0,
+              0.0
+            ]
+          },
+          "children": [
+            {
+              "kind": "path",
+              "id": "clouds_far_0_0",
+              "style": {
+                "fill": "#f4f9fd",
+                "opacity": 0.85
+              },
+              "transform": {
+                "matrix": [
+                  0.66,
+                  0.0,
+                  0.0,
+                  0.66,
+                  96.0,
+                  110.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_far_0_1",
+              "style": {
+                "fill": "#f4f9fd",
+                "opacity": 0.85
+              },
+              "transform": {
+                "matrix": [
+                  0.66,
+                  0.0,
+                  0.0,
+                  0.66,
+                  463.99999999999994,
+                  70.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_far_0_2",
+              "style": {
+                "fill": "#f4f9fd",
+                "opacity": 0.85
+              },
+              "transform": {
+                "matrix": [
+                  0.66,
+                  0.0,
+                  0.0,
+                  0.66,
+                  688.0,
+                  170.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_far_1_0",
+              "style": {
+                "fill": "#f4f9fd",
+                "opacity": 0.85
+              },
+              "transform": {
+                "matrix": [
+                  0.66,
+                  0.0,
+                  0.0,
+                  0.66,
+                  896.0,
+                  110.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_far_1_1",
+              "style": {
+                "fill": "#f4f9fd",
+                "opacity": 0.85
+              },
+              "transform": {
+                "matrix": [
+                  0.66,
+                  0.0,
+                  0.0,
+                  0.66,
+                  1264.0,
+                  70.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_far_1_2",
+              "style": {
+                "fill": "#f4f9fd",
+                "opacity": 0.85
+              },
+              "transform": {
+                "matrix": [
+                  0.66,
+                  0.0,
+                  0.0,
+                  0.66,
+                  1488.0,
+                  170.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "layer",
+      "id": "bird",
+      "children": [
+        {
+          "kind": "group",
+          "id": "dove",
+          "name": "dove rig",
+          "tags": [
+            "bird",
+            "dove"
+          ],
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "transform": {
+            "matrix": [
+              1.2,
+              0.0,
+              0.0,
+              1.2,
+              400.0,
+              310.0
+            ]
+          },
+          "metadata": {
+            "species": "dove",
+            "flap_period": 0.6,
+            "pivot": [
+              0.0,
+              0.0
+            ]
+          },
+          "children": [
+            {
+              "kind": "group",
+              "id": "dove_wing_far",
+              "tags": [
+                "wing"
+              ],
+              "pivot": [
+                14.0,
+                -22.0
+              ],
+              "transform": {
+                "matrix": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  -10.0,
+                  -4.0
+                ]
+              },
+              "metadata": {
+                "pivot": [
+                  14.0,
+                  -22.0
+                ]
+              },
+              "children": [
+                {
+                  "kind": "group",
+                  "id": "dove_wing_far_hand",
+                  "tags": [
+                    "wing_hand"
+                  ],
+                  "pivot": [
+                    -30.0,
+                    -102.0
+                  ],
+                  "metadata": {
+                    "pivot": [
+                      -30.0,
+                      -102.0
+                    ]
+                  },
+                  "children": [
+                    {
+                      "kind": "path",
+                      "id": "dove_wing_far_primaries",
+                      "tags": [
+                        "feathers"
+                      ],
+                      "style": {
+                        "fill": "#c9cbdc"
+                      },
+                      "d": "M -2 -104 C -30 -150 -70 -186 -124 -204 C -118 -194 -114 -188 -110 -182 C -104 -180 -98 -178 -94 -172 C -88 -168 -84 -164 -80 -156 C -74 -150 -70 -144 -66 -134 C -60 -126 -56 -118 -56 -98 C -40 -100 -18 -104 -2 -104 Z"
+                    },
+                    {
+                      "kind": "path",
+                      "id": "dove_wing_far_primaries_shadow",
+                      "style": {
+                        "fill": "#d9dbe8"
+                      },
+                      "d": "M -20 -112 C -46 -146 -80 -176 -116 -196 C -84 -170 -58 -142 -36 -106 Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "path",
+                  "id": "dove_wing_far_coverts",
+                  "style": {
+                    "fill": "#c9cbdc"
+                  },
+                  "d": "M 36 -16 C 42 -56 22 -96 -16 -114 C -30 -112 -44 -104 -52 -94 Q -60 -84 -52 -76 Q -60 -66 -52 -58 Q -58 -48 -50 -40 C -48 -28 -40 -20 -30 -16 Z"
+                },
+                {
+                  "kind": "path",
+                  "id": "dove_wing_far_coverts_shadow",
+                  "style": {
+                    "fill": "#d9dbe8"
+                  },
+                  "d": "M 36 -16 C 30 -30 10 -36 -14 -34 C -30 -32 -44 -30 -50 -38 C -48 -28 -40 -20 -30 -16 Z"
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "dove_tail",
+              "tags": [
+                "tail"
+              ],
+              "pivot": [
+                -58.0,
+                4.0
+              ],
+              "metadata": {
+                "pivot": [
+                  -58.0,
+                  4.0
+                ]
+              },
+              "children": [
+                {
+                  "kind": "path",
+                  "id": "dove_tail_fan",
+                  "style": {
+                    "fill": "#e6e6ef"
+                  },
+                  "d": "M -54 -8 L -150 -26 C -164 -12 -166 14 -152 30 L -54 16 Z"
+                },
+                {
+                  "kind": "path",
+                  "id": "dove_tail_split",
+                  "style": {
+                    "fill": "#d9dbe8"
+                  },
+                  "d": "M -60 2 L -158 4 L -152 -8 L -60 -2 Z"
+                }
+              ]
+            },
+            {
+              "kind": "path",
+              "id": "dove_feet",
+              "style": {
+                "fill": "#e98a78"
+              },
+              "d": "M -4 30 C 0 40 14 44 24 40 C 18 36 10 32 6 28 Z"
+            },
+            {
+              "kind": "group",
+              "id": "dove_body",
+              "tags": [
+                "body"
+              ],
+              "children": [
+                {
+                  "kind": "path",
+                  "id": "dove_body_shape",
+                  "style": {
+                    "fill": "#f7f4ee"
+                  },
+                  "d": "M 84 -30 C 78 -52 46 -50 22 -38 C -6 -30 -42 -20 -66 -6 C -74 0 -72 12 -60 16 C -30 30 8 40 42 30 C 66 22 86 2 84 -30 Z"
+                },
+                {
+                  "kind": "path",
+                  "id": "dove_belly",
+                  "style": {
+                    "fill": "#ffffff"
+                  },
+                  "d": "M 74 -8 C 70 14 46 30 12 34 C -12 34 -36 26 -52 16 C -24 20 10 22 38 12 C 56 6 68 -2 74 -8 Z"
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "dove_head",
+              "tags": [
+                "head"
+              ],
+              "pivot": [
+                58.0,
+                -20.0
+              ],
+              "metadata": {
+                "pivot": [
+                  58.0,
+                  -20.0
+                ]
+              },
+              "children": [
+                {
+                  "kind": "circle",
+                  "id": "dove_head_shape",
+                  "style": {
+                    "fill": "#f7f4ee"
+                  },
+                  "cx": 86.0,
+                  "cy": -38.0,
+                  "r": 22.0
+                },
+                {
+                  "kind": "ellipse",
+                  "id": "dove_cheek",
+                  "style": {
+                    "fill": "#ffffff"
+                  },
+                  "cx": 84.0,
+                  "cy": -28.0,
+                  "rx": 14.0,
+                  "ry": 8.0
+                },
+                {
+                  "kind": "path",
+                  "id": "dove_beak",
+                  "style": {
+                    "fill": "#e7967f"
+                  },
+                  "d": "M 104 -40 C 112 -40 124 -36 130 -32 C 124 -29 112 -27 104 -28 Z"
+                },
+                {
+                  "kind": "path",
+                  "id": "dove_cere",
+                  "style": {
+                    "fill": "#fbe3da"
+                  },
+                  "d": "M 102 -42 C 107 -44 111 -42 111 -38 C 107 -38 104 -39 102 -42 Z"
+                },
+                {
+                  "kind": "circle",
+                  "id": "dove_eye",
+                  "style": {
+                    "fill": "#2b2a3a"
+                  },
+                  "cx": 94.0,
+                  "cy": -43.0,
+                  "r": 3.8
+                },
+                {
+                  "kind": "circle",
+                  "id": "dove_eye_glint",
+                  "style": {
+                    "fill": "#ffffff"
+                  },
+                  "cx": 95.3,
+                  "cy": -44.4,
+                  "r": 1.2
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "dove_wing_near",
+              "tags": [
+                "wing"
+              ],
+              "pivot": [
+                14.0,
+                -22.0
+              ],
+              "metadata": {
+                "pivot": [
+                  14.0,
+                  -22.0
+                ]
+              },
+              "children": [
+                {
+                  "kind": "group",
+                  "id": "dove_wing_near_hand",
+                  "tags": [
+                    "wing_hand"
+                  ],
+                  "pivot": [
+                    -30.0,
+                    -102.0
+                  ],
+                  "metadata": {
+                    "pivot": [
+                      -30.0,
+                      -102.0
+                    ]
+                  },
+                  "children": [
+                    {
+                      "kind": "path",
+                      "id": "dove_wing_near_primaries",
+                      "tags": [
+                        "feathers"
+                      ],
+                      "style": {
+                        "fill": "#eceaf2"
+                      },
+                      "d": "M -2 -104 C -30 -150 -70 -186 -124 -204 C -118 -194 -114 -188 -110 -182 C -104 -180 -98 -178 -94 -172 C -88 -168 -84 -164 -80 -156 C -74 -150 -70 -144 -66 -134 C -60 -126 -56 -118 -56 -98 C -40 -100 -18 -104 -2 -104 Z"
+                    },
+                    {
+                      "kind": "path",
+                      "id": "dove_wing_near_primaries_shadow",
+                      "style": {
+                        "fill": "#e3e4ef"
+                      },
+                      "d": "M -20 -112 C -46 -146 -80 -176 -116 -196 C -84 -170 -58 -142 -36 -106 Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "path",
+                  "id": "dove_wing_near_coverts",
+                  "style": {
+                    "fill": "#fbfaf6"
+                  },
+                  "d": "M 36 -16 C 42 -56 22 -96 -16 -114 C -30 -112 -44 -104 -52 -94 Q -60 -84 -52 -76 Q -60 -66 -52 -58 Q -58 -48 -50 -40 C -48 -28 -40 -20 -30 -16 Z"
+                },
+                {
+                  "kind": "path",
+                  "id": "dove_wing_near_coverts_shadow",
+                  "style": {
+                    "fill": "#e3e4ef"
+                  },
+                  "d": "M 36 -16 C 30 -30 10 -36 -14 -34 C -30 -32 -44 -30 -50 -38 C -48 -28 -40 -20 -30 -16 Z"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "layer",
+      "id": "clouds_near",
+      "children": [
+        {
+          "kind": "group",
+          "id": "clouds_near_drift",
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "metadata": {
+            "pivot": [
+              0.0,
+              0.0
+            ]
+          },
+          "children": [
+            {
+              "kind": "path",
+              "id": "clouds_near_0_0",
+              "style": {
+                "fill": "#ffffff",
+                "opacity": 0.95
+              },
+              "transform": {
+                "matrix": [
+                  1.2,
+                  0.0,
+                  0.0,
+                  1.2,
+                  144.0,
+                  465.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_near_0_1",
+              "style": {
+                "fill": "#ffffff",
+                "opacity": 0.95
+              },
+              "transform": {
+                "matrix": [
+                  1.2,
+                  0.0,
+                  0.0,
+                  1.2,
+                  528.0,
+                  485.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_near_1_0",
+              "style": {
+                "fill": "#ffffff",
+                "opacity": 0.95
+              },
+              "transform": {
+                "matrix": [
+                  1.2,
+                  0.0,
+                  0.0,
+                  1.2,
+                  944.0,
+                  465.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_near_1_1",
+              "style": {
+                "fill": "#ffffff",
+                "opacity": 0.95
+              },
+              "transform": {
+                "matrix": [
+                  1.2,
+                  0.0,
+                  0.0,
+                  1.2,
+                  1328.0,
+                  485.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_near_2_0",
+              "style": {
+                "fill": "#ffffff",
+                "opacity": 0.95
+              },
+              "transform": {
+                "matrix": [
+                  1.2,
+                  0.0,
+                  0.0,
+                  1.2,
+                  1744.0,
+                  465.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            },
+            {
+              "kind": "path",
+              "id": "clouds_near_2_1",
+              "style": {
+                "fill": "#ffffff",
+                "opacity": 0.95
+              },
+              "transform": {
+                "matrix": [
+                  1.2,
+                  0.0,
+                  0.0,
+                  1.2,
+                  2128.0,
+                  485.0
+                ]
+              },
+              "d": "M 0 0 C -6 -22 18 -34 36 -24 C 44 -46 82 -46 92 -22 C 112 -30 132 -14 124 4 C 124 14 114 18 104 18 L 10 18 C -2 18 -8 10 0 0 Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
