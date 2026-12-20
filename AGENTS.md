@@ -13,14 +13,15 @@ Pass `--json --compact` on any command for single-line machine-readable output:
 ## Autonomous Workflow (10-Step Loop)
 **Interpret → Plan → Build → Render → Observe → Identify defects → Fix → Re-render → Validate → Deliver**
 
-1. **Create / Build:** Author a deterministic recipe (`vectorai create`, `vectorai render`) or run multi-step pipelines in one call via `vectorai batch manifest.json --json --compact`. Assign semantic persistent `id`s to every part.
-2. **Observe Visually:** Never trust SVG syntax alone. Render PNG previews (`vectorai preview --sheet`, `--view silhouette|wireframe|nodes|bboxes|grayscale`, `--target <id>`, `--region x,y,w,h`, `--bg light|dark|checker|transparent`, `vectorai contact-sheet`).
-3. **Inspect & Edit Incrementally:** Query slices (`vectorai query`), run diagnostics (`vectorai inspect`, `vectorai validate`, `vectorai critique`), patch only offending `node_id`s (`vectorai edit` / `vectorai project commit`), and verify changes with `vectorai preview --against prev.scene.json --diff-map` and `vectorai diff`.
-4. **Export:** Deliver clean SVG/PNG/scene via `vectorai export source -o out.svg --optimize --json --compact`.
+1. **Preproduction (Internal — Zero Human Forms):** For ambiguous or audiovisual briefs, autonomously infer an internal `CreativeBrief`, `StyleBible`, and multi-shot `Storyboard` (`vectorai/art/preproduction.py`, `vectorai/art/storyboard.py`) and load only relevant skills via `vectorai skills recommend "<task>" --json --compact`. Only ask the human if essential factual info cannot be responsibly inferred.
+2. **Create / Build:** Author deterministic scenes/recipes (`vectorai create`, `vectorai render`, `vectorai batch`) or multi-shot `Storyboard`s with persistent semantic `id`s.
+3. **Observe Visually:** Never trust SVG syntax alone. Render PNG previews (`vectorai preview --sheet`, `--view silhouette|wireframe|nodes|bboxes|grayscale`, `vectorai contact-sheet`) or per-shot contact sheets (`review_animation_frames`).
+4. **Inspect & Adversarial Self-Critique:** Run objective diagnostics (`validate`, `inspect`, `audit_storyboard_shots`, `compare_python_vs_hyperframes` when exporting HyperFrames). Separate **objective errors** from **contextual heuristics** (respect justified stylistic exceptions). Before delivering, critically identify the weakest visual/narrative flaw and fix it.
+5. **Export:** Deliver clean SVG/PNG/GIF/MP4/HyperFrames via `vectorai export` or `vectorai motion`.
 
 ### Validation, Budgets & Honesty
-- Separate **technical validation** (`validate`, `inspect`) from **artistic/multimodal evaluation** (`preview`, `critique`, `contact-sheet`). Respect intentional stylistic choices.
-- Cap refinement at **3–5 localized passes** per milestone (pivot strategy after 2 failed attempts on the same flaw). Never loop infinitely; report real limitations honestly instead of claiming perfection.
+- Never invent fake numeric artistic quality scores. Distinguish technical validation from multimodal artistic judgment.
+- Cap refinement at **3–5 localized passes** per milestone (pivot strategy after 2 failed attempts on the same flaw). Report real limitations and parity gaps honestly.
 
 ## Engineering & Git Rules
 - Keep core stdlib-only (`dependencies = []`), deterministic, non-interactive, and cross-platform; fix missing primitives in the engine with tests (`ruff check` + `pytest`) instead of one-off scripts.

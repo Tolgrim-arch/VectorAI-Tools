@@ -30,12 +30,20 @@ class SkillDocument:
     recommended_ops: list[str] = field(default_factory=list)
     recommended_commands: list[str] = field(default_factory=list)
     related_skills: list[str] = field(default_factory=list)
+    disciplines: list[str] = field(default_factory=list)
+    capabilities: list[str] = field(default_factory=list)
+    request_types: list[str] = field(default_factory=list)
+    activation_conditions: list[str] = field(default_factory=list)
+    dependencies: list[str] = field(default_factory=list)
+    complementary_skills: list[str] = field(default_factory=list)
+    related_tools: list[str] = field(default_factory=list)
+    validation_criteria: list[str] = field(default_factory=list)
     path: Path = field(default_factory=Path)
     body: str = ""
     sections: dict[str, str] = field(default_factory=dict)
 
     def metadata_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "name": self.name,
             "title": self.title,
             "category": self.category,
@@ -46,6 +54,20 @@ class SkillDocument:
             "related_skills": list(self.related_skills),
             "sections": list(self.sections.keys()),
         }
+        for key in (
+            "disciplines",
+            "capabilities",
+            "request_types",
+            "activation_conditions",
+            "dependencies",
+            "complementary_skills",
+            "related_tools",
+            "validation_criteria",
+        ):
+            val = getattr(self, key)
+            if val:
+                out[key] = list(val)
+        return out
 
 
 def _parse_frontmatter(text: str) -> tuple[dict[str, Any], str]:
@@ -124,6 +146,14 @@ def discover_skills(skills_dir: str | Path | None = None) -> list[SkillDocument]
                 recommended_ops=list(meta.get("recommended_ops", [])),
                 recommended_commands=list(meta.get("recommended_commands", [])),
                 related_skills=list(meta.get("related_skills", [])),
+                disciplines=list(meta.get("disciplines", [])),
+                capabilities=list(meta.get("capabilities", [])),
+                request_types=list(meta.get("request_types", [])),
+                activation_conditions=list(meta.get("activation_conditions", [])),
+                dependencies=list(meta.get("dependencies", [])),
+                complementary_skills=list(meta.get("complementary_skills", [])),
+                related_tools=list(meta.get("related_tools", [])),
+                validation_criteria=list(meta.get("validation_criteria", [])),
                 path=skill_file,
                 body=body,
                 sections=_split_sections(body),
@@ -168,14 +198,17 @@ def search_skills(
         if category is not None and doc.category.lower() != category.lower():
             continue
         hay_name = f"{doc.name} {doc.title}".lower()
-        hay_tags = " ".join(doc.tags).lower()
-        hay_ops = " ".join(doc.recommended_ops).lower()
+        hay_tags = " ".join(doc.tags + doc.disciplines + doc.request_types).lower()
+        hay_caps = " ".join(doc.capabilities + doc.activation_conditions).lower()
+        hay_ops = " ".join(doc.recommended_ops + doc.related_tools).lower()
         hay_sum = doc.summary.lower()
         score = 0
         for tok in tokens:
             if tok in hay_name:
                 score += 6
             if tok in hay_tags:
+                score += 4
+            if tok in hay_caps:
                 score += 4
             if tok in hay_ops:
                 score += 3
