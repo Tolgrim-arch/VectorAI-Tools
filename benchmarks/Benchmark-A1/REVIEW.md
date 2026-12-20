@@ -3,12 +3,12 @@
 ## Creative Calls
 - **Mascot**: Designed **BEZ**, an original lineless geometric Vector-Fox / Bézier-Sprite in `VectorAI-Tools` (`assets/recipes/bez_mascot.recipe.json`), featuring diamond Bézier-handle ears, a dark visor with lime eyes, a `V` pen-nib chest emblem, and a Bézier-curve tail with control-point handle.
 - **Narrative Arc (30s, 9:16, 1080×1920 @ 30fps)**:
-  1. `scene-hook` (0–4.5s): Immediate Frame 0 hook ("¿SVG a mano?") with BEZ stressed by raw `<path>` spaghetti, then clearing them for `$ vectorai create`.
-  2. `scene-cli` (4.5–9.5s): Deterministic CLI demo (`vectorai create`, `vectorai render --json`, `0 errores · Python stdlib`).
+  1. `scene-hook` (0–4.5s): Immediate Frame 0 hook ("SVG by hand?") with BEZ stressed by raw `<path>` spaghetti, then clearing them for `$ vectorai create`.
+  2. `scene-cli` (4.5–9.5s): Deterministic CLI demo (`vectorai create`, `vectorai render --json`, `0 errors · Python stdlib`).
   3. `scene-craft` (9.5–15.0s): Warm paper studio (`#FAF7F0`) revealing `VectorAI-Tools`'s real `wireframe` preview morphing into the full lineless SVG emblem.
-  4. `scene-agents` (15.0–20.5s): AI Agent integration (`Claude · Codex · Agy`, `54 Skills artísticas`, `Crítica + Preview PNG`).
+  4. `scene-agents` (15.0–20.5s): AI Agent integration (`Claude · Codex · Agy`, `54 Artistic Skills`, `Critique + PNG Preview`).
   5. `scene-motion` (20.5–25.5s): Deterministic `SVG / PNG / GIF / MP4` pipeline with HyperFrames.
-  6. `scene-cta` (25.5–30.0s): End card with BEZ waving and clear GitHub CTA (`github.com/Tolgrim-arch/VectorAI-Tools`, `★ Dale Star en GitHub`).
+  6. `scene-cta` (25.5–30.0s): End card with BEZ waving and clear GitHub CTA (`github.com/Tolgrim-arch/VectorAI-Tools`, `★ Star on GitHub`).
 
 ## Measurements & Visual Inspection
 - **VectorAI-Tools**: `validate`, `render`, `critique` (0 issues), and `preview --sheet` verified for both `bez_mascot.svg` and `showcase_emblem.svg` + `showcase_wireframe.png`.
