@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0b101e;
+      overflow: hidden;
+      font-family: "Outfit", "Inter", sans-serif;
+    }
+    .s4-ring {
+      position: absolute;
+      left: 160px;
+      top: 420px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 2px dashed rgba(56, 189, 248, 0.2);
+    }
+    #s4-title-wrap {
+      position: absolute;
+      left: 132px;
+      top: 300px;
+      width: 636px;
+    }
+    .s4-title {
+      font-size: 70px;
+      font-weight: 900;
+      line-height: 1.04;
+      color: #faf7f0;
+      letter-spacing: -0.025em;
+    }
+    .s4-title span {
+      color: #ffc800;
+    }
+    #s4-cards-wrap {
+      position: absolute;
+      left: 132px;
+      top: 495px;
+      width: 636px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .s4-card {
+      background: #131b2e;
+      border: 2px solid #24324d;
+      border-radius: 22px;
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-card-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #faf7f0;
+    }
+    .s4-card-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #58cc02;
+    }
+    #s4-mascot-wrap {
+      position: absolute;
+      left: 280px;
+      top: 855px;
+      width: 340px;
+      height: 381px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-agents" data-width="1080" data-height="1920">
+    <div class="s4-ring"></div>
+
+    <div id="s4-title-wrap" class="clip" data-start="0" data-duration="5.5" data-track-index="1">
+      <div id="s4-title-inner">
+        <h2 class="s4-title">Hecho para<br /><span>Agentes IA</span>.</h2>
+      </div>
+    </div>
+
+    <div id="s4-cards-wrap" class="clip" data-start="0.2" data-duration="5.3" data-track-index="2">
+      <div id="s4-c1" class="s4-card">
+        <span class="s4-card-title">Claude · Codex · Agy</span>
+        <span class="s4-card-tag">--json</span>
+      </div>
+      <div id="s4-c2" class="s4-card">
+        <span class="s4-card-title">54 Skills artísticas</span>
+        <span class="s4-card-tag" style="color:#38bdf8;">on-demand</span>
+      </div>
+      <div id="s4-c3" class="s4-card">
+        <span class="s4-card-title">Crítica + Preview PNG</span>
+        <span class="s4-card-tag" style="color:#ffc800;">auto-fix</span>
+      </div>
+    </div>
+
+    <div id="s4-mascot-wrap" class="clip" data-start="0.1" data-duration="5.4" data-track-index="3" data-layout-allow-overflow>
+      <div id="s4-mascot-inner" style="width:100%;height:100%;">
+        <svg style="overflow:visible;" viewBox="0 0 500 560" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s4_bez_head_grad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#24324D" /><stop offset="100%" stop-color="#111827" /></linearGradient><linearGradient id="s4_bez_body_grad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#1E293B" /><stop offset="100%" stop-color="#0F172A" /></linearGradient><linearGradient id="s4_bez_lime_grad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#78F01A" /><stop offset="100%" stop-color="#58CC02" /></linearGradient><linearGradient id="s4_bez_amber_grad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#FFE047" /><stop offset="100%" stop-color="#F59E0B" /></linearGradient></defs><g id="s4_mascot_root" data-name="BEZ Mascot"><ellipse id="s4_bez_shadow" style="transform-box: view-box; transform-origin: 250px 524px;" fill="#04070F" opacity="0.45" cx="250" cy="524" rx="106" ry="18" /><g id="s4_bez_tail" style="transform-box: view-box; transform-origin: 300px 420px;"><path id="s4_bez_tail_curve" fill="url(#s4_bez_lime_grad)" d="M 296 420 C 378 424 432 365 408 308 C 394 276 355 290 364 318 C 372 342 350 375 302 388 Z" /><line id="s4_bez_tail_handle_line" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 5" x1="408" y1="308" x2="442" y2="268" /><circle id="s4_bez_tail_node" fill="#38BDF8" stroke="#0B101E" stroke-width="3" cx="442" cy="268" r="9" /></g><g id="s4_bez_leg_l" style="transform-box: view-box; transform-origin: 210px 452px;"><rect id="s4_bez_leg_l_shin" fill="#111827" x="192" y="444" width="36" height="54" rx="18" /><rect id="s4_bez_foot_l" fill="#334155" x="176" y="484" width="58" height="28" rx="14" /><rect id="s4_bez_foot_l_sole" fill="#58CC02" x="180" y="504" width="50" height="8" rx="4" /></g><g id="s4_bez_leg_r" style="transform-box: view-box; transform-origin: 290px 452px;"><rect id="s4_bez_leg_r_shin" fill="#111827" x="272" y="444" width="36" height="54" rx="18" /><rect id="s4_bez_foot_r" fill="#334155" x="266" y="484" width="58" height="28" rx="14" /><rect id="s4_bez_foot_r_sole" fill="#58CC02" x="270" y="504" width="50" height="8" rx="4" /></g><g id="s4_bez_arm_l" style="transform-box: view-box; transform-origin: 170px 344px;"><path id="s4_bez_arm_l_limb" fill="#1E293B" d="M 172 340 C 130 348 112 385 124 416 C 132 436 160 432 162 408 C 164 388 176 374 186 364 Z" /><circle id="s4_bez_hand_l" fill="#FAF7F0" cx="140" cy="416" r="20" /><circle id="s4_bez_hand_l_node" fill="#58CC02" cx="140" cy="416" r="7" /></g><g id="s4_bez_body" style="transform-box: view-box; transform-origin: 250px 385px;"><rect id="s4_bez_torso" fill="url(#s4_bez_body_grad)" x="172" y="318" width="156" height="144" rx="64" /><path id="s4_bez_chest_plate" fill="#FAF7F0" d="M 204 334 L 296 334 C 308 386 286 436 250 444 C 214 436 192 386 204 334 Z" /><path id="s4_bez_chest_emblem" fill="url(#s4_bez_lime_grad)" d="M 230 356 L 250 412 L 270 356 L 258 356 L 250 382 L 242 356 Z" /><circle id="s4_bez_chest_dot" fill="#0B101E" cx="250" cy="350" r="5" /></g><g id="s4_bez_arm_r" style="transform-box: view-box; transform-origin: 330px 344px;"><path id="s4_bez_arm_r_limb" fill="#24324D" d="M 328 340 C 370 348 388 385 376 416 C 368 436 340 432 338 408 C 336 388 324 374 314 364 Z" /><circle id="s4_bez_hand_r" fill="#FAF7F0" cx="360" cy="416" r="20" /><circle id="s4_bez_hand_r_node" fill="#FFC800" cx="360" cy="416" r="7" /></g><g id="s4_bez_head" style="transform-box: view-box; transform-origin: 250px 235px;"><g id="s4_bez_ear_l" style="transform-box: view-box; transform-origin: 168px 152px;"><path id="s4_bez_ear_l_outer" fill="#1E293B" d="M 136 168 L 118 66 C 116 54 128 48 138 56 L 198 122 Z" /><path id="s4_bez_ear_l_inner" fill="#58CC02" d="M 144 152 L 132 82 L 180 128 Z" /><line id="s4_bez_ear_l_stem" stroke="#58CC02" stroke-width="4" stroke-linecap="round" x1="128" y1="56" x2="116" y2="26" /><polygon id="s4_bez_ear_l_node" fill="url(#s4_bez_lime_grad)" stroke="#0B101E" stroke-width="3" points="128,24 116,36 104,24 116,12" /></g><g id="s4_bez_ear_r" style="transform-box: view-box; transform-origin: 332px 152px;"><path id="s4_bez_ear_r_outer" fill="#1E293B" d="M 364 168 L 382 66 C 384 54 372 48 362 56 L 302 122 Z" /><path id="s4_bez_ear_r_inner" fill="#FFC800" d="M 356 152 L 368 82 L 320 128 Z" /><line id="s4_bez_ear_r_stem" stroke="#FFC800" stroke-width="4" stroke-linecap="round" x1="372" y1="56" x2="384" y2="28" /><polygon id="s4_bez_ear_r_node" fill="url(#s4_bez_amber_grad)" stroke="#0B101E" stroke-width="3" points="396,24 384,36 372,24 384,12" /></g><path id="s4_bez_head_base" fill="url(#s4_bez_head_grad)" d="M 134 222 C 134 152 182 118 250 118 C 318 118 366 152 366 222 C 366 286 322 332 250 332 C 178 332 134 286 134 222 Z" /><path id="s4_bez_head_rim" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity="0.55" d="M 164 166 C 188 134 220 126 250 126 C 280 126 312 134 336 166" /><path id="s4_bez_face_mask" fill="#FAF7F0" d="M 142 232 C 142 204 172 192 206 206 C 228 214 240 226 250 226 C 260 226 272 214 294 206 C 328 192 358 204 358 232 C 358 286 314 326 250 326 C 186 326 142 286 142 232 Z" /><rect id="s4_bez_visor" fill="#090D16" x="164" y="192" width="172" height="74" rx="36" /><g id="s4_bez_eyes" style="transform-box: view-box; transform-origin: 250px 229px;"><ellipse id="s4_bez_eye_l" fill="#58CC02" cx="208" cy="229" rx="20" ry="24" /><circle id="s4_bez_pupil_l" fill="#090D16" cx="211" cy="229" r="10" /><circle id="s4_bez_catch_l" fill="#FFFFFF" cx="216" cy="219" r="6" /><ellipse id="s4_bez_eye_r" fill="#58CC02" cx="292" cy="229" rx="20" ry="24" /><circle id="s4_bez_pupil_r" fill="#090D16" cx="295" cy="229" r="10" /><circle id="s4_bez_catch_r" fill="#FFFFFF" cx="300" cy="219" r="6" /></g><path id="s4_bez_nose" fill="#0B101E" d="M 239 272 Q 250 268 261 272 Q 258 284 250 286 Q 242 284 239 272 Z" /><path id="s4_bez_mouth" fill="none" stroke="#0B101E" stroke-width="5" stroke-linecap="round" d="M 232 294 Q 250 310 268 294" /><ellipse id="s4_bez_cheek_l" fill="#FF6B6B" opacity="0.45" cx="176" cy="278" rx="12" ry="7" /><ellipse id="s4_bez_cheek_r" fill="#FF6B6B" opacity="0.45" cx="324" cy="278" rx="12" ry="7" /></g></g></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s4-title-inner", { opacity: 0, filter: "blur(8px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, ease: "power4.out" }, 0.05);
+
+    tl.fromTo("#s4-c1", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.35);
+    tl.fromTo("#s4-c2", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.15);
+    tl.fromTo("#s4-c3", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.95);
+
+    tl.fromTo("#s4-mascot-inner", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.15);
+    tl.fromTo("#s4_bez_ear_l", { rotation: 0, svgOrigin: "168 152" }, { rotation: -10, svgOrigin: "168 152", duration: 0.25 }, 1.15);
+    tl.to("#s4_bez_ear_l", { rotation: 0, svgOrigin: "168 152", duration: 0.25 }, 1.45);
+    tl.fromTo("#s4_bez_ear_r", { rotation: 0, svgOrigin: "332 152" }, { rotation: 10, svgOrigin: "332 152", duration: 0.25 }, 1.95);
+    tl.to("#s4_bez_ear_r", { rotation: 0, svgOrigin: "332 152", duration: 0.25 }, 2.25);
+
+    tl.to(["#s4-title-inner", "#s4-c1", "#s4-c2", "#s4-c3", "#s4-mascot-inner"], { opacity: 0, y: -20, duration: 0.28, ease: "power3.in" }, 5.15);
+
+    window.__timelines["scene-agents"] = tl;
+    tl.seek(0);
+  </script>
+</template>
