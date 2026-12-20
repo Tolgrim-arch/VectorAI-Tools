@@ -1779,7 +1779,11 @@ def _cmd_art_direct(args: argparse.Namespace) -> int:
         if args.json:
             print(format_json(payload))
         else:
-            print(f"Art Direction Score: {payload['overall_score']}/10 (weakest: {payload['weakest_dimension']})")
+            print(
+                f"Art Direction Audit: ok={payload['ok']} "
+                f"(objective_errors={len(payload['objective_errors'])}, "
+                f"heuristic_warnings={len(payload['heuristic_warnings'])})"
+            )
             for fix in payload["top_fixes"]:
                 print(f"  - {fix}")
         return 0
