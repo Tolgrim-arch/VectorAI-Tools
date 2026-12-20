@@ -31,9 +31,9 @@
     "expert_note": "Evaluación artística subjetiva. La nota global no incluye la autonomía técnica y no representa una medición estadística."
   },
   "deliverables": {
-    "video": "vectorai-promo-30s.mp4",
-    "resolution": "1080x1920",
-    "fps": 30,
+    "gif": "vectorai-promo-30s.gif",
+    "resolution": "540x960",
+    "fps": 15,
     "duration_sec": 30.0
   }
 }
