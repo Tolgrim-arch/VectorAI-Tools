@@ -1,5 +1,13 @@
 """VectorAI-Tools: deterministic vector graphics engine and CLI for AI agents."""
 
+from vectorai.art.birds import (
+    BIRD_SPECIES,
+    bird_flap_tracks,
+    build_bird,
+    build_bird_flight_scene,
+    flap_stroke,
+    sample_cyclic_track,
+)
 from vectorai.art.character_design import (
     EXPRESSION_PRESETS,
     AnchorSpec,
@@ -113,6 +121,12 @@ from vectorai.workflow import Production
 __version__ = "0.1.0"
 
 __all__ = [
+    "BIRD_SPECIES",
+    "bird_flap_tracks",
+    "build_bird",
+    "build_bird_flight_scene",
+    "flap_stroke",
+    "sample_cyclic_track",
     "ESSENTIAL_INFO_ROLES",
     "EXPRESSION_PRESETS",
     "FULL_BLEED_ART_ROLES",

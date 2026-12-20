@@ -46,23 +46,23 @@ BUILTIN_EXAMPLES: dict[str, dict[str, Any]] = {
             "canvas": {"width": 128, "height": 128, "view_box": [0, 0, 128, 128]},
             "defs": [
                 {
-                    "kind": "linearGradient",
+                    "kind": "linear_gradient",
                     "id": "grad_main",
-                    "x1": "0%",
-                    "y1": "0%",
-                    "x2": "100%",
-                    "y2": "100%",
+                    "x1": 0.0,
+                    "y1": 0.0,
+                    "x2": 1.0,
+                    "y2": 1.0,
                     "stops": [
-                        {"offset": "0%", "color": "#2563eb"},
-                        {"offset": "100%", "color": "#06b6d4"},
+                        {"offset": 0.0, "color": "#2563eb"},
+                        {"offset": 1.0, "color": "#06b6d4"},
                     ],
                 }
             ],
             "ops": [
                 {"op": "layer", "id": "main"},
-                {"op": "regular_polygon", "id": "hex_outer", "cx": 64, "cy": 64, "radius": 52, "sides": 6, "style": {"fill": "url(#grad_main)"}},
+                {"op": "regular_polygon", "id": "hex_outer", "cx": 64, "cy": 64, "r": 52, "sides": 6, "style": {"fill": "url(#grad_main)"}},
                 {"op": "circle", "id": "center_cut", "cx": 64, "cy": 64, "r": 20, "style": {"fill": "#ffffff"}},
-                {"op": "boolean", "id": "hex_ring", "operation": "difference", "a": "hex_outer", "b": "center_cut", "remove_sources": True, "style": {"fill": "url(#grad_main)"}},
+                {"op": "boolean", "id": "hex_ring", "mode": "difference", "targets": ["hex_outer", "center_cut"], "style": {"fill": "url(#grad_main)"}},
             ],
         },
     },

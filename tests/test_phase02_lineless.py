@@ -6,6 +6,8 @@ import json
 import subprocess
 import sys
 
+import pytest
+
 import vectorai as va
 from vectorai.model.style import GradientStop, LinearGradientDef
 
@@ -62,6 +64,7 @@ def test_perceptual_oklch_material_ramp_depth_planes_and_palette() -> None:
 
 
 def test_build_flat_volume_and_lineless_audit_clean_scene() -> None:
+    pytest.importorskip("shapely")
     profile = va.lineless_flat_profile("clean_test")
     scene = va.Scene(width=400, height=400, background="#faf7f2")
     scene.add_layer("subject")
