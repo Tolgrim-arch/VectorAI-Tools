@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>D: Multi-Material Teapot (Phase 03)</title>
+  <defs>
+    <clipPath id="clip_ceramic_body">
+      <path id="clip_ceramic_body_geom" d="M 190 214 C 184.67 218.67 166.67 228.67 158 242 C 149.33 255.33 139 277 138 294 C 137 311 144.33 331.67 152 344 C 159.67 356.33 178.67 364 184 368 L 328 368 C 333.33 364 352.33 356.33 360 344 C 367.67 331.67 375 311 374 294 C 373 277 362.67 255.33 354 242 C 345.33 228.67 327.33 218.67 322 214 L 190 214 Z" />
+    </clipPath>
+    <clipPath id="clip_wood_lid">
+      <path id="clip_wood_lid_geom" d="M 192 210 C 206 188 306 188 320 210 L 192 210 Z" />
+    </clipPath>
+  </defs>
+  <rect id="__background__" x="0" y="0" width="512" height="512" fill="#f5f0e6" />
+  <g id="table" data-layer="true">
+    <rect id="table_top" fill="#e4d9c7" x="0" y="362" width="512" height="150" />
+    <ellipse id="pot_cast" fill="#c8b79d" cx="272" cy="386" rx="142" ry="26" />
+  </g>
+  <g id="teapot" data-layer="true">
+    <path id="brass_handle" fill="none" stroke="#d49e42" stroke-width="13" stroke-linecap="round" d="M 182 226 C 178 108 334 108 330 226" />
+    <path id="brass_handle_hi" fill="none" stroke="#eacc7b" stroke-width="4" stroke-linecap="round" d="M 192 182 C 208 126 272 120 304 146" />
+    <rect id="bracket_left" fill="#b56a00" x="174" y="214" width="16" height="22" rx="4" />
+    <rect id="bracket_right" fill="#b56a00" x="322" y="214" width="16" height="22" rx="4" />
+    <path id="ceramic_spout" fill="#00404a" d="M 349.93 296.65 C 356.75 292.76 378.9 284.04 390.88 273.31 C 402.85 262.58 413.95 244.2 421.78 232.28 C 429.62 220.36 435.2 206.87 437.89 201.79 L 426.11 194.21 C 422.8 198.47 415.05 210.98 406.22 219.72 C 397.38 228.47 385.15 241.42 373.12 246.69 C 361.1 251.96 340.58 250.57 334.07 251.35 L 349.93 296.65 Z" />
+    <rect id="foot_ring" fill="#002226" x="188" y="362" width="136" height="18" rx="6" />
+    <path id="ceramic_body" fill="#356578" d="M 190 214 C 184.67 218.67 166.67 228.67 158 242 C 149.33 255.33 139 277 138 294 C 137 311 144.33 331.67 152 344 C 159.67 356.33 178.67 364 184 368 L 328 368 C 333.33 364 352.33 356.33 360 344 C 367.67 331.67 375 311 374 294 C 373 277 362.67 255.33 354 242 C 345.33 228.67 327.33 218.67 322 214 L 190 214 Z" />
+    <g id="ceramic_body_plane_1" clip-path="url(#clip_ceramic_body)">
+      <path id="ceramic_body_plane_1_shape" fill="#00404a" opacity="1" d="M 296 206 C 320 268 312 336 264 376 L 388 376 L 388 206 L 296 206 Z" />
+    </g>
+    <g id="ceramic_body_plane_2" clip-path="url(#clip_ceramic_body)">
+      <path id="ceramic_body_plane_2_shape" fill="#64859c" opacity="0.72" d="M 206 234 C 204.71 233.68 202.91 222.73 198.24 232.06 C 193.57 241.39 177.84 271.05 178 290 C 178.16 308.95 194.56 336.76 199.22 345.76 C 203.89 354.76 204.87 344.29 206 344 C 207.13 343.71 212.78 351.24 212.78 342.24 C 212.78 333.24 205.84 307.72 206 290 C 206.16 272.28 213.76 245.27 213.76 235.94 C 213.76 226.61 207.29 234.32 206 234 Z" />
+    </g>
+    <rect id="collar_rim" fill="#00404a" x="186" y="208" width="140" height="16" rx="8" />
+    <path id="wood_lid" fill="#8c583a" d="M 192 210 C 206 188 306 188 320 210 L 192 210 Z" />
+    <g id="wood_lid_plane_3" clip-path="url(#clip_wood_lid)">
+      <path id="wood_lid_plane_3_shape" fill="#662c1c" opacity="1" d="M 268 184 L 324 184 L 324 214 L 276 214 L 268 184 Z" />
+    </g>
+    <ellipse id="wood_knob" fill="#a8805e" cx="256" cy="182" rx="16" ry="11" />
+  </g>
+</svg>

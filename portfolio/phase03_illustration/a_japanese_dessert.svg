@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>A: Japanese Matcha Daifuku (Phase 03)</title>
+  <defs>
+    <clipPath id="clip_mochi_body">
+      <path id="clip_mochi_body_geom" d="M 154 344 C 138 305 146 248 192 232 C 222 222 238 236 256 236 C 274 236 290 222 320 232 C 366 248 374 305 358 344 C 344 366 168 366 154 344 Z" />
+    </clipPath>
+    <clipPath id="clip_strawberry_body">
+      <path id="clip_strawberry_body_geom" d="M 258 126 C 257.67 125.99 260.83 120.06 256 125.94 C 251.17 131.82 236.01 148.36 229.01 161.28 C 222.01 174.2 214.5 190.34 214 203.46 C 213.5 216.58 219 233.91 226 240 C 233 246.09 251 240 256 240 C 261 240 279 245.91 286 240 C 293 234.09 298.16 217.42 298 204.54 C 297.83 191.66 291.32 175.8 284.99 162.72 C 278.66 149.64 264.5 132.18 260 126.06 C 255.5 119.94 258.33 126.01 258 126 Z" />
+    </clipPath>
+  </defs>
+  <rect id="__background__" x="0" y="0" width="512" height="512" fill="#f6f1e7" />
+  <g id="plate" data-layer="true">
+    <ellipse id="plate_cast" fill="#e0d5c3" cx="266" cy="396" rx="176" ry="38" />
+    <ellipse id="plate_foot" fill="#000408" cx="256" cy="386" rx="118" ry="24" />
+    <ellipse id="plate_rim" fill="#2f3b4a" cx="256" cy="366" rx="178" ry="46" />
+    <ellipse id="plate_well" fill="#081a26" cx="256" cy="364" rx="142" ry="32" />
+    <ellipse id="mochi_contact" fill="#000102" cx="258" cy="358" rx="104" ry="22" />
+  </g>
+  <g id="mochi" data-layer="true">
+    <path id="mochi_body" fill="#84a975" d="M 154 344 C 138 305 146 248 192 232 C 222 222 238 236 256 236 C 274 236 290 222 320 232 C 366 248 374 305 358 344 C 344 366 168 366 154 344 Z" />
+    <g id="mochi_body_plane_1" clip-path="url(#clip_mochi_body)">
+      <path id="mochi_body_plane_1_shape" fill="#697b3c" opacity="1" d="M 130 312 C 195 342 310 336 382 286 L 382 380 L 130 380 L 130 312 Z" />
+    </g>
+    <g id="mochi_body_plane_2" clip-path="url(#clip_mochi_body)">
+      <path id="mochi_body_plane_2_shape" fill="#a3d0a9" opacity="0.75" d="M 150 252 C 185 226 242 236 252 258 C 220 274 176 286 148 280 L 150 252 Z" />
+    </g>
+    <path id="mochi_cream" fill="#f5efe4" d="M 206 238 C 226 256 286 256 306 238 C 296 224 216 224 206 238 Z" />
+  </g>
+  <g id="berry" data-layer="true">
+    <path id="strawberry_body" fill="#d1495b" d="M 258 126 C 257.67 125.99 260.83 120.06 256 125.94 C 251.17 131.82 236.01 148.36 229.01 161.28 C 222.01 174.2 214.5 190.34 214 203.46 C 213.5 216.58 219 233.91 226 240 C 233 246.09 251 240 256 240 C 261 240 279 245.91 286 240 C 293 234.09 298.16 217.42 298 204.54 C 297.83 191.66 291.32 175.8 284.99 162.72 C 278.66 149.64 264.5 132.18 260 126.06 C 255.5 119.94 258.33 126.01 258 126 Z" />
+    <g id="strawberry_body_plane_3" clip-path="url(#clip_strawberry_body)">
+      <path id="strawberry_body_plane_3_shape" fill="#a1004f" opacity="1" d="M 262 120 C 280 170 274 215 244 248 L 315 248 L 315 120 L 262 120 Z" />
+    </g>
+    <ellipse id="seed_0" fill="#f4d58d" cx="240" cy="168" rx="2.6" ry="4" />
+    <ellipse id="seed_1" fill="#f4d58d" cx="262" cy="162" rx="2.6" ry="4" />
+    <ellipse id="seed_2" fill="#f4d58d" cx="232" cy="196" rx="2.6" ry="4" />
+    <ellipse id="seed_3" fill="#f4d58d" cx="254" cy="192" rx="2.6" ry="4" />
+    <ellipse id="seed_4" fill="#f4d58d" cx="276" cy="198" rx="2.6" ry="4" />
+    <ellipse id="seed_5" fill="#f4d58d" cx="244" cy="220" rx="2.6" ry="4" />
+    <ellipse id="seed_6" fill="#f4d58d" cx="268" cy="222" rx="2.6" ry="4" />
+    <path id="calyx_0" fill="#3f6a45" d="M 246 234 C 246.18 233.36 251.77 233.15 247.1 230.15 C 242.43 227.15 227.28 215.68 218 216 C 208.72 216.32 195.75 229.09 191.41 232.09 C 187.08 235.09 191.9 233.68 192 234 C 192.1 234.32 188.25 235.58 192.59 235.91 C 196.92 236.24 209.28 235.68 218 236 C 226.72 236.32 240.23 238.18 244.9 237.85 C 249.57 237.51 245.82 234.64 246 234 Z" />
+    <path id="calyx_1" fill="#3f6a45" d="M 266 234 C 266.22 234.63 262.62 237.77 267.35 237.77 C 272.07 237.77 285.69 234.64 294.37 233.99 C 303.05 233.35 315.14 234.24 319.41 233.91 C 323.68 233.58 319.9 232.32 320 232 C 320.1 231.68 324.98 233.09 320.59 230.09 C 316.19 227.09 302.95 213.98 293.63 214.01 C 284.31 214.03 269.26 226.9 264.65 230.23 C 260.05 233.57 265.78 233.37 266 234 Z" />
+    <path id="calyx_2" fill="#5e8d73" d="M 256 236 C 255.17 236 252.5 233.67 251 236 C 249.5 238.33 246.5 245.33 247 250 C 247.5 254.67 252.5 261.67 254 264 C 255.5 266.33 255.67 264 256 264 C 256.33 264 256.5 266.33 258 264 C 259.5 261.67 264.5 254.67 265 250 C 265.5 245.33 262.5 238.33 261 236 C 259.5 233.67 256.83 236 256 236 Z" />
+  </g>
+</svg>

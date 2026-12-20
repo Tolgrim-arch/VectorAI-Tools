@@ -28,7 +28,7 @@ from vectorai.art.organic import organic_blob_d, organic_curve_d
 from vectorai.art.preproduction import CreativeBrief, StyleBible
 from vectorai.art.rig_motion import Bone, SkeletonRig, solve_two_bone_ik
 from vectorai.art.rig_tracks import apply_behavior_tracks
-from vectorai.art.shading import build_flat_volume
+from vectorai.art.shading import add_clipped_shadow_plane, build_flat_volume
 from vectorai.art.storyboard import (
     Shot,
     Storyboard,
@@ -47,6 +47,16 @@ from vectorai.export.hyperframes import (
     build_hyperframes_scene_html,
     export_hyperframes_html,
 )
+from vectorai.geometry.builder import PathBuilder, axial_profile_d, deform_path_d
+from vectorai.geometry.curves import (
+    chamfer_polygon_d,
+    fillet_polygon_d,
+    spline_path_d,
+    variable_stroke_path_d,
+)
+from vectorai.geometry.path_ir import analyze_path, parse_svg_path
+from vectorai.geometry.soft_corners import rounded_polygon_d
+from vectorai.geometry.validation import validate_scene_geometry
 from vectorai.inspect.lineless_audit import (
     audit_lineless_coherence,
     audit_storyboard_lineless_coherence,
@@ -91,6 +101,7 @@ __all__ = [
     "Keyframe",
     "LayerNode",
     "LineNode",
+    "PathBuilder",
     "PathNode",
     "Point2D",
     "PolygonNode",
@@ -110,10 +121,13 @@ __all__ = [
     "TransitionSpec",
     "UseNode",
     "__version__",
+    "add_clipped_shadow_plane",
+    "analyze_path",
     "apply_behavior_tracks",
     "apply_squash_stretch",
     "audit_lineless_coherence",
     "audit_storyboard_lineless_coherence",
+    "axial_profile_d",
     "build_cartoon_eye_rig",
     "build_depth_plane_colors",
     "build_expressive_brow",
@@ -123,12 +137,15 @@ __all__ = [
     "build_mouth_rig",
     "build_rubber_hose_limb",
     "build_semantic_flat_palette",
+    "chamfer_polygon_d",
     "compile_storyboard_to_hyperframes_html",
     "compile_timeline_to_hyperframes_html",
+    "deform_path_d",
     "evaluate_storyboard_scene",
     "evaluate_timeline_scene",
     "export_hyperframes_html",
     "export_svg",
+    "fillet_polygon_d",
     "lineless_flat_profile",
     "macro_beat_pulse",
     "macro_orbit_float",
@@ -138,8 +155,13 @@ __all__ = [
     "normalize_points",
     "organic_blob_d",
     "organic_curve_d",
+    "parse_svg_path",
     "render_storyboard_media",
+    "rounded_polygon_d",
     "set_anatomical_pivot",
     "solve_two_bone_ik",
+    "spline_path_d",
+    "validate_scene_geometry",
+    "variable_stroke_path_d",
     "write_svg",
 ]

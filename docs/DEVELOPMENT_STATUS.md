@@ -1,12 +1,42 @@
 # Development Status
 
-**Current State:** PHASE 02 Complete — Ready for **PHASE 03** (awaiting explicit authorization).
+**Current State:** PHASE 03 Complete — Ready for **PHASE 04** (awaiting explicit authorization).
 
-**Next Authorized Phase:** `PHASE 03 — Advanced Illustration, Organic Silhouettes & Flat Shading` (do not start automatically without user instruction).
+**Next Authorized Phase:** `PHASE 04 — Professional Graphic Composition & Semantic Safe Zones` (do not start automatically without user instruction).
 
 ---
 
 ## Phase Log
+
+### PHASE 03 — Advanced Illustration, Organic Silhouettes & Flat Shading (`COMPLETE`)
+
+- **External Diagnosis Recorded (Phase 02 Proofs):**
+  - External review of `portfolio/phase02_lineless/contact_sheet.png` confirmed the lineless pipeline worked technically, but the illustrations relied too heavily on generic `organic_blob_d` masses with uniform top-light/bottom-shadow bands (mochi/hair/tree reading like rocks, simplified torso/expression/teapot, weak material differentiation).
+- **Implemented:**
+  - **Phase 02 Closure:** Verified and merged PR #48 into `main`.
+  - **Intentional Path & Shape Construction ([`vectorai/geometry/builder.py`](../vectorai/geometry/builder.py)):**
+    - `PathBuilder`: fluent Bézier builder supporting straight segments, quadratic/cubic/smooth curves, sharp corners, compound holes (`add_hole_polygon`), winding reversal (`reverse_last`), affine transforms, and direct `to_d()` / `to_node()` export (reusing `EditablePath` & `Subpath`).
+    - `axial_profile_d`: generic symmetric/asymmetric variable-width silhouette constructor around any spine (usable for leaves, hair strands, ceramic vessels, spouts, trunks, petals, limbs).
+    - `deform_path_d`: deterministic parametric sculpting wrapper (`taper`, `bend`, `pinch`, `bulge`, `twist`, `wave`, `arc`) reusing `build_parametric_warp` and `deform_editable_path`.
+  - **Structure-Dependent Flat Shading ([`vectorai/art/shading.py`](../vectorai/art/shading.py)):** Added `add_clipped_shadow_plane` to clip custom flat shadow, highlight, glaze, or occlusion paths to any target silhouette.
+  - **Public API & CLI Discovery:** Exposed Phase 03 constructors plus previously internal `vectorai/geometry/` tools (`fillet_polygon_d`, `chamfer_polygon_d`, `rounded_polygon_d`, `spline_path_d`, `variable_stroke_path_d`, `parse_svg_path`, `analyze_path`, `validate_scene_geometry`) in [`vectorai/__init__.py`](../vectorai/__init__.py) and registered `vectorai api --category illustration` in [`vectorai/cli/discovery.py`](../vectorai/cli/discovery.py).
+  - **Controlled Visual Validation & Tests:** Added [`tests/test_phase03_illustration.py`](../tests/test_phase03_illustration.py) and generated 4 rebuilt Phase 03 visual proofs + 2-column comparative sheet (`phase02_vs_phase03_comparison.png`) in [`portfolio/phase03_illustration/`](../portfolio/phase03_illustration/) while preserving `portfolio/phase02_lineless/` untouched.
+- **Verified:**
+  - `python3 -m pytest tests/test_phase03_illustration.py -v` (6/6 passed).
+  - `python3 portfolio/phase03_illustration/generate_proofs.py` (all 4 proofs passed `audit_lineless_coherence`, rendered PNGs, and visually inspected `phase02_vs_phase03_comparison.png`).
+  - `ruff check vectorai tests` (0 errors) and full regression suite (`python3 -m pytest -q`) with zero exclusions.
+- **Resolved Issues:**
+  - `KI-05` (Resolved): Intentional Bézier, axial profile, parametric sculpting, and structure-dependent flat shading are now public, discoverable, and visually verified.
+- **Remaining Issues:**
+  - `KI-01` (independent autonomy validation deferred to `PHASE 10`), `KI-03`, `KI-06`–`KI-10` remain open for `PHASE 04`–`PHASE 10`.
+  - External HyperFrames Node CLI render remains pending environment build (tracked, non-blocking for static illustration engine).
+- **Limitations:**
+  - Exact analytical Bézier-to-Bézier boolean operations remain bounded by stdlib-only / optional `shapely` polygonalization tolerances (documented, never misrepresented as exact analytical NURBS/Bézier CSG).
+- **Architectural Decisions:**
+  - Reused `EditablePath`, `build_parametric_warp`, `ensure_target_clip_path`, and `vectorai/geometry/` rather than rewriting geometry internals.
+  - Kept all constructors strictly generic (zero object-specific generators in core).
+- **Next Authorized Phase:**
+  - **PHASE 04 — Professional Graphic Composition & Semantic Safe Zones** (to be started via an independent user instruction).
 
 ### PHASE 02 — Cross-Cutting Lineless Flat Art System (`COMPLETE`)
 

@@ -349,8 +349,22 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "build_depth_plane_colors",
         "build_semantic_flat_palette",
         "build_flat_volume",
+        "add_clipped_shadow_plane",
         "audit_lineless_coherence",
         "audit_storyboard_lineless_coherence",
+    ],
+    "illustration": [
+        "PathBuilder",
+        "axial_profile_d",
+        "deform_path_d",
+        "fillet_polygon_d",
+        "chamfer_polygon_d",
+        "rounded_polygon_d",
+        "spline_path_d",
+        "variable_stroke_path_d",
+        "parse_svg_path",
+        "analyze_path",
+        "validate_scene_geometry",
     ],
 }
 
