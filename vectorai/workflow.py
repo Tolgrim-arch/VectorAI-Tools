@@ -40,6 +40,13 @@ class Production:
     scenes: dict[str, Scene] = field(default_factory=dict)
     shots: list[Shot] = field(default_factory=list)
 
+    def __post_init__(self) -> None:
+        if self.style_bible is None:
+            self.style_bible = StyleBible.lineless_flat(
+                name=f"{self.name}_lineless",
+                palette=list(self.palette.values()),
+            )
+
     def create_scene(
         self,
         scene_id: str = "main",
@@ -50,17 +57,23 @@ class Production:
         palette: dict[str, str] | None = None,
         title: str | None = None,
     ) -> Scene:
-        """Create and register a Scene inheriting canvas size and palette defaults."""
+        """Create and register a Scene inheriting canvas size, palette, and art direction."""
         resolved_palette = dict(self.palette)
         if palette:
             resolved_palette.update(palette)
         bg = background if background is not None else self.background
+        meta: dict[str, Any] = {}
+        if self.style_bible is not None:
+            meta["art_direction"] = self.style_bible.aesthetic_direction
+            if self.style_bible.identity_profile is not None:
+                meta["identity_profile"] = self.style_bible.identity_profile
         scene = Scene(
             width=width or self.width,
             height=height or self.height,
             background=bg,
             palette=resolved_palette,
             title=title or f"{self.name}:{scene_id}",
+            metadata=meta,
         )
         self.scenes[scene_id] = scene
         return scene

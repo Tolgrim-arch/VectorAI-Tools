@@ -28,6 +28,7 @@ from vectorai.art.organic import organic_blob_d, organic_curve_d
 from vectorai.art.preproduction import CreativeBrief, StyleBible
 from vectorai.art.rig_motion import Bone, SkeletonRig, solve_two_bone_ik
 from vectorai.art.rig_tracks import apply_behavior_tracks
+from vectorai.art.shading import build_flat_volume
 from vectorai.art.storyboard import (
     Shot,
     Storyboard,
@@ -35,10 +36,20 @@ from vectorai.art.storyboard import (
     evaluate_storyboard_scene,
     render_storyboard_media,
 )
+from vectorai.color.lineless import (
+    build_depth_plane_colors,
+    build_material_ramp,
+    build_semantic_flat_palette,
+    lineless_flat_profile,
+)
 from vectorai.export.hyperframes import (
     MOTION_SAFE_ZONES,
     build_hyperframes_scene_html,
     export_hyperframes_html,
+)
+from vectorai.inspect.lineless_audit import (
+    audit_lineless_coherence,
+    audit_storyboard_lineless_coherence,
 )
 from vectorai.model.geometry import (
     BBox,
@@ -101,17 +112,24 @@ __all__ = [
     "__version__",
     "apply_behavior_tracks",
     "apply_squash_stretch",
+    "audit_lineless_coherence",
+    "audit_storyboard_lineless_coherence",
     "build_cartoon_eye_rig",
+    "build_depth_plane_colors",
     "build_expressive_brow",
+    "build_flat_volume",
     "build_hyperframes_scene_html",
+    "build_material_ramp",
     "build_mouth_rig",
     "build_rubber_hose_limb",
+    "build_semantic_flat_palette",
     "compile_storyboard_to_hyperframes_html",
     "compile_timeline_to_hyperframes_html",
     "evaluate_storyboard_scene",
     "evaluate_timeline_scene",
     "export_hyperframes_html",
     "export_svg",
+    "lineless_flat_profile",
     "macro_beat_pulse",
     "macro_orbit_float",
     "macro_punch_in",

@@ -67,20 +67,48 @@ class CreativeBrief:
 class StyleBible:
     """Internal visual-direction contract governing palette, typography, shape language, and motion feel."""
 
-    name: str
-    aesthetic_direction: str
+    name: str = "lineless_flat_default"
+    aesthetic_direction: str = "lineless_flat_art"
     palette: list[str] = field(default_factory=list)
     font_family: str = "DejaVu Sans, Inter, sans-serif"
     type_scale_ratio: str = "perfect_fourth"
-    shape_language: str = "rounded_geometric"
+    shape_language: str = "organic_bezier_lineless"
     corner_radius_policy: str = "slightly_rounded_tips"
     motion_personality: str = "snappy_spring"
     fx_preset: str | None = None
     intentional_exceptions: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    identity_profile: dict[str, Any] | None = None
+
+    @classmethod
+    def lineless_flat(
+        cls,
+        name: str = "lineless_flat_default",
+        *,
+        palette: list[str] | None = None,
+        intentional_exceptions: list[str] | None = None,
+        notes: list[str] | None = None,
+    ) -> StyleBible:
+        """Create a StyleBible preconfigured for professional lineless flat art."""
+        from vectorai.color.lineless import lineless_flat_profile
+
+        profile = lineless_flat_profile(
+            name=name,
+            primary_palette=palette,
+            exceptions=intentional_exceptions,
+        )
+        return cls(
+            name=name,
+            aesthetic_direction="lineless_flat_art",
+            palette=list(palette or []),
+            shape_language="organic_bezier_lineless",
+            intentional_exceptions=list(intentional_exceptions or []),
+            notes=list(notes or []),
+            identity_profile=profile.to_dict(),
+        )
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "name": self.name,
             "aesthetic_direction": self.aesthetic_direction,
             "palette": list(self.palette),
@@ -93,21 +121,25 @@ class StyleBible:
             "intentional_exceptions": list(self.intentional_exceptions),
             "notes": list(self.notes),
         }
+        if self.identity_profile is not None:
+            out["identity_profile"] = dict(self.identity_profile)
+        return out
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> StyleBible:
         return cls(
-            name=str(data.get("name", "default")),
-            aesthetic_direction=str(data.get("aesthetic_direction", "")),
+            name=str(data.get("name", "lineless_flat_default")),
+            aesthetic_direction=str(data.get("aesthetic_direction", "lineless_flat_art")),
             palette=list(data.get("palette", [])),
             font_family=str(data.get("font_family", "DejaVu Sans, Inter, sans-serif")),
             type_scale_ratio=str(data.get("type_scale_ratio", "perfect_fourth")),
-            shape_language=str(data.get("shape_language", "rounded_geometric")),
+            shape_language=str(data.get("shape_language", "organic_bezier_lineless")),
             corner_radius_policy=str(data.get("corner_radius_policy", "slightly_rounded_tips")),
             motion_personality=str(data.get("motion_personality", "snappy_spring")),
             fx_preset=data.get("fx_preset"),
             intentional_exceptions=list(data.get("intentional_exceptions", [])),
             notes=list(data.get("notes", [])),
+            identity_profile=data.get("identity_profile"),
         )
 
     def to_json(self, *, indent: int | None = 2) -> str:

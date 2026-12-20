@@ -566,3 +566,54 @@ def apply_volume_gradient(
 
     target.style = target.style.merged_with({"fill": f"url(#{gid})"})
     return gid
+
+
+def build_flat_volume(
+    scene: Scene,
+    target_id: str,
+    *,
+    light_angle_deg: float = -135.0,
+    bands: int = 2,
+    temperature_mode: str = "cool_shadow_warm_light",
+    include_contact_shadow: bool = False,
+    shadow_opacity: float = 0.85,
+    highlight_opacity: float = 0.85,
+    terminator_offset: float = 0.24,
+    group_id: str | None = None,
+    layer_id: str | None = None,
+) -> GroupNode:
+    """Apply crisp, solid-color lineless flat shading (zero gradients, zero blur) to a target node.
+
+    Derives perceptual OKLCH shadow and highlight planes from the target's base fill
+    and clips them cleanly to the target silhouette.
+    """
+    from vectorai.color.lineless import build_material_ramp
+
+    target = scene.find_node(target_id)
+    if target is None:
+        raise ValueError(f"Target node {target_id!r} not found in scene")
+    base_hex = resolve_base_hex(scene, target)
+    ramp = build_material_ramp(base_hex, temperature_mode=temperature_mode)
+
+    cel_group = build_cel_shading(
+        scene,
+        target_id,
+        light_angle_deg=light_angle_deg,
+        bands=bands,
+        shadow_color=ramp["shadow_primary"],
+        highlight_color=ramp["highlight_flat"],
+        shadow_opacity=shadow_opacity,
+        highlight_opacity=highlight_opacity,
+        terminator_offset=terminator_offset,
+        group_id=group_id or f"{target_id}_flat_volume",
+        layer_id=layer_id,
+    )
+    if include_contact_shadow:
+        build_contact_shadow(
+            scene,
+            target_id,
+            color=ramp["contact_shadow"],
+            opacity=0.28,
+            layer_id=layer_id,
+        )
+    return cel_group
