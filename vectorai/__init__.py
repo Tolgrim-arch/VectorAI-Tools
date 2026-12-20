@@ -48,6 +48,14 @@ from vectorai.art.composition import (
     safe_zone_profile,
     tag_composition_role,
 )
+from vectorai.art.environment import (
+    Perspective,
+    build_depth_stage,
+    face_node,
+    ground_node,
+    polygon_d,
+    scatter_points,
+)
 from vectorai.art.face import (
     EYE_SHAPES,
     MOUTH_SHAPES,
@@ -159,6 +167,12 @@ __all__ = [
     "MOUTH_SHAPES",
     "FaceStyle",
     "build_face",
+    "Perspective",
+    "build_depth_stage",
+    "face_node",
+    "ground_node",
+    "polygon_d",
+    "scatter_points",
     "face_style_variant",
     "mouth_shape_d",
     "limb_volume_d",
