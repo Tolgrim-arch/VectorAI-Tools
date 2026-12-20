@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 from examples.hyperframes_motion_demo.build_demo import (
@@ -17,6 +18,7 @@ from vectorai.export.motion_ready import (
     prefix_svg_ids,
     to_dom_inline_svg,
 )
+from vectorai.preview.rasterizer import detect_rasterizer
 from vectorai.recipe.runner import run_recipe_file
 
 
@@ -38,6 +40,8 @@ def test_morph_compatibility_checks_topology() -> None:
 
 
 def test_export_motion_ready_manifest_groups_and_transparent_png(tmp_path: Path) -> None:
+    if detect_rasterizer() is None:
+        pytest.skip("requires an SVG rasterizer backend (vectorai-tools[preview])")
     scene = run_recipe_file("examples/characters/rubber_hose_teacup_mascot.json").scene
     # Remove opaque bg for transparent PNG check
     scene.layers[0].children = [c for c in scene.layers[0].children if c.id != "bg"]

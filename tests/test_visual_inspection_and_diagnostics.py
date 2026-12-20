@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from vectorai.cli.main import main
 from vectorai.inspect import inspect_scene
 from vectorai.model.nodes import CircleNode, GroupNode, PathNode, RectNode, TextNode, UseNode
@@ -142,6 +144,7 @@ def test_diff_map_comparison_changed_and_identical(tmp_path: Path) -> None:
 
 
 def test_contact_sheet_api_and_cli(tmp_path: Path, capsys) -> None:
+    pytest.importorskip("shapely")
     s1 = run_recipe_file(EXAMPLES_DIR / "geometric_emblem.recipe.json").scene
     s2 = run_recipe_file(EXAMPLES_DIR / "geometric_emblem_patch.recipe.json").scene
     s3 = run_recipe_file(EXAMPLES_DIR / "mechanical_gear.recipe.json").scene
