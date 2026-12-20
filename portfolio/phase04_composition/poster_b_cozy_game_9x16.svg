@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <title>B: Cozy Game Poster (9:16)</title>
+  <rect id="__background__" x="0" y="0" width="1080" height="1920" fill="#f3cfa2" />
+  <g id="world" data-layer="true">
+    <rect id="sky_bg" data-tags="role:background" fill="#f3cfa2" x="-20" y="-20" width="1120" height="1960" />
+    <circle id="dusk_sun" fill="#fce9c8" cx="540" cy="480" r="210" />
+    <path id="mtn_far" data-tags="role:environment" fill="#87aba2" d="M -20 980 L 240 640 L 520 840 L 830 580 L 1100 880 L 1100 1940 L -20 1940 L -20 980 Z" />
+    <path id="mtn_mid" data-tags="role:environment" fill="#618888" d="M -20 1180 C 280 1020 740 1240 1100 1060 L 1100 1940 L -20 1940 L -20 1180 Z" />
+    <path id="winding_trail" fill="#e8d6b8" d="M 620 1140 C 618.67 1139 642.31 1100.18 612 1134 C 581.69 1167.82 440.73 1267.33 438.13 1342.9 C 435.54 1418.47 598.43 1494.22 596.43 1587.42 C 594.44 1680.61 454.54 1849.61 426.16 1902.05 L 653.84 1977.95 C 665.46 1910.39 748.9 1679.39 723.57 1572.58 C 698.24 1465.78 517.8 1408.2 501.87 1337.1 C 485.94 1266.01 608.31 1178.85 628 1146 C 647.69 1113.15 621.33 1141 620 1140 Z" />
+    <path id="near_hill" data-tags="role:environment" fill="#234454" d="M -20 1520 C 360 1430 720 1560 1100 1460 L 1100 1940 L -20 1940 L -20 1520 Z" />
+  </g>
+  <g id="hero" data-layer="true">
+    <g id="hero_traveler" data-tags="role:hero">
+      <path id="traveler_cloak" fill="#d1603d" d="M 380 1490 C 392 1220 446 1110 540 1105 C 634 1110 688 1220 700 1490 L 380 1490 Z" />
+      <path id="traveler_scarf" fill="#ebb34b" d="M 443.29 1108.53 Q 448 1085 472 1085 L 608 1085 Q 632 1085 636.71 1108.53 L 639.29 1121.47 Q 644 1145 620 1145 L 460 1145 Q 436 1145 440.71 1121.47 Z" />
+      <circle id="traveler_head" fill="#f2be9c" cx="540" cy="1015" r="78" />
+      <path id="traveler_hair_l" fill="#232d3d" d="M 540 912 C 537.17 907.88 539.66 882.64 523.03 887.26 C 506.41 891.88 452.75 914.78 440.27 939.71 C 427.78 964.63 445.83 1020.41 448.12 1036.79 C 450.41 1053.18 453.02 1037.8 454 1038 C 455.63 1038.33 454.52 1048.5 463.8 1040.01 C 473.07 1031.52 492.8 1002.35 509.65 987.06 C 526.49 971.77 559.82 960.8 564.88 948.29 C 569.94 935.78 544.15 918.05 540 912 Z" />
+      <path id="traveler_hair_r" fill="#232d3d" d="M 536 912 C 532.25 918.3 507.62 937.74 513.51 949.82 C 519.41 961.9 554.26 970.13 571.37 984.5 C 588.49 998.86 607.1 1027.76 616.2 1036.01 C 625.31 1044.26 624.37 1034.33 626 1034 C 626.98 1033.8 629.72 1049.36 631.88 1032.79 C 634.04 1016.23 652.39 959.06 638.97 934.63 C 625.55 910.2 568.49 889.99 551.33 886.21 C 534.17 882.44 538.56 907.7 536 912 Z" />
+      <circle id="lantern_halo" fill="#fce9c8" opacity="0.38" cx="746" cy="1252" r="56" />
+      <rect id="lantern_body" fill="#f7c85c" x="726" y="1224" width="40" height="56" rx="12" />
+    </g>
+  </g>
+  <g id="typography" data-layer="true">
+    <g id="studio_brand" data-tags="role:brand">
+      <text id="studio_brand_line_0" fill="#234454" font-family="DejaVu Sans, Inter, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="4.5" x="540" y="232.1">SUNLIT STUDIO PRESENTS</text>
+    </g>
+    <g id="game_title" data-tags="role:headline">
+      <text id="game_title_line_0" fill="#fbf2e2" font-family="DejaVu Sans, Inter, sans-serif" font-size="92" font-weight="700" text-anchor="middle" x="540" y="1508.2">VALLEY OF</text>
+      <text id="game_title_line_1" fill="#fbf2e2" font-family="DejaVu Sans, Inter, sans-serif" font-size="92" font-weight="700" text-anchor="middle" x="540" y="1607.56">LANTERNS</text>
+    </g>
+  </g>
+</svg>

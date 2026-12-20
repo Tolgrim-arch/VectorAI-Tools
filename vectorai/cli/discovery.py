@@ -366,6 +366,23 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "analyze_path",
         "validate_scene_geometry",
     ],
+    "composition": [
+        "SafeZoneProfile",
+        "safe_zone_profile",
+        "tag_composition_role",
+        "get_node_role",
+        "fit_node_to_region",
+        "place_multiline_text",
+        "adapt_composition_aspect",
+        "audit_composition_safe_zones",
+        "CompositionGrid",
+        "LayoutBox",
+        "spatial_blueprint",
+        "type_scale",
+        "SEMANTIC_ROLES",
+        "ESSENTIAL_INFO_ROLES",
+        "FULL_BLEED_ART_ROLES",
+    ],
 }
 
 _API_EXAMPLES: dict[str, str] = {

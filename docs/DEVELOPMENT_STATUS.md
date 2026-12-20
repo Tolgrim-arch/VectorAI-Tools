@@ -1,12 +1,42 @@
 # Development Status
 
-**Current State:** PHASE 03 Complete — Ready for **PHASE 04** (awaiting explicit authorization).
+**Current State:** PHASE 04 Complete — Ready for **PHASE 05** (awaiting explicit authorization).
 
-**Next Authorized Phase:** `PHASE 04 — Professional Graphic Composition & Semantic Safe Zones` (do not start automatically without user instruction).
+**Next Authorized Phase:** `PHASE 05 — Professional Character Design` (do not start automatically without user instruction).
 
 ---
 
 ## Phase Log
+
+### PHASE 04 — Professional Graphic Composition & Semantic Safe Zones (`COMPLETE`)
+
+- **External Evaluation Recorded (Phase 03 Proofs):**
+  - External visual review of `portfolio/phase03_illustration/phase02_vs_phase03_comparison.png` confirmed clear gains in object recognition, geometric precision, structural separation, and geometry-dependent flat shadows, while noting that overall artistic personality and richness remain pending subsequent phases (`PHASE 05`–`PHASE 08` and `KI-09`).
+- **Implemented:**
+  - **Phase 03 Closure:** Verified and merged PR #49 into `main`.
+  - **Semantic Composition & Safe Zones ([`vectorai/art/composition.py`](../vectorai/art/composition.py)):**
+    - Semantic roles separating `ESSENTIAL_INFO_ROLES` (`headline`, `subhead`, `body`, `brand`, `cta`, `essential_info`) from `FULL_BLEED_ART_ROLES` (`background`, `environment`, `hero`, `secondary`, `focal`, `support`, `decoration`, `negative_space`) via `tag_composition_role` / `get_node_role`.
+    - Configurable `SafeZoneProfile` & `safe_zone_profile(...)` presets (`vertical_9_16`, `vertical_9_16_social`, `square_1_1`, `landscape_16_9`, `portrait_4_5`, `poster_3_4`) clearly marked as `guidance_preset` vs `verified_platform_spec`, differentiating `canvas_box`, `art_full_bleed_box`, and `info_safe_box`.
+    - Framing & typography helpers: `fit_node_to_region` (`contain`, `cover`, `width`, `height`), `place_multiline_text` (honest `estimated_metrics` overflow detection without silent font shrinking), and `adapt_composition_aspect` (semantic role reorganization across aspect ratios, not naive uniform scaling).
+    - Role-aware `audit_composition_safe_zones` separating `objective_errors`, `heuristic_warnings`, and `intentional_decisions` (full-bleed backgrounds, deliberate crops, expressive negative space).
+  - **Public API & CLI Discovery:** Exported Phase 04 composition APIs plus `CompositionGrid`, `LayoutBox`, `spatial_blueprint`, and `type_scale` in [`vectorai/__init__.py`](../vectorai/__init__.py) and registered `vectorai api --category composition` in [`vectorai/cli/discovery.py`](../vectorai/cli/discovery.py).
+  - **Controlled Visual Validation & Tests:** Added [`tests/test_phase04_composition.py`](../tests/test_phase04_composition.py) and generated 3 distinct `1080 × 1920` posters (A: Japanese dessert, B: Cozy game, C: Editorial tech) + 1 semantic `1:1` adaptation + 4-panel contact sheet + compact JSON technical report in [`portfolio/phase04_composition/`](../portfolio/phase04_composition/).
+- **Verified:**
+  - `python3 -m pytest tests/test_phase04_composition.py -v` (5/5 passed).
+  - `python3 portfolio/phase04_composition/generate_posters.py` (all 4 compositions passed `audit_lineless_coherence` and `audit_composition_safe_zones`, rendered PNGs, and visually inspected `contact_sheet.png`).
+  - `ruff check vectorai tests` (0 errors) and full regression suite (`python3 -m pytest -q`) with zero exclusions.
+- **Resolved Issues:**
+  - `KI-06` (Resolved): Essential info safe zones are now cleanly separated from full-bleed artwork bounds with configurable profiles and role-aware auditing.
+- **Remaining Issues:**
+  - `KI-01` (independent autonomy validation in `PHASE 10`), `KI-03`, `KI-07`–`KI-10` remain open for `PHASE 05`–`PHASE 10`.
+  - External HyperFrames Node CLI render remains pending environment build.
+- **Limitations:**
+  - Offline text wrapping uses `estimate_text_width` (`measurement_mode="estimated_metrics"`) rather than system font-shaping metrics (full font packaging/metrics portability belongs to `PHASE 09`).
+- **Architectural Decisions:**
+  - Reused `LayoutBox`, `CompositionGrid`, `estimate_text_width`, and `Scene.visual_bbox` rather than creating a competing layout engine.
+  - Kept all safe-zone presets configurable and explicitly labeled as `guidance_preset` unless verified against an official platform spec.
+- **Next Authorized Phase:**
+  - **PHASE 05 — Professional Character Design** (to be started via an independent user instruction).
 
 ### PHASE 03 — Advanced Illustration, Organic Silhouettes & Flat Shading (`COMPLETE`)
 
