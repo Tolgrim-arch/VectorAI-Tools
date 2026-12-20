@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <title>NODO spot</title>
+  <rect id="__background__" x="0" y="0" width="540" height="960" fill="#151a2e" />
+  <g id="bg" data-layer="true">
+    <g id="bg_grid">
+      <circle id="bg_dot_0_0" fill="#1f2642" cx="30" cy="40" r="3" />
+      <circle id="bg_dot_0_1" fill="#1f2642" cx="30" cy="120" r="3" />
+      <circle id="bg_dot_0_2" fill="#1f2642" cx="30" cy="200" r="3" />
+      <circle id="bg_dot_0_3" fill="#1f2642" cx="30" cy="280" r="3" />
+      <circle id="bg_dot_0_4" fill="#1f2642" cx="30" cy="360" r="3" />
+      <circle id="bg_dot_0_5" fill="#1f2642" cx="30" cy="440" r="3" />
+      <circle id="bg_dot_0_6" fill="#1f2642" cx="30" cy="520" r="3" />
+      <circle id="bg_dot_0_7" fill="#1f2642" cx="30" cy="600" r="3" />
+      <circle id="bg_dot_0_8" fill="#1f2642" cx="30" cy="680" r="3" />
+      <circle id="bg_dot_0_9" fill="#1f2642" cx="30" cy="760" r="3" />
+      <circle id="bg_dot_0_10" fill="#1f2642" cx="30" cy="840" r="3" />
+      <circle id="bg_dot_0_11" fill="#1f2642" cx="30" cy="920" r="3" />
+      <circle id="bg_dot_1_0" fill="#1f2642" cx="110" cy="40" r="3" />
+      <circle id="bg_dot_1_1" fill="#1f2642" cx="110" cy="120" r="3" />
+      <circle id="bg_dot_1_2" fill="#1f2642" cx="110" cy="200" r="3" />
+      <circle id="bg_dot_1_3" fill="#1f2642" cx="110" cy="280" r="3" />
+      <circle id="bg_dot_1_4" fill="#1f2642" cx="110" cy="360" r="3" />
+      <circle id="bg_dot_1_5" fill="#1f2642" cx="110" cy="440" r="3" />
+      <circle id="bg_dot_1_6" fill="#1f2642" cx="110" cy="520" r="3" />
+      <circle id="bg_dot_1_7" fill="#1f2642" cx="110" cy="600" r="3" />
+      <circle id="bg_dot_1_8" fill="#1f2642" cx="110" cy="680" r="3" />
+      <circle id="bg_dot_1_9" fill="#1f2642" cx="110" cy="760" r="3" />
+      <circle id="bg_dot_1_10" fill="#1f2642" cx="110" cy="840" r="3" />
+      <circle id="bg_dot_1_11" fill="#1f2642" cx="110" cy="920" r="3" />
+      <circle id="bg_dot_2_0" fill="#1f2642" cx="190" cy="40" r="3" />
+      <circle id="bg_dot_2_1" fill="#1f2642" cx="190" cy="120" r="3" />
+      <circle id="bg_dot_2_2" fill="#1f2642" cx="190" cy="200" r="3" />
+      <circle id="bg_dot_2_3" fill="#1f2642" cx="190" cy="280" r="3" />
+      <circle id="bg_dot_2_4" fill="#1f2642" cx="190" cy="360" r="3" />
+      <circle id="bg_dot_2_5" fill="#1f2642" cx="190" cy="440" r="3" />
+      <circle id="bg_dot_2_6" fill="#1f2642" cx="190" cy="520" r="3" />
+      <circle id="bg_dot_2_7" fill="#1f2642" cx="190" cy="600" r="3" />
+      <circle id="bg_dot_2_8" fill="#1f2642" cx="190" cy="680" r="3" />
+      <circle id="bg_dot_2_9" fill="#1f2642" cx="190" cy="760" r="3" />
+      <circle id="bg_dot_2_10" fill="#1f2642" cx="190" cy="840" r="3" />
+      <circle id="bg_dot_2_11" fill="#1f2642" cx="190" cy="920" r="3" />
+      <circle id="bg_dot_3_0" fill="#1f2642" cx="270" cy="40" r="3" />
+      <circle id="bg_dot_3_1" fill="#1f2642" cx="270" cy="120" r="3" />
+      <circle id="bg_dot_3_2" fill="#1f2642" cx="270" cy="200" r="3" />
+      <circle id="bg_dot_3_3" fill="#1f2642" cx="270" cy="280" r="3" />
+      <circle id="bg_dot_3_4" fill="#1f2642" cx="270" cy="360" r="3" />
+      <circle id="bg_dot_3_5" fill="#1f2642" cx="270" cy="440" r="3" />
+      <circle id="bg_dot_3_6" fill="#1f2642" cx="270" cy="520" r="3" />
+      <circle id="bg_dot_3_7" fill="#1f2642" cx="270" cy="600" r="3" />
+      <circle id="bg_dot_3_8" fill="#1f2642" cx="270" cy="680" r="3" />
+      <circle id="bg_dot_3_9" fill="#1f2642" cx="270" cy="760" r="3" />
+      <circle id="bg_dot_3_10" fill="#1f2642" cx="270" cy="840" r="3" />
+      <circle id="bg_dot_3_11" fill="#1f2642" cx="270" cy="920" r="3" />
+      <circle id="bg_dot_4_0" fill="#1f2642" cx="350" cy="40" r="3" />
+      <circle id="bg_dot_4_1" fill="#1f2642" cx="350" cy="120" r="3" />
+      <circle id="bg_dot_4_2" fill="#1f2642" cx="350" cy="200" r="3" />
+      <circle id="bg_dot_4_3" fill="#1f2642" cx="350" cy="280" r="3" />
+      <circle id="bg_dot_4_4" fill="#1f2642" cx="350" cy="360" r="3" />
+      <circle id="bg_dot_4_5" fill="#1f2642" cx="350" cy="440" r="3" />
+      <circle id="bg_dot_4_6" fill="#1f2642" cx="350" cy="520" r="3" />
+      <circle id="bg_dot_4_7" fill="#1f2642" cx="350" cy="600" r="3" />
+      <circle id="bg_dot_4_8" fill="#1f2642" cx="350" cy="680" r="3" />
+      <circle id="bg_dot_4_9" fill="#1f2642" cx="350" cy="760" r="3" />
+      <circle id="bg_dot_4_10" fill="#1f2642" cx="350" cy="840" r="3" />
+      <circle id="bg_dot_4_11" fill="#1f2642" cx="350" cy="920" r="3" />
+      <circle id="bg_dot_5_0" fill="#1f2642" cx="430" cy="40" r="3" />
+      <circle id="bg_dot_5_1" fill="#1f2642" cx="430" cy="120" r="3" />
+      <circle id="bg_dot_5_2" fill="#1f2642" cx="430" cy="200" r="3" />
+      <circle id="bg_dot_5_3" fill="#1f2642" cx="430" cy="280" r="3" />
+      <circle id="bg_dot_5_4" fill="#1f2642" cx="430" cy="360" r="3" />
+      <circle id="bg_dot_5_5" fill="#1f2642" cx="430" cy="440" r="3" />
+      <circle id="bg_dot_5_6" fill="#1f2642" cx="430" cy="520" r="3" />
+      <circle id="bg_dot_5_7" fill="#1f2642" cx="430" cy="600" r="3" />
+      <circle id="bg_dot_5_8" fill="#1f2642" cx="430" cy="680" r="3" />
+      <circle id="bg_dot_5_9" fill="#1f2642" cx="430" cy="760" r="3" />
+      <circle id="bg_dot_5_10" fill="#1f2642" cx="430" cy="840" r="3" />
+      <circle id="bg_dot_5_11" fill="#1f2642" cx="430" cy="920" r="3" />
+      <circle id="bg_dot_6_0" fill="#1f2642" cx="510" cy="40" r="3" />
+      <circle id="bg_dot_6_1" fill="#1f2642" cx="510" cy="120" r="3" />
+      <circle id="bg_dot_6_2" fill="#1f2642" cx="510" cy="200" r="3" />
+      <circle id="bg_dot_6_3" fill="#1f2642" cx="510" cy="280" r="3" />
+      <circle id="bg_dot_6_4" fill="#1f2642" cx="510" cy="360" r="3" />
+      <circle id="bg_dot_6_5" fill="#1f2642" cx="510" cy="440" r="3" />
+      <circle id="bg_dot_6_6" fill="#1f2642" cx="510" cy="520" r="3" />
+      <circle id="bg_dot_6_7" fill="#1f2642" cx="510" cy="600" r="3" />
+      <circle id="bg_dot_6_8" fill="#1f2642" cx="510" cy="680" r="3" />
+      <circle id="bg_dot_6_9" fill="#1f2642" cx="510" cy="760" r="3" />
+      <circle id="bg_dot_6_10" fill="#1f2642" cx="510" cy="840" r="3" />
+      <circle id="bg_dot_6_11" fill="#1f2642" cx="510" cy="920" r="3" />
+    </g>
+  </g>
+  <g id="stage" data-layer="true">
+    <g id="term" opacity="1">
+      <rect id="term_bg" fill="#0b0f1c" x="40" y="250" width="460" height="230" rx="18" />
+      <rect id="term_bar" fill="#262d4a" x="40" y="250" width="460" height="36" rx="18" />
+      <rect id="term_bar2" fill="#262d4a" x="40" y="268" width="460" height="18" />
+      <circle id="term_dot0" fill="#ff6b5b" cx="64" cy="268" r="6" />
+      <circle id="term_dot1" fill="#ffd24a" cx="86" cy="268" r="6" />
+      <circle id="term_dot2" fill="#3fe0b0" cx="108" cy="268" r="6" />
+      <text id="term_l0" fill="#fff4e2" opacity="1" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" text-anchor="start" x="62" y="324">$ pip install -e .</text>
+      <text id="term_l1" fill="#3fe0b0" opacity="1" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" text-anchor="start" x="62" y="364">$ vectorai render spot.json</text>
+      <text id="term_l2" fill="#3fe0b0" opacity="1" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" text-anchor="start" x="62" y="404">$ vectorai preview --sheet</text>
+      <text id="term_l3" fill="#ffd24a" opacity="1" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="700" text-anchor="start" x="62" y="444">  ok: true  (0 issues)</text>
+    </g>
+    <g id="nodo3" opacity="1">
+      <ellipse id="nodo3_shadow" fill="#000000" opacity="0.25" cx="150" cy="789.6" rx="62.4" ry="8" />
+      <ellipse id="nodo3_foot_l" fill="#22b48a" cx="119.6" cy="778.4" rx="19.2" ry="11.2" />
+      <ellipse id="nodo3_foot_r" fill="#22b48a" cx="180.4" cy="778.4" rx="19.2" ry="11.2" />
+      <g id="nodo3_antennae">
+        <rect id="nodo3_ant_l_bar" transform="matrix(0.8829 -0.4695 0.4695 0.8829 -280.4541 131.16)" fill="#fff4e2" x="120.4" y="580" width="4.8" height="48" rx="2.4" />
+        <rect id="nodo3_ant_l_knob" fill="#ff6b5b" x="91.6" y="577.6" width="17.6" height="17.6" rx="4" />
+        <rect id="nodo3_ant_r_bar" transform="matrix(0.8829 0.4695 -0.4695 0.8829 315.5698 -9.6814)" fill="#fff4e2" x="174.8" y="580" width="4.8" height="48" rx="2.4" />
+        <rect id="nodo3_ant_r_knob" fill="#ffd24a" x="190.8" y="577.6" width="17.6" height="17.6" rx="4" />
+      </g>
+      <rect id="nodo3_body" fill="#3fe0b0" x="78" y="620" width="144" height="156.8" rx="59.2" />
+      <path id="nodo3_body_shade" fill="#22b48a" opacity="0.55" d="M79.6,716.0 C102.0,756.0 198.0,756.0 220.4,716.0 L220.4,717.6 C218.8,756.0 190.0,776.8 150.0,776.8 C110.0,776.8 81.2,756.0 79.6,717.6 Z" />
+      <ellipse id="nodo3_body_light" fill="#8af2d2" opacity="0.8" cx="113.2" cy="650.4" rx="17.6" ry="9.6" />
+      <polygon id="nodo3_emblem" fill="#fff4e2" points="150,735.2 161.2,746.4 150,757.6 138.8,746.4" />
+      <ellipse id="nodo3_arm_l" fill="#22b48a" cx="73.2" cy="714.4" rx="12.8" ry="20.8" />
+      <ellipse id="nodo3_arm_r" fill="#22b48a" cx="226.8" cy="714.4" rx="12.8" ry="20.8" />
+      <g id="nodo3_face" data-tags="face">
+        <g id="nodo3_face_eye_l" data-tags="eye">
+          <path id="nodo3_face_eye_l_sclera" fill="#ffffff" d="M 127.96 676 L 127.8 678 L 127.34 679.94 L 126.57 681.79 L 125.52 683.5 L 124.22 685.02 L 122.7 686.32 L 120.99 687.37 L 119.14 688.14 L 117.2 688.6 L 115.2 688.76 L 113.2 688.6 L 111.26 688.14 L 109.41 687.37 L 107.7 686.32 L 106.18 685.02 L 104.88 683.5 L 103.83 681.79 L 103.06 679.94 L 102.6 678 L 102.44 676 L 102.6 674 L 103.06 672.06 L 103.83 670.21 L 104.88 668.5 L 106.18 666.98 L 107.7 665.68 L 109.41 664.63 L 111.26 663.86 L 113.2 663.4 L 115.2 663.24 L 117.2 663.4 L 119.14 663.86 L 120.99 664.63 L 122.7 665.68 L 124.22 666.98 L 125.52 668.5 L 126.57 670.21 L 127.34 672.06 L 127.8 674 Z" />
+          <path id="nodo3_face_eye_l_iris" fill="#151a2e" d="M 123.11 675.13 L 123.01 676.43 L 122.72 677.7 L 122.25 678.9 L 121.6 680.01 L 120.79 681 L 119.85 681.85 L 118.79 682.53 L 117.64 683.03 L 116.44 683.33 L 115.2 683.44 L 113.96 683.33 L 112.76 683.03 L 111.61 682.53 L 110.55 681.85 L 109.61 681 L 108.8 680.01 L 108.15 678.9 L 107.68 677.7 L 107.39 676.43 L 107.29 675.13 L 107.39 673.83 L 107.68 672.56 L 108.15 671.36 L 108.8 670.25 L 109.61 669.25 L 110.55 668.41 L 111.61 667.73 L 112.76 667.23 L 113.96 666.92 L 115.2 666.82 L 116.44 666.92 L 117.64 667.23 L 118.79 667.73 L 119.85 668.41 L 120.79 669.25 L 121.6 670.25 L 122.25 671.36 L 122.72 672.56 L 123.01 673.83 Z" />
+          <ellipse id="nodo3_face_eye_l_pupil" fill="#05070f" cx="115.2" cy="675.129" rx="3.956" ry="4.351" />
+          <ellipse id="nodo3_face_eye_l_glint" fill="#ffffff" cx="117.969" cy="671.964" rx="3.062" ry="3.062" />
+        </g>
+        <path id="nodo3_face_brow_l" data-tags="brow" fill="#151a2e" d="M 105.73 644.91 L 124.19 642.97 L 124.67 647.58 L 106.21 649.52 Z" />
+        <ellipse id="nodo3_face_cheek_l" data-tags="cheek" fill="#ff6b5b" opacity="0.55" cx="103.6" cy="694.56" rx="9.28" ry="5.8" />
+        <g id="nodo3_face_eye_r" data-tags="eye">
+          <path id="nodo3_face_eye_r_sclera" fill="#ffffff" d="M 197.56 676 L 197.4 678 L 196.94 679.94 L 196.17 681.79 L 195.12 683.5 L 193.82 685.02 L 192.3 686.32 L 190.59 687.37 L 188.74 688.14 L 186.8 688.6 L 184.8 688.76 L 182.8 688.6 L 180.86 688.14 L 179.01 687.37 L 177.3 686.32 L 175.78 685.02 L 174.48 683.5 L 173.43 681.79 L 172.66 679.94 L 172.2 678 L 172.04 676 L 172.2 674 L 172.66 672.06 L 173.43 670.21 L 174.48 668.5 L 175.78 666.98 L 177.3 665.68 L 179.01 664.63 L 180.86 663.86 L 182.8 663.4 L 184.8 663.24 L 186.8 663.4 L 188.74 663.86 L 190.59 664.63 L 192.3 665.68 L 193.82 666.98 L 195.12 668.5 L 196.17 670.21 L 196.94 672.06 L 197.4 674 Z" />
+          <path id="nodo3_face_eye_r_iris" fill="#151a2e" d="M 192.71 675.13 L 192.61 676.43 L 192.32 677.7 L 191.85 678.9 L 191.2 680.01 L 190.39 681 L 189.45 681.85 L 188.39 682.53 L 187.24 683.03 L 186.04 683.33 L 184.8 683.44 L 183.56 683.33 L 182.36 683.03 L 181.21 682.53 L 180.15 681.85 L 179.21 681 L 178.4 680.01 L 177.75 678.9 L 177.28 677.7 L 176.99 676.43 L 176.89 675.13 L 176.99 673.83 L 177.28 672.56 L 177.75 671.36 L 178.4 670.25 L 179.21 669.25 L 180.15 668.41 L 181.21 667.73 L 182.36 667.23 L 183.56 666.92 L 184.8 666.82 L 186.04 666.92 L 187.24 667.23 L 188.39 667.73 L 189.45 668.41 L 190.39 669.25 L 191.2 670.25 L 191.85 671.36 L 192.32 672.56 L 192.61 673.83 Z" />
+          <ellipse id="nodo3_face_eye_r_pupil" fill="#05070f" cx="184.8" cy="675.129" rx="3.956" ry="4.351" />
+          <ellipse id="nodo3_face_eye_r_glint" fill="#ffffff" cx="187.569" cy="671.964" rx="3.062" ry="3.062" />
+        </g>
+        <path id="nodo3_face_brow_r" data-tags="brow" fill="#151a2e" d="M 175.81 642.97 L 194.27 644.91 L 193.79 649.52 L 175.33 647.58 Z" />
+        <ellipse id="nodo3_face_cheek_r" data-tags="cheek" fill="#ff6b5b" opacity="0.55" cx="196.4" cy="694.56" rx="9.28" ry="5.8" />
+        <g id="nodo3_face_mouth" data-tags="mouth">
+          <path id="nodo3_face_mouth_cavity" fill="#5a2027" d="M 136.08 705.97 Q 150 708.98 163.92 705.97 C 162.53 722.26 137.47 722.26 136.08 705.97 Z" />
+          <ellipse id="nodo3_face_mouth_tongue" fill="#ff6b5b" cx="150" cy="718.502" rx="7.238" ry="3.898" />
+          <path id="nodo3_face_mouth_teeth" fill="#ffffff" d="M 138.31 706.25 Q 150 708.48 161.69 706.25 L 160.52 710.15 Q 150 711.82 139.48 710.15 Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="typography" data-layer="true">
+    <text id="s_a" fill="#3fe0b0" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="40" font-weight="800" text-anchor="middle" x="270" y="130">Meet VectorAI-Tools</text>
+    <text id="s_b" fill="#fff4e2" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="26" font-weight="600" text-anchor="middle" x="270" y="180">a vector engine built for agents</text>
+    <text id="s_c" fill="#fff4e2" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="34" font-weight="800" text-anchor="middle" x="400" y="700">Build.</text>
+    <text id="s_d" fill="#3fe0b0" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="34" font-weight="800" text-anchor="middle" x="400" y="745">Render.</text>
+    <text id="s_e" fill="#ffd24a" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="34" font-weight="800" text-anchor="middle" x="400" y="790">See it.</text>
+  </g>
+</svg>

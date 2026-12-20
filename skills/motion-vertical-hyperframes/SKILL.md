@@ -26,8 +26,9 @@ activation_conditions: [motion, vertical, 9:16]
 - Prefija IDs (`prefix_svg_ids`) si vas a incrustar multiples SVGs inline en una misma composicion HTML.
 
 ## 3. Operaciones de VectorAI-Tools
+- **Ruta recomendada para video animado:** `Scene` por plano → `Timeline` (`Track`, `acting_beat`, `camera_move`, `TransitionSpec`) → `Shot` → `Storyboard` → `compile_storyboard_to_hyperframes_html(sb, 'proyecto/index.html')` → `npx hyperframes lint` / `render`. El HTML compilado registra `window.__timelines` sin GSAP ni CDN, no usa `data-layer` y tiene paridad medida con `render_storyboard_media` (Python). Escribir GSAP a mano obliga a vendorizar GSAP (CDN bloqueado sin red), quitar `data-layer` y renunciar a la comparacion de paridad.
 - Rigging estructural: `layer`, `group`, `clip_path`, `anchors`, `transform`.
-- Exportacion opcional: `export --profile hyperframes`, `export --animation spec.json --anim-mode css`, `export --format frames`, `export --format spritesheet`.
+- Exportacion opcional (escena estatica, sin timeline): `export --profile hyperframes`, `export --animation spec.json --anim-mode css`, `export --format frames`, `export --format spritesheet`.
 - Verificado con la CLI real (`npx hyperframes@0.10.58 lint` → 0 errores, `render` → MP4) y paridad por fotograma con Python (`portfolio/phase07_motion/parity.py`, MAE < 0.01). Personajes repetidos en una escena: `ground_node(namespace=...)` para ids unicos (el audit los marca como error objetivo).
 
 ## 4. Construccion progresiva

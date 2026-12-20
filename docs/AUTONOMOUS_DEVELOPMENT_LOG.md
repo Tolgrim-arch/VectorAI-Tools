@@ -2,6 +2,12 @@
 
 Compact state for resuming work after a context reset. Newest entry first. Keep it short.
 
+## 2026-12-20 — PHASE 10 closed (roadmap complete)
+
+- **Phase:** PHASE 10 complete as controlled demonstrations (`benchmarks/phase10/`). Final report `docs/PHASE_05_10_REPORT.md`.
+- **Open:** KI-13..22 (see KNOWN_ISSUES). No further phase is authorized.
+- **Next concrete action (if authorized):** independent validation run with a different operator/session on a frozen tag; re-measure KI-21.
+
 ## 2026-12-20 — PHASE 09 closed → PHASE 10
 
 - **Phase:** PHASE 09 complete (`vectorai portability`; removed committed HF state; measurements recorded).

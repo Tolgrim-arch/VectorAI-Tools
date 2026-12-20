@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="chat_layer" data-layer="true">
+    <path id="chat" fill="#FFC53D" d="M 40,40 L 160,40 C 176,40 184,48 184,64 L 184,124 C 184,140 176,148 160,148 L 92,148 L 52,178 L 60,148 L 40,148 C 24,148 16,140 16,124 L 16,64 C 16,48 24,40 40,40 Z" />
+    <circle id="chat_dot_0" fill="#1F2A44" cx="64" cy="94" r="10" />
+    <circle id="chat_dot_1" fill="#1F2A44" cx="100" cy="94" r="10" />
+    <circle id="chat_dot_2" fill="#1F2A44" cx="136" cy="94" r="10" />
+  </g>
+</svg>

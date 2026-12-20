@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="lock_layer" data-layer="true">
+    <path id="lock_shackle" fill="#1F2A44" d="M 62,96 L 62,70 C 62,22 138,22 138,70 L 138,96 L 116,96 L 116,70 C 116,48 84,48 84,70 L 84,96 Z" />
+    <rect id="lock_body" fill="#8E7CF0" x="42" y="90" width="116" height="90" rx="18" />
+    <circle id="lock_key" fill="#1F2A44" cx="100" cy="128" r="12" />
+  </g>
+</svg>

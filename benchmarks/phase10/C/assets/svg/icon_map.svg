@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="pin_layer" data-layer="true">
+    <path id="pin" fill="#FF6B5B" d="M 100,186 C 60,130 44,104 44,80 C 44,46 70,22 100,22 C 130,22 156,46 156,80 C 156,104 140,130 100,186 Z" />
+    <circle id="pin_hole" fill="#FFF6E9" cx="100" cy="80" r="24" />
+  </g>
+</svg>

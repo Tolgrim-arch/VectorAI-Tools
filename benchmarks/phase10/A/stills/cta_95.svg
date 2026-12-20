@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <title>NODO spot</title>
+  <rect id="__background__" x="0" y="0" width="540" height="960" fill="#151a2e" />
+  <g id="bg" data-layer="true">
+    <g id="bg_grid">
+      <circle id="bg_dot_0_0" fill="#1f2642" cx="30" cy="40" r="3" />
+      <circle id="bg_dot_0_1" fill="#1f2642" cx="30" cy="120" r="3" />
+      <circle id="bg_dot_0_2" fill="#1f2642" cx="30" cy="200" r="3" />
+      <circle id="bg_dot_0_3" fill="#1f2642" cx="30" cy="280" r="3" />
+      <circle id="bg_dot_0_4" fill="#1f2642" cx="30" cy="360" r="3" />
+      <circle id="bg_dot_0_5" fill="#1f2642" cx="30" cy="440" r="3" />
+      <circle id="bg_dot_0_6" fill="#1f2642" cx="30" cy="520" r="3" />
+      <circle id="bg_dot_0_7" fill="#1f2642" cx="30" cy="600" r="3" />
+      <circle id="bg_dot_0_8" fill="#1f2642" cx="30" cy="680" r="3" />
+      <circle id="bg_dot_0_9" fill="#1f2642" cx="30" cy="760" r="3" />
+      <circle id="bg_dot_0_10" fill="#1f2642" cx="30" cy="840" r="3" />
+      <circle id="bg_dot_0_11" fill="#1f2642" cx="30" cy="920" r="3" />
+      <circle id="bg_dot_1_0" fill="#1f2642" cx="110" cy="40" r="3" />
+      <circle id="bg_dot_1_1" fill="#1f2642" cx="110" cy="120" r="3" />
+      <circle id="bg_dot_1_2" fill="#1f2642" cx="110" cy="200" r="3" />
+      <circle id="bg_dot_1_3" fill="#1f2642" cx="110" cy="280" r="3" />
+      <circle id="bg_dot_1_4" fill="#1f2642" cx="110" cy="360" r="3" />
+      <circle id="bg_dot_1_5" fill="#1f2642" cx="110" cy="440" r="3" />
+      <circle id="bg_dot_1_6" fill="#1f2642" cx="110" cy="520" r="3" />
+      <circle id="bg_dot_1_7" fill="#1f2642" cx="110" cy="600" r="3" />
+      <circle id="bg_dot_1_8" fill="#1f2642" cx="110" cy="680" r="3" />
+      <circle id="bg_dot_1_9" fill="#1f2642" cx="110" cy="760" r="3" />
+      <circle id="bg_dot_1_10" fill="#1f2642" cx="110" cy="840" r="3" />
+      <circle id="bg_dot_1_11" fill="#1f2642" cx="110" cy="920" r="3" />
+      <circle id="bg_dot_2_0" fill="#1f2642" cx="190" cy="40" r="3" />
+      <circle id="bg_dot_2_1" fill="#1f2642" cx="190" cy="120" r="3" />
+      <circle id="bg_dot_2_2" fill="#1f2642" cx="190" cy="200" r="3" />
+      <circle id="bg_dot_2_3" fill="#1f2642" cx="190" cy="280" r="3" />
+      <circle id="bg_dot_2_4" fill="#1f2642" cx="190" cy="360" r="3" />
+      <circle id="bg_dot_2_5" fill="#1f2642" cx="190" cy="440" r="3" />
+      <circle id="bg_dot_2_6" fill="#1f2642" cx="190" cy="520" r="3" />
+      <circle id="bg_dot_2_7" fill="#1f2642" cx="190" cy="600" r="3" />
+      <circle id="bg_dot_2_8" fill="#1f2642" cx="190" cy="680" r="3" />
+      <circle id="bg_dot_2_9" fill="#1f2642" cx="190" cy="760" r="3" />
+      <circle id="bg_dot_2_10" fill="#1f2642" cx="190" cy="840" r="3" />
+      <circle id="bg_dot_2_11" fill="#1f2642" cx="190" cy="920" r="3" />
+      <circle id="bg_dot_3_0" fill="#1f2642" cx="270" cy="40" r="3" />
+      <circle id="bg_dot_3_1" fill="#1f2642" cx="270" cy="120" r="3" />
+      <circle id="bg_dot_3_2" fill="#1f2642" cx="270" cy="200" r="3" />
+      <circle id="bg_dot_3_3" fill="#1f2642" cx="270" cy="280" r="3" />
+      <circle id="bg_dot_3_4" fill="#1f2642" cx="270" cy="360" r="3" />
+      <circle id="bg_dot_3_5" fill="#1f2642" cx="270" cy="440" r="3" />
+      <circle id="bg_dot_3_6" fill="#1f2642" cx="270" cy="520" r="3" />
+      <circle id="bg_dot_3_7" fill="#1f2642" cx="270" cy="600" r="3" />
+      <circle id="bg_dot_3_8" fill="#1f2642" cx="270" cy="680" r="3" />
+      <circle id="bg_dot_3_9" fill="#1f2642" cx="270" cy="760" r="3" />
+      <circle id="bg_dot_3_10" fill="#1f2642" cx="270" cy="840" r="3" />
+      <circle id="bg_dot_3_11" fill="#1f2642" cx="270" cy="920" r="3" />
+      <circle id="bg_dot_4_0" fill="#1f2642" cx="350" cy="40" r="3" />
+      <circle id="bg_dot_4_1" fill="#1f2642" cx="350" cy="120" r="3" />
+      <circle id="bg_dot_4_2" fill="#1f2642" cx="350" cy="200" r="3" />
+      <circle id="bg_dot_4_3" fill="#1f2642" cx="350" cy="280" r="3" />
+      <circle id="bg_dot_4_4" fill="#1f2642" cx="350" cy="360" r="3" />
+      <circle id="bg_dot_4_5" fill="#1f2642" cx="350" cy="440" r="3" />
+      <circle id="bg_dot_4_6" fill="#1f2642" cx="350" cy="520" r="3" />
+      <circle id="bg_dot_4_7" fill="#1f2642" cx="350" cy="600" r="3" />
+      <circle id="bg_dot_4_8" fill="#1f2642" cx="350" cy="680" r="3" />
+      <circle id="bg_dot_4_9" fill="#1f2642" cx="350" cy="760" r="3" />
+      <circle id="bg_dot_4_10" fill="#1f2642" cx="350" cy="840" r="3" />
+      <circle id="bg_dot_4_11" fill="#1f2642" cx="350" cy="920" r="3" />
+      <circle id="bg_dot_5_0" fill="#1f2642" cx="430" cy="40" r="3" />
+      <circle id="bg_dot_5_1" fill="#1f2642" cx="430" cy="120" r="3" />
+      <circle id="bg_dot_5_2" fill="#1f2642" cx="430" cy="200" r="3" />
+      <circle id="bg_dot_5_3" fill="#1f2642" cx="430" cy="280" r="3" />
+      <circle id="bg_dot_5_4" fill="#1f2642" cx="430" cy="360" r="3" />
+      <circle id="bg_dot_5_5" fill="#1f2642" cx="430" cy="440" r="3" />
+      <circle id="bg_dot_5_6" fill="#1f2642" cx="430" cy="520" r="3" />
+      <circle id="bg_dot_5_7" fill="#1f2642" cx="430" cy="600" r="3" />
+      <circle id="bg_dot_5_8" fill="#1f2642" cx="430" cy="680" r="3" />
+      <circle id="bg_dot_5_9" fill="#1f2642" cx="430" cy="760" r="3" />
+      <circle id="bg_dot_5_10" fill="#1f2642" cx="430" cy="840" r="3" />
+      <circle id="bg_dot_5_11" fill="#1f2642" cx="430" cy="920" r="3" />
+      <circle id="bg_dot_6_0" fill="#1f2642" cx="510" cy="40" r="3" />
+      <circle id="bg_dot_6_1" fill="#1f2642" cx="510" cy="120" r="3" />
+      <circle id="bg_dot_6_2" fill="#1f2642" cx="510" cy="200" r="3" />
+      <circle id="bg_dot_6_3" fill="#1f2642" cx="510" cy="280" r="3" />
+      <circle id="bg_dot_6_4" fill="#1f2642" cx="510" cy="360" r="3" />
+      <circle id="bg_dot_6_5" fill="#1f2642" cx="510" cy="440" r="3" />
+      <circle id="bg_dot_6_6" fill="#1f2642" cx="510" cy="520" r="3" />
+      <circle id="bg_dot_6_7" fill="#1f2642" cx="510" cy="600" r="3" />
+      <circle id="bg_dot_6_8" fill="#1f2642" cx="510" cy="680" r="3" />
+      <circle id="bg_dot_6_9" fill="#1f2642" cx="510" cy="760" r="3" />
+      <circle id="bg_dot_6_10" fill="#1f2642" cx="510" cy="840" r="3" />
+      <circle id="bg_dot_6_11" fill="#1f2642" cx="510" cy="920" r="3" />
+    </g>
+  </g>
+  <g id="stage" data-layer="true">
+    <polygon id="star" transform="matrix(0.9407 0.3392 -0.3392 0.9407 78.7477 -80.6079)" fill="#ffd24a" opacity="1" points="270,128 286,168 330,170 296,196 308,238 270,214 232,238 244,196 210,170 254,168" />
+    <g id="nodo6" transform="matrix(0.9524 0 0 1.05 12.8571 -31.5)" opacity="1">
+      <ellipse id="nodo6_shadow" fill="#000000" opacity="0.25" cx="270" cy="652" rx="78" ry="10" />
+      <ellipse id="nodo6_foot_l" fill="#22b48a" cx="232" cy="638" rx="24" ry="14" />
+      <ellipse id="nodo6_foot_r" fill="#22b48a" cx="308" cy="638" rx="24" ry="14" />
+      <g id="nodo6_antennae">
+        <rect id="nodo6_ant_l_bar" transform="matrix(0.8829 -0.4695 0.4695 0.8829 -183.6378 163.4689)" fill="#fff4e2" x="233" y="390" width="6" height="60" rx="3" />
+        <rect id="nodo6_ant_l_knob" fill="#ff6b5b" x="197" y="387" width="22" height="22" rx="5" />
+        <rect id="nodo6_ant_r_bar" transform="matrix(0.8829 0.4695 -0.4695 0.8829 246.8461 -90.0458)" fill="#fff4e2" x="301" y="390" width="6" height="60" rx="3" />
+        <rect id="nodo6_ant_r_knob" fill="#ffd24a" x="321" y="387" width="22" height="22" rx="5" />
+      </g>
+      <rect id="nodo6_body" fill="#3fe0b0" x="180" y="440" width="180" height="196" rx="74" />
+      <path id="nodo6_body_shade" fill="#22b48a" opacity="0.55" d="M182.0,560.0 C210.0,610.0 330.0,610.0 358.0,560.0 L358.0,562.0 C356.0,610.0 320.0,636.0 270.0,636.0 C220.0,636.0 184.0,610.0 182.0,562.0 Z" />
+      <ellipse id="nodo6_body_light" fill="#8af2d2" opacity="0.8" cx="224" cy="478" rx="22" ry="12" />
+      <polygon id="nodo6_emblem" fill="#fff4e2" points="270,584 284,598 270,612 256,598" />
+      <ellipse id="nodo6_arm_l" fill="#22b48a" cx="174" cy="558" rx="16" ry="26" />
+      <ellipse id="nodo6_arm_r" fill="#22b48a" cx="366" cy="558" rx="16" ry="26" />
+      <g id="nodo6_face" data-tags="face">
+        <g id="nodo6_face_eye_l" data-tags="eye">
+          <path id="nodo6_face_eye_l_sclera" fill="#ffffff" d="M 242.45 510 L 242.25 512.5 L 241.67 514.93 L 240.71 517.24 L 239.4 519.38 L 237.78 521.28 L 235.88 522.9 L 233.74 524.21 L 231.43 525.17 L 229 525.75 L 226.5 525.95 L 224 525.75 L 221.57 525.17 L 219.26 524.21 L 217.12 522.9 L 215.22 521.28 L 213.6 519.38 L 212.29 517.24 L 211.33 514.93 L 210.75 512.5 L 210.55 510 L 210.75 507.5 L 211.33 505.07 L 212.29 502.76 L 213.6 500.62 L 215.22 498.72 L 217.12 497.1 L 219.26 495.79 L 221.57 494.83 L 224 494.25 L 226.5 494.05 L 229 494.25 L 231.43 494.83 L 233.74 495.79 L 235.88 497.1 L 237.78 498.72 L 239.4 500.62 L 240.71 502.76 L 241.67 505.07 L 242.25 507.5 Z" />
+          <path id="nodo6_face_eye_l_iris" fill="#151a2e" d="M 236.39 508.91 L 236.27 510.54 L 235.9 512.12 L 235.31 513.62 L 234.5 515.01 L 233.49 516.25 L 232.31 517.31 L 230.99 518.16 L 229.56 518.79 L 228.05 519.17 L 226.5 519.29 L 224.95 519.17 L 223.44 518.79 L 222.01 518.16 L 220.69 517.31 L 219.51 516.25 L 218.5 515.01 L 217.69 513.62 L 217.1 512.12 L 216.73 510.54 L 216.61 508.91 L 216.73 507.29 L 217.1 505.7 L 217.69 504.2 L 218.5 502.81 L 219.51 501.57 L 220.69 500.51 L 222.01 499.66 L 223.44 499.04 L 224.95 498.66 L 226.5 498.53 L 228.05 498.66 L 229.56 499.04 L 230.99 499.66 L 232.31 500.51 L 233.49 501.57 L 234.5 502.81 L 235.31 504.2 L 235.9 505.7 L 236.27 507.29 Z" />
+          <ellipse id="nodo6_face_eye_l_pupil" fill="#05070f" cx="226.5" cy="508.911" rx="4.944" ry="5.439" />
+          <ellipse id="nodo6_face_eye_l_glint" fill="#ffffff" cx="229.961" cy="504.955" rx="3.828" ry="3.828" />
+        </g>
+        <path id="nodo6_face_brow_l" data-tags="brow" fill="#151a2e" d="M 214.66 471.14 L 237.73 468.71 L 238.34 474.48 L 215.27 476.9 Z" />
+        <ellipse id="nodo6_face_cheek_l" data-tags="cheek" fill="#ff6b5b" opacity="0.55" cx="212" cy="533.2" rx="11.6" ry="7.25" />
+        <g id="nodo6_face_eye_r" data-tags="eye">
+          <path id="nodo6_face_eye_r_sclera" fill="#ffffff" d="M 329.45 510 L 329.25 512.5 L 328.67 514.93 L 327.71 517.24 L 326.4 519.38 L 324.78 521.28 L 322.88 522.9 L 320.74 524.21 L 318.43 525.17 L 316 525.75 L 313.5 525.95 L 311 525.75 L 308.57 525.17 L 306.26 524.21 L 304.12 522.9 L 302.22 521.28 L 300.6 519.38 L 299.29 517.24 L 298.33 514.93 L 297.75 512.5 L 297.55 510 L 297.75 507.5 L 298.33 505.07 L 299.29 502.76 L 300.6 500.62 L 302.22 498.72 L 304.12 497.1 L 306.26 495.79 L 308.57 494.83 L 311 494.25 L 313.5 494.05 L 316 494.25 L 318.43 494.83 L 320.74 495.79 L 322.88 497.1 L 324.78 498.72 L 326.4 500.62 L 327.71 502.76 L 328.67 505.07 L 329.25 507.5 Z" />
+          <path id="nodo6_face_eye_r_iris" fill="#151a2e" d="M 323.39 508.91 L 323.27 510.54 L 322.9 512.12 L 322.31 513.62 L 321.5 515.01 L 320.49 516.25 L 319.31 517.31 L 317.99 518.16 L 316.56 518.79 L 315.05 519.17 L 313.5 519.29 L 311.95 519.17 L 310.44 518.79 L 309.01 518.16 L 307.69 517.31 L 306.51 516.25 L 305.5 515.01 L 304.69 513.62 L 304.1 512.12 L 303.73 510.54 L 303.61 508.91 L 303.73 507.29 L 304.1 505.7 L 304.69 504.2 L 305.5 502.81 L 306.51 501.57 L 307.69 500.51 L 309.01 499.66 L 310.44 499.04 L 311.95 498.66 L 313.5 498.53 L 315.05 498.66 L 316.56 499.04 L 317.99 499.66 L 319.31 500.51 L 320.49 501.57 L 321.5 502.81 L 322.31 504.2 L 322.9 505.7 L 323.27 507.29 Z" />
+          <ellipse id="nodo6_face_eye_r_pupil" fill="#05070f" cx="313.5" cy="508.911" rx="4.944" ry="5.439" />
+          <ellipse id="nodo6_face_eye_r_glint" fill="#ffffff" cx="316.961" cy="504.955" rx="3.828" ry="3.828" />
+        </g>
+        <path id="nodo6_face_brow_r" data-tags="brow" fill="#151a2e" d="M 302.27 468.71 L 325.34 471.14 L 324.73 476.9 L 301.66 474.48 Z" />
+        <ellipse id="nodo6_face_cheek_r" data-tags="cheek" fill="#ff6b5b" opacity="0.55" cx="328" cy="533.2" rx="11.6" ry="7.25" />
+        <g id="nodo6_face_mouth" data-tags="mouth">
+          <path id="nodo6_face_mouth_cavity" fill="#5a2027" d="M 252.6 547.47 Q 270 551.23 287.4 547.47 C 285.66 567.83 254.34 567.83 252.6 547.47 Z" />
+          <ellipse id="nodo6_face_mouth_tongue" fill="#ff6b5b" cx="270" cy="563.128" rx="9.048" ry="4.872" />
+          <path id="nodo6_face_mouth_teeth" fill="#ffffff" d="M 255.38 547.82 Q 270 550.6 284.62 547.82 L 283.15 552.69 Q 270 554.78 256.85 552.69 Z" />
+        </g>
+      </g>
+    </g>
+    <g id="btn" opacity="1">
+      <rect id="btn_bg" fill="#3fe0b0" x="60" y="740" width="420" height="84" rx="42" />
+      <text id="btn_t" fill="#151a2e" font-family="DejaVu Sans, Inter, sans-serif" font-size="32" font-weight="800" text-anchor="middle" x="270" y="793">Star it on GitHub</text>
+    </g>
+  </g>
+  <g id="typography" data-layer="true">
+    <text id="cta_a" fill="#fff4e2" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="38" font-weight="800" text-anchor="middle" x="270" y="300">Give your agent eyes.</text>
+    <text id="cta_url" fill="#fff4e2" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="21" font-weight="700" text-anchor="middle" x="270" y="875">github.com/Tolgrim-arch/VectorAI-Tools</text>
+  </g>
+</svg>

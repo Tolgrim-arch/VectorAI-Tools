@@ -1,0 +1,929 @@
+{
+ "audit_storyboard_shots": {
+  "ok": true,
+  "shot_count": 6,
+  "total_duration": 25.0,
+  "objective_errors": [],
+  "sequence_warnings": [],
+  "transition_checks": [
+   {
+    "shot_id": "hook",
+    "cut_t": 4.0,
+    "transition_kind": "iris_wipe",
+    "active_at_cut": true
+   },
+   {
+    "shot_id": "meet",
+    "cut_t": 8.5,
+    "transition_kind": "blob_wipe",
+    "active_at_cut": true
+   },
+   {
+    "shot_id": "brew",
+    "cut_t": 13.0,
+    "transition_kind": "angled_wipe",
+    "active_at_cut": true
+   },
+   {
+    "shot_id": "guests",
+    "cut_t": 17.5,
+    "transition_kind": "blob_wipe",
+    "active_at_cut": true
+   },
+   {
+    "shot_id": "decor",
+    "cut_t": 21.5,
+    "transition_kind": "iris_wipe",
+    "active_at_cut": true
+   }
+  ],
+  "shots": [
+   {
+    "shot_id": "hook",
+    "narrative_role": "hook",
+    "archetype": "",
+    "window": {
+     "index": 0,
+     "id": "hook",
+     "start_t": 0.0,
+     "end_t": 4.0,
+     "duration": 4.0,
+     "narrative_role": "hook",
+     "archetype": ""
+    },
+    "samples": [
+     {
+      "sample": "entry",
+      "t": 0.48,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 16,
+       "centered_ratio": 0.5,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        52.0,
+        84.0
+       ],
+       "typography_scale_ratio": 1.62,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "mid",
+      "t": 2.0,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 18,
+       "centered_ratio": 0.556,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        52.0,
+        84.0
+       ],
+       "typography_scale_ratio": 1.62,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "exit",
+      "t": 3.52,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 18,
+       "centered_ratio": 0.556,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        52.0,
+        84.0
+       ],
+       "typography_scale_ratio": 1.62,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "shot_id": "meet",
+    "narrative_role": "character",
+    "archetype": "",
+    "window": {
+     "index": 1,
+     "id": "meet",
+     "start_t": 4.0,
+     "end_t": 8.5,
+     "duration": 4.5,
+     "narrative_role": "character",
+     "archetype": ""
+    },
+    "samples": [
+     {
+      "sample": "entry",
+      "t": 4.54,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 13,
+       "centered_ratio": 0.615,
+       "powerpoint_risk": false,
+       "font_size_tiers": [],
+       "typography_scale_ratio": 1.0,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "mid",
+      "t": 6.25,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 19,
+       "centered_ratio": 0.632,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        34.0,
+        76.0
+       ],
+       "typography_scale_ratio": 2.24,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "exit",
+      "t": 7.96,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 19,
+       "centered_ratio": 0.632,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        34.0,
+        76.0
+       ],
+       "typography_scale_ratio": 2.24,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "shot_id": "brew",
+    "narrative_role": "gameplay_core",
+    "archetype": "",
+    "window": {
+     "index": 2,
+     "id": "brew",
+     "start_t": 8.5,
+     "end_t": 13.0,
+     "duration": 4.5,
+     "narrative_role": "gameplay_core",
+     "archetype": ""
+    },
+    "samples": [
+     {
+      "sample": "entry",
+      "t": 9.04,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 1,
+      "objective_errors": [],
+      "heuristic_warnings": [
+       {
+        "code": "low_contrast_text",
+        "category": "typography_hierarchy",
+        "message": "Text nodes with <3.0:1 contrast vs canvas background (verify if placed on a contrasting card): ['brew_1', 'ui_chip_t']."
+       }
+      ],
+      "observations": {
+       "significant_elements": 48,
+       "centered_ratio": 0.083,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        40.0,
+        80.0
+       ],
+       "typography_scale_ratio": 2.0,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "mid",
+      "t": 10.75,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 1,
+      "objective_errors": [],
+      "heuristic_warnings": [
+       {
+        "code": "low_contrast_text",
+        "category": "typography_hierarchy",
+        "message": "Text nodes with <3.0:1 contrast vs canvas background (verify if placed on a contrasting card): ['brew_1', 'brew_2', 'ui_chip_t']."
+       }
+      ],
+      "observations": {
+       "significant_elements": 48,
+       "centered_ratio": 0.104,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        40.0,
+        64.0,
+        80.0
+       ],
+       "typography_scale_ratio": 2.0,
+       "vivid_hue_count": 3,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "exit",
+      "t": 12.46,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 1,
+      "objective_errors": [],
+      "heuristic_warnings": [
+       {
+        "code": "low_contrast_text",
+        "category": "typography_hierarchy",
+        "message": "Text nodes with <3.0:1 contrast vs canvas background (verify if placed on a contrasting card): ['brew_1', 'brew_2', 'ui_chip_t']."
+       }
+      ],
+      "observations": {
+       "significant_elements": 48,
+       "centered_ratio": 0.104,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        40.0,
+        64.0,
+        80.0
+       ],
+       "typography_scale_ratio": 2.0,
+       "vivid_hue_count": 3,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "shot_id": "guests",
+    "narrative_role": "gameplay_social",
+    "archetype": "",
+    "window": {
+     "index": 3,
+     "id": "guests",
+     "start_t": 13.0,
+     "end_t": 17.5,
+     "duration": 4.5,
+     "narrative_role": "gameplay_social",
+     "archetype": ""
+    },
+    "samples": [
+     {
+      "sample": "entry",
+      "t": 13.54,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 18,
+       "centered_ratio": 0.5,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        76.0
+       ],
+       "typography_scale_ratio": 1.0,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "mid",
+      "t": 15.25,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 21,
+       "centered_ratio": 0.381,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        76.0
+       ],
+       "typography_scale_ratio": 1.0,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "exit",
+      "t": 16.96,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 22,
+       "centered_ratio": 0.455,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        76.0
+       ],
+       "typography_scale_ratio": 1.0,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "shot_id": "decor",
+    "narrative_role": "progression",
+    "archetype": "",
+    "window": {
+     "index": 4,
+     "id": "decor",
+     "start_t": 17.5,
+     "end_t": 21.5,
+     "duration": 4.0,
+     "narrative_role": "progression",
+     "archetype": ""
+    },
+    "samples": [
+     {
+      "sample": "entry",
+      "t": 17.98,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 10,
+       "centered_ratio": 0.7,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        44.0
+       ],
+       "typography_scale_ratio": 1.0,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "mid",
+      "t": 19.5,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 23,
+       "centered_ratio": 0.522,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        44.0,
+        64.0,
+        76.0
+       ],
+       "typography_scale_ratio": 1.73,
+       "vivid_hue_count": 3,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "exit",
+      "t": 21.02,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 23,
+       "centered_ratio": 0.522,
+       "powerpoint_risk": false,
+       "font_size_tiers": [
+        44.0,
+        64.0,
+        76.0
+       ],
+       "typography_scale_ratio": 1.73,
+       "vivid_hue_count": 3,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "shot_id": "cta",
+    "narrative_role": "cta",
+    "archetype": "",
+    "window": {
+     "index": 5,
+     "id": "cta",
+     "start_t": 21.5,
+     "end_t": 25.0,
+     "duration": 3.5,
+     "narrative_role": "cta",
+     "archetype": ""
+    },
+    "samples": [
+     {
+      "sample": "entry",
+      "t": 21.92,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 0,
+      "objective_errors": [],
+      "heuristic_warnings": [],
+      "observations": {
+       "significant_elements": 4,
+       "centered_ratio": 0.5,
+       "powerpoint_risk": false,
+       "font_size_tiers": [],
+       "typography_scale_ratio": 1.0,
+       "vivid_hue_count": 1,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "mid",
+      "t": 23.25,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 2,
+      "objective_errors": [],
+      "heuristic_warnings": [
+       {
+        "code": "powerpoint_centered_stack",
+        "category": "composition_tension",
+        "message": "9/10 major elements (90%) sit on the vertical centerline."
+       },
+       {
+        "code": "low_contrast_text",
+        "category": "typography_hierarchy",
+        "message": "Text nodes with <3.0:1 contrast vs canvas background (verify if placed on a contrasting card): ['cta_txt']."
+       }
+      ],
+      "observations": {
+       "significant_elements": 10,
+       "centered_ratio": 0.9,
+       "powerpoint_risk": true,
+       "font_size_tiers": [
+        46.0,
+        50.0,
+        62.0,
+        150.0
+       ],
+       "typography_scale_ratio": 3.26,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     },
+     {
+      "sample": "exit",
+      "t": 24.58,
+      "objective_error_count": 0,
+      "heuristic_warning_count": 2,
+      "objective_errors": [],
+      "heuristic_warnings": [
+       {
+        "code": "powerpoint_centered_stack",
+        "category": "composition_tension",
+        "message": "11/12 major elements (92%) sit on the vertical centerline."
+       },
+       {
+        "code": "low_contrast_text",
+        "category": "typography_hierarchy",
+        "message": "Text nodes with <3.0:1 contrast vs canvas background (verify if placed on a contrasting card): ['cta_txt']."
+       }
+      ],
+      "observations": {
+       "significant_elements": 12,
+       "centered_ratio": 0.917,
+       "powerpoint_risk": true,
+       "font_size_tiers": [
+        36.0,
+        46.0,
+        50.0,
+        62.0,
+        150.0
+       ],
+       "typography_scale_ratio": 4.17,
+       "vivid_hue_count": 2,
+       "negative_space_ratio": 0.5,
+       "safe_zone": {
+        "x": 64.8,
+        "y": 230.4,
+        "width": 885.6,
+        "height": 1305.6,
+        "cx": 507.6,
+        "cy": 883.2
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "lineless": {
+  "ok": false,
+  "shot_count": 6,
+  "shots": [
+   {
+    "shot_id": "hook",
+    "ok": false,
+    "profile": "lineless_flat_default",
+    "art_direction": "lineless_flat_art",
+    "objective_violations": [
+     {
+      "code": "gradient_used",
+      "target": "ghost_glow",
+      "message": "Gradient def 'ghost_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "warm_glow",
+      "message": "Gradient def 'warm_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "sky",
+      "message": "Gradient def 'sky' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "wall",
+      "message": "Gradient def 'wall' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     }
+    ],
+    "heuristic_warnings": [],
+    "justified_exceptions": [],
+    "summary": {
+     "filled_shapes": 75,
+     "outlined_filled_shapes": 0,
+     "gradient_defs": 4,
+     "blur_filter_defs": 0
+    }
+   },
+   {
+    "shot_id": "meet",
+    "ok": false,
+    "profile": "lineless_flat_default",
+    "art_direction": "lineless_flat_art",
+    "objective_violations": [
+     {
+      "code": "gradient_used",
+      "target": "ghost_glow",
+      "message": "Gradient def 'ghost_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "warm_glow",
+      "message": "Gradient def 'warm_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "sky",
+      "message": "Gradient def 'sky' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "wall",
+      "message": "Gradient def 'wall' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     }
+    ],
+    "heuristic_warnings": [],
+    "justified_exceptions": [],
+    "summary": {
+     "filled_shapes": 56,
+     "outlined_filled_shapes": 0,
+     "gradient_defs": 4,
+     "blur_filter_defs": 0
+    }
+   },
+   {
+    "shot_id": "brew",
+    "ok": false,
+    "profile": "lineless_flat_default",
+    "art_direction": "lineless_flat_art",
+    "objective_violations": [
+     {
+      "code": "gradient_used",
+      "target": "ghost_glow",
+      "message": "Gradient def 'ghost_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "warm_glow",
+      "message": "Gradient def 'warm_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "sky",
+      "message": "Gradient def 'sky' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "wall",
+      "message": "Gradient def 'wall' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     }
+    ],
+    "heuristic_warnings": [],
+    "justified_exceptions": [],
+    "summary": {
+     "filled_shapes": 64,
+     "outlined_filled_shapes": 0,
+     "gradient_defs": 4,
+     "blur_filter_defs": 0
+    }
+   },
+   {
+    "shot_id": "guests",
+    "ok": false,
+    "profile": "lineless_flat_default",
+    "art_direction": "lineless_flat_art",
+    "objective_violations": [
+     {
+      "code": "gradient_used",
+      "target": "ghost_glow",
+      "message": "Gradient def 'ghost_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "warm_glow",
+      "message": "Gradient def 'warm_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "sky",
+      "message": "Gradient def 'sky' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "wall",
+      "message": "Gradient def 'wall' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     }
+    ],
+    "heuristic_warnings": [],
+    "justified_exceptions": [],
+    "summary": {
+     "filled_shapes": 84,
+     "outlined_filled_shapes": 0,
+     "gradient_defs": 4,
+     "blur_filter_defs": 0
+    }
+   },
+   {
+    "shot_id": "decor",
+    "ok": false,
+    "profile": "lineless_flat_default",
+    "art_direction": "lineless_flat_art",
+    "objective_violations": [
+     {
+      "code": "gradient_used",
+      "target": "ghost_glow",
+      "message": "Gradient def 'ghost_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "warm_glow",
+      "message": "Gradient def 'warm_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "sky",
+      "message": "Gradient def 'sky' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "wall",
+      "message": "Gradient def 'wall' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     }
+    ],
+    "heuristic_warnings": [],
+    "justified_exceptions": [],
+    "summary": {
+     "filled_shapes": 60,
+     "outlined_filled_shapes": 0,
+     "gradient_defs": 4,
+     "blur_filter_defs": 0
+    }
+   },
+   {
+    "shot_id": "cta",
+    "ok": false,
+    "profile": "lineless_flat_default",
+    "art_direction": "lineless_flat_art",
+    "objective_violations": [
+     {
+      "code": "gradient_used",
+      "target": "ghost_glow",
+      "message": "Gradient def 'ghost_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "warm_glow",
+      "message": "Gradient def 'warm_glow' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "sky",
+      "message": "Gradient def 'sky' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     },
+     {
+      "code": "gradient_used",
+      "target": "wall",
+      "message": "Gradient def 'wall' violates lineless flat solid-color policy.",
+      "hint": "Replace gradient with solid flat-color planes (e.g. build_flat_volume / build_material_ramp) or declare a justified exception."
+     }
+    ],
+    "heuristic_warnings": [],
+    "justified_exceptions": [],
+    "summary": {
+     "filled_shapes": 54,
+     "outlined_filled_shapes": 0,
+     "gradient_defs": 4,
+     "blur_filter_defs": 0
+    }
+   }
+  ],
+  "cross_shot_warnings": []
+ }
+}

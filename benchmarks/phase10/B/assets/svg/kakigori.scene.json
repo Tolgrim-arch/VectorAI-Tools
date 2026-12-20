@@ -1,0 +1,185 @@
+{
+ "schema_version": 1,
+ "width": 700.0,
+ "height": 1000.0,
+ "view_box": [
+  0.0,
+  0.0,
+  700.0,
+  1000.0
+ ],
+ "layers": [
+  {
+   "kind": "layer",
+   "id": "art",
+   "children": [
+    {
+     "kind": "group",
+     "id": "kakigori",
+     "children": [
+      {
+       "kind": "path",
+       "id": "bowl",
+       "style": {
+        "fill": "#9FD7E8"
+       },
+       "d": "M 120,640 L 580,640 C 570,780 480,840 350,840 C 220,840 130,780 120,640 Z"
+      },
+      {
+       "kind": "path",
+       "id": "bowl_shade",
+       "style": {
+        "fill": "#73B9D0"
+       },
+       "d": "M 350,840 C 480,840 570,780 580,640 L 540,640 C 520,760 450,810 350,815 Z"
+      },
+      {
+       "kind": "rect",
+       "id": "bowl_foot",
+       "style": {
+        "fill": "#73B9D0"
+       },
+       "x": 270.0,
+       "y": 830.0,
+       "width": 160.0,
+       "height": 50.0,
+       "rx": 14.0
+      },
+      {
+       "kind": "rect",
+       "id": "bowl_rim",
+       "style": {
+        "fill": "#C6ECF5"
+       },
+       "x": 105.0,
+       "y": 620.0,
+       "width": 490.0,
+       "height": 36.0,
+       "rx": 18.0
+      },
+      {
+       "kind": "group",
+       "id": "ice",
+       "children": [
+        {
+         "kind": "path",
+         "id": "ice_mound",
+         "style": {
+          "fill": "#FFFFFF"
+         },
+         "d": "M 130,630 C 140,470 230,300 350,270 C 470,300 560,470 570,630 Z"
+        },
+        {
+         "kind": "path",
+         "id": "ice_shade",
+         "style": {
+          "fill": "#E3ECF6"
+         },
+         "d": "M 350,270 C 470,300 560,470 570,630 L 470,630 C 470,500 430,360 350,270 Z"
+        },
+        {
+         "kind": "group",
+         "id": "syrup",
+         "children": [
+          {
+           "kind": "path",
+           "id": "syrup_cap",
+           "style": {
+            "fill": "#7FB24E"
+           },
+           "d": "M 220,420 C 260,320 300,282 350,272 C 400,282 450,330 480,420 C 470,470 450,430 440,480 C 430,520 410,450 395,470 C 380,540 360,460 345,500 C 330,560 315,450 300,480 C 285,510 270,440 255,470 C 240,500 230,450 220,420 Z"
+          },
+          {
+           "kind": "path",
+           "id": "syrup_shade",
+           "style": {
+            "fill": "#5E9137"
+           },
+           "d": "M 350,272 C 400,282 450,330 480,420 C 470,470 450,430 440,480 C 430,430 420,340 350,272 Z"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "kaki_top",
+       "children": [
+        {
+         "kind": "circle",
+         "id": "anko_ball_0",
+         "style": {
+          "fill": "#5A2E2A"
+         },
+         "cx": 330.0,
+         "cy": 262.0,
+         "r": 24.0
+        },
+        {
+         "kind": "circle",
+         "id": "anko_ball_1",
+         "style": {
+          "fill": "#5A2E2A"
+         },
+         "cx": 372.0,
+         "cy": 258.0,
+         "r": 24.0
+        },
+        {
+         "kind": "circle",
+         "id": "anko_ball_2",
+         "style": {
+          "fill": "#5A2E2A"
+         },
+         "cx": 352.0,
+         "cy": 236.0,
+         "r": 24.0
+        }
+       ]
+      },
+      {
+       "kind": "circle",
+       "id": "shiratama_0",
+       "style": {
+        "fill": "#FF9FB7"
+       },
+       "cx": 250.0,
+       "cy": 585.0,
+       "r": 30.0
+      },
+      {
+       "kind": "circle",
+       "id": "shiratama_0_hi",
+       "style": {
+        "fill": "#FFFFFF"
+       },
+       "cx": 240.0,
+       "cy": 575.0,
+       "r": 8.0
+      },
+      {
+       "kind": "circle",
+       "id": "shiratama_1",
+       "style": {
+        "fill": "#FF9FB7"
+       },
+       "cx": 300.0,
+       "cy": 600.0,
+       "r": 30.0
+      },
+      {
+       "kind": "circle",
+       "id": "shiratama_1_hi",
+       "style": {
+        "fill": "#FFFFFF"
+       },
+       "cx": 290.0,
+       "cy": 590.0,
+       "r": 8.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

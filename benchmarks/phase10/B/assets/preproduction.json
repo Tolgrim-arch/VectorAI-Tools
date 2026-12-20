@@ -1,0 +1,41 @@
+{
+  "brief": {
+    "goal": "Spot vertical 9:16 de 20s para TSUKI USAGI (月うさぎ), wagashi artesanal ficticio de Kioto.",
+    "subject": "Hanami dango, ichigo daifuku cortado, kakigori de matcha y la mascota usagi-manju.",
+    "audience": "Público de Reels/TikTok/Shorts amante del postre japonés y la estética kawaii adulta.",
+    "core_promise": "Dulces hechos a mano bajo la luna: suaves, frescos y de temporada.",
+    "hook_concept": "La luna llena sale y le crecen orejas de conejo: el logo ES la luna.",
+    "tone": "Juguetón, apetitoso, gráfico, nocturno-cálido.",
+    "format_aspect": "vertical_9_16",
+    "target_duration_sec": 20.0,
+    "cta": "月うさぎ · TSUKI USAGI — Kyoto · @tsukiusagi.wagashi",
+    "anti_cliche_notes": [
+      "Nada de contornos: plano sin líneas, volumen con formas de sombra planas.",
+      "Fondo índigo nocturno en vez de crema genérico: los postres claros saltan por contraste.",
+      "El círculo lunar es el dispositivo gráfico recurrente (ventana, transición y logo)."
+    ],
+    "assumptions": []
+  },
+  "style": {
+    "name": "Tsuki Usagi Moon-Window Flat",
+    "aesthetic_direction": "Flat lineless editorial, geometría redonda, un único dispositivo: el círculo lunar.",
+    "palette": [
+      "#1D2550",
+      "#FFF0CF",
+      "#FF9FB7",
+      "#FFFBF2",
+      "#7FB24E",
+      "#5A2E2A",
+      "#F0384B",
+      "#FF7A3D"
+    ],
+    "font_family": "Inter Display Black, IPAGothic",
+    "type_scale_ratio": "perfect_fourth",
+    "shape_language": "round_soft_geometric",
+    "corner_radius_policy": "slightly_rounded_tips",
+    "motion_personality": "squash_and_stretch_mochi_bounce",
+    "fx_preset": "clean-commercial",
+    "intentional_exceptions": [],
+    "notes": []
+  }
+}

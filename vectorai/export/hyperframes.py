@@ -86,6 +86,8 @@ def build_hyperframes_scene_html(
     h = int(height or round(scene.height))
     svg_raw = export_svg(scene, precision=3, pretty=False)
     svg_inline = "\n".join(ln for ln in svg_raw.splitlines() if not ln.strip().startswith("<?xml"))
+    # HyperFrames reserves `data-layer` (deprecated alias of data-track-index; lint error), keep our marker privately
+    svg_inline = svg_inline.replace('data-layer="true"', 'data-vai-layer="true"')
     if id_prefix:
         svg_inline = prefix_svg_ids(svg_inline, id_prefix)
 

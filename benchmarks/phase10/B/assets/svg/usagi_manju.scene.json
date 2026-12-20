@@ -1,0 +1,175 @@
+{
+ "schema_version": 1,
+ "width": 600.0,
+ "height": 600.0,
+ "view_box": [
+  0.0,
+  0.0,
+  600.0,
+  600.0
+ ],
+ "layers": [
+  {
+   "kind": "layer",
+   "id": "art",
+   "children": [
+    {
+     "kind": "group",
+     "id": "usagi",
+     "children": [
+      {
+       "kind": "ellipse",
+       "id": "usagi_shadow",
+       "style": {
+        "fill": "#141A3D",
+        "fill_opacity": 0.55
+       },
+       "cx": 300.0,
+       "cy": 520.0,
+       "rx": 200.0,
+       "ry": 26.0
+      },
+      {
+       "kind": "group",
+       "id": "usagi_body",
+       "children": [
+        {
+         "kind": "group",
+         "id": "usagi_ear_l",
+         "children": [
+          {
+           "kind": "path",
+           "id": "usagi_ear_l_o",
+           "style": {
+            "fill": "#FFFBF2"
+           },
+           "d": "M 196,300 C 180,200 200,110 230,100 C 260,110 280,200 264,300 Z"
+          },
+          {
+           "kind": "path",
+           "id": "usagi_ear_l_i",
+           "style": {
+            "fill": "#FF9FB7"
+           },
+           "d": "M 215,280 C 208,210 218,150 230,140 C 242,150 252,210 245,280 Z"
+          }
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "usagi_ear_r",
+         "children": [
+          {
+           "kind": "path",
+           "id": "usagi_ear_r_o",
+           "style": {
+            "fill": "#FFFBF2"
+           },
+           "d": "M 336,300 C 320,200 340,110 370,100 C 400,110 420,200 404,300 Z"
+          },
+          {
+           "kind": "path",
+           "id": "usagi_ear_r_i",
+           "style": {
+            "fill": "#FF9FB7"
+           },
+           "d": "M 355,280 C 348,210 358,150 370,140 C 382,150 392,210 385,280 Z"
+          }
+         ]
+        },
+        {
+         "kind": "path",
+         "id": "usagi_dome",
+         "style": {
+          "fill": "#FFFBF2"
+         },
+         "d": "M 90,500 C 90,330 190,250 300,250 C 410,250 510,330 510,500 Z"
+        },
+        {
+         "kind": "path",
+         "id": "usagi_dome_shade",
+         "style": {
+          "fill": "#EDE2CF"
+         },
+         "d": "M 510,500 C 510,380 450,290 370,258 C 440,320 470,400 462,500 Z"
+        },
+        {
+         "kind": "group",
+         "id": "usagi_face",
+         "children": [
+          {
+           "kind": "ellipse",
+           "id": "usagi_eye_l",
+           "style": {
+            "fill": "#F0384B"
+           },
+           "cx": 245.0,
+           "cy": 385.0,
+           "rx": 13.0,
+           "ry": 16.0
+          },
+          {
+           "kind": "ellipse",
+           "id": "usagi_blush_l",
+           "style": {
+            "fill": "#FF9FB7",
+            "fill_opacity": 0.7
+           },
+           "cx": 220.0,
+           "cy": 425.0,
+           "rx": 24.0,
+           "ry": 12.0
+          },
+          {
+           "kind": "ellipse",
+           "id": "usagi_eye_r",
+           "style": {
+            "fill": "#F0384B"
+           },
+           "cx": 355.0,
+           "cy": 385.0,
+           "rx": 13.0,
+           "ry": 16.0
+          },
+          {
+           "kind": "ellipse",
+           "id": "usagi_blush_r",
+           "style": {
+            "fill": "#FF9FB7",
+            "fill_opacity": 0.7
+           },
+           "cx": 380.0,
+           "cy": 425.0,
+           "rx": 24.0,
+           "ry": 12.0
+          },
+          {
+           "kind": "path",
+           "id": "usagi_mouth",
+           "style": {
+            "fill": "#5A2E2A"
+           },
+           "d": "M 286,412 Q 300,426 314,412 Q 300,420 286,412 Z"
+          }
+         ]
+        },
+        {
+         "kind": "ellipse",
+         "id": "usagi_hi",
+         "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 0.9
+         },
+         "cx": 200.0,
+         "cy": 320.0,
+         "rx": 40.0,
+         "ry": 18.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

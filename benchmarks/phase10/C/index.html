@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>¿Qué es una API? — Explicador vertical 45s</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+#root { position:absolute; inset:0; overflow:hidden; background:#FFF6E9;
+  font-family:'DejaVu Sans','Inter','Helvetica',sans-serif; color:#1F2A44; }
+.scene { position:absolute; inset:0; opacity:0; }
+.blob { position:absolute; border-radius:50%; }
+.cap { position:absolute; left:80px; right:80px; text-align:center; font-weight:800;
+  line-height:1.08; letter-spacing:-0.01em; }
+.big { font-size:112px; }
+.mid { font-size:72px; }
+.small { font-size:46px; font-weight:700; line-height:1.2; }
+.hl { color:#FF6B5B; }
+.hl2 { color:#1FB5A8; }
+.pill { position:absolute; padding:18px 38px; border-radius:60px; font-size:44px;
+  font-weight:800; color:#fff; white-space:nowrap; }
+.abs { position:absolute; display:block; }
+.lbl { position:absolute; font-size:40px; font-weight:800; text-align:center; }
+.dot { position:absolute; width:22px; height:22px; border-radius:50%; background:#1F2A44; opacity:.25; }
+.rail { position:absolute; width:14px; border-radius:7px; background:#1F2A44; opacity:.12; }
+.spoke { position:absolute; height:14px; border-radius:7px; background:#1F2A44; opacity:.14; transform-origin:0 50%; }
+.progress { position:absolute; left:0; bottom:0; height:16px; width:1080px; background:#FF6B5B; transform-origin:0 50%; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="45" data-width="1080" data-height="1920">
+
+<div id="s1" class="scene">
+  <div class="blob" id="s1_blob" style="left:140px;top:640px;width:800px;height:800px;background:#FFC53D;opacity:.35"></div>
+  <div class="cap big" id="s1_t1" style="top:200px">¿Qué es<br/>una <span class="hl">API</span>?</div>
+  <svg id="s1ph" class="abs" style="left:300px;top:700px;width:480px;height:853px" xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640">
+  <g id="s1ph_phone_layer">
+    <g id="s1ph_phone">
+      <rect id="s1ph_ph_body" fill="#1F2A44" x="20" y="20" width="320" height="600" rx="48" />
+      <rect id="s1ph_ph_screen" fill="#FFF6E9" x="38" y="46" width="284" height="548" rx="34" />
+      <rect id="s1ph_ph_notch" fill="#1F2A44" x="140" y="54" width="80" height="16" rx="8" />
+      <rect id="s1ph_ph_app_0" fill="#FF6B5B" x="70" y="110" width="62" height="62" rx="18" />
+      <rect id="s1ph_ph_app_1" fill="#1FB5A8" x="152" y="110" width="62" height="62" rx="18" />
+      <rect id="s1ph_ph_app_2" fill="#FFC53D" x="234" y="110" width="62" height="62" rx="18" />
+      <rect id="s1ph_ph_app_3" fill="#8E7CF0" x="70" y="202" width="62" height="62" rx="18" />
+      <rect id="s1ph_ph_app_4" fill="#1FB5A8" x="152" y="202" width="62" height="62" rx="18" />
+      <rect id="s1ph_ph_app_5" fill="#FF6B5B" x="234" y="202" width="62" height="62" rx="18" />
+      <rect id="s1ph_ph_app_6" fill="#8E7CF0" x="70" y="294" width="62" height="62" rx="18" />
+      <rect id="s1ph_ph_app_7" fill="#FFC53D" x="152" y="294" width="62" height="62" rx="18" />
+      <rect id="s1ph_ph_app_8" fill="#FF6B5B" x="234" y="294" width="62" height="62" rx="18" />
+    </g>
+  </g>
+</svg>
+
+  <div class="cap small" id="s1_t2" style="top:1620px">Tus apps se hablan todo el rato…<br/>¿cómo?</div>
+</div>
+<div id="s2" class="scene">
+  <div class="cap mid" id="s2_t1" style="top:150px">Imagina un <span class="hl">restaurante</span></div>
+  <svg id="s2k" class="abs" style="left:330px;top:360px;width:420px;height:508px" xmlns="http://www.w3.org/2000/svg" width="380" height="460" viewBox="0 0 380 460">
+  <g id="s2k_kitchen_layer">
+    <g id="s2k_kitchen">
+      <rect id="s2k_k_wall" fill="#8E7CF0" x="20" y="60" width="340" height="380" rx="36" />
+      <rect id="s2k_k_counter" fill="#6A58D6" x="20" y="330" width="340" height="110" rx="24" />
+      <rect id="s2k_k_rack_0" fill="#5E4CC8" x="210" y="84" width="120" height="42" rx="10" />
+      <circle id="s2k_k_led_0" fill="#1FB5A8" cx="232" cy="105" r="7" />
+      <rect id="s2k_k_rack_1" fill="#5E4CC8" x="210" y="138" width="120" height="42" rx="10" />
+      <circle id="s2k_k_led_1" fill="#FFC53D" cx="232" cy="159" r="7" />
+      <rect id="s2k_k_rack_2" fill="#5E4CC8" x="210" y="192" width="120" height="42" rx="10" />
+      <circle id="s2k_k_led_2" fill="#1FB5A8" cx="232" cy="213" r="7" />
+      <path id="s2k_chef_body" fill="#FFFFFF" d="M 60,330 C 60,240 80,220 120,220 C 160,220 180,240 180,330 Z" />
+      <circle id="s2k_chef_head" fill="#F4B58A" cx="120" cy="180" r="46" />
+      <path id="s2k_chef_hair" fill="#1F2A44" d="M 72,176 C 70,120 170,118 168,174 C 150,150 100,146 72,176 Z" />
+      <circle id="s2k_chef_eye_l" fill="#1F2A44" cx="104" cy="186" r="5" />
+      <circle id="s2k_chef_eye_r" fill="#1F2A44" cx="136" cy="186" r="5" />
+      <path id="s2k_chef_smile" fill="#1F2A44" d="M 108,200 Q 120,212 132,200 Q 120,206 108,200 Z" />
+      <circle id="s2k_chef_cheek" fill="#FF6B5B" fill-opacity="0.35" cx="148" cy="198" r="7" />
+      <path id="s2k_chef_hat" fill="#FFFFFF" d="M 82,140 C 60,110 90,80 110,96 C 118,70 150,76 150,100 C 176,92 184,128 158,140 Z" />
+      <rect id="s2k_k_pot" fill="#FF6B5B" x="230" y="290" width="100" height="48" rx="14" />
+      <path id="s2k_k_steam_0" fill="#FFFFFF" fill-opacity="0.7" d="M 252,284 C 244,272 260,264 252,252 C 259,264 249,272 257,284 Z" />
+      <path id="s2k_k_steam_1" fill="#FFFFFF" fill-opacity="0.7" d="M 280,284 C 272,272 288,264 280,252 C 287,264 277,272 285,284 Z" />
+      <path id="s2k_k_steam_2" fill="#FFFFFF" fill-opacity="0.7" d="M 308,284 C 300,272 316,264 308,252 C 315,264 305,272 313,284 Z" />
+    </g>
+  </g>
+</svg>
+
+  <div class="lbl" id="s2_l1" style="left:330px;top:880px;width:420px">La cocina</div>
+  <svg id="s2c" class="abs" style="left:120px;top:1100px;width:330px;height:462px" xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+  <g id="s2c_customer_layer">
+    <g id="s2c_customer">
+      <ellipse id="s2c_cust_shadow" fill="#1F2A44" fill-opacity="0.12" cx="150" cy="405" rx="90" ry="12" />
+      <path id="s2c_cust_body" fill="#1FB5A8" d="M 70,400 C 70,250 100,210 150,210 C 200,210 230,250 230,400 Z" />
+      <path id="s2c_cust_arm" fill="#1FB5A8" d="M 200,250 C 250,230 262,190 250,160 L 268,152 C 286,196 264,252 210,280 Z" />
+      <circle id="s2c_cust_hand" fill="#F4B58A" cx="258" cy="150" r="16" />
+      <rect id="s2c_cust_neck" fill="#E09A6E" x="136" y="186" width="28" height="30" />
+      <circle id="s2c_cust_head" fill="#F4B58A" cx="150" cy="150" r="46" />
+      <path id="s2c_cust_hair" fill="#1F2A44" d="M 102,146 C 100,90 200,88 198,144 C 180,120 130,116 102,146 Z" />
+      <circle id="s2c_cust_eye_l" fill="#1F2A44" cx="134" cy="156" r="5" />
+      <circle id="s2c_cust_eye_r" fill="#1F2A44" cx="166" cy="156" r="5" />
+      <path id="s2c_cust_smile" fill="#1F2A44" d="M 138,170 Q 150,182 162,170 Q 150,176 138,170 Z" />
+      <circle id="s2c_cust_cheek" fill="#FF6B5B" fill-opacity="0.35" cx="178" cy="168" r="7" />
+    </g>
+  </g>
+</svg>
+
+  <div class="lbl" id="s2_l2" style="left:120px;top:1570px;width:330px">Tú</div>
+  <div class="cap small" id="s2_t2" style="top:1680px">Tú tienes hambre. La cocina sabe cocinar.</div>
+  <div class="cap small" id="s2_t3" style="top:1680px;opacity:0">Pero tú <span class="hl">no puedes</span> entrar en la cocina.</div>
+  <div class="pill" id="s2_no" style="left:560px;top:1250px;background:#FF6B5B">PROHIBIDO PASAR</div>
+</div>
+<div id="s3" class="scene">
+  <div class="cap mid" id="s3_t1" style="top:120px">El <span class="hl2">camarero</span> es la <span class="hl">API</span></div>
+  <svg id="s3k" class="abs" style="left:60px;top:300px;width:300px;height:363px" xmlns="http://www.w3.org/2000/svg" width="380" height="460" viewBox="0 0 380 460">
+  <g id="s3k_kitchen_layer">
+    <g id="s3k_kitchen">
+      <rect id="s3k_k_wall" fill="#8E7CF0" x="20" y="60" width="340" height="380" rx="36" />
+      <rect id="s3k_k_counter" fill="#6A58D6" x="20" y="330" width="340" height="110" rx="24" />
+      <rect id="s3k_k_rack_0" fill="#5E4CC8" x="210" y="84" width="120" height="42" rx="10" />
+      <circle id="s3k_k_led_0" fill="#1FB5A8" cx="232" cy="105" r="7" />
+      <rect id="s3k_k_rack_1" fill="#5E4CC8" x="210" y="138" width="120" height="42" rx="10" />
+      <circle id="s3k_k_led_1" fill="#FFC53D" cx="232" cy="159" r="7" />
+      <rect id="s3k_k_rack_2" fill="#5E4CC8" x="210" y="192" width="120" height="42" rx="10" />
+      <circle id="s3k_k_led_2" fill="#1FB5A8" cx="232" cy="213" r="7" />
+      <path id="s3k_chef_body" fill="#FFFFFF" d="M 60,330 C 60,240 80,220 120,220 C 160,220 180,240 180,330 Z" />
+      <circle id="s3k_chef_head" fill="#F4B58A" cx="120" cy="180" r="46" />
+      <path id="s3k_chef_hair" fill="#1F2A44" d="M 72,176 C 70,120 170,118 168,174 C 150,150 100,146 72,176 Z" />
+      <circle id="s3k_chef_eye_l" fill="#1F2A44" cx="104" cy="186" r="5" />
+      <circle id="s3k_chef_eye_r" fill="#1F2A44" cx="136" cy="186" r="5" />
+      <path id="s3k_chef_smile" fill="#1F2A44" d="M 108,200 Q 120,212 132,200 Q 120,206 108,200 Z" />
+      <circle id="s3k_chef_cheek" fill="#FF6B5B" fill-opacity="0.35" cx="148" cy="198" r="7" />
+      <path id="s3k_chef_hat" fill="#FFFFFF" d="M 82,140 C 60,110 90,80 110,96 C 118,70 150,76 150,100 C 176,92 184,128 158,140 Z" />
+      <rect id="s3k_k_pot" fill="#FF6B5B" x="230" y="290" width="100" height="48" rx="14" />
+      <path id="s3k_k_steam_0" fill="#FFFFFF" fill-opacity="0.7" d="M 252,284 C 244,272 260,264 252,252 C 259,264 249,272 257,284 Z" />
+      <path id="s3k_k_steam_1" fill="#FFFFFF" fill-opacity="0.7" d="M 280,284 C 272,272 288,264 280,252 C 287,264 277,272 285,284 Z" />
+      <path id="s3k_k_steam_2" fill="#FFFFFF" fill-opacity="0.7" d="M 308,284 C 300,272 316,264 308,252 C 315,264 305,272 313,284 Z" />
+    </g>
+  </g>
+</svg>
+
+  <svg id="s3w" class="abs" style="left:380px;top:660px;width:370px;height:532px" xmlns="http://www.w3.org/2000/svg" width="370" height="460" viewBox="0 0 370 460">
+  <g id="s3w_waiter_layer">
+    <g id="s3w_waiter">
+      <ellipse id="s3w_w_shadow" fill="#1F2A44" fill-opacity="0.12" cx="160" cy="445" rx="95" ry="12" />
+      <path id="s3w_w_body" fill="#1F2A44" d="M 80,440 C 80,280 110,240 160,240 C 210,240 240,280 240,440 Z" />
+      <path id="s3w_w_shirt" fill="#FFFFFF" d="M 140,242 L 180,242 L 172,330 L 148,330 Z" />
+      <path id="s3w_w_bowtie" fill="#FF6B5B" d="M 140,248 L 160,258 L 180,248 L 180,270 L 160,260 L 140,270 Z" />
+      <rect id="s3w_w_apron" fill="#FFFFFF" x="104" y="340" width="112" height="96" rx="10" />
+      <path id="s3w_w_arm" fill="#1F2A44" d="M 230,280 C 270,270 290,240 292,214 L 310,214 C 310,256 284,296 236,310 Z" />
+      <circle id="s3w_w_hand" fill="#F4B58A" cx="300" cy="206" r="15" />
+      <g id="s3w_w_tray">
+        <ellipse id="s3w_w_tray_plate" fill="#D9DEE8" cx="290" cy="192" rx="56" ry="10" />
+        <path id="s3w_w_cloche" fill="#FFC53D" d="M 252,186 C 252,150 328,150 328,186 Z" />
+        <circle id="s3w_w_cloche_knob" fill="#FFC53D" cx="290" cy="152" r="6" />
+      </g>
+      <rect id="s3w_w_neck" fill="#E09A6E" x="146" y="214" width="28" height="30" />
+      <circle id="s3w_w_head" fill="#F4B58A" cx="160" cy="176" r="46" />
+      <path id="s3w_w_hair" fill="#5A3A2E" d="M 112,172 C 110,116 210,114 208,170 C 190,146 140,142 112,172 Z" />
+      <circle id="s3w_w_eye_l" fill="#1F2A44" cx="144" cy="182" r="5" />
+      <circle id="s3w_w_eye_r" fill="#1F2A44" cx="176" cy="182" r="5" />
+      <path id="s3w_w_smile" fill="#1F2A44" d="M 148,196 Q 160,208 172,196 Q 160,202 148,196 Z" />
+      <circle id="s3w_w_cheek" fill="#FF6B5B" fill-opacity="0.35" cx="188" cy="194" r="7" />
+      <rect id="s3w_w_badge" fill="#FFC53D" x="122" y="360" width="76" height="40" rx="12" />
+    </g>
+  </g>
+</svg>
+
+  <div class="lbl" id="s3_api" style="left:490px;top:1056px;width:100px;height:40px;line-height:40px;font-size:32px">API</div>
+  <svg id="s3c" class="abs" style="left:700px;top:1220px;width:280px;height:392px" xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+  <g id="s3c_customer_layer">
+    <g id="s3c_customer">
+      <ellipse id="s3c_cust_shadow" fill="#1F2A44" fill-opacity="0.12" cx="150" cy="405" rx="90" ry="12" />
+      <path id="s3c_cust_body" fill="#1FB5A8" d="M 70,400 C 70,250 100,210 150,210 C 200,210 230,250 230,400 Z" />
+      <path id="s3c_cust_arm" fill="#1FB5A8" d="M 200,250 C 250,230 262,190 250,160 L 268,152 C 286,196 264,252 210,280 Z" />
+      <circle id="s3c_cust_hand" fill="#F4B58A" cx="258" cy="150" r="16" />
+      <rect id="s3c_cust_neck" fill="#E09A6E" x="136" y="186" width="28" height="30" />
+      <circle id="s3c_cust_head" fill="#F4B58A" cx="150" cy="150" r="46" />
+      <path id="s3c_cust_hair" fill="#1F2A44" d="M 102,146 C 100,90 200,88 198,144 C 180,120 130,116 102,146 Z" />
+      <circle id="s3c_cust_eye_l" fill="#1F2A44" cx="134" cy="156" r="5" />
+      <circle id="s3c_cust_eye_r" fill="#1F2A44" cx="166" cy="156" r="5" />
+      <path id="s3c_cust_smile" fill="#1F2A44" d="M 138,170 Q 150,182 162,170 Q 150,176 138,170 Z" />
+      <circle id="s3c_cust_cheek" fill="#FF6B5B" fill-opacity="0.35" cx="178" cy="168" r="7" />
+    </g>
+  </g>
+</svg>
+
+  <svg id="s3tk" class="abs" style="left:860px;top:1180px;width:110px;height:137px" xmlns="http://www.w3.org/2000/svg" width="160" height="200" viewBox="0 0 160 200">
+  <g id="s3tk_ticket_layer">
+    <path id="s3tk_ticket" fill="#FFFFFF" d="M 20,10 L 140,10 L 140,180 L 120,192 L 100,180 L 80,192 L 60,180 L 40,192 L 20,180 Z" />
+    <rect id="s3tk_ticket_line_0" fill="#FF6B5B" x="38" y="40" width="84" height="12" rx="6" />
+    <rect id="s3tk_ticket_line_1" fill="#D9DEE8" x="38" y="70" width="60" height="12" rx="6" />
+    <rect id="s3tk_ticket_line_2" fill="#D9DEE8" x="38" y="100" width="84" height="12" rx="6" />
+    <rect id="s3tk_ticket_line_3" fill="#D9DEE8" x="38" y="130" width="60" height="12" rx="6" />
+  </g>
+</svg>
+
+  <div class="pill" id="s3_p1" style="left:380px;top:420px;background:#1FB5A8">PEDIDO →</div>
+  <div class="pill" id="s3_p2" style="left:380px;top:420px;background:#FF6B5B;opacity:0">← RESPUESTA</div>
+  <div class="cap small" id="s3_t2" style="top:1680px">Lleva tu <b>pedido</b> a la cocina…</div>
+  <div class="cap small" id="s3_t3" style="top:1680px;opacity:0">…y te trae la <b>respuesta</b>. Sin que veas cómo se cocina.</div>
+</div>
+<div id="s4" class="scene" style="background:#E8F7F5">
+  <div class="cap mid" id="s4_t1" style="top:120px">Ejemplo real:<br/>tu app del <span class="hl2">tiempo</span></div>
+  <div class="rail" style="left:533px;top:640px;height:560px"></div>
+  <svg id="s4wx" class="abs" style="left:330px;top:340px;width:420px;height:385px" xmlns="http://www.w3.org/2000/svg" width="360" height="330" viewBox="0 0 360 330">
+  <g id="s4wx_weather_layer">
+    <g id="s4wx_weather">
+      <g id="s4wx_wx_sun">
+        <rect id="s4wx_wx_ray_0" transform="translate(140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_1" transform="matrix(0.809 0.5878 -0.5878 0.809 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_2" transform="matrix(0.309 0.9511 -0.9511 0.309 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_3" transform="matrix(-0.309 0.9511 -0.9511 -0.309 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_4" transform="matrix(-0.809 0.5878 -0.5878 -0.809 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_5" transform="matrix(-1 0 0 -1 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_6" transform="matrix(-0.809 -0.5878 0.5878 -0.809 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_7" transform="matrix(-0.309 -0.9511 0.9511 -0.309 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_8" transform="matrix(0.309 -0.9511 0.9511 0.309 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <rect id="s4wx_wx_ray_9" transform="matrix(0.809 -0.5878 0.5878 0.809 140 150)" fill="#FFC53D" x="-8" y="-118" width="16" height="34" rx="8" />
+        <circle id="s4wx_wx_sun_core" fill="#FFC53D" cx="140" cy="150" r="72" />
+      </g>
+      <path id="s4wx_wx_cloud" fill="#FFFFFF" d="M 150,300 C 110,300 104,246 146,242 C 150,200 214,190 230,230 C 262,210 310,230 300,268 C 330,272 330,300 300,300 Z" />
+    </g>
+  </g>
+</svg>
+
+  <div class="lbl" id="s4_l1" style="left:240px;top:720px;width:600px;font-size:36px">Servicio meteorológico</div>
+  <svg id="s4ph" class="abs" style="left:390px;top:1150px;width:300px;height:533px" xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640">
+  <g id="s4ph_phone_layer">
+    <g id="s4ph_phone">
+      <rect id="s4ph_ph_body" fill="#1F2A44" x="20" y="20" width="320" height="600" rx="48" />
+      <rect id="s4ph_ph_screen" fill="#FFF6E9" x="38" y="46" width="284" height="548" rx="34" />
+      <rect id="s4ph_ph_notch" fill="#1F2A44" x="140" y="54" width="80" height="16" rx="8" />
+      <rect id="s4ph_ph_app_0" fill="#FF6B5B" x="70" y="110" width="62" height="62" rx="18" />
+      <rect id="s4ph_ph_app_1" fill="#1FB5A8" x="152" y="110" width="62" height="62" rx="18" />
+      <rect id="s4ph_ph_app_2" fill="#FFC53D" x="234" y="110" width="62" height="62" rx="18" />
+      <rect id="s4ph_ph_app_3" fill="#8E7CF0" x="70" y="202" width="62" height="62" rx="18" />
+      <rect id="s4ph_ph_app_4" fill="#1FB5A8" x="152" y="202" width="62" height="62" rx="18" />
+      <rect id="s4ph_ph_app_5" fill="#FF6B5B" x="234" y="202" width="62" height="62" rx="18" />
+      <rect id="s4ph_ph_app_6" fill="#8E7CF0" x="70" y="294" width="62" height="62" rx="18" />
+      <rect id="s4ph_ph_app_7" fill="#FFC53D" x="152" y="294" width="62" height="62" rx="18" />
+      <rect id="s4ph_ph_app_8" fill="#FF6B5B" x="234" y="294" width="62" height="62" rx="18" />
+    </g>
+  </g>
+</svg>
+
+  <div class="pill" id="s4_q" style="left:340px;top:1000px;background:#1F2A44">¿Tiempo en Madrid?</div>
+  <div class="pill" id="s4_a" style="left:360px;top:860px;background:#FF6B5B;opacity:0">22 °C · Soleado</div>
+  <div class="lbl" id="s4_on" style="left:390px;top:1330px;width:300px;font-size:96px;opacity:0">22°</div>
+  <div class="cap small" id="s4_t2" style="top:1720px">La app <b>pregunta</b> por la API… y la API <b>responde</b>.</div>
+</div>
+<div id="s5" class="scene">
+  <div class="cap mid" id="s5_t1" style="top:150px">Hay APIs <span class="hl">por todas partes</span></div>
+  <div class="spoke" style="left:540px;top:953px;width:330px;transform:rotate(-127deg)"></div>
+  <div class="spoke" style="left:540px;top:953px;width:330px;transform:rotate(-53deg)"></div>
+  <div class="spoke" style="left:540px;top:953px;width:330px;transform:rotate(127deg)"></div>
+  <div class="spoke" style="left:540px;top:953px;width:330px;transform:rotate(53deg)"></div>
+  <div id="s5_hub" style="position:absolute;left:420px;top:840px;width:240px;height:240px;border-radius:50%;background:#FF6B5B;color:#fff;font-size:72px;font-weight:900;display:flex;align-items:center;justify-content:center">API</div>
+  <svg id="s5i0" class="abs s5icon" style="left:140px;top:420px;width:240px;height:240px" xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="s5i0_pin_layer">
+    <path id="s5i0_pin" fill="#FF6B5B" d="M 100,186 C 60,130 44,104 44,80 C 44,46 70,22 100,22 C 130,22 156,46 156,80 C 156,104 140,130 100,186 Z" />
+    <circle id="s5i0_pin_hole" fill="#FFF6E9" cx="100" cy="80" r="24" />
+  </g>
+</svg>
+<div class="lbl s5lbl" style="left:80px;top:670px;width:360px">Mapas</div><svg id="s5i1" class="abs s5icon" style="left:700px;top:420px;width:240px;height:240px" xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="s5i1_card_layer">
+    <rect id="s5i1_card" fill="#1FB5A8" x="20" y="50" width="160" height="104" rx="16" />
+    <rect id="s5i1_card_band" fill="#1F2A44" x="20" y="72" width="160" height="20" />
+    <rect id="s5i1_card_chip" fill="#FFC53D" x="38" y="108" width="34" height="26" rx="6" />
+  </g>
+</svg>
+<div class="lbl s5lbl" style="left:640px;top:670px;width:360px">Pagos</div><svg id="s5i2" class="abs s5icon" style="left:140px;top:1150px;width:240px;height:240px" xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="s5i2_lock_layer">
+    <path id="s5i2_lock_shackle" fill="#1F2A44" d="M 62,96 L 62,70 C 62,22 138,22 138,70 L 138,96 L 116,96 L 116,70 C 116,48 84,48 84,70 L 84,96 Z" />
+    <rect id="s5i2_lock_body" fill="#8E7CF0" x="42" y="90" width="116" height="90" rx="18" />
+    <circle id="s5i2_lock_key" fill="#1F2A44" cx="100" cy="128" r="12" />
+  </g>
+</svg>
+<div class="lbl s5lbl" style="left:80px;top:1400px;width:360px">Iniciar sesión</div><svg id="s5i3" class="abs s5icon" style="left:700px;top:1150px;width:240px;height:240px" xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="s5i3_chat_layer">
+    <path id="s5i3_chat" fill="#FFC53D" d="M 40,40 L 160,40 C 176,40 184,48 184,64 L 184,124 C 184,140 176,148 160,148 L 92,148 L 52,178 L 60,148 L 40,148 C 24,148 16,140 16,124 L 16,64 C 16,48 24,40 40,40 Z" />
+    <circle id="s5i3_chat_dot_0" fill="#1F2A44" cx="64" cy="94" r="10" />
+    <circle id="s5i3_chat_dot_1" fill="#1F2A44" cx="100" cy="94" r="10" />
+    <circle id="s5i3_chat_dot_2" fill="#1F2A44" cx="136" cy="94" r="10" />
+  </g>
+</svg>
+<div class="lbl s5lbl" style="left:640px;top:1400px;width:360px">Mensajes</div>
+  <div class="cap small" id="s5_t2" style="top:1700px">Pagar, ver un mapa, iniciar sesión…<br/>siempre hay un camarero.</div>
+</div>
+<div id="s6" class="scene" style="background:#1F2A44;color:#FFF6E9">
+  <div class="blob" id="s6_blob" style="left:190px;top:420px;width:700px;height:700px;background:#FFC53D;opacity:.9"></div>
+  <svg id="s6w" class="abs" style="left:330px;top:480px;width:430px;height:618px" xmlns="http://www.w3.org/2000/svg" width="370" height="460" viewBox="0 0 370 460">
+  <g id="s6w_waiter_layer">
+    <g id="s6w_waiter">
+      <ellipse id="s6w_w_shadow" fill="#1F2A44" fill-opacity="0.12" cx="160" cy="445" rx="95" ry="12" />
+      <path id="s6w_w_body" fill="#1F2A44" d="M 80,440 C 80,280 110,240 160,240 C 210,240 240,280 240,440 Z" />
+      <path id="s6w_w_shirt" fill="#FFFFFF" d="M 140,242 L 180,242 L 172,330 L 148,330 Z" />
+      <path id="s6w_w_bowtie" fill="#FF6B5B" d="M 140,248 L 160,258 L 180,248 L 180,270 L 160,260 L 140,270 Z" />
+      <rect id="s6w_w_apron" fill="#FFFFFF" x="104" y="340" width="112" height="96" rx="10" />
+      <path id="s6w_w_arm" fill="#1F2A44" d="M 230,280 C 270,270 290,240 292,214 L 310,214 C 310,256 284,296 236,310 Z" />
+      <circle id="s6w_w_hand" fill="#F4B58A" cx="300" cy="206" r="15" />
+      <g id="s6w_w_tray">
+        <ellipse id="s6w_w_tray_plate" fill="#D9DEE8" cx="290" cy="192" rx="56" ry="10" />
+        <path id="s6w_w_cloche" fill="#FFC53D" d="M 252,186 C 252,150 328,150 328,186 Z" />
+        <circle id="s6w_w_cloche_knob" fill="#FFC53D" cx="290" cy="152" r="6" />
+      </g>
+      <rect id="s6w_w_neck" fill="#E09A6E" x="146" y="214" width="28" height="30" />
+      <circle id="s6w_w_head" fill="#F4B58A" cx="160" cy="176" r="46" />
+      <path id="s6w_w_hair" fill="#5A3A2E" d="M 112,172 C 110,116 210,114 208,170 C 190,146 140,142 112,172 Z" />
+      <circle id="s6w_w_eye_l" fill="#1F2A44" cx="144" cy="182" r="5" />
+      <circle id="s6w_w_eye_r" fill="#1F2A44" cx="176" cy="182" r="5" />
+      <path id="s6w_w_smile" fill="#1F2A44" d="M 148,196 Q 160,208 172,196 Q 160,202 148,196 Z" />
+      <circle id="s6w_w_cheek" fill="#FF6B5B" fill-opacity="0.35" cx="188" cy="194" r="7" />
+      <rect id="s6w_w_badge" fill="#FFC53D" x="122" y="360" width="76" height="40" rx="12" />
+    </g>
+  </g>
+</svg>
+
+  <div class="lbl" id="s6_api" style="left:461px;top:940px;width:110px;height:46px;line-height:46px;font-size:38px;color:#1F2A44">API</div>
+  <div class="cap big" id="s6_t1" style="top:150px">API =<br/><span style="color:#FFC53D">el camarero</span></div>
+  <div class="cap small" id="s6_t2" style="top:1240px">Tú <span style="color:#1FB5A8">pides</span>.<br/>Otra app <span style="color:#FF6B5B">responde</span>.<br/>Nadie entra en la cocina.</div>
+</div>
+<div class="progress" id="progress"></div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+const W = {"s1": [0, 6], "s2": [6, 14], "s3": [14, 24], "s4": [24, 33], "s5": [33, 40], "s6": [40, 45]};
+for (const [id, [a, b]] of Object.entries(W)) {
+  tl.set('#' + id, { opacity: 0 }, 0);
+  tl.to('#' + id, { opacity: 1, duration: 0.35, ease: 'power1.out' }, a);
+  if (b < 45) tl.to('#' + id, { opacity: 0, duration: 0.35, ease: 'power1.in' }, b - 0.35);
+}
+tl.fromTo('#progress', { scaleX: 0 }, { scaleX: 1, duration: 45, ease: 'none' }, 0);
+// S1 hook
+tl.from('#s1_t1', { y: -80, opacity: 0, duration: 0.7, ease: 'back.out(2)' }, 0.2);
+tl.from('#s1ph', { y: 300, opacity: 0, duration: 0.8, ease: 'back.out(1.4)' }, 0.6);
+tl.from('#s1_blob', { scale: 0, duration: 1, ease: 'power2.out' }, 0.4);
+for (let i = 0; i < 9; i++) {
+  tl.from('#s1ph_ph_app_' + i, { scale: 0, transformOrigin: '50% 50%', duration: 0.35, ease: 'back.out(3)' }, 1.3 + i * 0.08);
+  tl.to('#s1ph_ph_app_' + i, { y: -14, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 3.2 + (i % 3) * 0.15);
+}
+tl.from('#s1_t2', { y: 40, opacity: 0, duration: 0.5 }, 2.4);
+// S2 restaurant
+tl.from('#s2_t1', { y: -60, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 6.2);
+tl.from('#s2k', { scale: 0.6, opacity: 0, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(1.6)' }, 6.6);
+tl.from('#s2_l1', { opacity: 0, duration: 0.4 }, 7.2);
+tl.from('#s2c', { x: -300, opacity: 0, duration: 0.7, ease: 'power3.out' }, 7.6);
+tl.from('#s2_l2', { opacity: 0, duration: 0.4 }, 8.2);
+tl.from('#s2_t2', { opacity: 0, y: 30, duration: 0.5 }, 8.3);
+tl.to('#s2c', { x: 120, duration: 0.5, ease: 'power2.in' }, 10.6);
+tl.from('#s2_no', { scale: 0, rotation: -12, duration: 0.45, ease: 'back.out(3)' }, 11.0);
+tl.to('#s2c', { x: 0, duration: 0.5, ease: 'power2.out' }, 11.2);
+tl.to('#s2_t2', { opacity: 0, duration: 0.3 }, 10.8);
+tl.to('#s2_t3', { opacity: 1, duration: 0.4 }, 11.1);
+tl.to('#s2_no', { x: 8, duration: 0.06, yoyo: true, repeat: 7 }, 11.5);
+// S3 waiter = API
+tl.from('#s3_t1', { y: -60, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 14.2);
+tl.from('#s3w, #s3_api', { y: 400, opacity: 0, duration: 0.8, ease: 'back.out(1.3)' }, 14.6);
+tl.from('#s3_api', { scale: 0, duration: 0.4, ease: 'back.out(3)' }, 15.4);
+tl.from('#s3_t2', { opacity: 0, y: 30, duration: 0.5 }, 15.8);
+// ticket travels customer -> kitchen
+tl.from('#s3_p1', { opacity: 0, x: -40, duration: 0.4 }, 16.4);
+tl.to('#s3tk', { x: -500, y: -300, duration: 1.0, ease: 'power2.inOut' }, 16.6);
+tl.to('#s3tk', { x: -700, y: -820, scale: 0.6, duration: 1.0, ease: 'power2.inOut' }, 17.7);
+tl.to('#s3tk', { opacity: 0, duration: 0.3 }, 18.6);
+tl.to('#s3k', { scale: 1.06, transformOrigin: '50% 50%', duration: 0.2, yoyo: true, repeat: 3 }, 18.8);
+// dish returns kitchen -> customer
+tl.to('#s3_p1', { opacity: 0, duration: 0.3 }, 19.6);
+tl.to('#s3_p2', { opacity: 1, duration: 0.3 }, 19.8);
+tl.to('#s3_t2', { opacity: 0, duration: 0.3 }, 19.8);
+tl.to('#s3_t3', { opacity: 1, duration: 0.4 }, 20.0);
+tl.to('#s3w, #s3_api', { x: 120, y: 60, duration: 1.2, ease: 'power2.inOut' }, 20.3);
+tl.to('#s3c', { y: -20, duration: 0.2, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 21.6);
+// S4 weather example
+tl.from('#s4_t1', { y: -60, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 24.2);
+tl.from('#s4ph', { y: 400, duration: 0.7, ease: 'back.out(1.4)' }, 24.5);
+tl.from('#s4wx, #s4_l1', { scale: 0.5, opacity: 0, duration: 0.7, ease: 'back.out(1.6)' }, 25.0);
+tl.fromTo('#s4_q', { x: 0, y: 0, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.3 }, 26.0);
+tl.to('#s4_q', { y: -260, duration: 1.4, ease: 'power2.inOut' }, 26.3);
+tl.to('#s4_q', { opacity: 0, duration: 0.3 }, 27.6);
+tl.to('#s4wx_wx_sun', { rotation: 30, transformOrigin: '140px 150px', duration: 1.0, ease: 'power1.inOut' }, 27.6);
+tl.fromTo('#s4_a', { x: 0, y: 0, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.3 }, 28.4);
+tl.to('#s4_a', { y: 300, duration: 1.4, ease: 'power2.inOut' }, 28.7);
+tl.to('#s4_a', { opacity: 0, duration: 0.3 }, 30.0);
+tl.to('#s4_on', { opacity: 1, scale: 1.2, duration: 0.4, ease: 'back.out(3)' }, 30.1);
+tl.to('#s4ph_ph_screen', { fill: '#FFE7A8', duration: 0.4 }, 30.1);
+for (let i = 0; i < 9; i++) tl.to('#s4ph_ph_app_' + i, { opacity: 0, duration: 0.25 }, 29.9);
+tl.from('#s4_t2', { opacity: 0, y: 30, duration: 0.5 }, 26.0);
+// S5 everywhere
+tl.from('#s5_t1', { y: -60, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 33.2);
+tl.from('#s5_hub', { scale: 0, duration: 0.6, ease: 'back.out(2)' }, 33.5);
+tl.from('.spoke', { scaleX: 0, duration: 0.5, stagger: 0.15 }, 34.0);
+tl.from('.s5icon', { scale: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.2, ease: 'back.out(2.5)' }, 34.2);
+tl.from('.s5lbl', { opacity: 0, y: 20, duration: 0.4, stagger: 0.2 }, 34.4);
+tl.to('#s5_hub', { scale: 1.1, duration: 0.3, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 35.4);
+tl.from('#s5_t2', { opacity: 0, y: 30, duration: 0.5 }, 35.6);
+// S6 recap
+tl.from('#s6_blob', { scale: 0, duration: 0.7, ease: 'back.out(1.5)' }, 40.2);
+tl.from('#s6w, #s6_api', { y: 300, opacity: 0, duration: 0.7, ease: 'back.out(1.4)' }, 40.4);
+tl.from('#s6_t1', { y: -60, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 40.6);
+tl.from('#s6_t2', { opacity: 0, y: 40, duration: 0.6 }, 41.4);
+tl.to('#s6w_w_tray', { y: -12, duration: 0.3, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 42.2);
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

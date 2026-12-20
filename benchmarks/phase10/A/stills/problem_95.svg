@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <title>NODO spot</title>
+  <rect id="__background__" x="0" y="0" width="540" height="960" fill="#2a1830" />
+  <g id="bg" data-layer="true" />
+  <g id="stage" data-layer="true">
+    <g id="junk">
+      <rect id="junk_0" transform="matrix(0.8665 0.4992 -0.4992 0.8665 163.4486 -31.17)" fill="#ff6b5b" opacity="1" x="80" y="260" width="120" height="60" rx="6" />
+      <rect id="junk_1" transform="matrix(0.8096 -0.587 0.587 0.8096 -78.4374 288.2001)" fill="#7a6cff" opacity="1" x="330" y="220" width="150" height="90" rx="6" />
+      <rect id="junk_2" transform="matrix(0.6164 0.7874 -0.7874 0.6164 449.1272 58.0315)" fill="#ffd24a" opacity="1" x="120" y="420" width="90" height="140" rx="6" />
+      <rect id="junk_3" transform="matrix(0.94 -0.3411 0.3411 0.94 -119.4842 170.4671)" fill="#5b6b8c" opacity="1" x="360" y="400" width="130" height="50" rx="6" />
+      <rect id="junk_4" transform="matrix(0.2259 0.9742 -0.9742 0.2259 712.3516 343.5697)" fill="#5b6b8c" opacity="1" x="60" y="600" width="160" height="40" rx="6" />
+    </g>
+    <g id="nodo2" opacity="1">
+      <ellipse id="nodo2_shadow" fill="#000000" opacity="0.25" cx="380" cy="785.2" rx="66.3" ry="8.5" />
+      <ellipse id="nodo2_foot_l" fill="#22b48a" cx="347.7" cy="773.3" rx="20.4" ry="11.9" />
+      <ellipse id="nodo2_foot_r" fill="#22b48a" cx="412.3" cy="773.3" rx="20.4" ry="11.9" />
+      <g id="nodo2_antennae">
+        <rect id="nodo2_ant_l_bar" transform="matrix(0.8829 -0.4695 0.4695 0.8829 -246.9237 236.6431)" fill="#fff4e2" x="348.55" y="562.5" width="5.1" height="51" rx="2.55" />
+        <rect id="nodo2_ant_l_knob" fill="#ff6b5b" x="317.95" y="559.95" width="18.7" height="18.7" rx="4.25" />
+        <rect id="nodo2_ant_r_bar" transform="matrix(0.8829 0.4695 -0.4695 0.8829 335.8835 -120.1553)" fill="#fff4e2" x="406.35" y="562.5" width="5.1" height="51" rx="2.55" />
+        <rect id="nodo2_ant_r_knob" fill="#ffd24a" x="423.35" y="559.95" width="18.7" height="18.7" rx="4.25" />
+      </g>
+      <rect id="nodo2_body" fill="#3fe0b0" x="303.5" y="605" width="153" height="166.6" rx="62.9" />
+      <path id="nodo2_body_shade" fill="#22b48a" opacity="0.55" d="M305.2,707.0 C329.0,749.5 431.0,749.5 454.8,707.0 L454.8,708.7 C453.1,749.5 422.5,771.6 380.0,771.6 C337.5,771.6 306.9,749.5 305.2,708.7 Z" />
+      <ellipse id="nodo2_body_light" fill="#8af2d2" opacity="0.8" cx="340.9" cy="637.3" rx="18.7" ry="10.2" />
+      <polygon id="nodo2_emblem" fill="#fff4e2" points="380,727.4 391.9,739.3 380,751.2 368.1,739.3" />
+      <ellipse id="nodo2_arm_l" fill="#22b48a" cx="298.4" cy="705.3" rx="13.6" ry="22.1" />
+      <ellipse id="nodo2_arm_r" fill="#22b48a" cx="461.6" cy="705.3" rx="13.6" ry="22.1" />
+      <g id="nodo2_face" data-tags="face">
+        <g id="nodo2_face_eye_l" data-tags="eye">
+          <path id="nodo2_face_eye_l_sclera" fill="#ffffff" d="M 356.58 664.5 L 356.42 666.62 L 355.92 668.69 L 355.1 670.65 L 353.99 672.47 L 352.61 674.09 L 350.99 675.47 L 349.18 676.58 L 347.21 677.39 L 345.15 677.89 L 343.02 678.06 L 340.9 677.89 L 338.84 677.39 L 336.87 676.58 L 335.06 675.47 L 333.44 674.09 L 332.06 672.47 L 330.95 670.65 L 330.13 668.69 L 329.63 666.62 L 329.47 664.5 L 329.63 662.38 L 330.13 660.31 L 330.95 658.35 L 332.06 656.53 L 333.44 654.91 L 335.06 653.53 L 336.87 652.42 L 338.84 651.61 L 340.9 651.11 L 343.02 650.94 L 345.15 651.11 L 347.21 651.61 L 349.18 652.42 L 350.99 653.53 L 352.61 654.91 L 353.99 656.53 L 355.1 658.35 L 355.92 660.31 L 356.42 662.38 Z" />
+          <path id="nodo2_face_eye_l_iris" fill="#151a2e" d="M 351.43 664.5 L 351.33 665.88 L 351.02 667.23 L 350.51 668.51 L 349.83 669.69 L 348.97 670.74 L 347.97 671.64 L 346.84 672.36 L 345.62 672.89 L 344.34 673.22 L 343.02 673.33 L 341.71 673.22 L 340.43 672.89 L 339.21 672.36 L 338.08 671.64 L 337.08 670.74 L 336.22 669.69 L 335.54 668.51 L 335.03 667.23 L 334.72 665.88 L 334.62 664.5 L 334.72 663.12 L 335.03 661.77 L 335.54 660.49 L 336.22 659.31 L 337.08 658.26 L 338.08 657.36 L 339.21 656.64 L 340.43 656.11 L 341.71 655.78 L 343.02 655.67 L 344.34 655.78 L 345.62 656.11 L 346.84 656.64 L 347.97 657.36 L 348.97 658.26 L 349.83 659.31 L 350.51 660.49 L 351.02 661.77 L 351.33 663.12 Z" />
+          <ellipse id="nodo2_face_eye_l_pupil" fill="#05070f" cx="343.025" cy="664.5" rx="4.203" ry="4.623" />
+          <ellipse id="nodo2_face_eye_l_glint" fill="#ffffff" cx="345.967" cy="661.138" rx="3.254" ry="3.254" />
+        </g>
+        <path id="nodo2_face_brow_l" data-tags="brow" fill="#151a2e" d="M 332.89 623.28 L 352.31 619.86 L 353.16 624.72 L 333.74 628.14 Z" />
+        <ellipse id="nodo2_face_cheek_l" data-tags="cheek" fill="#ff6b5b" opacity="0.25" cx="330.7" cy="684.22" rx="9.86" ry="6.162" />
+        <g id="nodo2_face_eye_r" data-tags="eye">
+          <path id="nodo2_face_eye_r_sclera" fill="#ffffff" d="M 430.53 664.5 L 430.37 666.62 L 429.87 668.69 L 429.05 670.65 L 427.94 672.47 L 426.56 674.09 L 424.94 675.47 L 423.13 676.58 L 421.16 677.39 L 419.1 677.89 L 416.98 678.06 L 414.85 677.89 L 412.79 677.39 L 410.82 676.58 L 409.01 675.47 L 407.39 674.09 L 406.01 672.47 L 404.9 670.65 L 404.08 668.69 L 403.58 666.62 L 403.42 664.5 L 403.58 662.38 L 404.08 660.31 L 404.9 658.35 L 406.01 656.53 L 407.39 654.91 L 409.01 653.53 L 410.82 652.42 L 412.79 651.61 L 414.85 651.11 L 416.98 650.94 L 419.1 651.11 L 421.16 651.61 L 423.13 652.42 L 424.94 653.53 L 426.56 654.91 L 427.94 656.53 L 429.05 658.35 L 429.87 660.31 L 430.37 662.38 Z" />
+          <path id="nodo2_face_eye_r_iris" fill="#151a2e" d="M 425.38 664.5 L 425.28 665.88 L 424.97 667.23 L 424.46 668.51 L 423.78 669.69 L 422.92 670.74 L 421.92 671.64 L 420.79 672.36 L 419.57 672.89 L 418.29 673.22 L 416.98 673.33 L 415.66 673.22 L 414.38 672.89 L 413.16 672.36 L 412.03 671.64 L 411.03 670.74 L 410.17 669.69 L 409.49 668.51 L 408.98 667.23 L 408.67 665.88 L 408.57 664.5 L 408.67 663.12 L 408.98 661.77 L 409.49 660.49 L 410.17 659.31 L 411.03 658.26 L 412.03 657.36 L 413.16 656.64 L 414.38 656.11 L 415.66 655.78 L 416.98 655.67 L 418.29 655.78 L 419.57 656.11 L 420.79 656.64 L 421.92 657.36 L 422.92 658.26 L 423.78 659.31 L 424.46 660.49 L 424.97 661.77 L 425.28 663.12 Z" />
+          <ellipse id="nodo2_face_eye_r_pupil" fill="#05070f" cx="416.975" cy="664.5" rx="4.203" ry="4.623" />
+          <ellipse id="nodo2_face_eye_r_glint" fill="#ffffff" cx="419.917" cy="661.138" rx="3.254" ry="3.254" />
+        </g>
+        <path id="nodo2_face_brow_r" data-tags="brow" fill="#151a2e" d="M 407.69 619.86 L 427.11 623.28 L 426.26 628.14 L 406.84 624.72 Z" />
+        <ellipse id="nodo2_face_cheek_r" data-tags="cheek" fill="#ff6b5b" opacity="0.25" cx="429.3" cy="684.22" rx="9.86" ry="6.162" />
+        <g id="nodo2_face_mouth" data-tags="mouth">
+          <path id="nodo2_face_mouth_cavity" fill="#5a2027" d="M 386.21 701.45 L 386.14 702.72 L 385.91 703.96 L 385.53 705.14 L 385.03 706.23 L 384.39 707.2 L 383.65 708.03 L 382.82 708.7 L 381.92 709.19 L 380.97 709.48 L 380 709.58 L 379.03 709.48 L 378.08 709.19 L 377.18 708.7 L 376.35 708.03 L 375.61 707.2 L 374.97 706.23 L 374.47 705.14 L 374.09 703.96 L 373.86 702.72 L 373.79 701.45 L 373.86 700.18 L 374.09 698.94 L 374.47 697.76 L 374.97 696.67 L 375.61 695.7 L 376.35 694.87 L 377.18 694.2 L 378.08 693.71 L 379.03 693.42 L 380 693.32 L 380.97 693.42 L 381.92 693.71 L 382.82 694.2 L 383.65 694.87 L 384.39 695.7 L 385.03 696.67 L 385.53 697.76 L 385.91 698.94 L 386.14 700.18 Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="typography" data-layer="true">
+    <text id="p_a" fill="#fff4e2" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="50" font-weight="800" text-anchor="middle" x="270" y="130">Valid XML.</text>
+    <text id="p_b" fill="#ff6b5b" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="50" font-weight="800" text-anchor="middle" x="270" y="190">Broken art.</text>
+  </g>
+  <g id="__transitions_layer__" data-layer="true">
+    <g id="__transition_t_prob__" data-tags="transition">
+      <circle id="__tr_t_prob_accent__" fill="#3fe0b0" opacity="0.92" cx="270" cy="480" r="375.97" />
+      <circle id="__tr_t_prob_main__" fill="#151a2e" cx="270" cy="480" r="357.97" />
+    </g>
+  </g>
+</svg>

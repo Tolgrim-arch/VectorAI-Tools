@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="460" viewBox="0 0 370 460">
+  <g id="waiter_layer" data-layer="true">
+    <g id="waiter">
+      <ellipse id="w_shadow" fill="#1F2A44" fill-opacity="0.12" cx="160" cy="445" rx="95" ry="12" />
+      <path id="w_body" fill="#1F2A44" d="M 80,440 C 80,280 110,240 160,240 C 210,240 240,280 240,440 Z" />
+      <path id="w_shirt" fill="#FFFFFF" d="M 140,242 L 180,242 L 172,330 L 148,330 Z" />
+      <path id="w_bowtie" fill="#FF6B5B" d="M 140,248 L 160,258 L 180,248 L 180,270 L 160,260 L 140,270 Z" />
+      <rect id="w_apron" fill="#FFFFFF" x="104" y="340" width="112" height="96" rx="10" />
+      <path id="w_arm" fill="#1F2A44" d="M 230,280 C 270,270 290,240 292,214 L 310,214 C 310,256 284,296 236,310 Z" />
+      <circle id="w_hand" fill="#F4B58A" cx="300" cy="206" r="15" />
+      <g id="w_tray">
+        <ellipse id="w_tray_plate" fill="#D9DEE8" cx="290" cy="192" rx="56" ry="10" />
+        <path id="w_cloche" fill="#FFC53D" d="M 252,186 C 252,150 328,150 328,186 Z" />
+        <circle id="w_cloche_knob" fill="#FFC53D" cx="290" cy="152" r="6" />
+      </g>
+      <rect id="w_neck" fill="#E09A6E" x="146" y="214" width="28" height="30" />
+      <circle id="w_head" fill="#F4B58A" cx="160" cy="176" r="46" />
+      <path id="w_hair" fill="#5A3A2E" d="M 112,172 C 110,116 210,114 208,170 C 190,146 140,142 112,172 Z" />
+      <circle id="w_eye_l" fill="#1F2A44" cx="144" cy="182" r="5" />
+      <circle id="w_eye_r" fill="#1F2A44" cx="176" cy="182" r="5" />
+      <path id="w_smile" fill="#1F2A44" d="M 148,196 Q 160,208 172,196 Q 160,202 148,196 Z" />
+      <circle id="w_cheek" fill="#FF6B5B" fill-opacity="0.35" cx="188" cy="194" r="7" />
+      <rect id="w_badge" fill="#FFC53D" x="122" y="360" width="76" height="40" rx="12" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <title>NODO spot</title>
+  <rect id="__background__" x="0" y="0" width="540" height="960" fill="#151a2e" />
+  <g id="bg" data-layer="true" />
+  <g id="stage" data-layer="true">
+    <g id="nodo">
+      <ellipse id="nodo_shadow" fill="#000000" opacity="0.25" cx="270" cy="656.8" rx="109.2" ry="14" />
+      <ellipse id="nodo_foot_l" fill="#22b48a" cx="216.8" cy="637.2" rx="33.6" ry="19.6" />
+      <ellipse id="nodo_foot_r" fill="#22b48a" cx="323.2" cy="637.2" rx="33.6" ry="19.6" />
+      <g id="nodo_antennae">
+        <rect id="nodo_ant_l_bar" transform="matrix(0.8829 -0.4695 0.4695 0.8829 -149.5499 148.1881)" fill="#22b48a" x="218.2" y="290" width="8.4" height="84" rx="4.2" />
+        <rect id="nodo_ant_l_knob" fill="#ff6b5b" x="167.8" y="285.8" width="30.8" height="30.8" rx="7" />
+        <rect id="nodo_ant_r_bar" transform="matrix(0.8829 0.4695 -0.4695 0.8829 212.7582 -105.3266)" fill="#22b48a" x="313.4" y="290" width="8.4" height="84" rx="4.2" />
+        <rect id="nodo_ant_r_knob" fill="#ffd24a" x="341.4" y="285.8" width="30.8" height="30.8" rx="7" />
+      </g>
+      <rect id="nodo_body" fill="#3fe0b0" x="144" y="360" width="252" height="274.4" rx="103.6" />
+      <path id="nodo_body_shade" fill="#22b48a" opacity="0.55" d="M146.8,528.0 C186.0,598.0 354.0,598.0 393.2,528.0 L393.2,530.8 C390.4,598.0 340.0,634.4 270.0,634.4 C200.0,634.4 149.60000000000002,598.0 146.8,530.8 Z" />
+      <ellipse id="nodo_body_light" fill="#8af2d2" opacity="0.8" cx="205.6" cy="413.2" rx="30.8" ry="16.8" />
+      <polygon id="nodo_emblem" fill="#fff4e2" points="270,561.6 289.6,581.2 270,600.8 250.4,581.2" />
+      <ellipse id="nodo_arm_l" fill="#22b48a" cx="135.6" cy="525.2" rx="22.4" ry="36.4" />
+      <ellipse id="nodo_arm_r" fill="#22b48a" cx="404.4" cy="525.2" rx="22.4" ry="36.4" />
+      <g id="nodo_face" data-tags="face">
+        <g id="nodo_face_eye_l" data-tags="eye">
+          <path id="nodo_face_eye_l_sclera" fill="#ffffff" d="M 231.43 458 L 231.16 461.49 L 230.34 464.9 L 229 468.14 L 227.17 471.13 L 224.89 473.79 L 222.23 476.07 L 219.24 477.9 L 216 479.24 L 212.59 480.06 L 209.1 480.33 L 205.61 480.06 L 202.2 479.24 L 198.96 477.9 L 195.97 476.07 L 193.31 473.79 L 191.03 471.13 L 189.2 468.14 L 187.86 464.9 L 187.04 461.49 L 186.77 458 L 187.04 454.51 L 187.86 451.1 L 189.2 447.86 L 191.03 444.87 L 193.31 442.21 L 195.97 439.93 L 198.96 438.1 L 202.2 436.76 L 205.61 435.94 L 209.1 435.67 L 212.59 435.94 L 216 436.76 L 219.24 438.1 L 222.23 439.93 L 224.89 442.21 L 227.17 444.87 L 229 447.86 L 230.34 451.1 L 231.16 454.51 Z" />
+          <path id="nodo_face_eye_l_iris" fill="#151a2e" d="M 222.94 456.48 L 222.77 458.75 L 222.27 460.97 L 221.44 463.07 L 220.3 465.02 L 218.89 466.75 L 217.24 468.24 L 215.39 469.43 L 213.38 470.3 L 211.27 470.83 L 209.1 471.01 L 206.93 470.83 L 204.82 470.3 L 202.81 469.43 L 200.96 468.24 L 199.31 466.75 L 197.9 465.02 L 196.76 463.07 L 195.93 460.97 L 195.43 458.75 L 195.26 456.48 L 195.43 454.2 L 195.93 451.98 L 196.76 449.88 L 197.9 447.93 L 199.31 446.2 L 200.96 444.71 L 202.81 443.52 L 204.82 442.65 L 206.93 442.12 L 209.1 441.94 L 211.27 442.12 L 213.38 442.65 L 215.39 443.52 L 217.24 444.71 L 218.89 446.2 L 220.3 447.93 L 221.44 449.88 L 222.27 451.98 L 222.77 454.2 Z" />
+          <ellipse id="nodo_face_eye_l_pupil" fill="#05070f" cx="209.1" cy="456.475" rx="6.922" ry="7.615" />
+          <ellipse id="nodo_face_eye_l_glint" fill="#ffffff" cx="213.946" cy="450.937" rx="5.359" ry="5.359" />
+        </g>
+        <path id="nodo_face_brow_l" data-tags="brow" fill="#151a2e" d="M 192.52 403.59 L 224.83 400.2 L 225.68 408.27 L 193.37 411.67 Z" />
+        <ellipse id="nodo_face_cheek_l" data-tags="cheek" fill="#ff6b5b" opacity="0.55" cx="188.8" cy="490.48" rx="16.24" ry="10.15" />
+        <g id="nodo_face_eye_r" data-tags="eye">
+          <path id="nodo_face_eye_r_sclera" fill="#ffffff" d="M 353.23 458 L 352.96 461.49 L 352.14 464.9 L 350.8 468.14 L 348.97 471.13 L 346.69 473.79 L 344.03 476.07 L 341.04 477.9 L 337.8 479.24 L 334.39 480.06 L 330.9 480.33 L 327.41 480.06 L 324 479.24 L 320.76 477.9 L 317.77 476.07 L 315.11 473.79 L 312.83 471.13 L 311 468.14 L 309.66 464.9 L 308.84 461.49 L 308.57 458 L 308.84 454.51 L 309.66 451.1 L 311 447.86 L 312.83 444.87 L 315.11 442.21 L 317.77 439.93 L 320.76 438.1 L 324 436.76 L 327.41 435.94 L 330.9 435.67 L 334.39 435.94 L 337.8 436.76 L 341.04 438.1 L 344.03 439.93 L 346.69 442.21 L 348.97 444.87 L 350.8 447.86 L 352.14 451.1 L 352.96 454.51 Z" />
+          <path id="nodo_face_eye_r_iris" fill="#151a2e" d="M 344.74 456.48 L 344.57 458.75 L 344.07 460.97 L 343.24 463.07 L 342.1 465.02 L 340.69 466.75 L 339.04 468.24 L 337.19 469.43 L 335.18 470.3 L 333.07 470.83 L 330.9 471.01 L 328.73 470.83 L 326.62 470.3 L 324.61 469.43 L 322.76 468.24 L 321.11 466.75 L 319.7 465.02 L 318.56 463.07 L 317.73 460.97 L 317.23 458.75 L 317.06 456.48 L 317.23 454.2 L 317.73 451.98 L 318.56 449.88 L 319.7 447.93 L 321.11 446.2 L 322.76 444.71 L 324.61 443.52 L 326.62 442.65 L 328.73 442.12 L 330.9 441.94 L 333.07 442.12 L 335.18 442.65 L 337.19 443.52 L 339.04 444.71 L 340.69 446.2 L 342.1 447.93 L 343.24 449.88 L 344.07 451.98 L 344.57 454.2 Z" />
+          <ellipse id="nodo_face_eye_r_pupil" fill="#05070f" cx="330.9" cy="456.475" rx="6.922" ry="7.615" />
+          <ellipse id="nodo_face_eye_r_glint" fill="#ffffff" cx="335.746" cy="450.937" rx="5.359" ry="5.359" />
+        </g>
+        <path id="nodo_face_brow_r" data-tags="brow" fill="#151a2e" d="M 315.17 400.2 L 347.48 403.59 L 346.63 411.67 L 314.32 408.27 Z" />
+        <ellipse id="nodo_face_cheek_r" data-tags="cheek" fill="#ff6b5b" opacity="0.55" cx="351.2" cy="490.48" rx="16.24" ry="10.15" />
+        <g id="nodo_face_mouth" data-tags="mouth">
+          <path id="nodo_face_mouth_cavity" fill="#5a2027" d="M 245.64 510.46 Q 270 515.72 294.36 510.46 C 291.92 538.96 248.08 538.96 245.64 510.46 Z" />
+          <ellipse id="nodo_face_mouth_tongue" fill="#ff6b5b" cx="270" cy="532.379" rx="12.667" ry="6.821" />
+          <path id="nodo_face_mouth_teeth" fill="#ffffff" d="M 249.54 510.94 Q 270 514.84 290.46 510.94 L 288.42 517.76 Q 270 520.69 251.58 517.76 Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="typography" data-layer="true" />
+</svg>

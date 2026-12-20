@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <title>NODO spot</title>
+  <rect id="__background__" x="0" y="0" width="540" height="960" fill="#151a2e" />
+  <g id="bg" data-layer="true" />
+  <g id="stage" data-layer="true">
+    <g id="c1" opacity="1">
+      <rect id="c1_bg" fill="#1f2642" x="50" y="200" width="440" height="104" rx="26" />
+      <rect id="c1_chip" fill="#3fe0b0" x="72" y="226" width="52" height="52" rx="14" />
+      <text id="c1_t" fill="#fff4e2" font-family="DejaVu Sans, Inter, sans-serif" font-size="27" font-weight="800" text-anchor="start" x="146" y="248">Render &gt; Observe &gt; Fix</text>
+      <text id="c1_s" fill="#aab3d6" font-family="DejaVu Sans, Inter, sans-serif" font-size="19" font-weight="600" text-anchor="start" x="146" y="280">agents check their own PNGs</text>
+    </g>
+    <g id="c2" opacity="1">
+      <rect id="c2_bg" fill="#1f2642" x="50" y="322" width="440" height="104" rx="26" />
+      <rect id="c2_chip" fill="#ff6b5b" x="72" y="348" width="52" height="52" rx="14" />
+      <text id="c2_t" fill="#fff4e2" font-family="DejaVu Sans, Inter, sans-serif" font-size="27" font-weight="800" text-anchor="start" x="146" y="370">Lineless flat art</text>
+      <text id="c2_s" fill="#aab3d6" font-family="DejaVu Sans, Inter, sans-serif" font-size="19" font-weight="600" text-anchor="start" x="146" y="402">pro style direction built in</text>
+    </g>
+    <g id="c3" opacity="1">
+      <rect id="c3_bg" fill="#1f2642" x="50" y="444" width="440" height="104" rx="26" />
+      <rect id="c3_chip" fill="#ffd24a" x="72" y="470" width="52" height="52" rx="14" />
+      <text id="c3_t" fill="#fff4e2" font-family="DejaVu Sans, Inter, sans-serif" font-size="27" font-weight="800" text-anchor="start" x="146" y="492">SVG  PNG  MP4</text>
+      <text id="c3_s" fill="#aab3d6" font-family="DejaVu Sans, Inter, sans-serif" font-size="19" font-weight="600" text-anchor="start" x="146" y="524">+ HyperFrames export</text>
+    </g>
+    <g id="nodo4" transform="matrix(0.9524 0 0 1.05 12.8571 -41.6)" opacity="1">
+      <ellipse id="nodo4_shadow" fill="#000000" opacity="0.25" cx="270" cy="849.6" rx="62.4" ry="8" />
+      <ellipse id="nodo4_foot_l" fill="#22b48a" cx="239.6" cy="838.4" rx="19.2" ry="11.2" />
+      <ellipse id="nodo4_foot_r" fill="#22b48a" cx="300.4" cy="838.4" rx="19.2" ry="11.2" />
+      <g id="nodo4_antennae" transform="matrix(0.9995 0.0324 -0.0324 0.9995 22.4013 -8.3755)">
+        <rect id="nodo4_ant_l_bar" transform="matrix(0.8829 -0.4695 0.4695 0.8829 -294.5761 194.5198)" fill="#fff4e2" x="240.4" y="640" width="4.8" height="48" rx="2.4" />
+        <rect id="nodo4_ant_l_knob" fill="#ff6b5b" x="211.6" y="637.6" width="17.6" height="17.6" rx="4" />
+        <rect id="nodo4_ant_r_bar" transform="matrix(0.8829 0.4695 -0.4695 0.8829 357.7844 -58.9949)" fill="#fff4e2" x="294.8" y="640" width="4.8" height="48" rx="2.4" />
+        <rect id="nodo4_ant_r_knob" fill="#ffd24a" x="310.8" y="637.6" width="17.6" height="17.6" rx="4" />
+      </g>
+      <rect id="nodo4_body" fill="#3fe0b0" x="198" y="680" width="144" height="156.8" rx="59.2" />
+      <path id="nodo4_body_shade" fill="#22b48a" opacity="0.55" d="M199.6,776.0 C222.0,816.0 318.0,816.0 340.4,776.0 L340.4,777.6 C338.8,816.0 310.0,836.8 270.0,836.8 C230.0,836.8 201.2,816.0 199.6,777.6 Z" />
+      <ellipse id="nodo4_body_light" fill="#8af2d2" opacity="0.8" cx="233.2" cy="710.4" rx="17.6" ry="9.6" />
+      <polygon id="nodo4_emblem" fill="#fff4e2" points="270,795.2 281.2,806.4 270,817.6 258.8,806.4" />
+      <ellipse id="nodo4_arm_l" fill="#22b48a" cx="193.2" cy="774.4" rx="12.8" ry="20.8" />
+      <ellipse id="nodo4_arm_r" fill="#22b48a" cx="346.8" cy="774.4" rx="12.8" ry="20.8" />
+      <g id="nodo4_face" data-tags="face">
+        <g id="nodo4_face_eye_l" data-tags="eye">
+          <path id="nodo4_face_eye_l_sclera" fill="#ffffff" d="M 247.96 736 L 247.8 738 L 247.34 739.94 L 246.57 741.79 L 245.52 743.5 L 244.22 745.02 L 242.7 746.32 L 240.99 747.37 L 239.14 748.14 L 237.2 748.6 L 235.2 748.76 L 233.2 748.6 L 231.26 748.14 L 229.41 747.37 L 227.7 746.32 L 226.18 745.02 L 224.88 743.5 L 223.83 741.79 L 223.06 739.94 L 222.6 738 L 222.44 736 L 222.6 734 L 223.06 732.06 L 223.83 730.21 L 224.88 728.5 L 226.18 726.98 L 227.7 725.68 L 229.41 724.63 L 231.26 723.86 L 233.2 723.4 L 235.2 723.24 L 237.2 723.4 L 239.14 723.86 L 240.99 724.63 L 242.7 725.68 L 244.22 726.98 L 245.52 728.5 L 246.57 730.21 L 247.34 732.06 L 247.8 734 Z" />
+          <path id="nodo4_face_eye_l_iris" fill="#151a2e" d="M 244.02 736 L 243.92 737.3 L 243.63 738.57 L 243.15 739.77 L 242.51 740.88 L 241.7 741.87 L 240.76 742.72 L 239.7 743.4 L 238.55 743.9 L 237.34 744.2 L 236.11 744.31 L 234.87 744.2 L 233.66 743.9 L 232.51 743.4 L 231.46 742.72 L 230.51 741.87 L 229.71 740.88 L 229.06 739.77 L 228.58 738.57 L 228.29 737.3 L 228.19 736 L 228.29 734.7 L 228.58 733.43 L 229.06 732.23 L 229.71 731.12 L 230.51 730.13 L 231.46 729.28 L 232.51 728.6 L 233.66 728.1 L 234.87 727.8 L 236.11 727.69 L 237.34 727.8 L 238.55 728.1 L 239.7 728.6 L 240.76 729.28 L 241.7 730.13 L 242.51 731.12 L 243.15 732.23 L 243.63 733.43 L 243.92 734.7 Z" />
+          <ellipse id="nodo4_face_eye_l_pupil" fill="#05070f" cx="236.105" cy="736" rx="3.956" ry="4.351" />
+          <ellipse id="nodo4_face_eye_l_glint" fill="#ffffff" cx="238.874" cy="732.836" rx="3.062" ry="3.062" />
+          <path id="nodo4_face_eye_l_lid" fill="#22b48a" d="M 229.47 723.5 L 230.94 722.89 L 233.04 722.39 L 235.2 722.22 L 237.36 722.39 L 239.46 722.89 L 241.46 723.72 L 243.3 724.85 L 244.91 726.23 Z" />
+        </g>
+        <path id="nodo4_face_brow_l" data-tags="brow" fill="#151a2e" d="M 226.76 712.43 L 244.77 716.92 L 243.64 721.43 L 225.63 716.94 Z" />
+        <ellipse id="nodo4_face_cheek_l" data-tags="cheek" fill="#ff6b5b" opacity="0.2" cx="223.6" cy="754.56" rx="9.28" ry="5.8" />
+        <g id="nodo4_face_eye_r" data-tags="eye">
+          <path id="nodo4_face_eye_r_sclera" fill="#ffffff" d="M 317.56 736 L 317.4 738 L 316.94 739.94 L 316.17 741.79 L 315.12 743.5 L 313.82 745.02 L 312.3 746.32 L 310.59 747.37 L 308.74 748.14 L 306.8 748.6 L 304.8 748.76 L 302.8 748.6 L 300.86 748.14 L 299.01 747.37 L 297.3 746.32 L 295.78 745.02 L 294.48 743.5 L 293.43 741.79 L 292.66 739.94 L 292.2 738 L 292.04 736 L 292.2 734 L 292.66 732.06 L 293.43 730.21 L 294.48 728.5 L 295.78 726.98 L 297.3 725.68 L 299.01 724.63 L 300.86 723.86 L 302.8 723.4 L 304.8 723.24 L 306.8 723.4 L 308.74 723.86 L 310.59 724.63 L 312.3 725.68 L 313.82 726.98 L 315.12 728.5 L 316.17 730.21 L 316.94 732.06 L 317.4 734 Z" />
+          <path id="nodo4_face_eye_r_iris" fill="#151a2e" d="M 313.62 736 L 313.52 737.3 L 313.23 738.57 L 312.75 739.77 L 312.11 740.88 L 311.3 741.87 L 310.36 742.72 L 309.3 743.4 L 308.15 743.9 L 306.94 744.2 L 305.71 744.31 L 304.47 744.2 L 303.26 743.9 L 302.11 743.4 L 301.06 742.72 L 300.11 741.87 L 299.31 740.88 L 298.66 739.77 L 298.18 738.57 L 297.89 737.3 L 297.79 736 L 297.89 734.7 L 298.18 733.43 L 298.66 732.23 L 299.31 731.12 L 300.11 730.13 L 301.06 729.28 L 302.11 728.6 L 303.26 728.1 L 304.47 727.8 L 305.71 727.69 L 306.94 727.8 L 308.15 728.1 L 309.3 728.6 L 310.36 729.28 L 311.3 730.13 L 312.11 731.12 L 312.75 732.23 L 313.23 733.43 L 313.52 734.7 Z" />
+          <ellipse id="nodo4_face_eye_r_pupil" fill="#05070f" cx="305.705" cy="736" rx="3.956" ry="4.351" />
+          <ellipse id="nodo4_face_eye_r_glint" fill="#ffffff" cx="308.474" cy="732.836" rx="3.062" ry="3.062" />
+          <path id="nodo4_face_eye_r_lid" fill="#22b48a" d="M 295.09 726.23 L 296.7 724.85 L 298.54 723.72 L 300.54 722.89 L 302.64 722.39 L 304.8 722.22 L 306.96 722.39 L 309.06 722.89 L 310.53 723.5 Z" />
+        </g>
+        <path id="nodo4_face_brow_r" data-tags="brow" fill="#151a2e" d="M 295.23 716.92 L 313.24 712.43 L 314.37 716.94 L 296.36 721.43 Z" />
+        <ellipse id="nodo4_face_cheek_r" data-tags="cheek" fill="#ff6b5b" opacity="0.2" cx="316.4" cy="754.56" rx="9.28" ry="5.8" />
+        <g id="nodo4_face_mouth" data-tags="mouth">
+          <path id="nodo4_face_mouth_cavity" fill="#5a2027" d="M 256.08 770.15 Q 270 766.81 282.53 767.81 Q 283.92 769.87 281.83 770.43 Q 270 771.26 256.08 771.82 Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="typography" data-layer="true">
+    <text id="f_a" fill="#fff4e2" opacity="1" font-family="DejaVu Sans, Inter, sans-serif" font-size="40" font-weight="800" text-anchor="middle" x="270" y="140">One loop. Real pixels.</text>
+  </g>
+  <g id="__transitions_layer__" data-layer="true">
+    <g id="__transition_t_feat__" data-tags="transition">
+      <circle id="__tr_t_feat_accent__" fill="#ffd24a" opacity="0.92" cx="270" cy="480" r="196.99" />
+      <circle id="__tr_t_feat_main__" fill="#3fe0b0" cx="270" cy="480" r="178.99" />
+    </g>
+  </g>
+</svg>
