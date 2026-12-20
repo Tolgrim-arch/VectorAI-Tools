@@ -295,6 +295,7 @@ def ground_node(
     shadow_color: str = "#1d1a2b",
     shadow_opacity: float = 0.16,
     flip: bool = False,
+    namespace: str | None = None,
 ) -> GroupNode:
     """Place `node` so its local `anchor` (feet) lands on ground point `foot` at `scale`.
 
@@ -302,6 +303,8 @@ def ground_node(
     `shadow_rx` is given (in node-local units). Use `Perspective.scale_at(foot_y)`
     for a perspective-correct scale.
     """
+    if namespace:
+        node = namespace_ids(node, namespace)
     gid = group_id or f"{node.id}_grounded"
     g = GroupNode(id=gid)
     sx = -scale if flip else scale
@@ -320,7 +323,26 @@ def ground_node(
     g.children.append(node)
     g.metadata["ground_point"] = [float(foot[0]), float(foot[1])]
     g.metadata["ground_scale"] = float(scale)
+    g.metadata["pivot"] = [float(anchor[0]), float(anchor[1])]  # local feet: acting tracks pivot here
     return g
+
+
+def namespace_ids(node: VectorNode, prefix: str, *, sep: str = "__") -> VectorNode:
+    """Return a deep copy of `node` with every id (and descendant id) prefixed `prefix + sep`.
+
+    Use it when the same character/prop is instanced twice, or two models share
+    part names, so the scene keeps unique ids (required by SVG/DOM exporters).
+    """
+    import copy
+
+    out = copy.deepcopy(node)
+    stack = [out]
+    while stack:
+        n = stack.pop()
+        if n.id:
+            n.id = f"{prefix}{sep}{n.id}"
+        stack.extend(getattr(n, "children", []) or [])
+    return out
 
 
 def face_node(node_id: str, pts: Sequence[Pt], fill: str, **style) -> PathNode:
@@ -328,4 +350,4 @@ def face_node(node_id: str, pts: Sequence[Pt], fill: str, **style) -> PathNode:
     return PathNode(id=node_id, d=polygon_d(pts), style=Style(fill=fill, **style))
 
 
-__all__.append("face_node")
+__all__ += ["face_node", "namespace_ids"]

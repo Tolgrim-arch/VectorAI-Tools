@@ -1,12 +1,26 @@
 # Development Status
 
-**Current State:** PHASE 06 Complete — **PHASE 07** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
+**Current State:** PHASE 07 Complete — **PHASE 08** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
 
-**Next Phase:** `PHASE 07 — Motion, Acting & Cinematography`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
+**Next Phase:** `PHASE 08 — Creative Autonomy, Self-Critique & Skills Consolidation`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
 
 ---
 
 ## Phase Log
+
+### PHASE 07 — Motion, Acting & Cinematography (`COMPLETE`)
+
+- **Implemented** ([`vectorai/art/cinematography.py`](../vectorai/art/cinematography.py), `vectorai api --category cinematography`): `frame_subject` (shot sizes wide→close_up, rule-of-thirds `side`, headroom, clamped so the camera never shows outside the scene), `camera_move`, `acting_beat` (`breathe`, `hop`, `nod`, `lean`, `bounce`, `shiver` with anticipation/overshoot/settle, return to rest), `merge_tracks` (Timeline keeps one track per target+prop; without merging, a second beat silently replaced the first). `ground_node` now records the feet as pivot and accepts `namespace=`; new `namespace_ids`.
+- **Real HyperFrames pipeline verified end to end:** PHASE 06 sets → `Shot`/`Timeline` → `Storyboard` → `compile_storyboard_to_hyperframes_html` → `npx hyperframes@0.10.58 lint` (0 errors) → `hyperframes render` → MP4. Short film in [`portfolio/phase07_motion/`](../portfolio/phase07_motion/) (4 shots, 12 s: establishing push-in, medium hop, reaction push, pan to finale) rendered by both Python (`film_python.mp4`) and HyperFrames (`film_hyperframes.mp4`).
+- **Engine defects found only by running the real CLI and comparing frames (all fixed, with tests):**
+  1. Compiler output failed HF lint with 68 errors: `data-layer` is reserved by HyperFrames (now `data-vai-layer` in DOM exports), template-literal `querySelector` breaks the HF bundler, and no `window.__timelines` registration (added a dependency-free GSAP-compatible adapter that forwards to `seekTo`; no GSAP/CDN).
+  2. Animated nodes lost their base transform in the browser (CSS `transform` replaces the SVG attribute) → grounded characters jumped to the origin at full size. The runtime now composes `base · T(pivot+t) · R · K · S · T(−pivot)` exactly like Python.
+  3. `to_dom_inline_svg` put CSS `transform-origin` on every element; browsers apply it to the SVG `transform` attribute too, so rotated static parts (hair locks) drifted. Now only on elements without their own transform.
+  4. Storyboard runtime had no 2.5D parallax although its parity matrix declared it `full`; implemented with the Python rule.
+  5. Two characters in one scene produced duplicate node ids; `audit_storyboard_shots` now reports `duplicate_node_ids` as an objective error.
+- **Parity (measured, not estimated):** `parity.py` samples 8 times; mean absolute error Python vs HyperFrames went from 0.046–0.129 (characters misplaced) to **0.007–0.009** (H.264 noise level). Evidence: `parity_python_vs_hyperframes.png`, `parity.json`.
+- **Verified:** `tests/test_phase07_cinematography.py` (13 tests incl. compiler contract); full `pytest` 258 passed; `ruff check .` clean; `audit_storyboard_shots` 0 objective errors; visual review of `review_sheet.png` and the parity sheet.
+- **Limitations:** KI-17 (single-file composition warning, screenshot-capture fallback here), KI-18 (beats move whole characters; no per-limb acting tracks), KI-13/KI-14 still open.
 
 ### PHASE 06 — Environments, Perspective & Depth (`COMPLETE`)
 

@@ -29,6 +29,7 @@ summary: Structure multi-shot audiovisual pieces using independent Shot units, v
 ## 3. Operaciones de VectorAI-Tools
 - `Storyboard`, `Shot`, `evaluate_storyboard_scene`, `render_storyboard_media`, `compile_storyboard_to_hyperframes_html` (`vectorai/art/storyboard.py`).
 - `audit_storyboard_shots` (`vectorai/inspect/art_direction.py`) y `compare_python_vs_hyperframes` (`vectorai/preview/parity.py`).
+- Encuadre y actuacion (API Python): `va.frame_subject` (wide/full/medium/medium_close/close_up, tercios, sin bordes vacios), `va.camera_move`, `va.acting_beat` (breathe/hop/nod/lean/bounce/shiver con anticipacion y asentamiento) y `va.merge_tracks`; ejemplo completo en `portfolio/phase07_motion/film.py`.
 
 ## 4. Construccion progresiva
 1. Define la lista de `Shot`s desde el `CreativeBrief` (adaptando cantidad y duración al mensaje).

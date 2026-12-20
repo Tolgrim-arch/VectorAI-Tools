@@ -50,7 +50,7 @@ def put(sc, layer, node):
 
 def actor(sc, layer, model, persp, x, y, gid, *, flip=False, shadow=70):
     g = model.build_group()
-    put(sc, layer, va.ground_node(g, foot=(x, y), anchor=FOOT, scale=persp.scale_at(y), group_id=gid, shadow_rx=shadow, flip=flip))
+    put(sc, layer, va.ground_node(g, foot=(x, y), anchor=FOOT, scale=persp.scale_at(y), group_id=gid, shadow_rx=shadow, flip=flip, namespace=gid))
 
 
 # --------------------------------------------------------------------------- #
@@ -125,7 +125,7 @@ def cafe() -> va.Scene:
     # characters: Puff behind counter (serving), Mina on floor
     # Puff floats: hover height lifts the feet above the floor, scale comes from its true floor point
     puff = chars.build_puff("joy", "serve", 0.0).build_group()
-    put(sc, "actors_back", va.ground_node(puff, foot=(800, 300), anchor=FOOT, scale=p.scale_at(470), group_id="puff_in_cafe"))
+    put(sc, "actors_back", va.ground_node(puff, foot=(800, 300), anchor=FOOT, scale=p.scale_at(470), group_id="puff_in_cafe", namespace="puff_in_cafe"))
     # re-layer counter in front of puff
     counter = sc.get_layer("counter")
     sc.layers.remove(counter)
