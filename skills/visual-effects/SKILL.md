@@ -7,6 +7,10 @@ tags: [vfx, efectos, fuego, humo, energia, rayos, brillo, particulas]
 recommended_ops: [organic_shape, brush_stroke, variable_stroke, radial_array, repeat_along_path, volume_gradient, procedural_variation]
 recommended_commands: [color ramp, preview, critique]
 related_skills: [game-assets, anime-manga, vector-animation, color-lighting-materials]
+disciplines: [illustration, motion_design]
+capabilities: [vfx, efectos, fuego, humo]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [vfx, efectos, fuego]
 ---
 
 # Efectos visuales

@@ -6,6 +6,10 @@ tags: [vertical, mobile, composition, hierarchy, staging, continuity, palette]
 recommended_ops: [apply_identity_profile, remap_palette, set_pivot, align, distribute]
 recommended_commands: [vectorai create, vectorai render, vectorai inspect]
 summary: Design vertical 9:16 compositions with clear visual hierarchy, mobile legibility, effective staging, and artistic continuity across scenes.
+disciplines: [motion_design, creative_direction, marketing]
+capabilities: [vertical, mobile, composition, hierarchy]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics]
+activation_conditions: [vertical, mobile, composition]
 ---
 
 ## 1. Principios visuales fundamentales

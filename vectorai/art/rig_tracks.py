@@ -16,10 +16,8 @@ from typing import Any
 
 from vectorai.art.motion_dynamics import deterministic_blink, idle_breathe
 from vectorai.art.rig_motion import (
-    build_aligned_foot_d,
     evaluate_walk_cycle,
     flexible_tail_d,
-    silicone_limb_d,
 )
 from vectorai.model.geometry import Transform2D
 from vectorai.model.nodes import PathNode, VectorNode
@@ -123,9 +121,9 @@ def apply_behavior_tracks(scene: Scene, behaviors: list[dict[str, Any]], t: floa
                     (float(origin[0]), float(origin[1])),
                     length=float(bh.get("length", 70.0)),
                     base_angle_deg=float(bh.get("base_angle_deg", 160.0)),
-                    phase=t * float(bh.get("speed", 1.2)),
-                    wave_amp=float(bh.get("amplitude", 18.0)),
-                    wave_cycles=float(bh.get("cycles", 1.2)),
+                    time_sec=t,
+                    frequency=float(bh.get("speed", bh.get("frequency", 1.2))),
+                    amplitude_deg=float(bh.get("amplitude", bh.get("amplitude_deg", 18.0))),
                 )
 
         elif kind == "walk_cycle":

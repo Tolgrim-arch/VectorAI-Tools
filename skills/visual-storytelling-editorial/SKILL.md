@@ -6,6 +6,10 @@ tags: [storytelling, editorial, metaphors, simplification, character-design, mot
 recommended_ops: [unify_masses, abstract_silhouette, shape_language, exaggerate_proportions, organic_blob]
 recommended_commands: [vectorai create, vectorai render, vectorai inspect]
 summary: Craft memorable editorial illustrations, graphic metaphors, conceptual simplification, and distinctive characters for visual storytelling.
+disciplines: [motion_design, creative_direction, marketing]
+capabilities: [storytelling, editorial, metaphors, simplification]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics, advertising]
+activation_conditions: [storytelling, editorial, metaphors]
 ---
 
 ## 1. Principios visuales fundamentales

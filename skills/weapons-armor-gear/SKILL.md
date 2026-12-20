@@ -7,6 +7,10 @@ tags: [armas, armaduras, espadas, escudos, equipamiento, metal, sci-fi, fantasia
 recommended_ops: [symmetry, boolean, chamfer, fillet, extrude, material_finish, specular_highlight, rim_light]
 recommended_commands: [query, project apply, preview]
 related_skills: [game-assets, character-design, vehicles-machinery, color-lighting-materials]
+disciplines: [illustration, motion_design]
+capabilities: [armas, armaduras, espadas, escudos]
+request_types: [vector_illustration, motion_graphics, advertising]
+activation_conditions: [armas, armaduras, espadas]
 ---
 
 # Armas, armaduras y equipamiento ficticio

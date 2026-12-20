@@ -7,6 +7,10 @@ tags: [kawaii, cute, pastel, chibi, mascot, cozy]
 recommended_ops: [circle, ellipse, fillet, specular_highlight, radial_gradient]
 recommended_commands: [preview --eval, color palette]
 related_skills: [cozy-game, minimalist-mascot, cartoon-chibi]
+disciplines: [illustration, motion_design]
+capabilities: [kawaii, cute, pastel, chibi]
+request_types: [vector_illustration, motion_graphics, game_assets]
+activation_conditions: [kawaii, cute, pastel]
 ---
 
 # Kawaii Illustration

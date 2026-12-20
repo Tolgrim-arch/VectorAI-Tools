@@ -7,6 +7,10 @@ tags: [arquitectura, edificios, fachadas, perspectiva, urbanismo, interiores]
 recommended_ops: [project_3d, foreshorten, grid_array, linear_array, align, distribute, material_finish, cast_shadow, ambient_occlusion]
 recommended_commands: [color planes, preview, critique]
 related_skills: [isometric-illustration, vehicles-machinery, nature-vegetation]
+disciplines: [illustration, motion_design]
+capabilities: [arquitectura, edificios, fachadas, perspectiva]
+request_types: [vector_illustration, motion_graphics, advertising]
+activation_conditions: [arquitectura, edificios, fachadas]
 ---
 
 # Arquitectura

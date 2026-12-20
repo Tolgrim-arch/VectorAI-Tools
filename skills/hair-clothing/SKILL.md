@@ -7,6 +7,10 @@ tags: [cabello, pelo, ropa, vestimenta, telas, pliegues, diseno]
 recommended_ops: [spline, bezier, brush_stroke, material_finish, ambient_occlusion, cel_shade, clip_path]
 recommended_commands: [project apply, query, preview]
 related_skills: [human-anatomy, faces-expressions, character-design, color-lighting-materials]
+disciplines: [illustration, motion_design]
+capabilities: [cabello, pelo, ropa, vestimenta]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [cabello, pelo, ropa]
 ---
 
 # Cabello y vestimenta

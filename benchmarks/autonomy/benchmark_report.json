@@ -1,0 +1,32 @@
+{
+  "benchmark_a": {
+    "elapsed_sec": 9.8,
+    "human_interventions": 0,
+    "audit_ok": false,
+    "objective_errors": 2,
+    "sequence_warnings": [],
+    "parity_ok": true,
+    "parity_maes": [
+      0.0009,
+      0.0025,
+      0.0007,
+      0.0013
+    ],
+    "gif": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9e56ff73-fccc-4f6f-a313-34bfa4e16c0e/bench_a_tolgrim_v2.gif"
+  },
+  "benchmark_b": {
+    "elapsed_sec": 9.19,
+    "human_interventions": 0,
+    "audit_ok": false,
+    "objective_errors": 2,
+    "sequence_warnings": [],
+    "parity_ok": true,
+    "parity_maes": [
+      0.0009,
+      0.0005,
+      0.0004,
+      0.0011
+    ],
+    "gif": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9e56ff73-fccc-4f6f-a313-34bfa4e16c0e/bench_b_kuro_roasters.gif"
+  }
+}

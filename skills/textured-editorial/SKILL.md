@@ -7,6 +7,10 @@ tags: [textured, editorial, grain, stipple, hatching, craft]
 recommended_ops: [path, boolean, stipple, hatching, pattern_fill, clip_path]
 recommended_commands: [preview, critique, export --profile browser]
 related_skills: [flat-editorial, retro-print, paper-cutout]
+disciplines: [illustration, motion_design]
+capabilities: [textured, editorial, grain, stipple]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [textured, editorial, grain]
 ---
 
 # Textured Editorial Illustration

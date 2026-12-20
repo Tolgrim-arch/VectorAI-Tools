@@ -6,6 +6,10 @@ tags: [tech, ai, agents, neural-networks, github, git, algorithms, databases, cl
 recommended_ops: [node_graph, git_timeline, data_flow_stream, chart_primitive, organic_blob, set_pivot]
 recommended_commands: [vectorai create, vectorai render, vectorai validate]
 summary: Transform abstract technology concepts into original, memorable, animation-ready visual metaphors without relying on visual cliches.
+disciplines: [motion_design, creative_direction, marketing]
+capabilities: [tech, ai, agents, neural-networks]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics, advertising]
+activation_conditions: [tech, ai, agents]
 ---
 
 ## 1. Principios visuales fundamentales

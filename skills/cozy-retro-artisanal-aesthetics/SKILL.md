@@ -6,6 +6,10 @@ tags: [cozy, retro-digital, pixel-art, artisanal, line-boil, risograph, gouache,
 recommended_ops: [organic_blob, handcrafted_contour, painterly_stroke, apply_identity_profile, remap_palette]
 recommended_commands: [vectorai create, vectorai render, vectorai export]
 summary: Guide intentional aesthetic direction across cozy illustration, retro digital pixel-art FX, and artisanal handcrafted finishes without over-processing.
+disciplines: [motion_design, creative_direction, marketing]
+capabilities: [cozy, retro-digital, pixel-art, artisanal]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics, game_assets]
+activation_conditions: [cozy, retro-digital, pixel-art]
 ---
 
 ## 1. Principios visuales fundamentales

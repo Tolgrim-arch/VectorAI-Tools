@@ -7,6 +7,10 @@ tags: [tipografia, lettering, caligrafia, texto, titulos, logotipos, editorial]
 recommended_ops: [text, brush_stroke, variable_stroke, bezier, spline, extrude, offset, align, distribute]
 recommended_commands: [color contrast, critique, preview]
 related_skills: [logos-brand-identity, ui-components, infographics-diagrams]
+disciplines: [graphic_design, branding, iconography]
+capabilities: [tipografia, lettering, caligrafia, texto]
+request_types: [logo_design, iconography, ui_components, typography]
+activation_conditions: [tipografia, lettering, caligrafia]
 ---
 
 # Tipografia y lettering

@@ -7,6 +7,10 @@ tags: [vector, svg, silueta, curvas, bezier, fundamentos, composicion]
 recommended_ops: [layer, group, spline, bezier, path_edit, boolean, fillet, fit_to_viewbox]
 recommended_commands: [validate, inspect, preview, critique]
 related_skills: [color-lighting-materials, artistic-evaluation-correction]
+disciplines: [illustration, motion_design]
+capabilities: [vector, svg, silueta, curvas]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [vector, svg, silueta]
 ---
 
 # Fundamentos de ilustracion vectorial

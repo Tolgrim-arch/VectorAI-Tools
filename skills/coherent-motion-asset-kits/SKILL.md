@@ -6,6 +6,10 @@ tags: [asset-kit, consistency, identity-profile, characters, icons, diagrams, mo
 recommended_ops: [apply_identity_profile, remap_palette, set_pivot, node_graph, rubber_hose_limb]
 recommended_commands: [vectorai create, vectorai render, vectorai export]
 summary: Build cohesive sets of characters, objects, icons, diagrams, and decorative accents sharing one visual identity profile.
+disciplines: [motion_design, creative_direction, marketing, iconography]
+capabilities: [asset-kit, consistency, identity-profile, characters]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics, advertising]
+activation_conditions: [asset-kit, consistency, identity-profile]
 ---
 
 ## 1. Principios visuales fundamentales

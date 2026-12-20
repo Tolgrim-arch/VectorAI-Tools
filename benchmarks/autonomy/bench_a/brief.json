@@ -1,0 +1,17 @@
+{
+  "goal": "Present github.com/Tolgrim-arch (programming, CS, games, open-source AI tools) in English.",
+  "subject": "Tolgrim-arch",
+  "audience": "developers and AI builders",
+  "core_promise": "Deterministic open-source tools for AI graphics & games",
+  "hook_concept": "Challenge manual SVG/pixel workflows with a sharp typographic question",
+  "tone": "sharp editorial tech",
+  "format_aspect": "vertical_9_16",
+  "target_duration_sec": 5.0,
+  "cta": "github.com/Tolgrim-arch",
+  "anti_cliche_notes": [
+    "no generic green bean mascot",
+    "no 3-dot terminal window",
+    "no uniform 1.15s shot durations"
+  ],
+  "assumptions": []
+}

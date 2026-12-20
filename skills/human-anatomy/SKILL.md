@@ -7,6 +7,10 @@ tags: [anatomia, figura, cuerpo, proporciones, gesto, esqueleto, pose]
 recommended_ops: [skeleton_volume, spline, add_constraint, set_anchors, mirror, foreshorten, brush_stroke]
 recommended_commands: [project apply, query, preview, critique]
 related_skills: [faces-expressions, hands-feet, hair-clothing, character-design]
+disciplines: [illustration, motion_design]
+capabilities: [anatomia, figura, cuerpo, proporciones]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [anatomia, figura, cuerpo]
 ---
 
 # Anatomia humana

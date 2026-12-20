@@ -7,6 +7,10 @@ tags: [infografias, diagramas, graficos, arquitectura, flujo, datos, tecnico]
 recommended_ops: [rect, circle, arc, line, polyline, spline, text, align, distribute, place_relative, add_constraint, grid_array]
 recommended_commands: [color palette, color contrast, critique, preview]
 related_skills: [ui-components, typography-lettering, professional-iconography]
+disciplines: [graphic_design, branding]
+capabilities: [infografias, diagramas, graficos, arquitectura]
+request_types: [logo_design, iconography, ui_components, typography]
+activation_conditions: [infografias, diagramas, graficos]
 ---
 
 # Infografias y diagramas

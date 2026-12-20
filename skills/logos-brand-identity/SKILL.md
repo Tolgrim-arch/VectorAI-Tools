@@ -7,6 +7,10 @@ tags: [logo, logotipo, marca, identidad, branding, isotipo, minimalismo]
 recommended_ops: [boolean, fillet, chamfer, compound_path, symmetry, align, fit_to_viewbox, offset]
 recommended_commands: [color palette, critique, preview, optimize]
 related_skills: [professional-iconography, typography-lettering, geometric-abstract]
+disciplines: [graphic_design, branding, iconography]
+capabilities: [logo, logotipo, marca, identidad]
+request_types: [logo_design, iconography, ui_components, typography, advertising]
+activation_conditions: [logo, logotipo, marca]
 ---
 
 # Logotipos e identidad visual

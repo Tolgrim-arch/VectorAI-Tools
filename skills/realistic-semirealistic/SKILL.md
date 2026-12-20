@@ -7,6 +7,10 @@ tags: [realista, semirrealista, volumen, iluminacion, materiales, editorial]
 recommended_ops: [volume_gradient, material_finish, ambient_occlusion, rim_light, cast_shadow, specular_highlight, spline]
 recommended_commands: [color ramp, color planes, preview, critique]
 related_skills: [color-lighting-materials, human-anatomy, faces-expressions]
+disciplines: [illustration, art_direction]
+capabilities: [realista, semirrealista, volumen, iluminacion]
+request_types: [stylized_illustration, editorial_art, game_assets]
+activation_conditions: [realista, semirrealista, volumen]
 ---
 
 # Ilustracion realista y semirrealista

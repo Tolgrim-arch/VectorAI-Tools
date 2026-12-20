@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "title": "Benchmark B \u2014 Kuro Roasters",
+  "width": 540.0,
+  "height": 960.0,
+  "fps": 16,
+  "total_duration": 5.1,
+  "identity_profile": null,
+  "metadata": {},
+  "shots": [
+    {
+      "id": "drop",
+      "duration": 1.1,
+      "narrative_role": "hook",
+      "archetype": "asymmetric_editorial",
+      "metadata": {},
+      "scene": {
+        "schema_version": 1,
+        "width": 540.0,
+        "height": 960.0,
+        "view_box": [
+          0.0,
+          0.0,
+          540.0,
+          960.0
+        ],
+        "background": "#f5efe6",
+        "layers": [
+          {
+            "kind": "layer",
+            "id": "k1",
+            "children": [
+              {
+                "kind": "text",
+                "id": "k1_h",
+                "style": {
+                  "fill": "#1c1917",
+                  "font_size": 76,
+                  "font_weight": "900"
+                },
+                "x": 48.0,
+                "y": 240.0,
+                "text": "ONE DROP."
+              },
+              {
+                "kind": "circle",
+                "id": "drop",
+                "style": {
+                  "fill": "#c2410c"
+                },
+                "cx": 270.0,
+                "cy": 480.0,
+                "r": 28.0
+              },
+              {
+                "kind": "text",
+                "id": "k1_s",
+                "style": {
+                  "fill": "#78716c",
+                  "font_size": 22,
+                  "font_weight": "700"
+                },
+                "x": 48.0,
+                "y": 730.0,
+                "text": "KYOTO SMALL-BATCH ROAST"
+              }
+            ]
+          }
+        ]
+      },
+      "timeline": {
+        "schema_version": 2,
+        "duration": 1.1,
+        "fps": 16,
+        "hold_fps": null,
+        "tracks": [
+          {
+            "target": "drop",
+            "prop": "ty",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": -160.0,
+                "easing": "ease_in",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.42,
+                "value": 0.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          },
+          {
+            "target": "drop",
+            "prop": "squash",
+            "keyframes": [
+              {
+                "t": 0.35,
+                "value": 0.25,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.45,
+                "value": -0.22,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.7,
+                "value": 0.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          }
+        ],
+        "color_tracks": [],
+        "morph_tracks": [],
+        "camera_shakes": [],
+        "particle_emitters": [
+          {
+            "id": "rip",
+            "kind": "shockwave_ring",
+            "origin": [
+              270.0,
+              480.0
+            ],
+            "start_t": 0.42,
+            "duration": 0.65,
+            "count": 3,
+            "colors": [
+              "#c2410c",
+              "#d97706",
+              "#1c1917"
+            ],
+            "spread_deg": 360.0,
+            "direction_deg": -90.0,
+            "speed": 320.0,
+            "gravity": 480.0,
+            "size": 6.0,
+            "radius": 210.0,
+            "seed": 42,
+            "depth": 1.0,
+            "hold_fps": null
+          }
+        ],
+        "transitions": [],
+        "behaviors": []
+      },
+      "transition_out": {
+        "id": "kb1",
+        "kind": "iris_wipe",
+        "start_t": 0.0,
+        "duration": 0.32,
+        "color": "#1c1917",
+        "accent_color": "#c2410c",
+        "origin": null,
+        "direction": "in"
+      }
+    },
+    {
+      "id": "pour",
+      "duration": 1.4,
+      "narrative_role": "craft",
+      "archetype": "rule_of_thirds_hero",
+      "metadata": {},
+      "scene": {
+        "schema_version": 1,
+        "width": 540.0,
+        "height": 960.0,
+        "view_box": [
+          0.0,
+          0.0,
+          540.0,
+          960.0
+        ],
+        "background": "#1c1917",
+        "layers": [
+          {
+            "kind": "layer",
+            "id": "k2",
+            "children": [
+              {
+                "kind": "text",
+                "id": "k2_h1",
+                "style": {
+                  "fill": "#f5efe6",
+                  "font_size": 82,
+                  "font_weight": "900"
+                },
+                "x": 48.0,
+                "y": 220.0,
+                "text": "SLOW"
+              },
+              {
+                "kind": "text",
+                "id": "k2_h2",
+                "style": {
+                  "fill": "#d97706",
+                  "font_size": 82,
+                  "font_weight": "900"
+                },
+                "x": 48.0,
+                "y": 312.0,
+                "text": "POUR."
+              },
+              {
+                "kind": "path",
+                "id": "v60",
+                "style": {
+                  "fill": "#c2410c"
+                },
+                "d": "M 150 430 L 390 430 L 305 585 L 235 585 Z"
+              },
+              {
+                "kind": "rect",
+                "id": "carafe",
+                "style": {
+                  "fill": "#292524",
+                  "stroke": "#f5efe6",
+                  "stroke_width": 4
+                },
+                "x": 185.0,
+                "y": 595.0,
+                "width": 170.0,
+                "height": 130.0,
+                "rx": 28.0,
+                "ry": 28.0
+              },
+              {
+                "kind": "path",
+                "id": "steam1",
+                "style": {
+                  "fill": "none",
+                  "stroke": "#f5efe6",
+                  "stroke_width": 5,
+                  "stroke_linecap": "round"
+                },
+                "d": "M 240 400 Q 225 365 245 335"
+              },
+              {
+                "kind": "path",
+                "id": "steam2",
+                "style": {
+                  "fill": "none",
+                  "stroke": "#d97706",
+                  "stroke_width": 5,
+                  "stroke_linecap": "round"
+                },
+                "d": "M 295 400 Q 310 365 290 335"
+              }
+            ]
+          }
+        ]
+      },
+      "timeline": {
+        "schema_version": 2,
+        "duration": 1.4,
+        "fps": 16,
+        "hold_fps": null,
+        "tracks": [
+          {
+            "target": "steam1",
+            "prop": "trim_end",
+            "keyframes": [
+              {
+                "t": 0.1,
+                "value": 0.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 1.1,
+                "value": 1.0,
+                "easing": "ease_in_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          },
+          {
+            "target": "steam2",
+            "prop": "trim_end",
+            "keyframes": [
+              {
+                "t": 0.25,
+                "value": 0.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 1.25,
+                "value": 1.0,
+                "easing": "ease_in_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          },
+          {
+            "target": "v60",
+            "prop": "opacity",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 0.0,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.05,
+                "value": 0.0,
+                "easing": "linear",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.15000000000000002,
+                "value": 1.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          },
+          {
+            "target": "v60",
+            "prop": "scale_x",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 0.15,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.05,
+                "value": 0.15,
+                "easing": "linear",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.45,
+                "value": 1.0,
+                "easing": "spring",
+                "stiffness": 240.0,
+                "damping": 13.0
+              }
+            ]
+          },
+          {
+            "target": "v60",
+            "prop": "scale_y",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 0.15,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.05,
+                "value": 0.15,
+                "easing": "linear",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.45,
+                "value": 1.0,
+                "easing": "spring",
+                "stiffness": 240.0,
+                "damping": 13.0
+              }
+            ]
+          },
+          {
+            "target": "v60",
+            "prop": "ty",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 36.0,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.05,
+                "value": 36.0,
+                "easing": "linear",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.45,
+                "value": 0.0,
+                "easing": "spring",
+                "stiffness": 240.0,
+                "damping": 13.0
+              }
+            ]
+          }
+        ],
+        "color_tracks": [],
+        "morph_tracks": [],
+        "camera_shakes": [],
+        "particle_emitters": [],
+        "transitions": [],
+        "behaviors": []
+      },
+      "transition_out": {
+        "id": "kb2",
+        "kind": "angled_wipe",
+        "start_t": 0.0,
+        "duration": 0.3,
+        "color": "#c2410c",
+        "accent_color": "#d97706",
+        "origin": null,
+        "direction": "in"
+      }
+    },
+    {
+      "id": "roast",
+      "duration": 1.0,
+      "narrative_role": "statement",
+      "archetype": "diagonal_dynamic",
+      "metadata": {},
+      "scene": {
+        "schema_version": 1,
+        "width": 540.0,
+        "height": 960.0,
+        "view_box": [
+          0.0,
+          0.0,
+          540.0,
+          960.0
+        ],
+        "background": "#c2410c",
+        "layers": [
+          {
+            "kind": "layer",
+            "id": "k3",
+            "children": [
+              {
+                "kind": "text",
+                "id": "k3_h1",
+                "style": {
+                  "fill": "#f5efe6",
+                  "font_size": 76,
+                  "font_weight": "900"
+                },
+                "x": 48.0,
+                "y": 420.0,
+                "text": "ROASTED"
+              },
+              {
+                "kind": "text",
+                "id": "k3_h2",
+                "style": {
+                  "fill": "#1c1917",
+                  "font_size": 76,
+                  "font_weight": "900"
+                },
+                "x": 48.0,
+                "y": 510.0,
+                "text": "TO ORDER."
+              }
+            ]
+          }
+        ]
+      },
+      "timeline": {
+        "schema_version": 2,
+        "duration": 1.0,
+        "fps": 16,
+        "hold_fps": null,
+        "tracks": [
+          {
+            "target": "k3_h1",
+            "prop": "tx",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": -320.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.35,
+                "value": 0.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          },
+          {
+            "target": "k3_h2",
+            "prop": "tx",
+            "keyframes": [
+              {
+                "t": 0.12,
+                "value": 320.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.47,
+                "value": 0.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          }
+        ],
+        "color_tracks": [],
+        "morph_tracks": [],
+        "camera_shakes": [],
+        "particle_emitters": [],
+        "transitions": [],
+        "behaviors": []
+      },
+      "transition_out": {
+        "id": "kb3",
+        "kind": "iris_wipe",
+        "start_t": 0.0,
+        "duration": 0.32,
+        "color": "#f5efe6",
+        "accent_color": "#1c1917",
+        "origin": null,
+        "direction": "in"
+      }
+    },
+    {
+      "id": "seal",
+      "duration": 1.6,
+      "narrative_role": "cta",
+      "archetype": "rule_of_thirds_hero",
+      "metadata": {},
+      "scene": {
+        "schema_version": 1,
+        "width": 540.0,
+        "height": 960.0,
+        "view_box": [
+          0.0,
+          0.0,
+          540.0,
+          960.0
+        ],
+        "background": "#f5efe6",
+        "layers": [
+          {
+            "kind": "layer",
+            "id": "k4",
+            "children": [
+              {
+                "kind": "circle",
+                "id": "seal",
+                "style": {
+                  "fill": "#1c1917"
+                },
+                "cx": 270.0,
+                "cy": 360.0,
+                "r": 84.0
+              },
+              {
+                "kind": "circle",
+                "id": "seal_dot",
+                "style": {
+                  "fill": "#c2410c"
+                },
+                "cx": 270.0,
+                "cy": 360.0,
+                "r": 24.0
+              },
+              {
+                "kind": "text",
+                "id": "k4_brand",
+                "style": {
+                  "fill": "#1c1917",
+                  "font_size": 48,
+                  "font_weight": "900",
+                  "text_anchor": "middle"
+                },
+                "x": 270.0,
+                "y": 540.0,
+                "text": "KURO ROASTERS"
+              },
+              {
+                "kind": "text",
+                "id": "k4_cta",
+                "style": {
+                  "fill": "#c2410c",
+                  "font_size": 26,
+                  "font_weight": "700",
+                  "text_anchor": "middle"
+                },
+                "x": 270.0,
+                "y": 600.0,
+                "text": "kuro-roasters.jp"
+              }
+            ]
+          }
+        ]
+      },
+      "timeline": {
+        "schema_version": 2,
+        "duration": 1.6,
+        "fps": 16,
+        "hold_fps": null,
+        "tracks": [
+          {
+            "target": "seal",
+            "prop": "opacity",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 0.0,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.05,
+                "value": 0.0,
+                "easing": "linear",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.15000000000000002,
+                "value": 1.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          },
+          {
+            "target": "seal",
+            "prop": "scale_x",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 0.15,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.05,
+                "value": 0.15,
+                "easing": "linear",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.5,
+                "value": 1.0,
+                "easing": "spring",
+                "stiffness": 240.0,
+                "damping": 13.0
+              }
+            ]
+          },
+          {
+            "target": "seal",
+            "prop": "scale_y",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 0.15,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.05,
+                "value": 0.15,
+                "easing": "linear",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.5,
+                "value": 1.0,
+                "easing": "spring",
+                "stiffness": 240.0,
+                "damping": 13.0
+              }
+            ]
+          },
+          {
+            "target": "seal",
+            "prop": "ty",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 36.0,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.05,
+                "value": 36.0,
+                "easing": "linear",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.5,
+                "value": 0.0,
+                "easing": "spring",
+                "stiffness": 240.0,
+                "damping": 13.0
+              }
+            ]
+          },
+          {
+            "target": "k4_brand",
+            "prop": "opacity",
+            "keyframes": [
+              {
+                "t": 0.0,
+                "value": 0.0,
+                "easing": "hold",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.25,
+                "value": 0.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              },
+              {
+                "t": 0.65,
+                "value": 1.0,
+                "easing": "ease_out",
+                "stiffness": 180.0,
+                "damping": 14.0
+              }
+            ]
+          }
+        ],
+        "color_tracks": [],
+        "morph_tracks": [],
+        "camera_shakes": [],
+        "particle_emitters": [],
+        "transitions": [],
+        "behaviors": []
+      },
+      "transition_out": null
+    }
+  ]
+}

@@ -6,6 +6,10 @@ tags: [springs, easing, smear-frames, dust-puffs, secondary-motion, follow-throu
 recommended_ops: [silicone_limb, squash_stretch, set_pivot, pointing_arm, flexible_tail]
 recommended_commands: [vectorai create, vectorai render, vectorai export]
 summary: Elevate vector animations from mechanical loops to studio-grade 2D motion using damped springs, anticipation/overshoot, 2D arcs, smear frames, impact dust, secondary follow-through, and living idle holds.
+disciplines: [motion_design, creative_direction, marketing]
+capabilities: [springs, easing, smear-frames, dust-puffs]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics, advertising]
+activation_conditions: [springs, easing, smear-frames]
 ---
 
 ## 1. Principios visuales fundamentales

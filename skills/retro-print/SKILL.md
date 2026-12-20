@@ -7,6 +7,10 @@ tags: [retro, print, risograph, screenprint, mid-century, poster]
 recommended_ops: [polygon, path, boolean, stipple, hatching, pattern_fill]
 recommended_commands: [preview, color palette, export --profile print]
 related_skills: [japanese-retro, textured-editorial, flat-editorial]
+disciplines: [illustration, motion_design]
+capabilities: [retro, print, risograph, screenprint]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [retro, print, risograph]
 ---
 
 # Retro Print Illustration

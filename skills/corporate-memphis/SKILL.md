@@ -7,6 +7,10 @@ tags: [corporate-memphis, alegria, saas, flat, explicit-request-only]
 recommended_ops: [path, ellipse, rect, boolean, linear_gradient]
 recommended_commands: [preview, critique]
 related_skills: [flat-editorial, geometric-cartoon]
+disciplines: [illustration, motion_design]
+capabilities: [corporate-memphis, alegria, saas, flat]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [corporate-memphis, alegria, saas]
 ---
 
 # Corporate Memphis (Solo Bajo Peticion)
