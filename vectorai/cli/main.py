@@ -1701,12 +1701,90 @@ def build_parser() -> AgentArgumentParser:
     pm_ren.add_argument("--json", action="store_true", help="Emit JSON output.")
     pm_ren.set_defaults(func=_cmd_motion)
 
+    # art-direct (Art Direction, Layout Grids & Anti-PowerPoint Audit)
+    p_ad = sub.add_parser("art-direct", help="Compute editorial layout grids, 60-30-10 palette roles, type scales, and run art-direction audits.")
+    ad_sub = p_ad.add_subparsers(dest="ad_cmd", metavar="<action>", required=True)
+
+    pad_grid = ad_sub.add_parser("grid", help="Compute Swiss modular grid, Rule of Thirds, Golden Ratio, or spatial blueprint.")
+    pad_grid.add_argument("--width", type=float, default=540.0, help="Canvas width (default: 540).")
+    pad_grid.add_argument("--height", type=float, default=960.0, help="Canvas height (default: 960).")
+    pad_grid.add_argument("--archetype", default=None, help="Optional layout archetype (asymmetric_editorial, rule_of_thirds_hero, split_screen_tension, diagonal_dynamic, framing_depth).")
+    pad_grid.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pad_grid.set_defaults(func=_cmd_art_direct)
+
+    pad_ts = ad_sub.add_parser("type-scale", help="Compute modular typographic hierarchy (display -> caption).")
+    pad_ts.add_argument("--base", type=float, default=20.0, help="Base body font size (default: 20).")
+    pad_ts.add_argument("--ratio", default="perfect_fourth", help="Scale ratio name or float (default: perfect_fourth).")
+    pad_ts.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pad_ts.set_defaults(func=_cmd_art_direct)
+
+    pad_pal = ad_sub.add_parser("palette-roles", help="Allocate hex colors into 60-30-10 Ground/Secondary/Accent roles in OKLCH.")
+    pad_pal.add_argument("colors", nargs="+", help="Hex colors (e.g. #111827 #faf7f0 #58cc02 #ff4b4b #ffc800).")
+    pad_pal.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pad_pal.set_defaults(func=_cmd_art_direct)
+
+    pad_aud = ad_sub.add_parser("audit", help="Run studio art-direction & Anti-PowerPoint audit on a Scene (+ optional Timeline).")
+    pad_aud.add_argument("--scene", required=True, help="Input Scene JSON (or recipe JSON) file.")
+    pad_aud.add_argument("--timeline", default=None, help="Optional Timeline v2 JSON file.")
+    pad_aud.add_argument("--aspect", default="auto", help="Safe-zone profile (auto, vertical_9_16, landscape_16_9, square_1_1).")
+    pad_aud.add_argument("--json", action="store_true", help="Emit JSON output.")
+    pad_aud.set_defaults(func=_cmd_art_direct)
+
     # doctor
     p_doc = sub.add_parser("doctor", help="Check runtime environment and optional preview backends.")
     p_doc.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_doc.set_defaults(func=_cmd_doctor)
 
     return parser
+
+
+def _cmd_art_direct(args: argparse.Namespace) -> int:
+    from vectorai.art.layout_grid import (
+        CompositionGrid,
+        allocate_palette_roles,
+        spatial_blueprint,
+        type_scale,
+    )
+    from vectorai.art.motion_engine import Timeline
+    from vectorai.inspect.art_direction import audit_art_direction
+
+    action = args.ad_cmd
+    if action == "grid":
+        if args.archetype:
+            payload = spatial_blueprint(args.archetype, width=args.width, height=args.height)
+        else:
+            payload = CompositionGrid(args.width, args.height).to_dict()
+        print(format_json(payload) if args.json else json.dumps(payload, indent=2))
+        return 0
+
+    if action == "type-scale":
+        try:
+            ratio_arg: str | float = float(args.ratio)
+        except ValueError:
+            ratio_arg = args.ratio
+        payload = {"ok": True, "scale": type_scale(args.base, ratio=ratio_arg)}
+        print(format_json(payload) if args.json else json.dumps(payload, indent=2))
+        return 0
+
+    if action == "palette-roles":
+        payload = {"ok": True, **allocate_palette_roles(args.colors)}
+        print(format_json(payload) if args.json else json.dumps(payload, indent=2))
+        return 0
+
+    if action == "audit":
+        scene_data = json.loads(Path(args.scene).read_text(encoding="utf-8"))
+        scene = run_recipe(scene_data) if ("operations" in scene_data or "ops" in scene_data) else Scene.from_dict(scene_data)
+        tl = Timeline.from_json(Path(args.timeline).read_text(encoding="utf-8")) if args.timeline else None
+        payload = audit_art_direction(scene, aspect_profile=args.aspect, timeline=tl)
+        if args.json:
+            print(format_json(payload))
+        else:
+            print(f"Art Direction Score: {payload['overall_score']}/10 (weakest: {payload['weakest_dimension']})")
+            for fix in payload["top_fixes"]:
+                print(f"  - {fix}")
+        return 0
+
+    raise ValueError(f"Unsupported art-direct action: {action}")
 
 
 def _cmd_motion(args: argparse.Namespace) -> int:
