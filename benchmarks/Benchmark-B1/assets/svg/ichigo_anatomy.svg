@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="680" viewBox="0 0 600 680">
+  <defs>
+    <radialGradient id="sakura_mochi_shell" cx="0.4" cy="0.35" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFE4EA" />
+      <stop offset="55%" stop-color="#F6B8C6" />
+      <stop offset="100%" stop-color="#DE8298" />
+    </radialGradient>
+    <radialGradient id="anko_grad" cx="0.45" cy="0.4" r="0.6" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#6E4029" />
+      <stop offset="65%" stop-color="#4B2817" />
+      <stop offset="100%" stop-color="#2E160B" />
+    </radialGradient>
+    <radialGradient id="strawberry_grad" cx="0.38" cy="0.32" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FF6B6B" />
+      <stop offset="50%" stop-color="#D9383A" />
+      <stop offset="100%" stop-color="#961B22" />
+    </radialGradient>
+  </defs>
+  <g id="ichigo_anatomy" data-layer="true">
+    <g id="mochi_bottom_half">
+      <ellipse id="bot_shadow" fill="#1B3022" fill-opacity="0.16" cx="300" cy="560" rx="155" ry="28" />
+      <path id="bot_shell" fill="url(#sakura_mochi_shell)" stroke="#3D2314" stroke-width="3" d="M 155,445 C 155,525 215,552 300,552 C 385,552 445,525 445,445 Z" />
+      <ellipse id="bot_rim" fill="#FCE8ED" stroke="#3D2314" stroke-width="2.5" cx="300" cy="445" rx="145" ry="34" />
+    </g>
+    <g id="anko_layer">
+      <path id="anko_cup" fill="url(#anko_grad)" stroke="#2E160B" stroke-width="2.5" d="M 192,355 C 192,418 238,442 300,442 C 362,442 408,418 408,355 Z" />
+      <ellipse id="anko_rim" fill="#7A4830" stroke="#2E160B" stroke-width="2" cx="300" cy="355" rx="108" ry="26" />
+    </g>
+    <g id="strawberry_core">
+      <path id="berry_body" fill="url(#strawberry_grad)" stroke="#3D2314" stroke-width="2.8" d="M 300,210 C 345,210 374,248 362,292 C 350,332 320,358 300,362 C 280,358 250,332 238,292 C 226,248 255,210 300,210 Z" />
+      <path id="berry_calyx" fill="#5C8D4E" stroke="#1B3022" stroke-width="2" d="M 262,216 Q 282,202 300,212 Q 318,202 338,216 Q 316,228 300,222 Q 284,228 262,216 Z" />
+      <ellipse id="seed_0" fill="#FFE18D" cx="274" cy="255" rx="2.2" ry="3.6" />
+      <ellipse id="seed_1" fill="#FFE18D" cx="300" cy="248" rx="2.2" ry="3.6" />
+      <ellipse id="seed_2" fill="#FFE18D" cx="326" cy="255" rx="2.2" ry="3.6" />
+      <ellipse id="seed_3" fill="#FFE18D" cx="262" cy="285" rx="2.2" ry="3.6" />
+      <ellipse id="seed_4" fill="#FFE18D" cx="288" cy="282" rx="2.2" ry="3.6" />
+      <ellipse id="seed_5" fill="#FFE18D" cx="314" cy="282" rx="2.2" ry="3.6" />
+      <ellipse id="seed_6" fill="#FFE18D" cx="336" cy="285" rx="2.2" ry="3.6" />
+      <ellipse id="seed_7" fill="#FFE18D" cx="280" cy="315" rx="2.2" ry="3.6" />
+      <ellipse id="seed_8" fill="#FFE18D" cx="302" cy="322" rx="2.2" ry="3.6" />
+      <ellipse id="seed_9" fill="#FFE18D" cx="320" cy="315" rx="2.2" ry="3.6" />
+      <path id="berry_shine" fill="none" stroke="#FFD2D2" stroke-width="4.5" stroke-linecap="round" opacity="0.75" d="M 254,252 C 252,272 258,288 266,298" />
+    </g>
+    <g id="mochi_top_half">
+      <path id="top_dome" fill="url(#sakura_mochi_shell)" stroke="#3D2314" stroke-width="3" d="M 162,165 C 168,90 225,58 300,58 C 375,58 432,90 438,165 C 390,188 210,188 162,165 Z" />
+      <path id="top_specular" fill="none" stroke="#FFF5F7" stroke-width="6" stroke-linecap="round" opacity="0.75" d="M 196,132 C 206,96 238,80 268,76" />
+    </g>
+  </g>
+</svg>

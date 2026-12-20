@@ -1,0 +1,40 @@
+{
+  "brief": {
+    "goal": "Spot publicitario vertical 9:16 de 20s para KUMO & MAME (雲と豆), marca ficticia japonesa de postres artesanales.",
+    "subject": "Matcha Cloud Daifuku, Ichigo Sakura Daifuku, Yuzu Tart, Sakura Mochi, mascota Kumo-chan y sello Hanko.",
+    "audience": "Amantes de la gastronomía artesanal, cultura japonesa y repostería estética en redes verticales (TikTok/Reels/Shorts).",
+    "core_promise": "Suavidad artesanal hecha a mano cada mañana en Kioto con ingredientes puros.",
+    "hook_concept": "Primer fotograma irresistible: Nube de Matcha Uji espolvoreada con polvo ceremonial y batidor de bambú.",
+    "tone": "Sensorial, editorial, cálido, artesanal y memorable.",
+    "format_aspect": "vertical_9_16",
+    "target_duration_sec": 20.0,
+    "cta": "PRUÉBALO HOY · @kumomame.jp",
+    "anti_cliche_notes": [
+      "Evitar fondos negros genéricos o neón; usar papel washi cálido (#FAF5EC) y tinta matcha profunda (#1B3022).",
+      "Evitar formas rígidas sin volumen; usar gradientes radiales, reflejos especulares y sombras de contacto suaves."
+    ],
+    "assumptions": []
+  },
+  "style": {
+    "name": "Kumo & Mame Editorial Wagashi",
+    "aesthetic_direction": "Ilustración editorial japonesa contemporánea con volumen táctil, cel-shading cálido y acentos de sello Hanko.",
+    "palette": [
+      "#FAF5EC",
+      "#1B3022",
+      "#5C8D4E",
+      "#A8C686",
+      "#F2A7B5",
+      "#C83E37",
+      "#E6B86A",
+      "#3D2314"
+    ],
+    "font_family": "Playfair Display, Noto Sans JP, Outfit, sans-serif",
+    "type_scale_ratio": "perfect_fourth",
+    "shape_language": "soft_organic_cushion",
+    "corner_radius_policy": "slightly_rounded_tips",
+    "motion_personality": "elastic_cushion_spring",
+    "fx_preset": "clean-commercial",
+    "intentional_exceptions": [],
+    "notes": []
+  }
+}

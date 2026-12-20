@@ -1,0 +1,248 @@
+<template>
+  <style>
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #FAF5EC;
+      font-family: 'Outfit', 'Inter', sans-serif;
+      color: #1B3022;
+    }
+    .poster-frame {
+      position: absolute;
+      inset: 36px;
+      border: 2px solid rgba(27, 48, 34, 0.10);
+      border-radius: 36px;
+      pointer-events: none;
+    }
+    .washi-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(168, 198, 134, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(242, 167, 181, 0.18) 0%, transparent 48%),
+        linear-gradient(to right, rgba(27, 48, 34, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 48, 34, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+      pointer-events: none;
+    }
+    .kanji-bg {
+      position: absolute;
+      right: 42px;
+      top: 120px;
+      writing-mode: vertical-rl;
+      font-family: 'Noto Sans JP', serif;
+      font-size: 132px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: rgba(27, 48, 34, 0.055);
+      user-select: none;
+      pointer-events: none;
+    }
+    .safe-stage {
+      position: absolute;
+      left: 120px;
+      top: 288px;
+      width: 660px;
+      height: 960px;
+    }
+    .kicker {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5C8D4E;
+    }
+    .serif-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.02;
+      color: #1B3022;
+    }
+    .jp-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      color: #3D2314;
+    }
+
+    .hook-header {
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 660px;
+    }
+    .hook-title {
+      font-size: 92px;
+      margin-top: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hook-title span {
+      color: #5C8D4E;
+    }
+    .hook-sub {
+      margin-top: 16px;
+      font-size: 30px;
+      color: #3D2314;
+      font-weight: 500;
+    }
+    .hook-hero {
+      position: absolute;
+      left: 20px;
+      top: 310px;
+      width: 620px;
+      height: 620px;
+    }
+    .hook-seal {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 96px;
+      height: 96px;
+    }
+    .hook-badge {
+      position: absolute;
+      left: 0;
+      bottom: 14px;
+      background: #1B3022;
+      color: #FAF5EC;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .hook-iris {
+      position: absolute;
+      inset: 0;
+      background: #5C8D4E;
+      clip-path: circle(0% at 50% 62%);
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-hook" data-width="1080" data-height="1920">
+    <div class="washi-grid"></div>
+    <div class="poster-frame"></div>
+    <div class="kanji-bg" data-layout-ignore="true">抹茶雲</div>
+    <div class="safe-stage">
+      <div id="hk-header-clip" class="clip" data-start="0" data-duration="3.5">
+        <div id="hk-header-inner" class="hook-header">
+          <div class="kicker">KIOTO · 宇治抹茶</div>
+          <h1 class="serif-title hook-title">Nube de<br /><span>Matcha</span></h1>
+          <p class="hook-sub">Mochi tibio, crema batida y polvo Uji.</p>
+        </div>
+      </div>
+
+      <div id="hk-seal-clip" class="clip" data-start="0.15" data-duration="3.35">
+        <div id="hk-seal-inner" class="hook-seal" data-layout-ignore="true">
+          <svg style="width:96px;height:96px;display:block;" xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <g id="hkseal_hanko_seal">
+    <g id="hkseal_hanko_stamp">
+      <rect id="hkseal_seal_outer" fill="#C83E37" stroke="#A62B25" stroke-width="4" x="16" y="16" width="188" height="188" rx="22" />
+      <rect id="hkseal_seal_inner" fill="none" stroke="#FAF5EC" stroke-width="3" x="28" y="28" width="164" height="164" rx="14" />
+      <text id="hkseal_seal_kanji_top" fill="#FAF5EC" font-family="Noto Sans JP, serif" font-size="62" font-weight="700" text-anchor="middle" x="110" y="100">雲</text>
+      <text id="hkseal_seal_kanji_bot" fill="#FAF5EC" font-family="Noto Sans JP, serif" font-size="62" font-weight="700" text-anchor="middle" x="110" y="172">豆</text>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </div>
+
+      <div id="hk-hero-clip" class="clip" data-start="0" data-duration="3.5">
+        <div id="hk-hero-inner" class="hook-hero">
+          <svg style="width:620px;height:620px;display:block;" xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="hk_ceramic_plate_grad" cx="0.45" cy="0.4" r="0.6" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FDFBF7" />
+      <stop offset="70%" stop-color="#EDE5D5" />
+      <stop offset="100%" stop-color="#D3C6B0" />
+    </radialGradient>
+    <radialGradient id="hk_matcha_mochi_grad" cx="0.38" cy="0.32" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#B7D994" />
+      <stop offset="45%" stop-color="#6FA15C" />
+      <stop offset="85%" stop-color="#46733A" />
+      <stop offset="100%" stop-color="#2D4F24" />
+    </radialGradient>
+    <radialGradient id="hk_cream_cap_grad" cx="0.42" cy="0.35" r="0.6" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F6EFE2" />
+      <stop offset="100%" stop-color="#DFD3BF" />
+    </radialGradient>
+    <linearGradient id="hk_bamboo_grad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#D9B36C" />
+      <stop offset="50%" stop-color="#F0D395" />
+      <stop offset="100%" stop-color="#B68D44" />
+    </linearGradient>
+  </defs>
+  <g id="hk_hero_matcha">
+    <g id="hk_plate_group">
+      <ellipse id="hk_plate_shadow" fill="#1B3022" fill-opacity="0.14" cx="300" cy="455" rx="225" ry="54" />
+      <ellipse id="hk_plate_rim" fill="url(#hk_ceramic_plate_grad)" stroke="#8D7E68" stroke-width="2.5" cx="300" cy="432" rx="218" ry="52" />
+      <ellipse id="hk_plate_inner" fill="#F4EDE0" stroke="#C6B9A3" stroke-width="1.5" cx="300" cy="428" rx="175" ry="38" />
+    </g>
+    <g id="hk_mochi_body">
+      <ellipse id="hk_mochi_contact_shadow" fill="#1B3022" fill-opacity="0.22" cx="300" cy="426" rx="132" ry="24" />
+      <path id="hk_mochi_cushion" fill="url(#hk_matcha_mochi_grad)" stroke="#1B3022" stroke-width="3" d="M 162,360 C 155,270 212,210 300,210 C 388,210 445,270 438,360 C 433,408 380,432 300,432 C 220,432 167,408 162,360 Z" />
+      <path id="hk_cream_crown" fill="url(#hk_cream_cap_grad)" stroke="#1B3022" stroke-width="2.5" d="M 218,248 C 210,215 245,192 275,204 C 288,180 322,182 334,205 C 365,196 392,222 380,250 C 368,268 335,274 300,272 C 262,274 230,268 218,248 Z" />
+      <path id="hk_mochi_specular" fill="none" stroke="#E8F5D8" stroke-width="7" stroke-linecap="round" opacity="0.65" d="M 192,315 C 194,275 215,252 242,248" />
+      <g id="hk_matcha_leaf">
+        <path id="hk_leaf_blade" fill="#7AB85C" stroke="#1B3022" stroke-width="2.2" d="M 300,194 C 314,158 352,148 366,162 C 354,186 324,198 300,194 Z" />
+        <path id="hk_leaf_vein" fill="none" stroke="#1B3022" stroke-width="1.6" stroke-linecap="round" d="M 304,190 Q 332,172 356,164" />
+      </g>
+    </g>
+    <g id="hk_matcha_dust">
+      <circle id="hk_dust_0" fill="#4B7A3B" opacity="0.85" cx="248" cy="224" r="4.5" />
+      <circle id="hk_dust_1" fill="#81B663" opacity="0.85" cx="272" cy="212" r="3.2" />
+      <circle id="hk_dust_2" fill="#4B7A3B" opacity="0.85" cx="305" cy="228" r="5" />
+      <circle id="hk_dust_3" fill="#81B663" opacity="0.85" cx="332" cy="216" r="3.6" />
+      <circle id="hk_dust_4" fill="#4B7A3B" opacity="0.85" cx="352" cy="232" r="4.2" />
+      <circle id="hk_dust_5" fill="#81B663" opacity="0.85" cx="225" cy="240" r="3" />
+      <circle id="hk_dust_6" fill="#4B7A3B" opacity="0.85" cx="288" cy="245" r="2.8" />
+      <circle id="hk_dust_7" fill="#81B663" opacity="0.85" cx="318" cy="248" r="3.5" />
+      <circle id="hk_dust_8" fill="#4B7A3B" opacity="0.85" cx="190" cy="424" r="4" />
+      <circle id="hk_dust_9" fill="#81B663" opacity="0.85" cx="215" cy="434" r="3" />
+      <circle id="hk_dust_10" fill="#4B7A3B" opacity="0.85" cx="392" cy="426" r="4.2" />
+      <circle id="hk_dust_11" fill="#81B663" opacity="0.85" cx="415" cy="432" r="2.8" />
+      <circle id="hk_dust_12" fill="#4B7A3B" opacity="0.85" cx="258" cy="175" r="2.6" />
+      <circle id="hk_dust_13" fill="#81B663" opacity="0.85" cx="344" cy="172" r="3" />
+      <circle id="hk_dust_14" fill="#4B7A3B" opacity="0.85" cx="382" cy="198" r="2.5" />
+    </g>
+    <g id="hk_bamboo_whisk" transform="matrix(0.9135 0.4067 -0.4067 0.9135 455 165)">
+      <rect id="hk_whisk_handle" fill="url(#hk_bamboo_grad)" stroke="#3D2314" stroke-width="2.2" x="-16" y="-78" width="32" height="62" rx="8" />
+      <rect id="hk_whisk_ring" fill="#1B3022" x="-18" y="-22" width="36" height="9" rx="3" />
+      <path id="hk_whisk_tines_bg" fill="#F4DAA2" stroke="#3D2314" stroke-width="2" d="M -16,-13 C -26,22 -28,55 -14,72 C -4,80 4,80 14,72 C 28,55 26,22 16,-13 Z" />
+      <path id="hk_whisk_tine_0" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M -8.0,-12 Q -16.0,32 -7.0,73" />
+      <path id="hk_whisk_tine_1" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M -3.2,-12 Q -6.4,32 -2.8,73" />
+      <path id="hk_whisk_tine_2" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M 3.2,-12 Q 6.4,32 2.8,73" />
+      <path id="hk_whisk_tine_3" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M 8.0,-12 Q 16.0,32 7.0,73" />
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </div>
+
+      <div id="hk-badge-clip" class="clip" data-start="0.6" data-duration="2.9">
+        <div id="hk-badge-inner" class="hook-badge">Edición Ceremonial · 雲と豆</div>
+      </div>
+    </div>
+    <div id="hk-iris-wipe" class="hook-iris"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already visible! Tactile cushion settle + whisk sweep + dust float
+    tl.fromTo("#hk-hero-inner", { scale: 0.94, y: 18 }, { scale: 1, y: 0, duration: 0.65, ease: "elastic.out(1, 0.72)" }, 0);
+    tl.fromTo("#hk_mochi_body", { scaleY: 0.9, scaleX: 1.07, transformOrigin: "50% 85%" }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "elastic.out(1, 0.55)" }, 0.05);
+    tl.fromTo("#hk_bamboo_whisk", { rotation: -12, x: 40, y: -30, transformOrigin: "50% 50%" }, { rotation: 24, x: 0, y: 0, duration: 0.85, ease: "power3.out" }, 0.15);
+    tl.fromTo("#hk_matcha_dust", { y: -18, opacity: 0.35 }, { y: 8, opacity: 1, duration: 2.2, ease: "power1.out" }, 0.1);
+    tl.fromTo("#hk-seal-inner", { scale: 1.6, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.35, ease: "back.out(1.6)" }, 0.25);
+    tl.fromTo("#hk-badge-inner", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.6);
+    // Transition out via Matcha Iris flood into Scene 2
+    tl.fromTo("#hk-iris-wipe", { clipPath: "circle(0% at 50% 62%)" }, { clipPath: "circle(150% at 50% 62%)", duration: 0.42, ease: "power3.in" }, 3.05);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-hook"] = tl;
+  </script>
+</template>

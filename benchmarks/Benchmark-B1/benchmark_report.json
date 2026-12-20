@@ -1,0 +1,58 @@
+{
+  "benchmark_id": "Benchmark-B1",
+  "date": "2026-12-20",
+  "brand": {
+    "name": "KUMO & MAME",
+    "kanji": "雲と豆",
+    "domain": "Artisanal Japanese desserts (fictional)"
+  },
+  "agent": {
+    "model": "Gemini Hydrogen",
+    "platform": "Google Antigravity",
+    "effort": "medium"
+  },
+  "execution": {
+    "duration_minutes": 12,
+    "usage_5h_percent": 6
+  },
+  "evaluation": {
+    "general": {
+      "original_spot": 2.6,
+      "test_a": 4.3,
+      "test_b": 4.6,
+      "scale": 10
+    },
+    "breakdown": {
+      "creative_autonomy": 9.0,
+      "color_identity": 7.5,
+      "illustration_quality": 5.5,
+      "mascot_design": 4.5,
+      "art_direction": 5.5,
+      "graphic_composition": 2.5,
+      "typography": 5.5,
+      "brand_identity": 6.0,
+      "advertising_narrative": 4.5,
+      "visual_variety": 3.0,
+      "originality": 4.0,
+      "advertising_impact": 3.0
+    },
+    "palette": {
+      "washi_paper": "#FAF5EC",
+      "ink": "#1B3022",
+      "matcha": "#5C8D4E",
+      "sakura": "#F2A7B5",
+      "yuzu": "#E6B86A",
+      "hanko": "#C83E37"
+    },
+    "expert_note": "Subjective and indicative artistic evaluations, not automated engine measurements. The overall score excludes operational autonomy.",
+    "summary": "Test B shows a stronger art direction and color identity than Test A, plus multi-layered dessert illustrations, but its graphic composition is weaker. Content clusters inside an overly conservative safe-zone box, creating excessive empty space and a catalog-like feel rather than an irresistible food campaign."
+  },
+  "deliverables": {
+    "gif": "kumo-mame-spot-20s.gif",
+    "resolution": "480x854",
+    "fps": 12,
+    "duration_sec": 20.0,
+    "source_render_resolution": "1080x1920",
+    "source_render_fps": 30
+  }
+}

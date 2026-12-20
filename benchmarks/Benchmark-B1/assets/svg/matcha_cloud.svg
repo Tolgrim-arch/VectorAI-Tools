@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="ceramic_plate_grad" cx="0.45" cy="0.4" r="0.6" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FDFBF7" />
+      <stop offset="70%" stop-color="#EDE5D5" />
+      <stop offset="100%" stop-color="#D3C6B0" />
+    </radialGradient>
+    <radialGradient id="matcha_mochi_grad" cx="0.38" cy="0.32" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#B7D994" />
+      <stop offset="45%" stop-color="#6FA15C" />
+      <stop offset="85%" stop-color="#46733A" />
+      <stop offset="100%" stop-color="#2D4F24" />
+    </radialGradient>
+    <radialGradient id="cream_cap_grad" cx="0.42" cy="0.35" r="0.6" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F6EFE2" />
+      <stop offset="100%" stop-color="#DFD3BF" />
+    </radialGradient>
+    <linearGradient id="bamboo_grad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#D9B36C" />
+      <stop offset="50%" stop-color="#F0D395" />
+      <stop offset="100%" stop-color="#B68D44" />
+    </linearGradient>
+  </defs>
+  <g id="hero_matcha" data-layer="true">
+    <g id="plate_group">
+      <ellipse id="plate_shadow" fill="#1B3022" fill-opacity="0.14" cx="300" cy="455" rx="225" ry="54" />
+      <ellipse id="plate_rim" fill="url(#ceramic_plate_grad)" stroke="#8D7E68" stroke-width="2.5" cx="300" cy="432" rx="218" ry="52" />
+      <ellipse id="plate_inner" fill="#F4EDE0" stroke="#C6B9A3" stroke-width="1.5" cx="300" cy="428" rx="175" ry="38" />
+    </g>
+    <g id="mochi_body">
+      <ellipse id="mochi_contact_shadow" fill="#1B3022" fill-opacity="0.22" cx="300" cy="426" rx="132" ry="24" />
+      <path id="mochi_cushion" fill="url(#matcha_mochi_grad)" stroke="#1B3022" stroke-width="3" d="M 162,360 C 155,270 212,210 300,210 C 388,210 445,270 438,360 C 433,408 380,432 300,432 C 220,432 167,408 162,360 Z" />
+      <path id="cream_crown" fill="url(#cream_cap_grad)" stroke="#1B3022" stroke-width="2.5" d="M 218,248 C 210,215 245,192 275,204 C 288,180 322,182 334,205 C 365,196 392,222 380,250 C 368,268 335,274 300,272 C 262,274 230,268 218,248 Z" />
+      <path id="mochi_specular" fill="none" stroke="#E8F5D8" stroke-width="7" stroke-linecap="round" opacity="0.65" d="M 192,315 C 194,275 215,252 242,248" />
+      <g id="matcha_leaf">
+        <path id="leaf_blade" fill="#7AB85C" stroke="#1B3022" stroke-width="2.2" d="M 300,194 C 314,158 352,148 366,162 C 354,186 324,198 300,194 Z" />
+        <path id="leaf_vein" fill="none" stroke="#1B3022" stroke-width="1.6" stroke-linecap="round" d="M 304,190 Q 332,172 356,164" />
+      </g>
+    </g>
+    <g id="matcha_dust">
+      <circle id="dust_0" fill="#4B7A3B" opacity="0.85" cx="248" cy="224" r="4.5" />
+      <circle id="dust_1" fill="#81B663" opacity="0.85" cx="272" cy="212" r="3.2" />
+      <circle id="dust_2" fill="#4B7A3B" opacity="0.85" cx="305" cy="228" r="5" />
+      <circle id="dust_3" fill="#81B663" opacity="0.85" cx="332" cy="216" r="3.6" />
+      <circle id="dust_4" fill="#4B7A3B" opacity="0.85" cx="352" cy="232" r="4.2" />
+      <circle id="dust_5" fill="#81B663" opacity="0.85" cx="225" cy="240" r="3" />
+      <circle id="dust_6" fill="#4B7A3B" opacity="0.85" cx="288" cy="245" r="2.8" />
+      <circle id="dust_7" fill="#81B663" opacity="0.85" cx="318" cy="248" r="3.5" />
+      <circle id="dust_8" fill="#4B7A3B" opacity="0.85" cx="190" cy="424" r="4" />
+      <circle id="dust_9" fill="#81B663" opacity="0.85" cx="215" cy="434" r="3" />
+      <circle id="dust_10" fill="#4B7A3B" opacity="0.85" cx="392" cy="426" r="4.2" />
+      <circle id="dust_11" fill="#81B663" opacity="0.85" cx="415" cy="432" r="2.8" />
+      <circle id="dust_12" fill="#4B7A3B" opacity="0.85" cx="258" cy="175" r="2.6" />
+      <circle id="dust_13" fill="#81B663" opacity="0.85" cx="344" cy="172" r="3" />
+      <circle id="dust_14" fill="#4B7A3B" opacity="0.85" cx="382" cy="198" r="2.5" />
+    </g>
+    <g id="bamboo_whisk" transform="matrix(0.9135 0.4067 -0.4067 0.9135 455 165)">
+      <rect id="whisk_handle" fill="url(#bamboo_grad)" stroke="#3D2314" stroke-width="2.2" x="-16" y="-78" width="32" height="62" rx="8" />
+      <rect id="whisk_ring" fill="#1B3022" x="-18" y="-22" width="36" height="9" rx="3" />
+      <path id="whisk_tines_bg" fill="#F4DAA2" stroke="#3D2314" stroke-width="2" d="M -16,-13 C -26,22 -28,55 -14,72 C -4,80 4,80 14,72 C 28,55 26,22 16,-13 Z" />
+      <path id="whisk_tine_0" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M -8.0,-12 Q -16.0,32 -7.0,73" />
+      <path id="whisk_tine_1" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M -3.2,-12 Q -6.4,32 -2.8,73" />
+      <path id="whisk_tine_2" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M 3.2,-12 Q 6.4,32 2.8,73" />
+      <path id="whisk_tine_3" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M 8.0,-12 Q 16.0,32 7.0,73" />
+    </g>
+  </g>
+</svg>

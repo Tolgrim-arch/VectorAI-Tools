@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" data-composition-variables='[{"id":"brand","type":"string","label":"Marca","default":"KUMO & MAME"},{"id":"kanji","type":"string","label":"Kanji","default":"雲と豆"},{"id":"cta","type":"string","label":"CTA","default":"PRUÉBALO HOY · @kumomame.jp"},{"id":"accent","type":"color","label":"Acento Matcha","default":"#5C8D4E"}]'>
+<head>
+  <meta charset="UTF-8" />
+  <title>KUMO &amp; MAME (雲と豆) — Spot Vertical 20s</title>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="main"
+    data-start="0"
+    data-duration="20"
+    data-width="1080"
+    data-height="1920"
+    data-motion-blur="on"
+  >
+    <div
+      id="scene-hook"
+      data-composition-id="scene-hook"
+      data-composition-src="compositions/scene-hook.html"
+      data-start="0"
+      data-duration="3.5"
+      data-track-index="1"
+      data-track-kind="graphics"
+      data-width="1080"
+      data-height="1920"
+    ></div>
+
+    <div
+      id="scene-anatomy"
+      data-composition-id="scene-anatomy"
+      data-composition-src="compositions/scene-anatomy.html"
+      data-start="3.5"
+      data-duration="4.5"
+      data-track-index="1"
+      data-track-kind="graphics"
+      data-width="1080"
+      data-height="1920"
+    ></div>
+
+    <div
+      id="scene-trio"
+      data-composition-id="scene-trio"
+      data-composition-src="compositions/scene-trio.html"
+      data-start="8.0"
+      data-duration="4.5"
+      data-track-index="1"
+      data-track-kind="graphics"
+      data-width="1080"
+      data-height="1920"
+    ></div>
+
+    <div
+      id="scene-mascot"
+      data-composition-id="scene-mascot"
+      data-composition-src="compositions/scene-mascot.html"
+      data-start="12.5"
+      data-duration="4.0"
+      data-track-index="1"
+      data-track-kind="graphics"
+      data-width="1080"
+      data-height="1920"
+    ></div>
+
+    <div
+      id="scene-finale"
+      data-composition-id="scene-finale"
+      data-composition-src="compositions/scene-finale.html"
+      data-start="16.5"
+      data-duration="3.5"
+      data-track-index="1"
+      data-track-kind="graphics"
+      data-width="1080"
+      data-height="1920"
+    ></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

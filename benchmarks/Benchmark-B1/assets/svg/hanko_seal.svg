@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <g id="hanko_seal" data-layer="true">
+    <g id="hanko_stamp">
+      <rect id="seal_outer" fill="#C83E37" stroke="#A62B25" stroke-width="4" x="16" y="16" width="188" height="188" rx="22" />
+      <rect id="seal_inner" fill="none" stroke="#FAF5EC" stroke-width="3" x="28" y="28" width="164" height="164" rx="14" />
+      <text id="seal_kanji_top" fill="#FAF5EC" font-family="Noto Sans JP, serif" font-size="62" font-weight="700" text-anchor="middle" x="110" y="100">雲</text>
+      <text id="seal_kanji_bot" fill="#FAF5EC" font-family="Noto Sans JP, serif" font-size="62" font-weight="700" text-anchor="middle" x="110" y="172">豆</text>
+    </g>
+  </g>
+</svg>

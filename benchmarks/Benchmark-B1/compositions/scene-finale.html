@@ -1,0 +1,310 @@
+<template>
+  <style>
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #FAF5EC;
+      font-family: 'Outfit', 'Inter', sans-serif;
+      color: #1B3022;
+    }
+    .poster-frame {
+      position: absolute;
+      inset: 36px;
+      border: 2px solid rgba(27, 48, 34, 0.10);
+      border-radius: 36px;
+      pointer-events: none;
+    }
+    .washi-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(168, 198, 134, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(242, 167, 181, 0.18) 0%, transparent 48%),
+        linear-gradient(to right, rgba(27, 48, 34, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 48, 34, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+      pointer-events: none;
+    }
+    .kanji-bg {
+      position: absolute;
+      right: 42px;
+      top: 120px;
+      writing-mode: vertical-rl;
+      font-family: 'Noto Sans JP', serif;
+      font-size: 132px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: rgba(27, 48, 34, 0.055);
+      user-select: none;
+      pointer-events: none;
+    }
+    .safe-stage {
+      position: absolute;
+      left: 120px;
+      top: 288px;
+      width: 660px;
+      height: 960px;
+    }
+    .kicker {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5C8D4E;
+    }
+    .serif-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.02;
+      color: #1B3022;
+    }
+    .jp-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      color: #3D2314;
+    }
+
+    #root { background: #FAF5EC; }
+    .fin-crest {
+      position: absolute;
+      left: 0;
+      top: 40px;
+      width: 660px;
+      text-align: center;
+    }
+    .fin-seal {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 14px auto;
+    }
+    .fin-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 70px;
+      white-space: nowrap;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1B3022;
+    }
+    .fin-kanji {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      color: #5C8D4E;
+      margin-top: 10px;
+    }
+    .fin-tagline {
+      font-size: 30px;
+      color: #3D2314;
+      margin-top: 14px;
+    }
+    .fin-lineup {
+      position: absolute;
+      left: 15px;
+      top: 545px;
+      width: 630px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fin-cta {
+      position: absolute;
+      left: 40px;
+      bottom: 32px;
+      width: 580px;
+      text-align: center;
+      background: #C83E37;
+      color: #FAF5EC;
+      padding: 24px 32px;
+      border-radius: 999px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 28px rgba(200, 62, 55, 0.28);
+    }
+  </style>
+  <div id="root" data-composition-id="scene-finale" data-width="1080" data-height="1920">
+    <div class="washi-grid"></div>
+    <div class="poster-frame"></div>
+    <div class="kanji-bg" data-layout-ignore="true">雲と豆</div>
+    <div class="safe-stage">
+      <div id="fn-crest-clip" class="clip" data-start="0" data-duration="3.5">
+        <div id="fn-crest-inner" class="fin-crest">
+          <div id="fn-seal-wrap" class="fin-seal" data-layout-ignore="true"><svg style="width:128px;height:128px;display:block;" xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <g id="fnseal_hanko_seal">
+    <g id="fnseal_hanko_stamp">
+      <rect id="fnseal_seal_outer" fill="#C83E37" stroke="#A62B25" stroke-width="4" x="16" y="16" width="188" height="188" rx="22" />
+      <rect id="fnseal_seal_inner" fill="none" stroke="#FAF5EC" stroke-width="3" x="28" y="28" width="164" height="164" rx="14" />
+      <text id="fnseal_seal_kanji_top" fill="#FAF5EC" font-family="Noto Sans JP, serif" font-size="62" font-weight="700" text-anchor="middle" x="110" y="100">雲</text>
+      <text id="fnseal_seal_kanji_bot" fill="#FAF5EC" font-family="Noto Sans JP, serif" font-size="62" font-weight="700" text-anchor="middle" x="110" y="172">豆</text>
+    </g>
+  </g>
+</svg>
+</div>
+          <h1 class="fin-brand" data-var-text="brand">KUMO &amp; MAME</h1>
+          <div class="fin-kanji" data-var-text="kanji">雲と豆</div>
+          <p class="fin-tagline">Suavidad que se deshace en la nube</p>
+        </div>
+      </div>
+
+      <div id="fn-lineup-clip" class="clip" data-start="0.3" data-duration="3.2">
+        <div id="fn-lineup-inner" class="fin-lineup">
+          <div id="fn-item-1"><svg style="width:210px;height:210px;display:block;" xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="fn1_ceramic_plate_grad" cx="0.45" cy="0.4" r="0.6" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FDFBF7" />
+      <stop offset="70%" stop-color="#EDE5D5" />
+      <stop offset="100%" stop-color="#D3C6B0" />
+    </radialGradient>
+    <radialGradient id="fn1_matcha_mochi_grad" cx="0.38" cy="0.32" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#B7D994" />
+      <stop offset="45%" stop-color="#6FA15C" />
+      <stop offset="85%" stop-color="#46733A" />
+      <stop offset="100%" stop-color="#2D4F24" />
+    </radialGradient>
+    <radialGradient id="fn1_cream_cap_grad" cx="0.42" cy="0.35" r="0.6" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F6EFE2" />
+      <stop offset="100%" stop-color="#DFD3BF" />
+    </radialGradient>
+    <linearGradient id="fn1_bamboo_grad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#D9B36C" />
+      <stop offset="50%" stop-color="#F0D395" />
+      <stop offset="100%" stop-color="#B68D44" />
+    </linearGradient>
+  </defs>
+  <g id="fn1_hero_matcha">
+    <g id="fn1_plate_group">
+      <ellipse id="fn1_plate_shadow" fill="#1B3022" fill-opacity="0.14" cx="300" cy="455" rx="225" ry="54" />
+      <ellipse id="fn1_plate_rim" fill="url(#fn1_ceramic_plate_grad)" stroke="#8D7E68" stroke-width="2.5" cx="300" cy="432" rx="218" ry="52" />
+      <ellipse id="fn1_plate_inner" fill="#F4EDE0" stroke="#C6B9A3" stroke-width="1.5" cx="300" cy="428" rx="175" ry="38" />
+    </g>
+    <g id="fn1_mochi_body">
+      <ellipse id="fn1_mochi_contact_shadow" fill="#1B3022" fill-opacity="0.22" cx="300" cy="426" rx="132" ry="24" />
+      <path id="fn1_mochi_cushion" fill="url(#fn1_matcha_mochi_grad)" stroke="#1B3022" stroke-width="3" d="M 162,360 C 155,270 212,210 300,210 C 388,210 445,270 438,360 C 433,408 380,432 300,432 C 220,432 167,408 162,360 Z" />
+      <path id="fn1_cream_crown" fill="url(#fn1_cream_cap_grad)" stroke="#1B3022" stroke-width="2.5" d="M 218,248 C 210,215 245,192 275,204 C 288,180 322,182 334,205 C 365,196 392,222 380,250 C 368,268 335,274 300,272 C 262,274 230,268 218,248 Z" />
+      <path id="fn1_mochi_specular" fill="none" stroke="#E8F5D8" stroke-width="7" stroke-linecap="round" opacity="0.65" d="M 192,315 C 194,275 215,252 242,248" />
+      <g id="fn1_matcha_leaf">
+        <path id="fn1_leaf_blade" fill="#7AB85C" stroke="#1B3022" stroke-width="2.2" d="M 300,194 C 314,158 352,148 366,162 C 354,186 324,198 300,194 Z" />
+        <path id="fn1_leaf_vein" fill="none" stroke="#1B3022" stroke-width="1.6" stroke-linecap="round" d="M 304,190 Q 332,172 356,164" />
+      </g>
+    </g>
+    <g id="fn1_matcha_dust">
+      <circle id="fn1_dust_0" fill="#4B7A3B" opacity="0.85" cx="248" cy="224" r="4.5" />
+      <circle id="fn1_dust_1" fill="#81B663" opacity="0.85" cx="272" cy="212" r="3.2" />
+      <circle id="fn1_dust_2" fill="#4B7A3B" opacity="0.85" cx="305" cy="228" r="5" />
+      <circle id="fn1_dust_3" fill="#81B663" opacity="0.85" cx="332" cy="216" r="3.6" />
+      <circle id="fn1_dust_4" fill="#4B7A3B" opacity="0.85" cx="352" cy="232" r="4.2" />
+      <circle id="fn1_dust_5" fill="#81B663" opacity="0.85" cx="225" cy="240" r="3" />
+      <circle id="fn1_dust_6" fill="#4B7A3B" opacity="0.85" cx="288" cy="245" r="2.8" />
+      <circle id="fn1_dust_7" fill="#81B663" opacity="0.85" cx="318" cy="248" r="3.5" />
+      <circle id="fn1_dust_8" fill="#4B7A3B" opacity="0.85" cx="190" cy="424" r="4" />
+      <circle id="fn1_dust_9" fill="#81B663" opacity="0.85" cx="215" cy="434" r="3" />
+      <circle id="fn1_dust_10" fill="#4B7A3B" opacity="0.85" cx="392" cy="426" r="4.2" />
+      <circle id="fn1_dust_11" fill="#81B663" opacity="0.85" cx="415" cy="432" r="2.8" />
+      <circle id="fn1_dust_12" fill="#4B7A3B" opacity="0.85" cx="258" cy="175" r="2.6" />
+      <circle id="fn1_dust_13" fill="#81B663" opacity="0.85" cx="344" cy="172" r="3" />
+      <circle id="fn1_dust_14" fill="#4B7A3B" opacity="0.85" cx="382" cy="198" r="2.5" />
+    </g>
+    <g id="fn1_bamboo_whisk" transform="matrix(0.9135 0.4067 -0.4067 0.9135 455 165)">
+      <rect id="fn1_whisk_handle" fill="url(#fn1_bamboo_grad)" stroke="#3D2314" stroke-width="2.2" x="-16" y="-78" width="32" height="62" rx="8" />
+      <rect id="fn1_whisk_ring" fill="#1B3022" x="-18" y="-22" width="36" height="9" rx="3" />
+      <path id="fn1_whisk_tines_bg" fill="#F4DAA2" stroke="#3D2314" stroke-width="2" d="M -16,-13 C -26,22 -28,55 -14,72 C -4,80 4,80 14,72 C 28,55 26,22 16,-13 Z" />
+      <path id="fn1_whisk_tine_0" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M -8.0,-12 Q -16.0,32 -7.0,73" />
+      <path id="fn1_whisk_tine_1" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M -3.2,-12 Q -6.4,32 -2.8,73" />
+      <path id="fn1_whisk_tine_2" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M 3.2,-12 Q 6.4,32 2.8,73" />
+      <path id="fn1_whisk_tine_3" fill="none" stroke="#8C672A" stroke-width="1.4" stroke-linecap="round" d="M 8.0,-12 Q 16.0,32 7.0,73" />
+    </g>
+  </g>
+</svg>
+</div>
+          <div id="fn-item-2"><svg style="width:210px;height:210px;display:block;" xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+  <defs>
+    <linearGradient id="fn2_tart_crust_grad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#C78E48" />
+      <stop offset="45%" stop-color="#E8B671" />
+      <stop offset="100%" stop-color="#9E6728" />
+    </linearGradient>
+    <radialGradient id="fn2_yuzu_curd_grad" cx="0.4" cy="0.35" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFF28E" />
+      <stop offset="55%" stop-color="#F2C94C" />
+      <stop offset="100%" stop-color="#D99B26" />
+    </radialGradient>
+  </defs>
+  <g id="fn2_yuzu_tart">
+    <g id="fn2_tart_group">
+      <ellipse id="fn2_tart_shadow" fill="#1B3022" fill-opacity="0.18" cx="260" cy="402" rx="168" ry="36" />
+      <path id="fn2_tart_base" fill="url(#fn2_tart_crust_grad)" stroke="#3D2314" stroke-width="3" d="M 110,275 L 136,378 C 145,402 375,402 384,378 L 410,275 Z" />
+      <line id="fn2_rib_0" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="135" y1="285" x2="152.5" y2="376" />
+      <line id="fn2_rib_1" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="167" y1="285" x2="180.02" y2="376" />
+      <line id="fn2_rib_2" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="199" y1="285" x2="207.54" y2="376" />
+      <line id="fn2_rib_3" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="231" y1="285" x2="235.06" y2="376" />
+      <line id="fn2_rib_4" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="263" y1="285" x2="262.58" y2="376" />
+      <line id="fn2_rib_5" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="295" y1="285" x2="290.1" y2="376" />
+      <line id="fn2_rib_6" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="327" y1="285" x2="317.62" y2="376" />
+      <line id="fn2_rib_7" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="359" y1="285" x2="345.14" y2="376" />
+      <line id="fn2_rib_8" stroke="#8F5B20" stroke-width="2" opacity="0.55" x1="391" y1="285" x2="372.66" y2="376" />
+      <ellipse id="fn2_yuzu_curd_rim" fill="url(#fn2_yuzu_curd_grad)" stroke="#3D2314" stroke-width="2.8" cx="260" cy="275" rx="150" ry="46" />
+      <path id="fn2_meringue_swirl" fill="#FFFDF7" stroke="#3D2314" stroke-width="2.4" d="M 185,260 C 185,218 225,196 260,196 C 295,196 335,218 335,260 C 335,282 298,292 260,292 C 222,292 185,282 185,260 Z" />
+      <path id="fn2_meringue_peak" fill="#FFFDF7" stroke="#3D2314" stroke-width="2.2" d="M 225,242 C 232,210 255,172 262,158 C 272,180 292,208 295,242 C 278,254 242,254 225,242 Z" />
+      <polygon id="fn2_gold_leaf" fill="#FFD966" stroke="#B8860B" stroke-width="1.4" points="268,178 288,168 296,186 274,194" />
+      <path id="fn2_yuzu_slice" fill="#F7D046" stroke="#3D2314" stroke-width="2.2" d="M 328,248 A 36,36 0 1,1 372,212 Z" />
+    </g>
+  </g>
+</svg>
+</div>
+          <div id="fn-item-3"><svg style="width:210px;height:210px;display:block;" xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+  <defs>
+    <radialGradient id="fn3_sakura_rice_grad" cx="0.4" cy="0.35" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFDCE4" />
+      <stop offset="55%" stop-color="#F29FB2" />
+      <stop offset="100%" stop-color="#D46E86" />
+    </radialGradient>
+    <linearGradient id="fn3_cherry_leaf_grad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#6E9E56" />
+      <stop offset="55%" stop-color="#4E7D3A" />
+      <stop offset="100%" stop-color="#335724" />
+    </linearGradient>
+  </defs>
+  <g id="fn3_sakura_mochi">
+    <g id="fn3_sakura_group">
+      <ellipse id="fn3_sakura_shadow" fill="#1B3022" fill-opacity="0.16" cx="260" cy="388" rx="165" ry="34" />
+      <path id="fn3_sakura_body" fill="url(#fn3_sakura_rice_grad)" stroke="#3D2314" stroke-width="3" d="M 118,305 C 118,225 182,190 260,190 C 338,190 402,225 402,305 C 402,358 345,380 260,380 C 175,380 118,358 118,305 Z" />
+      <path id="fn3_cherry_leaf_wrap" fill="url(#fn3_cherry_leaf_grad)" stroke="#1B3022" stroke-width="2.6" d="M 122,316 C 175,355 345,355 398,316 C 408,352 355,388 260,388 C 165,388 112,352 122,316 Z" />
+      <path id="fn3_cherry_leaf_vein" fill="none" stroke="#99C77E" stroke-width="2" stroke-linecap="round" d="M 148,348 Q 260,375 375,346" />
+      <g id="fn3_sakura_flower" transform="translate(260 205)">
+        <circle id="fn3_petal_0" fill="#FFF0F3" stroke="#D46E86" stroke-width="1.8" cx="0" cy="-26" r="18" />
+        <circle id="fn3_petal_1" fill="#FFF0F3" stroke="#D46E86" stroke-width="1.8" cx="24.727" cy="-8.034" r="18" />
+        <circle id="fn3_petal_2" fill="#FFF0F3" stroke="#D46E86" stroke-width="1.8" cx="15.282" cy="21.034" r="18" />
+        <circle id="fn3_petal_3" fill="#FFF0F3" stroke="#D46E86" stroke-width="1.8" cx="-15.282" cy="21.034" r="18" />
+        <circle id="fn3_petal_4" fill="#FFF0F3" stroke="#D46E86" stroke-width="1.8" cx="-24.727" cy="-8.034" r="18" />
+        <circle id="fn3_flower_center" fill="#F2C94C" stroke="#3D2314" stroke-width="1.5" cx="0" cy="0" r="10" />
+      </g>
+    </g>
+  </g>
+</svg>
+</div>
+        </div>
+      </div>
+
+      <div id="fn-cta-clip" class="clip" data-start="0.7" data-duration="2.8">
+        <div id="fn-cta-inner" class="fin-cta" data-var-text="cta">PRUÉBALO HOY · @kumomame.jp</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fn-seal-wrap", { scale: 1.8, opacity: 0, rotation: -15 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.05);
+    tl.fromTo(".fin-brand", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.18);
+    tl.fromTo([".fin-kanji", ".fin-tagline"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.1, ease: "power3.out" }, 0.32);
+    tl.fromTo(["#fn-item-1", "#fn-item-2", "#fn-item-3"], { y: 36, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.12, ease: "elastic.out(1, 0.7)" }, 0.38);
+    tl.fromTo("#fn-cta-inner", { y: 24, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 0.75);
+    // Hold cleanly from 1.3s to 3.5s (2.2s final hold)
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-finale"] = tl;
+  </script>
+</template>
