@@ -55,9 +55,10 @@ def test_all_27_skills_discovered_and_follow_7_section_contract():
         assert len(doc.tags) >= 3
         assert len(doc.recommended_ops) >= 3
         assert len(doc.recommended_commands) >= 2
-        for req_sec in REQUIRED_SECTIONS:
-            assert req_sec in doc.sections, f"Skill {doc.name!r} missing section {req_sec!r}"
-            assert len(doc.sections[req_sec].strip()) > 30, f"Skill {doc.name!r} section {req_sec!r} too short"
+        for idx in range(1, len(REQUIRED_SECTIONS) + 1):
+            heading, body = get_skill_section(doc, str(idx))
+            assert heading.startswith(f"{idx}."), f"Skill {doc.name!r} missing section {idx}"
+            assert len(body.strip()) > 30, f"Skill {doc.name!r} section {heading!r} too short"
 
 
 def test_selective_section_loading_and_recommendation():

@@ -1,10 +1,16 @@
 ---
 name: commercial-motion-directing
+title: Commercial Motion Directing (VectorAI-Tools x HyperFrames)
+category: motion_editorial
+tags: [motion, commercial, directing, storyboard, choreography, hyperframes, lineless]
 description: Direct agency-grade commercial 2D motion graphics, lineless mascot spots, kinetic typography, deterministic vector particles, beat-synced choreography, and FX Studio shaders in VectorAI-Tools & HyperFrames.
+summary: Direct agency-grade commercial 2D motion graphics, lineless mascot spots, kinetic typography, beat-synced choreography, and HyperFrames compilations.
 disciplines: [illustration, motion_design]
 capabilities: [commercial_motion_directing]
 request_types: [vector_illustration, motion_graphics, advertising]
 activation_conditions: [general]
+recommended_ops: [Storyboard, Timeline, Production, compile_storyboard_to_hyperframes_html]
+recommended_commands: [vectorai api Storyboard --json --compact, vectorai motion --help]
 ---
 
 # Commercial Motion Directing (VectorAI-Tools × HyperFrames)

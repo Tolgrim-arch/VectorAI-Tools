@@ -11,7 +11,7 @@ dependencies: []
 complementary_skills: [storyboarding-and-audiovisual-rhythm, art-direction-and-composition]
 related_tools: [CreativeBrief, StyleBible, allocate_palette_roles]
 validation_criteria: [hook_stops_scroll_in_1_5s, concrete_proof_present, clear_cta_benefit]
-recommended_ops: [CreativeBrief, StyleBible]
+recommended_ops: [CreativeBrief, StyleBible, Production]
 recommended_commands: [vectorai art-direct palette-roles, vectorai skills recommend]
 summary: Turn brief, ambiguous human goals into a sharp internal CreativeBrief, scroll-stopping hook, and non-cliché visual concept without asking the user to fill out forms.
 ---
