@@ -1,0 +1,22 @@
+{
+  "a_nibs": {
+    "tiles": 9,
+    "objective_errors": 0,
+    "heuristic_warnings": 0
+  },
+  "b_mina": {
+    "tiles": 9,
+    "objective_errors": 0,
+    "heuristic_warnings": 0
+  },
+  "c_mossling": {
+    "tiles": 8,
+    "objective_errors": 0,
+    "heuristic_warnings": 0
+  },
+  "d_puff": {
+    "tiles": 9,
+    "objective_errors": 0,
+    "heuristic_warnings": 0
+  }
+}

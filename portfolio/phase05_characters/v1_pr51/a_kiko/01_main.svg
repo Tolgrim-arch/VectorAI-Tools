@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Kiko (idle)</title>
+  <rect id="__background__" x="0" y="0" width="512" height="512" fill="#f6f1e7" />
+  <g id="character" data-layer="true">
+    <g id="char_kiko">
+      <g id="char_kiko_thruster">
+        <g id="kiko_thruster_g">
+          <ellipse id="kiko_glow" fill="#f4c152" opacity="0.45" cx="256" cy="426" rx="46" ry="14" />
+          <path id="kiko_nozzle" fill="#22313f" d="M 218 368 C 220.67 374 231.33 398 234 404 L 278 404 C 280.67 398 291.33 374 294 368 L 218 368 Z" />
+        </g>
+      </g>
+      <g id="char_kiko_torso">
+        <g id="kiko_torso_g">
+          <path id="kiko_torso" fill="#f3ede0" d="M 202 250 C 199.67 260 186 289.33 188 310 C 190 330.67 209.67 363.33 214 374 L 298 374 C 302.33 363.33 322 330.67 324 310 C 326 289.33 312.33 260 310 250 L 202 250 Z" />
+          <rect id="kiko_chest_badge" fill="#2e7d8a" x="226" y="282" width="60" height="34" rx="12" />
+          <circle id="kiko_core_dot" fill="#e86a4a" cx="256" cy="299" r="9" />
+        </g>
+        <g id="char_kiko_arm_l">
+          <path id="kiko_arm_l" fill="#005556" d="M 196 276 C 194.5 274 195.39 260.32 187 264 C 178.61 267.68 155.38 285.57 145.67 298.1 C 135.96 310.63 129.02 331.53 128.74 339.18 C 128.46 346.83 141.46 343.2 144 344 C 146.54 344.8 155.54 353.84 159.26 348.82 C 162.98 343.8 158.7 324.03 166.33 313.9 C 173.95 303.76 200.05 294.32 205 288 C 209.95 281.68 197.5 278 196 276 Z" />
+        </g>
+        <g id="char_kiko_head">
+          <g id="kiko_head_g">
+            <path id="kiko_ant_stem" fill="#e86a4a" d="M 296 134 C 297.01 134.58 297.71 143.37 302.06 137.51 C 306.41 131.65 316.77 107.74 322.11 98.85 C 327.45 89.95 332.47 86.93 334.12 84.12 C 335.77 81.31 332.35 82.35 332 82 C 331.65 81.65 332.9 78.02 329.88 79.88 C 326.86 81.74 320.55 84.72 313.89 93.15 C 307.23 101.59 292.92 123.69 289.94 130.49 C 286.96 137.3 294.99 133.42 296 134 Z" />
+            <circle id="kiko_ant_tip" fill="#f4c152" cx="334" cy="78" r="10" />
+            <rect id="kiko_ear_l" fill="#e86a4a" x="162" y="166" width="20" height="44" rx="10" />
+            <rect id="kiko_ear_r" fill="#e86a4a" x="330" y="166" width="20" height="44" rx="10" />
+            <rect id="kiko_shell" fill="#2e7d8a" x="176" y="128" width="160" height="114" rx="42" />
+            <rect id="kiko_visor" fill="#16222e" x="192" y="146" width="128" height="78" rx="28" />
+            <g id="kiko_face_joy">
+              <path id="kiko_eye_l" fill="none" stroke="#5ce1e6" stroke-width="4.05" stroke-linecap="round" d="M 223.6 181.8 Q 232.6 170.1 241.6 181.8" />
+              <path id="kiko_brow_l" fill="none" stroke="#5ce1e6" stroke-width="3.6" stroke-linecap="round" d="M 220.9 164.7 Q 232.6 160.2 244.3 162.9" />
+              <ellipse id="kiko_chk_l" fill="#e86a4a" opacity="0.55" cx="223.6" cy="194.4" rx="9" ry="5.4" />
+              <path id="kiko_eye_r" fill="none" stroke="#5ce1e6" stroke-width="4.05" stroke-linecap="round" d="M 270.4 181.8 Q 279.4 170.1 288.4 181.8" />
+              <path id="kiko_brow_r" fill="none" stroke="#5ce1e6" stroke-width="3.6" stroke-linecap="round" d="M 267.7 162.9 Q 279.4 160.2 291.1 164.7" />
+              <ellipse id="kiko_chk_r" fill="#e86a4a" opacity="0.55" cx="288.4" cy="194.4" rx="9" ry="5.4" />
+              <path id="kiko_mouth" fill="#5ce1e6" d="M 241.6 199.8 Q 256 217.8 270.4 199.8 L 241.6 199.8 Z" />
+            </g>
+          </g>
+        </g>
+        <g id="char_kiko_arm_r">
+          <path id="kiko_arm_r" fill="#2e7d8a" d="M 316 276 C 314.57 278.05 302.41 282.26 307.4 288.29 C 312.38 294.32 338.34 302.74 345.91 312.2 C 353.48 321.66 349.14 340.43 352.82 345.06 C 356.5 349.69 365.47 340.84 368 340 C 370.53 339.16 383.5 342.31 383.18 334.94 C 382.86 327.57 375.85 307.67 366.09 295.8 C 356.33 283.93 332.95 267.01 324.6 263.71 C 316.25 260.41 317.43 273.95 316 276 Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

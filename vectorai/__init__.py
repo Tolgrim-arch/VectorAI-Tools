@@ -8,6 +8,17 @@ from vectorai.art.birds import (
     flap_stroke,
     sample_cyclic_track,
 )
+from vectorai.art.character_design import (
+    EXPRESSION_PRESETS,
+    AnchorSpec,
+    CharacterIdentity,
+    CharacterModel,
+    CharacterPose,
+    ExpressionSpec,
+    PartSpec,
+    audit_character_structure,
+    limb_volume_d,
+)
 from vectorai.art.character_rig import (
     apply_squash_stretch,
     build_cartoon_eye_rig,
@@ -37,6 +48,14 @@ from vectorai.art.composition import (
     safe_zone_profile,
     tag_composition_role,
 )
+from vectorai.art.face import (
+    EYE_SHAPES,
+    MOUTH_SHAPES,
+    FaceStyle,
+    build_face,
+    face_style_variant,
+    mouth_shape_d,
+)
 from vectorai.art.layout_grid import CompositionGrid, LayoutBox, spatial_blueprint, type_scale
 from vectorai.art.motion_engine import (
     CameraShake,
@@ -51,6 +70,7 @@ from vectorai.art.preproduction import CreativeBrief, StyleBible
 from vectorai.art.rig_motion import Bone, SkeletonRig, solve_two_bone_ik
 from vectorai.art.rig_tracks import apply_behavior_tracks
 from vectorai.art.shading import add_clipped_shadow_plane, build_flat_volume
+from vectorai.art.silhouette import skeleton_volume_d, spine_volume_d
 from vectorai.art.storyboard import (
     Shot,
     Storyboard,
@@ -118,22 +138,38 @@ __all__ = [
     "flap_stroke",
     "sample_cyclic_track",
     "ESSENTIAL_INFO_ROLES",
+    "EXPRESSION_PRESETS",
     "FULL_BLEED_ART_ROLES",
     "MOTION_SAFE_ZONES",
     "SEMANTIC_ROLES",
+    "AnchorSpec",
     "BBox",
     "BeatGrid",
     "Bone",
     "CameraShake",
+    "CharacterIdentity",
+    "CharacterModel",
+    "CharacterPose",
     "CircleNode",
     "CompositionGrid",
     "CreativeBrief",
     "EllipseNode",
+    "ExpressionSpec",
+    "EYE_SHAPES",
+    "MOUTH_SHAPES",
+    "FaceStyle",
+    "build_face",
+    "face_style_variant",
+    "mouth_shape_d",
+    "limb_volume_d",
+    "skeleton_volume_d",
+    "spine_volume_d",
     "GroupNode",
     "Keyframe",
     "LayerNode",
     "LayoutBox",
     "LineNode",
+    "PartSpec",
     "PathBuilder",
     "PathNode",
     "Point2D",
@@ -160,6 +196,7 @@ __all__ = [
     "analyze_path",
     "apply_behavior_tracks",
     "apply_squash_stretch",
+    "audit_character_structure",
     "audit_composition_safe_zones",
     "audit_lineless_coherence",
     "audit_storyboard_lineless_coherence",

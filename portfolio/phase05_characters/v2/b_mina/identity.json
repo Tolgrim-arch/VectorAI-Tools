@@ -1,0 +1,48 @@
+{
+  "name": "Mina",
+  "archetype": "cozy_game_adventurer",
+  "personality": [
+    "brave in small doses",
+    "warm",
+    "easily delighted",
+    "stubborn"
+  ],
+  "narrative_role": "Lantern keeper who walks the night roads of a cozy village game",
+  "shape_language": "Rounded triangles: A-line coat and bob haircut; one sharp cowlick for spirit",
+  "proportions": {
+    "heads_tall": 3.0
+  },
+  "palette": {
+    "skin": "#f3c6a2",
+    "skin_shadow": "#e2a582",
+    "hair": "#3b2440",
+    "hair_light": "#5a3a5e",
+    "coat": "#e9a93a",
+    "coat_shadow": "#c98622",
+    "scarf": "#2f7f7a",
+    "scarf_shadow": "#21605c",
+    "pack": "#8a5a3c",
+    "pack_shadow": "#6c432c",
+    "bedroll": "#c8513f",
+    "pants": "#3e4a6b",
+    "boot": "#5b3a2a",
+    "lantern": "#f6d36b",
+    "glow": "#fff1b8",
+    "metal": "#4a4038"
+  },
+  "distinctive_traits": [
+    "cowlick",
+    "long teal scarf tail",
+    "oversized backpack with red bedroll"
+  ],
+  "costume_and_accessories": [],
+  "intentional_asymmetries": [],
+  "invariant_parts": [
+    "scarf",
+    "coat",
+    "cowlick",
+    "backpack",
+    "bedroll"
+  ],
+  "notes": []
+}

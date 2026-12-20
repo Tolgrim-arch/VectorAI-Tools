@@ -1,12 +1,64 @@
 # Development Status
 
-**Current State:** PHASE 04 Complete — Ready for **PHASE 05** (awaiting explicit authorization).
+**Current State:** PHASE 05 Complete (corrective revision merged) — **PHASE 06** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
 
-**Next Authorized Phase:** `PHASE 05 — Professional Character Design` (do not start automatically without user instruction).
+**Next Phase:** `PHASE 06 — Environments, Perspective & Depth`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
 
 ---
 
 ## Phase Log
+
+### PHASE 05 — Corrective Revision (`COMPLETE`)
+
+- **Why:** Visual inspection of PR #51's `master_contact_sheet.png` showed generic results that its technical audits did not catch: all four characters shared one identical `^ ^` face; robot/ghost arms floated detached from the body; the quadruped's legs were disconnected blocks; the sheet title rendered missing-glyph boxes. Root causes in the engine (not only in the demo): `ExpressionSpec` was consumed by **no** engine function (every face was hand-coded in the portfolio script), and there was no lineless primitive for posable, connected limbs.
+- **Implemented:**
+  - [`vectorai/art/face.py`](../vectorai/art/face.py): `FaceStyle` (per-character facial design: `oval`/`round`/`almond`/`bead`/`led` eyes, spacing, iris/sclera, `tapered`/`block`/`none` brows, mouth, cheeks, nose) and `build_face(face_id, cx, cy, expression, style, scale, turn)` which turns any `ExpressionSpec` (gaze, blink, angled lids, eye scale, asymmetric brows, mouth, cheeks, head-tilt metadata) into **stroke-free** filled shapes with semantic ids; `mouth_shape_d` (11 lineless mouth shapes); `turn` gives a 2D three-quarter face shift (no 3D).
+  - `limb_volume_d` in [`character_design.py`](../vectorai/art/character_design.py): two-bone IK (`solve_two_bone_ik`) + `spine_volume_d` → one connected tapered limb volume; poses are driven by hand/foot targets instead of rotating rigid pieces. Exported `spine_volume_d`/`skeleton_volume_d` at top level.
+  - `audit_character_structure` now accepts nested node ids in `invariant_parts` and explains that prose belongs in `distinctive_traits` (the old behaviour silently pushed authors to describe invariants in prose and then failed them).
+  - Discovery: `vectorai api --category character` lists the new symbols (+ a `creature` category for the bird rig); runnable examples for `build_face` and `limb_volume_d`.
+  - New validation set [`portfolio/phase05_characters/v2/`](../portfolio/phase05_characters/v2/) (generator `characters.py`): **Nibs** (vector-plotter robot mascot), **Mina** (lantern-keeper adventurer), **Mossling** (quadruped moss creature), **Puff** (pastry-chef ghost). Per character: main view, silhouette, 3 expressions, 3 poses with interaction (pen drawing a curve, lantern, walking stick, sniffing a flower, whisk + bowl, serving tray), three-quarter view for Nibs, Mina and Puff; individual sheets, `master_contact_sheet.png`, `identity.json`, `audit_report.json`. PR #51's set preserved in `v1_pr51/`; side-by-side in `v1_vs_v2_comparison.png`.
+- **Verified:**
+  - `pytest` full suite (0 failures) incl. new [`tests/test_phase05_face_and_limbs.py`](../tests/test_phase05_face_and_limbs.py) (lineless faces for every eye shape, multi-component expression changes, style differentiation, invalid input errors, IK limb reach, invariant audit); `ruff check .` clean.
+  - All four characters: 0 objective errors in `audit_character_structure`.
+  - Visual inspection (by the operating agent, multimodal) of every per-character sheet during 2–3 correction passes: fixed floating robot head (added neck), illegible LED face (scale), straight dangling legs while leaping (IK tuck), Mina's blocky silhouette (arms separated from coat), Mossling not touching the flower (nose-anchored prop), Puff invisible against a cream background (night-café background) and floating toque.
+- **Remaining Issues / Limitations:**
+  - Alternative views are a **face turn** plus minor offsets; bodies are not re-drawn as true turnarounds (`KI-13`).
+  - Hands are mittens; no finger articulation primitive yet.
+  - Characters are posed statically; acting over time is `PHASE 07` (`KI-07` stays Partially Resolved).
+  - These demos were authored by the developing agent: they show the tools can produce better characters, not that an independent agent will (that is `PHASE 10`).
+- **Architectural Decisions:** No new rig format: faces/limbs are plain `PathNode`/`GroupNode` geometry inside `CharacterModel` parts; demo characters live in `portfolio/`, never in the engine.
+
+### PHASE 05 — Professional Character Design (`COMPLETE`)
+
+- **External Evaluation Recorded (Phase 04 Proofs):**
+  - External visual review of `portfolio/phase04_composition/contact_sheet.png` confirmed gains in canvas utilization, hierarchy, full-bleed composition, and aspect adaptation, while noting remaining artistic gaps (elemental illustrations, contrast loss on overlapping forms, and title/illustration interference in the 1:1 adaptation despite passing technical audits — recorded under `KI-09` for `PHASE 08`).
+- **Implemented:**
+  - **Phase 04 Closure:** Verified and merged PR #50 into `main`.
+  - **Modular Character Design System ([`vectorai/art/character_design.py`](../vectorai/art/character_design.py)):**
+    - `CharacterIdentity`: structured reusable visual/narrative identity (personality, shape language, proportions, palette, distinctive traits, costume/accessories, intentional asymmetries, invariant parts) integrating with `StyleBible` & `VisualIdentityProfile`.
+    - `ExpressionSpec` & `EXPRESSION_PRESETS`: multi-component facial expression definitions (eyes, gaze, blink, eyelids, brows, mouth/viseme, cheeks, head tilt) supporting custom expressions and non-humanoid faces.
+    - `CharacterPose`: reusable static pose specs (line of action, root offset, per-part rotations/offsets/scales, expression, view).
+    - `CharacterModel`: topology-agnostic anatomical hierarchy builder (humanoid, robot, quadruped, ghost, creature) with `add_part`, `add_anchor`, `attach_prop` (explicit front/back layer ordering), `build_group`, `to_scene`, and `to_silhouette_scene` (pure monochrome silhouette readability check), compatible with `SkeletonRig`.
+    - `audit_character_structure`: detects cyclic hierarchies, missing parent parts, broken anchor references, missing invariant parts, and unknown pose targets — zero fake charisma/beauty scores.
+  - **Public API & CLI Discovery:** Exported Phase 05 character design APIs in [`vectorai/__init__.py`](../vectorai/__init__.py) and registered `vectorai api --category character` in [`vectorai/cli/discovery.py`](../vectorai/cli/discovery.py).
+  - **Visual Validation & Tests:** Added [`tests/test_phase05_character_design.py`](../tests/test_phase05_character_design.py) and generated 4 original characters (A: `Kiko` robot mascot, B: `Mina` cozy adventurer, C: `Mossling` quadruped fantasy creature, D: `Puff` pastry ghost) with 30 renders (full-body, monochrome silhouettes, 3 expressions, 3 poses with prop interaction, 3/4 views for A & B), 4 individual character sheets, and `master_contact_sheet.png` in [`portfolio/phase05_characters/`](../portfolio/phase05_characters/).
+- **Verified:**
+  - `python3 -m pytest tests/test_phase05_character_design.py -v` (4/4 passed).
+  - `python3 portfolio/phase05_characters/generate_characters.py` (all 4 characters passed `audit_character_structure` & `audit_lineless_coherence`; visually inspected `master_contact_sheet.png` and `sheet_a_kiko.png`).
+  - `set -o pipefail && ruff check vectorai tests && python3 -m pytest -q --tb=short` (0 lint errors, full regression passed with real exit code 0).
+- **Resolved Issues:**
+  - `KI-07` (**Partially Resolved**): Static character design, modular anatomy, expressions, poses, and prop anchors are now implemented and verified; temporal character acting & animation remain for `PHASE 07`.
+- **Remaining Issues:**
+  - `KI-01` (independent autonomy validation in `PHASE 10`), `KI-03`, `KI-07` (animation/acting in `PHASE 07`), `KI-08`–`KI-10`.
+  - External HyperFrames Node CLI render remains pending environment build.
+- **Limitations:**
+  - Static poses and expressions only; temporal animation, physics, and advanced camera choreography belong to `PHASE 07`.
+  - Alternative views (e.g. 3/4) are authored via view-aware geometry rather than automatic 3D reconstruction.
+- **Architectural Decisions:**
+  - Reused `SkeletonRig`, `Bone`, `PathBuilder`, `axial_profile_d`, and `Transform2D` rather than creating a second incompatible skeleton format.
+  - Kept `CharacterModel` strictly topology-agnostic (no mandatory humanoid rig).
+- **Next Authorized Phase:**
+  - **PHASE 06 — Environments, Perspective & Depth** (to be started via an independent user instruction).
 
 ### PHASE 04 — Professional Graphic Composition & Semantic Safe Zones (`COMPLETE`)
 
