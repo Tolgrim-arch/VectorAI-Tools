@@ -1,0 +1,45 @@
+{
+  "name": "Nibs",
+  "archetype": "commercial_mascot_robot",
+  "personality": [
+    "eager",
+    "curious",
+    "a little clumsy",
+    "proud of its pen nib"
+  ],
+  "narrative_role": "Guide that draws the brand's Bezier curves live on screen",
+  "shape_language": "Soft rounded-square shell (friendly) + one sharp pen-nib antenna (precision); bottom-heavy bean body",
+  "proportions": {
+    "heads_tall": 2.1
+  },
+  "palette": {
+    "shell": "#f2683c",
+    "shell_shadow": "#c9482a",
+    "shell_light": "#ff9a6b",
+    "face": "#fff4e2",
+    "screen": "#1d2b34",
+    "led": "#7ef0d8",
+    "limb": "#2d3f4c",
+    "limb_shadow": "#22303a",
+    "nib": "#ffcf4a",
+    "nib_shadow": "#e0a020",
+    "accent": "#7ef0d8"
+  },
+  "distinctive_traits": [
+    "pen-nib antenna",
+    "orange shell with cream face ring",
+    "mint LED face on dark screen",
+    "slate limbs"
+  ],
+  "costume_and_accessories": [],
+  "intentional_asymmetries": [],
+  "invariant_parts": [
+    "head",
+    "torso",
+    "antenna_nib",
+    "face_ring",
+    "screen",
+    "chest_glyph"
+  ],
+  "notes": []
+}

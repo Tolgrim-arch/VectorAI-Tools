@@ -28,6 +28,8 @@ activation_conditions: [personajes, character-design, silueta]
 ## 3. Operaciones de VectorAI-Tools
 - Paleta: `vectorai color palette <base> --mode extended --json` y `vectorai color planes`.
 - Construccion: `skeleton_volume`, `spline`, `fillet`, `boolean`, `use`, `place_relative`.
+- Python (recomendado): `va.CharacterModel` + `va.CharacterIdentity` (partes, anclas, `attach_prop`, `to_silhouette_scene`); caras sin contorno con `va.build_face(id, cx, cy, expresion, va.FaceStyle(...))` (un `FaceStyle` distinto por personaje); extremidades conectadas posables con `d, ik = va.limb_volume_d(hombro, objetivo_mano, l1, l2, radii=...)`; auditoria `va.audit_character_structure`.
+- Ejemplo completo: `portfolio/phase05_characters/v2/characters.py`.
 - Acabado: `cel_shade`, `volume_gradient`, `rim_light`, `contact_shadow`, `material_finish`.
 
 ## 4. Construccion progresiva

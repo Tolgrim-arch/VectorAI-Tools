@@ -392,10 +392,25 @@ PYTHON_API_CATEGORIES: dict[str, list[str]] = {
         "AnchorSpec",
         "PartSpec",
         "audit_character_structure",
+        "FaceStyle",
+        "build_face",
+        "face_style_variant",
+        "mouth_shape_d",
+        "limb_volume_d",
+        "spine_volume_d",
+        "skeleton_volume_d",
+    ],
+    "creature": [
+        "build_bird",
+        "bird_flap_tracks",
+        "build_bird_flight_scene",
+        "sample_cyclic_track",
     ],
 }
 
 _API_EXAMPLES: dict[str, str] = {
+    "build_face": "import vectorai as va\nstyle = va.FaceStyle(eye_shape='almond', iris_color='#3f7a5a', nose='dot')\nface = va.build_face('hero_face', 256, 200, 'determination', style, scale=1.2)\nscene.add_node(face, layer_id='character')",
+    "limb_volume_d": "import vectorai as va\nd, ik = va.limb_volume_d((200, 260), (150, 330), 48, 46, radii=(14, 11, 9), bend_dir=-1)\nscene.add_node(va.PathNode(id='arm_l', d=d, style=va.Style(fill='#d9714e')), layer_id='character')\nhand_at = ik['effector']",
     "Scene": "import vectorai as va\ns = va.Scene(width=512, height=512, background='#faf7f2')\ns.add_layer('main')\ns.add_node(va.CircleNode(id='dot', cx=256, cy=256, r=80, style=va.Style(fill='#e76f51')))\nva.export_svg(s, 'out.svg')",
     "export_svg": "import vectorai as va\nsvg_text = va.export_svg(scene, 'out.svg')  # writes file and returns SVG string",
     "Production": "import vectorai as va\np = va.Production('demo', width=1080, height=1920, fps=24)\ns = p.create_scene('s1', background='#faf7f2')\np.add_shot('shot_1', s, duration=2.0)\nhtml = p.compile_hyperframes('index.html')",

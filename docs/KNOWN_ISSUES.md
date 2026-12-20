@@ -16,6 +16,10 @@ Issues marked **Needs Investigation** reflect observed symptoms in production ar
 | `KI-08` | Motion Vocabulary | Animations relied primarily on basic scale, translate, opacity, rotation, and bounce rather than rich choreography, rigging, and camera work. | Open | PHASE 07 |
 | `KI-09` | Quality Gap | Passing technical validation did not guarantee professional artistic quality; stronger visual self-critique and artistic diagnostics are needed. | Open (Phase 04 external review confirmed safe-zone/full-bleed gains while noting elemental illustrations, contrast loss on overlapping shapes, and text/art overlap in 1:1 adaptation despite passing technical audits). | PHASE 08 |
 | `KI-10` | Portability | Production output contained external CDN dependencies, unpackaged fonts, and non-portable absolute paths. | Open | PHASE 09 |
+| `KI-11` | Engine/Demo Gap | `ExpressionSpec` existed but no engine function rendered it; faces were hand-coded per script, so every character got the same face (found in PR #51 output). | Resolved (PHASE 05 corrective revision): `build_face` + `FaceStyle`. | PHASE 05 |
+| `KI-12` | Diagnostics | `review_animation_frames` reports `edge_clipping_frames` on every frame whenever the background is a full-bleed gradient (it compares edge pixels to one background sample). False positive, not a clipping error. | Open | PHASE 08 |
+| `KI-13` | Character Views | Alternative views are face turns + offsets; no body turnaround construction (and no 3D reconstruction is promised). | Open | PHASE 05 follow-up / PHASE 07 |
+| `KI-14` | Character Construction | Hands are mittens; no finger/hand-pose primitive. | Open | PHASE 07 |
 
 ## Maintenance Rule
 

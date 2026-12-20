@@ -1,0 +1,45 @@
+{
+  "name": "Puff",
+  "archetype": "pastry_chef_ghost",
+  "personality": [
+    "fussy perfectionist",
+    "sweet",
+    "gets flustered when a cake fails"
+  ],
+  "narrative_role": "Runs a caf\u00e9 at night; the player's first customer-friend",
+  "shape_language": "Soft teardrop body with a curling scalloped tail (whimsy) + tall leaning toque (pride)",
+  "proportions": {
+    "hat_to_body": 0.45
+  },
+  "palette": {
+    "body": "#fbf4ec",
+    "body_shadow": "#e6d9ea",
+    "hat": "#ffffff",
+    "hat_shadow": "#dcd6ea",
+    "band": "#f06c84",
+    "apron": "#f06c84",
+    "apron_shadow": "#d14f6a",
+    "cream": "#fff7e8",
+    "cake": "#d9965b",
+    "cake_shadow": "#b8743e",
+    "berry": "#e2475f",
+    "tray": "#b9b3c9",
+    "whisk": "#9aa0b4",
+    "bowl": "#7fb8c9",
+    "bowl_shadow": "#5f98aa"
+  },
+  "distinctive_traits": [
+    "tall toque worn askew",
+    "curling scalloped tail",
+    "pink apron"
+  ],
+  "costume_and_accessories": [],
+  "intentional_asymmetries": [],
+  "invariant_parts": [
+    "hat",
+    "apron",
+    "apron_heart",
+    "ghost_body"
+  ],
+  "notes": []
+}

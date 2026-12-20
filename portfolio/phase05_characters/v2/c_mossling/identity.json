@@ -1,0 +1,45 @@
+{
+  "name": "Mossling",
+  "archetype": "fantasy_quadruped",
+  "personality": [
+    "shy",
+    "playful",
+    "nosy about flowers"
+  ],
+  "narrative_role": "Forest guardian sprout that follows the hero and finds hidden paths",
+  "shape_language": "Round soft body and paws (gentle) + angular leaf antlers and leaf-tip tail (wild)",
+  "proportions": {
+    "head_to_body": 0.55
+  },
+  "palette": {
+    "body": "#86a97c",
+    "body_shadow": "#678a62",
+    "far": "#5c7d58",
+    "belly": "#ece4c6",
+    "mane": "#4d7647",
+    "mane_light": "#6b9561",
+    "antler": "#d9a441",
+    "antler_shadow": "#b9842b",
+    "nose": "#e07a6a",
+    "hoof": "#3d4a3a",
+    "flower": "#f2b8c6",
+    "flower_core": "#f6d36b",
+    "stem": "#4d7647"
+  },
+  "distinctive_traits": [
+    "scalloped moss mane down the spine",
+    "ochre leaf antlers",
+    "leaf-tipped tail"
+  ],
+  "costume_and_accessories": [],
+  "intentional_asymmetries": [],
+  "invariant_parts": [
+    "mane_base",
+    "antler_0",
+    "antler_1",
+    "belly",
+    "nose",
+    "tail_leaf"
+  ],
+  "notes": []
+}

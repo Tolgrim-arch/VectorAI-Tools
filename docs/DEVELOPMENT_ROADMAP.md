@@ -5,7 +5,7 @@ This roadmap defines the ordered phases for evolving `VectorAI-Tools` into a pro
 ## Execution Rules
 
 - **Strict Ordering:** Execute phases in sequence unless explicitly redirected by the user.
-- **No Auto-Advancement:** Completing a phase does **not** automatically authorize starting the next phase. Wait for explicit authorization before beginning the next phase.
+- **Standing Authorization (2026-12-20):** The project owner explicitly authorized consecutive execution of `PHASE 05` → `PHASE 10` without waiting for per-phase approval. Phase-closure checks (tests, ruff, visual inspection, documentation entry) remain mandatory before moving on; the authorization removes waiting, not quality gates. Without such an authorization, completing a phase does not authorize the next one.
 - **Mandatory Phase Closure:** At the end of every phase, update [`docs/DEVELOPMENT_STATUS.md`](DEVELOPMENT_STATUS.md) (and [`docs/KNOWN_ISSUES.md`](KNOWN_ISSUES.md) as applicable) using the documentation maintenance convention below.
 
 ## Phases

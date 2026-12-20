@@ -405,14 +405,25 @@ def audit_character_structure(
                 }
             )
 
-    # 3. Declared invariant parts check
+    # 3. Declared invariant parts check (part ids or ids of nodes nested inside parts)
+    nested_ids: set[str] = set()
+    for spec in model.parts.values():
+        stack: list[VectorNode] = [spec.node]
+        while stack:
+            node = stack.pop()
+            nested_ids.add(node.id)
+            stack.extend(getattr(node, "children", []) or [])
     for inv in model.identity.invariant_parts:
-        if inv not in model.parts:
+        if inv not in model.parts and inv not in nested_ids:
             objective_errors.append(
                 {
                     "code": "missing_invariant_part",
                     "part_id": inv,
-                    "message": f"Declared invariant part {inv!r} is missing from CharacterModel.",
+                    "message": (
+                        f"Declared invariant part {inv!r} is missing from CharacterModel. "
+                        "invariant_parts must list part ids or node ids (e.g. 'head', 'antenna_nib'); "
+                        "put prose descriptions in distinctive_traits."
+                    ),
                 }
             )
 
@@ -448,4 +459,34 @@ __all__ = [
     "ExpressionSpec",
     "PartSpec",
     "audit_character_structure",
+    "limb_volume_d",
 ]
+
+
+def limb_volume_d(
+    root: tuple[float, float] | list[float],
+    target: tuple[float, float] | list[float],
+    len1: float,
+    len2: float,
+    *,
+    radii: tuple[float, float, float] = (10.0, 8.0, 6.0),
+    bend_dir: int = 1,
+    arc_steps: int = 12,
+    precision: int = 2,
+) -> tuple[str, dict[str, Any]]:
+    """Posable two-segment limb as ONE filled lineless volume.
+
+    Solves the elbow/knee with `solve_two_bone_ik` and sweeps a tapered volume through
+    root -> joint -> end with radii `(r_root, r_joint, r_end)`, so the upper and lower
+    segments are a single connected shape (no floating parts, no outline). Returns
+    `(d, ik)` where `ik` holds `root`, `joint`, `effector` for attaching hands, feet,
+    sleeves or props. Pose a character by moving `target`, not by rotating rigid pieces.
+    """
+    from vectorai.art.rig_motion import solve_two_bone_ik
+    from vectorai.art.silhouette import spine_volume_d
+
+    ik = solve_two_bone_ik(root, target, len1, len2, bend_dir=bend_dir)
+    r0, r1, r2 = (max(0.5, float(r)) for r in radii)
+    (rx, ry), (jx, jy), (ex, ey) = ik["root"], ik["joint"], ik["effector"]
+    d = spine_volume_d([[rx, ry, r0], [jx, jy, r1], [ex, ey, r2]], arc_steps=arc_steps, precision=precision)
+    return d, ik

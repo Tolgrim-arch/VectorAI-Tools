@@ -17,6 +17,7 @@ from vectorai.art.character_design import (
     ExpressionSpec,
     PartSpec,
     audit_character_structure,
+    limb_volume_d,
 )
 from vectorai.art.character_rig import (
     apply_squash_stretch,
@@ -47,6 +48,14 @@ from vectorai.art.composition import (
     safe_zone_profile,
     tag_composition_role,
 )
+from vectorai.art.face import (
+    EYE_SHAPES,
+    MOUTH_SHAPES,
+    FaceStyle,
+    build_face,
+    face_style_variant,
+    mouth_shape_d,
+)
 from vectorai.art.layout_grid import CompositionGrid, LayoutBox, spatial_blueprint, type_scale
 from vectorai.art.motion_engine import (
     CameraShake,
@@ -61,6 +70,7 @@ from vectorai.art.preproduction import CreativeBrief, StyleBible
 from vectorai.art.rig_motion import Bone, SkeletonRig, solve_two_bone_ik
 from vectorai.art.rig_tracks import apply_behavior_tracks
 from vectorai.art.shading import add_clipped_shadow_plane, build_flat_volume
+from vectorai.art.silhouette import skeleton_volume_d, spine_volume_d
 from vectorai.art.storyboard import (
     Shot,
     Storyboard,
@@ -145,6 +155,15 @@ __all__ = [
     "CreativeBrief",
     "EllipseNode",
     "ExpressionSpec",
+    "EYE_SHAPES",
+    "MOUTH_SHAPES",
+    "FaceStyle",
+    "build_face",
+    "face_style_variant",
+    "mouth_shape_d",
+    "limb_volume_d",
+    "skeleton_volume_d",
+    "spine_volume_d",
     "GroupNode",
     "Keyframe",
     "LayerNode",

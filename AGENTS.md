@@ -11,7 +11,7 @@ Consult these canonical docs before planning or modifying the engine (do not dup
 - Known issues & open investigations: `docs/KNOWN_ISSUES.md`
 - Historical independent benchmark findings: `docs/BENCHMARK_FINDINGS.md`
 
-Always update `docs/DEVELOPMENT_STATUS.md` (and `docs/KNOWN_ISSUES.md` when applicable) upon completing a roadmap phase, and never auto-start the next phase without explicit authorization.
+Always update `docs/DEVELOPMENT_STATUS.md` (and `docs/KNOWN_ISSUES.md` when applicable) upon completing a roadmap phase. Start the next phase only under explicit authorization (a standing authorization for PHASE 05–10 is recorded in `docs/DEVELOPMENT_ROADMAP.md`); keep `docs/AUTONOMOUS_DEVELOPMENT_LOG.md` current as a recovery checkpoint.
 
 ## Discover On Demand (Low-Token)
 Pass `--json --compact` on any command for single-line machine-readable output:
