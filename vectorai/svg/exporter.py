@@ -352,12 +352,17 @@ def _build_def_element(
 
 def export_svg(
     scene: Scene,
+    output_path: str | Path | None = None,
     *,
     precision: int = 3,
     pretty: bool = True,
     include_hidden: bool = False,
 ) -> str:
-    """Serialize a Scene into deterministic, standards-compliant SVG markup."""
+    """Serialize a Scene into deterministic, standards-compliant SVG markup.
+
+    If ``output_path`` is provided, also writes the SVG file to disk (creating
+    parent directories as needed) and returns the serialized SVG string.
+    """
     if scene.view_box is None:
         raise ValueError("Scene view_box must be set before exporting SVG")
     vx, vy, vw, vh = scene.view_box
@@ -402,7 +407,12 @@ def export_svg(
         ET.indent(root, space="  ")
 
     xml_body = ET.tostring(root, encoding="unicode")
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n{xml_body}\n'
+    svg_text = f'<?xml version="1.0" encoding="UTF-8"?>\n{xml_body}\n'
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(svg_text, encoding="utf-8")
+    return svg_text
 
 
 def write_svg(

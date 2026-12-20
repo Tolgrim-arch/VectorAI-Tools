@@ -27,8 +27,10 @@ from vectorai.cli.discovery import (
     _COMPACT_OUTPUT,
     AgentArgumentParser,
     build_command_catalog,
+    build_python_api_catalog,
     classify_exception,
     format_json,
+    inspect_python_api_symbol,
     json_error,
     parse_args,
 )
@@ -339,6 +341,36 @@ def _cmd_commands(args: argparse.Namespace, parser: argparse.ArgumentParser) -> 
             print("\nSubcommands:")
             for sub in cmd["commands"]:
                 print(f"  {sub['name']:<14} {sub['summary']}")
+    return 0
+
+
+def _cmd_api(args: argparse.Namespace) -> int:
+    if args.symbol:
+        payload = inspect_python_api_symbol(args.symbol)
+        if args.json:
+            print(format_json(payload))
+        else:
+            sig = payload.get("signature", "")
+            print(f"{payload['symbol']}{sig}")
+            print(f"Import: {payload['import']}")
+            if payload.get("summary"):
+                print(payload["summary"])
+            if payload.get("example"):
+                print(f"\nExample:\n{payload['example']}")
+        return 0
+
+    payload = build_python_api_catalog(
+        category=args.category,
+        compact=bool(getattr(args, "compact", False)),
+    )
+    if args.json:
+        print(format_json(payload))
+    else:
+        print(f"VectorAI-Tools Python API ({payload['import_hint']})")
+        for cat, items in payload["categories"].items():
+            print(f"\n[{cat}]")
+            for item in items:
+                print(f"  {item['symbol']:<36} {item['summary']}")
     return 0
 
 
@@ -1507,6 +1539,13 @@ def build_parser() -> AgentArgumentParser:
     p_cmd.add_argument("--recursive", action="store_true", help="Include nested subcommand trees.")
     p_cmd.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     p_cmd.set_defaults(func=lambda a: _cmd_commands(a, parser))
+
+    # api
+    p_api = sub.add_parser("api", help="Introspect live Python API symbols, signatures, types, and examples.")
+    p_api.add_argument("symbol", nargs="?", default=None, help="Optional public symbol or Class.method to inspect (e.g. 'export_svg', 'Scene.add_layer', 'Production').")
+    p_api.add_argument("--category", default=None, help="Optional category filter (scene, geometry, export, preproduction, storyboard, motion, rigging, workflow).")
+    p_api.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
+    p_api.set_defaults(func=_cmd_api)
 
     # critique
     p_crit = sub.add_parser("critique", help="Analyze visual hierarchy, balance, tangents, optical alignment, and multi-size legibility.")

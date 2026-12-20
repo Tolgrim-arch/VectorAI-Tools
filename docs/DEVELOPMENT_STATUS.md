@@ -1,12 +1,41 @@
 # Development Status
 
-**Current State:** PHASE 00 Complete — Ready for **PHASE 01** (awaiting explicit authorization).
+**Current State:** PHASE 01 Complete — Ready for **PHASE 02** (awaiting explicit authorization).
 
-**Next Authorized Phase:** `PHASE 01 — API Ergonomics, Discovery & Adoption` (do not start automatically without user instruction).
+**Next Authorized Phase:** `PHASE 02 — Cross-Cutting Lineless Flat Art System` (do not start automatically without user instruction).
 
 ---
 
 ## Phase Log
+
+### PHASE 01 — API Ergonomics, Discovery & Adoption (`COMPLETE`)
+
+- **Implemented:**
+  - **Root-Cause Diagnosis (`KI-01`, `KI-02`):** Identified that `vectorai/__init__.py` previously exported only `__version__`, `vectorai/art/__init__.py` omitted `CreativeBrief`, `StyleBible`, `Storyboard`, `Shot`, `choreography`, and `rig_tracks`, no live Python API introspection existed in the CLI, `Scene.add_layer` was missing, `export_svg` did not accept an optional `output_path`, `Point2D` was not unpackable/indexable as `(x, y)`, and error messages lacked recovery hints. Also confirmed `Camera2D` is not a separate class (camera motion uses `CameraShake` + `Timeline`/`Shot`).
+  - **Top-Level Public Python API:** Exported the core public surface from [`vectorai/__init__.py`](../vectorai/__init__.py) and added missing subsystem exports to [`vectorai/art/__init__.py`](../vectorai/art/__init__.py).
+  - **Python API Ergonomics:** Added `Scene.add_layer`, `Scene.to_svg`, `Scene.save_svg`, and actionable errors in [`vectorai/model/scene.py`](../vectorai/model/scene.py); added optional `output_path` to `export_svg` in [`vectorai/svg/exporter.py`](../vectorai/svg/exporter.py); made `Point2D` unpackable/indexable and added `normalize_point`/`normalize_points` in [`vectorai/model/geometry.py`](../vectorai/model/geometry.py).
+  - **Integrated Production Workflow:** Added optional, modular `Production` coordinator in [`vectorai/workflow.py`](../vectorai/workflow.py) connecting `CreativeBrief` → `StyleBible` → `Scene` → `Storyboard` → `Shot` → `Timeline` → SVG export / HyperFrames compilation without imposing rigid templates.
+  - **Live Python API Discovery CLI:** Added `vectorai api [Symbol] [--category ...] [--json --compact]` in [`vectorai/cli/discovery.py`](../vectorai/cli/discovery.py) and [`vectorai/cli/main.py`](../vectorai/cli/main.py) using `inspect.signature` and `inspect.getdoc` directly on live symbols (zero manual schema drift), plus a 1-line pointer in [`AGENTS.md`](../AGENTS.md).
+  - **Deterministic Ergonomics Tests (A–F):** Added [`tests/test_phase01_ergonomics.py`](../tests/test_phase01_ergonomics.py) covering organic illustration + SVG export, hierarchical transforms + `Point2D`, articulated character rigging, multi-shot `Production` + HyperFrames compilation, and actionable error recovery + CLI `vectorai api`.
+- **Verified:**
+  - `python3 -m pytest tests/test_phase01_ergonomics.py -v` (5/5 passed).
+  - `ruff check vectorai tests` (all checks passed).
+  - Full regression suite run cleanly (excluding pre-existing unrelated `tests/test_skills_ecosystem.py` Spanish-header mismatch).
+- **Resolved Issues:**
+  - `KI-02` (Resolved): Eliminated `add_layer`, `export_svg(scene, path)`, `Point2D`/tuple, and signature-guessing friction.
+  - `KI-01` (Partially Resolved): Unified public Python API, `Production` workflow facade, and live `vectorai api` discovery; full independent autonomy verification is scheduled for `PHASE 10`.
+- **Remaining Issues:**
+  - `KI-03` through `KI-10` remain open for `PHASE 02`–`PHASE 10`.
+  - Pre-existing unrelated test `tests/test_skills_ecosystem.py::test_all_27_skills_discovered_and_follow_7_section_contract` still expects legacy Spanish section titles against English skills.
+- **Limitations:**
+  - Automated ergonomics tests verify API usability and HyperFrames HTML compilation, not independent creative autonomy (deferred to `PHASE 10`).
+  - No headless Chrome render of the compiled HyperFrames HTML was executed in this phase's unit tests.
+- **Architectural Decisions:**
+  - Introspected live Python symbols via `inspect.signature` in `vectorai api` rather than maintaining static hand-written API docs that drift.
+  - Kept `Production` optional and non-opinionated so static illustrations and low-level scene authoring remain first-class.
+  - Preserved 100% backwards compatibility with existing `export_svg`, `write_svg`, `ensure_layer`, and recipe/CLI workflows.
+- **Next Authorized Phase:**
+  - **PHASE 02 — Cross-Cutting Lineless Flat Art System** (to be started via an independent user instruction).
 
 ### PHASE 00 — Context & Documentation Consolidation (`COMPLETE`)
 

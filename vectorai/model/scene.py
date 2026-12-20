@@ -90,6 +90,62 @@ class Scene:
             self.layers.append(layer)
         return layer
 
+    def add_layer(
+        self,
+        layer_id: str,
+        name: str | None = None,
+        *,
+        exist_ok: bool = True,
+    ) -> LayerNode:
+        """Create and append a layer (idempotent when exist_ok=True, matching ensure_layer)."""
+        existing = self.get_layer(layer_id)
+        if existing is not None:
+            if not exist_ok:
+                raise ValueError(
+                    f"Layer {layer_id!r} already exists in scene. "
+                    "Pass exist_ok=True or call scene.ensure_layer(...) to reuse it."
+                )
+            return existing
+        layer = LayerNode(id=layer_id, name=name)
+        self.layers.append(layer)
+        return layer
+
+    def to_svg(
+        self,
+        *,
+        precision: int = 3,
+        pretty: bool = True,
+        include_hidden: bool = False,
+    ) -> str:
+        """Serialize this Scene to deterministic SVG markup."""
+        from vectorai.svg.exporter import export_svg
+
+        return export_svg(
+            self,
+            precision=precision,
+            pretty=pretty,
+            include_hidden=include_hidden,
+        )
+
+    def save_svg(
+        self,
+        output_path: str | Any,
+        *,
+        precision: int = 3,
+        pretty: bool = True,
+        include_hidden: bool = False,
+    ) -> Any:
+        """Export this Scene to an SVG file on disk and return its Path."""
+        from vectorai.svg.exporter import write_svg
+
+        return write_svg(
+            self,
+            output_path,
+            precision=precision,
+            pretty=pretty,
+            include_hidden=include_hidden,
+        )
+
     def find_node(self, node_id: str) -> VectorNode | None:
         for node in self.iter_nodes():
             if node.id == node_id:
@@ -131,13 +187,24 @@ class Scene:
         index: int | None = None,
     ) -> VectorNode:
         if self.find_node(node.id) is not None:
-            raise ValueError(f"Duplicate node id {node.id!r} in scene")
+            raise ValueError(
+                f"Duplicate node id {node.id!r} in scene. "
+                "Use a unique id or call scene.next_id('prefix') to allocate one."
+            )
         if parent_id is not None:
             parent = self.find_node(parent_id)
             if parent is None:
-                raise ValueError(f"Parent container {parent_id!r} not found")
+                available = [n.id for n in self.iter_nodes() if isinstance(n, GroupNode)]
+                raise ValueError(
+                    f"Parent container {parent_id!r} not found. "
+                    f"Available containers: {available[:10]}. "
+                    "Create a layer with scene.add_layer(...) or a GroupNode first."
+                )
             if not isinstance(parent, GroupNode):
-                raise ValueError(f"Target parent {parent_id!r} is a {parent.kind!r}, not a layer or group")
+                raise ValueError(
+                    f"Target parent {parent_id!r} is a {parent.kind!r}, not a layer or group. "
+                    "Pass the id of a LayerNode or GroupNode as parent_id."
+                )
             target = parent
         else:
             target = self.ensure_layer(layer_id)
@@ -151,7 +218,10 @@ class Scene:
     def remove_node(self, node_id: str) -> VectorNode:
         found = self.find_node_with_parent(node_id)
         if found is None:
-            raise ValueError(f"Node {node_id!r} not found")
+            raise ValueError(
+                f"Node {node_id!r} not found in scene. "
+                f"Known ids (first 10): {self.all_ids()[:10]}."
+            )
         node, parent = found
         if parent is None:
             self.layers = [layer for layer in self.layers if layer.id != node_id]

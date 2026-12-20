@@ -6,8 +6,8 @@ Issues marked **Needs Investigation** reflect observed symptoms in production ar
 
 | ID | Category | Observed Issue | Status | Target Phase |
 |---|---|---|---|---|
-| `KI-01` | Adoption / Ergonomics | Autonomous agent bypassed `Storyboard`, `Shot`, `Timeline`, `Camera2D`, `BehaviorTracks`, procedural rigging, and the HyperFrames compiler in Test B, falling back to manual HTML/CSS/GSAP. | Needs Investigation | PHASE 01 |
-| `KI-02` | API Ergonomics | Multiple API usage errors occurred while authoring SVGs in Test B before succeeding. | Needs Investigation | PHASE 01 |
+| `KI-01` | Adoption / Ergonomics | Autonomous agent bypassed `Storyboard`, `Shot`, `Timeline`, `Camera2D`, `BehaviorTracks`, procedural rigging, and the HyperFrames compiler in Test B, falling back to manual HTML/CSS/GSAP. | Partially Resolved (PHASE 01): exposed unified top-level `vectorai` API, `vectorai.art` exports, `Production` workflow facade, and live `vectorai api` CLI introspection; independent autonomy re-validation remains for PHASE 10. | PHASE 01 / PHASE 10 |
+| `KI-02` | API Ergonomics | Multiple API usage errors occurred while authoring SVGs in Test B before succeeding. | Resolved (PHASE 01): added `Scene.add_layer`, `Scene.to_svg`/`save_svg`, optional `output_path` on `export_svg`, unpackable `Point2D` + `normalize_point(s)`, actionable errors, and live `vectorai api` signature introspection. | PHASE 01 |
 | `KI-03` | Boilerplate / Efficiency | ~1,269 lines of bespoke production code were required for a 20-second spot in Test B. | Open | PHASE 01 / PHASE 09 |
 | `KI-04` | Art Direction | Autonomous productions defaulted to gradients and systematic outer outlines instead of professional lineless flat art. | Open | PHASE 02 |
 | `KI-05` | Illustration Craft | Need stronger organic Bézier silhouette construction, shape composition, and flat-color shading workflows. | Open | PHASE 03 |
