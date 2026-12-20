@@ -7,6 +7,10 @@ tags: [naive, folk, editorial, whimsical, flat, organic]
 recommended_ops: [spline, organic_shape, polygon, pattern_fill, deform]
 recommended_commands: [preview, critique, color palette]
 related_skills: [playful-doodles, cozy-game, flat-editorial]
+disciplines: [illustration, motion_design]
+capabilities: [naive, folk, editorial, whimsical]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [naive, folk, editorial]
 ---
 
 # Naïve Art

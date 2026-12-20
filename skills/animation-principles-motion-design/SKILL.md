@@ -6,6 +6,10 @@ tags: [animation, motion-design, squash-and-stretch, anticipation, follow-throug
 recommended_ops: [set_pivot, squash_stretch, rubber_hose_limb, cartoon_eye_rig, mouth_rig]
 recommended_commands: [vectorai create, vectorai export, vectorai render]
 summary: Prepare modular vector assets for animation using squash & stretch, anticipation, follow-through, overlapping action, timing, spacing, and purposeful limited animation.
+disciplines: [motion_design, creative_direction, marketing]
+capabilities: [animation, motion-design, squash-and-stretch, anticipation]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics, advertising]
+activation_conditions: [animation, motion-design, squash-and-stretch]
 ---
 
 ## 1. Principios visuales fundamentales

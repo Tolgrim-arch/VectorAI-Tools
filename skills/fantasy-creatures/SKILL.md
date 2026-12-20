@@ -7,6 +7,10 @@ tags: [criaturas, fantasia, monstruos, dragones, concept-art, hibridos]
 recommended_ops: [skeleton_volume, organic_shape, expressive_silhouette, procedural_pattern, material_finish, rim_light]
 recommended_commands: [preview, critique, project apply]
 related_skills: [animal-anatomy, character-design, visual-effects]
+disciplines: [illustration, motion_design]
+capabilities: [criaturas, fantasia, monstruos, dragones]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [criaturas, fantasia, monstruos]
 ---
 
 # Criaturas fantasticas

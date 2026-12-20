@@ -6,6 +6,10 @@ tags: [layers, z-order, clipping, containment, connectivity, animation-qa, diagn
 recommended_ops: [set_pivot, cartoon_eye_rig, mouth_rig, rubber_hose_limb]
 recommended_commands: [vectorai inspect, vectorai render, vectorai validate]
 summary: Prevent inverted layers (back hair over body, body over head), overflowing tongues/pupils, and disconnected joints in vector illustrations and animations.
+disciplines: [illustration, motion_design]
+capabilities: [layers, z-order, clipping, containment]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [layers, z-order, clipping]
 ---
 
 ## 1. Principios visuales fundamentales

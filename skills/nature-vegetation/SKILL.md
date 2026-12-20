@@ -7,6 +7,10 @@ tags: [naturaleza, vegetacion, arboles, plantas, rocas, agua, paisajes, organico
 recommended_ops: [organic_shape, skeleton_volume, expressive_silhouette, procedural_variation, repeat_along_path, material_finish, stippling]
 recommended_commands: [color planes, color variations, preview]
 related_skills: [color-lighting-materials, architecture, animal-anatomy]
+disciplines: [illustration, motion_design]
+capabilities: [naturaleza, vegetacion, arboles, plantas]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [naturaleza, vegetacion, arboles]
 ---
 
 # Naturaleza y vegetacion

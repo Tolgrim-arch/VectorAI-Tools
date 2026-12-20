@@ -7,6 +7,10 @@ tags: [vehiculos, coches, naves, maquinaria, hard-surface, perspectiva, mecanica
 recommended_ops: [project_3d, foreshorten, boolean, fillet, chamfer, radial_array, material_finish, specular_highlight]
 recommended_commands: [preview, inspect, critique, project apply]
 related_skills: [architecture, isometric-illustration, weapons-machinery, color-lighting-materials]
+disciplines: [illustration, motion_design]
+capabilities: [vehiculos, coches, naves, maquinaria]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [vehiculos, coches, naves]
 ---
 
 # Vehiculos y maquinaria

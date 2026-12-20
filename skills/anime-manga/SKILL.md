@@ -7,6 +7,10 @@ tags: [anime, manga, cel-shading, line-art, estilizado, dinamico]
 recommended_ops: [spline, brush_stroke, cel_shade, rim_light, specular_highlight, hatching, speed_lines]
 recommended_commands: [color ramp, preview, critique]
 related_skills: [faces-expressions, hair-clothing, character-design, visual-effects]
+disciplines: [illustration, art_direction]
+capabilities: [anime, manga, cel-shading, line-art]
+request_types: [stylized_illustration, editorial_art, game_assets, advertising]
+activation_conditions: [anime, manga, cel-shading]
 ---
 
 # Ilustracion anime y manga

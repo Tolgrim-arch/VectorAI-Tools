@@ -7,6 +7,10 @@ tags: [paper-cutout, papercraft, layers, depth, shadows, editorial]
 recommended_ops: [polygon, path, boolean, cast_shadow, linear_gradient]
 recommended_commands: [preview, critique]
 related_skills: [textured-editorial, flat-editorial, cozy-game]
+disciplines: [illustration, motion_design]
+capabilities: [paper-cutout, papercraft, layers, depth]
+request_types: [vector_illustration, motion_graphics, advertising]
+activation_conditions: [paper-cutout, papercraft, layers]
 ---
 
 # Paper Cutout

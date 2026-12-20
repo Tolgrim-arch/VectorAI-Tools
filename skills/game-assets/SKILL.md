@@ -7,6 +7,10 @@ tags: [videojuegos, games, assets, props, items, sprites-vectoriales, 2d]
 recommended_ops: [boolean, fillet, cel_shade, rim_light, contact_shadow, material_finish, project_3d, procedural_variation]
 recommended_commands: [preview, critique, project apply, optimize]
 related_skills: [weapons-armor-gear, isometric-illustration, ui-components, visual-effects]
+disciplines: [illustration, motion_design]
+capabilities: [videojuegos, games, assets, props]
+request_types: [vector_illustration, motion_graphics, game_assets]
+activation_conditions: [videojuegos, games, assets]
 ---
 
 # Assets de videojuegos

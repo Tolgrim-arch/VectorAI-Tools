@@ -7,6 +7,10 @@ tags: [editorial, flat, explainer, conceptual, lineless, modern]
 recommended_ops: [rect, circle, path, polygon, boolean, linear_gradient]
 recommended_commands: [preview, critique, color palette]
 related_skills: [textured-editorial, geometric-cartoon, motion-vertical-hyperframes]
+disciplines: [illustration, motion_design]
+capabilities: [editorial, flat, explainer, conceptual]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [editorial, flat, explainer]
 ---
 
 # Flat Editorial Illustration

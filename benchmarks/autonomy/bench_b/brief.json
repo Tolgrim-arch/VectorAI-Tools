@@ -1,0 +1,17 @@
+{
+  "goal": "Create a 5-second vertical brand reveal for Kuro Roasters, a small-batch Japanese pour-over coffee roastery.",
+  "subject": "Kuro Roasters",
+  "audience": "specialty coffee enthusiasts",
+  "core_promise": "Single-origin Kyoto small-batch pour-over roasted to order",
+  "hook_concept": "Single terracotta coffee drop rippling into calm concentric rings on warm washi paper",
+  "tone": "calm, tactile, Japanese editorial minimalism",
+  "format_aspect": "vertical_9_16",
+  "target_duration_sec": 5.1,
+  "cta": "kuro-roasters.jp",
+  "anti_cliche_notes": [
+    "no generic steaming mug clip-art",
+    "no dopamine SaaS confetti",
+    "no cartoon mascot"
+  ],
+  "assumptions": []
+}

@@ -7,6 +7,10 @@ tags: [animales, anatomia, cuadrupedos, aves, fauna, biomecanica]
 recommended_ops: [skeleton_volume, spline, expressive_silhouette, brush_stroke, material_finish, hatching]
 recommended_commands: [preview, inspect, project apply]
 related_skills: [fantasy-creatures, nature-vegetation, human-anatomy]
+disciplines: [illustration, motion_design]
+capabilities: [animales, anatomia, cuadrupedos, aves]
+request_types: [vector_illustration, motion_graphics, advertising]
+activation_conditions: [animales, anatomia, cuadrupedos]
 ---
 
 # Anatomia animal

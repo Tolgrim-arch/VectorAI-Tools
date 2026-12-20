@@ -20,15 +20,24 @@ from vectorai.model.nodes import TextNode
 from vectorai.model.scene import Scene
 
 
+def _is_intentional_bleed(node: Any) -> bool:
+    if node.metadata.get("intentional_bleed") is True:
+        return True
+    bleed_tags = {"bleed", "marquee", "ticker", "background_text"}
+    return any(t in bleed_tags for t in getattr(node, "tags", []))
+
+
 def audit_art_direction(
     scene: Scene,
     *,
     aspect_profile: str = "auto",
     timeline: Any | None = None,
     intentional_exceptions: list[str] | set[str] | None = None,
+    in_transit_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     """Audit a Scene (and optional Timeline) separating objective errors, heuristic warnings, and observations."""
     exc = {e.strip().lower() for e in (intentional_exceptions or [])}
+    transit = in_transit_ids or set()
     base = critique_scene(scene)
     vp = scene.viewport_bbox
     grid = CompositionGrid(vp.width, vp.height)
@@ -45,6 +54,7 @@ def audit_art_direction(
     objective_errors: list[dict[str, Any]] = []
     heuristic_warnings: list[dict[str, Any]] = []
     suppressed_exceptions: list[str] = []
+    in_transit_notes: list[str] = []
     top_fixes: list[str] = []
 
     def _warn(code: str, category: str, message: str, fix: str) -> None:
@@ -67,16 +77,21 @@ def audit_art_direction(
     # 1. Objective Errors: text clipping outside viewport & text-on-text collisions
     text_nodes = [(n, bb) for n, bb in drawables if isinstance(n, TextNode)]
     for tn, bb in text_nodes:
-        # Only flag non-ticker, non-marquee foreground text that clips horizontally/vertically
-        if bb.width < vp.width * 1.15 and (bb.min_x < -4.0 or bb.max_x > vp.width + 4.0 or bb.min_y < -4.0 or bb.max_y > vp.height + 4.0):
-            objective_errors.append(
-                {
-                    "code": "text_viewport_clipping",
-                    "category": "clipping",
-                    "node_id": tn.id,
-                    "message": f"TextNode {tn.id!r} clips outside viewport bounds.",
-                }
-            )
+        if _is_intentional_bleed(tn):
+            continue
+        clips = bb.min_x < -4.0 or bb.max_x > vp.width + 4.0 or bb.min_y < -4.0 or bb.max_y > vp.height + 4.0
+        if clips and bb.width < vp.width * 1.15:
+            if tn.id in transit:
+                in_transit_notes.append(tn.id)
+            else:
+                objective_errors.append(
+                    {
+                        "code": "text_viewport_clipping",
+                        "category": "clipping",
+                        "node_id": tn.id,
+                        "message": f"TextNode {tn.id!r} clips outside viewport bounds during its reading interval.",
+                    }
+                )
 
     for i in range(len(text_nodes)):
         na, ba = text_nodes[i]
@@ -243,13 +258,31 @@ def audit_storyboard_shots(
             ("exit", round(win["start_t"] + d * 0.88, 4)),
         ]
         samples_out: list[dict[str, Any]] = []
+        # Identify nodes actively translating via tx/ty tracks at a given local time
+        def _active_transit_ids(local_t: float, tracks: list[Any]) -> set[str]:
+            moving: set[str] = set()
+            for tr in tracks:
+                if tr.prop not in ("tx", "ty") or len(tr.keyframes) < 2:
+                    continue
+                kfs = sorted(tr.keyframes, key=lambda k: k.t)
+                if kfs[0].t <= local_t < kfs[-1].t:
+                    v_now = tr.evaluate(local_t)
+                    v_end = kfs[-1].value
+                    if abs(v_now - v_end) > 4.0:
+                        moving.add(tr.target)
+            return moving
+
         for label, t in sample_points:
             ev = evaluate_storyboard_scene(storyboard, t)
+            local_t = t - win["start_t"]
+            # Only allow in-transit exemption on entry/exit; mid is the reading window!
+            transit_ids = _active_transit_ids(local_t, sh.timeline.tracks) if label in ("entry", "exit") else set()
             rep = audit_art_direction(
                 ev,
                 aspect_profile=aspect_profile,
                 timeline=sh.timeline if label == "mid" else None,
                 intentional_exceptions=intentional_exceptions,
+                in_transit_ids=transit_ids,
             )
             for err in rep["objective_errors"]:
                 all_objective_errors.append({"shot_id": sh.id, "sample": label, "t": t, **err})

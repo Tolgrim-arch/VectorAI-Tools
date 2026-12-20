@@ -7,6 +7,10 @@ tags: [mascot, character, brand, minimalist, avatar, motion]
 recommended_ops: [circle, ellipse, rect, fillet, mirror, radial_gradient]
 recommended_commands: [preview --eval, critique, export --profile icon]
 related_skills: [geometric-cartoon, kawaii-illustration, logo-identity]
+disciplines: [illustration, motion_design, iconography]
+capabilities: [mascot, character, brand, minimalist]
+request_types: [vector_illustration, motion_graphics, advertising]
+activation_conditions: [mascot, character, brand]
 ---
 
 # Minimalist Mascot Design

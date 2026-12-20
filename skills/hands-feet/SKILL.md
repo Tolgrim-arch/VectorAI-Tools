@@ -7,6 +7,10 @@ tags: [manos, dedos, pies, anatomia, articulaciones, falanges, palma]
 recommended_ops: [skeleton_volume, polygon, spline, set_anchors, add_constraint, boolean, foreshorten]
 recommended_commands: [query, project apply, preview, inspect]
 related_skills: [human-anatomy, character-design]
+disciplines: [illustration, motion_design]
+capabilities: [manos, dedos, pies, anatomia]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [manos, dedos, pies]
 ---
 
 # Manos y pies

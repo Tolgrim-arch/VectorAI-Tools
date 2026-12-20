@@ -7,6 +7,10 @@ tags: [rostro, cara, expresion, ojos, boca, retrato, cabeza]
 recommended_ops: [ellipse, spline, bezier, mirror, use, path_edit, cel_shade, specular_highlight]
 recommended_commands: [query, project apply, preview]
 related_skills: [human-anatomy, hair-clothing, anime-manga, realistic-semirealistic]
+disciplines: [illustration, motion_design]
+capabilities: [rostro, cara, expresion, ojos]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [rostro, cara, expresion]
 ---
 
 # Rostros y expresiones

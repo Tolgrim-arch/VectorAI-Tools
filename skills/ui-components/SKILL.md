@@ -7,6 +7,10 @@ tags: [ui, interfaz, componentes, botones, paneles, hud, dashboard, ux]
 recommended_ops: [rect, fillet, align, distribute, place_relative, add_constraint, volume_gradient, clip_path]
 recommended_commands: [color palette, color contrast, critique, preview]
 related_skills: [professional-iconography, typography-lettering, infographics-diagrams]
+disciplines: [graphic_design, branding]
+capabilities: [ui, interfaz, componentes, botones]
+request_types: [logo_design, iconography, ui_components, typography]
+activation_conditions: [ui, interfaz, componentes]
 ---
 
 # Interfaces y componentes graficos

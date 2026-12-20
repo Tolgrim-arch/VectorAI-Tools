@@ -7,6 +7,10 @@ tags: [geometrico, abstracto, patrones, simetria, generativo, bauhaus, minimalis
 recommended_ops: [regular_polygon, star, arc, symmetry, radial_array, grid_array, morph, boolean, compound_path, deform]
 recommended_commands: [color harmony, critique, preview]
 related_skills: [logos-brand-identity, vector-fundamentals, color-lighting-materials]
+disciplines: [graphic_design, branding]
+capabilities: [geometrico, abstracto, patrones, simetria]
+request_types: [logo_design, iconography, ui_components, typography]
+activation_conditions: [geometrico, abstracto, patrones]
 ---
 
 # Diseno geometrico y abstracto

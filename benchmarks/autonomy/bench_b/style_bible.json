@@ -1,0 +1,20 @@
+{
+  "name": "kuro_roasters",
+  "aesthetic_direction": "Warm Japanese editorial print (Washi paper, Espresso charcoal, Terracotta, Amber)",
+  "palette": [
+    "#f5efe6",
+    "#1c1917",
+    "#c2410c",
+    "#d97706"
+  ],
+  "font_family": "DejaVu Sans, Inter, sans-serif",
+  "type_scale_ratio": "perfect_fourth",
+  "shape_language": "rounded_geometric",
+  "corner_radius_policy": "slightly_rounded_tips",
+  "motion_personality": "calm_ease_out",
+  "fx_preset": null,
+  "intentional_exceptions": [
+    "powerpoint_centered_stack"
+  ],
+  "notes": []
+}

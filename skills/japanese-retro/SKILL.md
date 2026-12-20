@@ -7,6 +7,10 @@ tags: [japanese, retro, city-pop, editorial, shoji, nostalgic]
 recommended_ops: [rect, polygon, path, linear_gradient, cel_shade, rim_light]
 recommended_commands: [preview, color harmony, critique]
 related_skills: [retro-print, flat-editorial, anime-manga]
+disciplines: [illustration, motion_design]
+capabilities: [japanese, retro, city-pop, editorial]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [japanese, retro, city-pop]
 ---
 
 # Japanese Retro Illustration

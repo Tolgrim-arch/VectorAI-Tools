@@ -7,6 +7,10 @@ tags: [cartoon, chibi, estilizado, exageracion, expresivo, mascota]
 recommended_ops: [ellipse, fillet, spline, skeleton_volume, deform, cel_shade, contact_shadow]
 recommended_commands: [preview, critique, color palette]
 related_skills: [character-design, faces-expressions, vector-animation]
+disciplines: [illustration, art_direction]
+capabilities: [cartoon, chibi, estilizado, exageracion]
+request_types: [stylized_illustration, editorial_art, game_assets, advertising]
+activation_conditions: [cartoon, chibi, estilizado]
 ---
 
 # Cartoon y chibi

@@ -7,6 +7,10 @@ tags: [evaluacion, critica, correccion, qa, diagnostico, revision, iteracion]
 recommended_ops: [update, restyle, transform, path_edit, reorder, align, solve_constraints]
 recommended_commands: [validate, inspect, critique, preview, query, project apply, project diff, project undo]
 related_skills: [vector-fundamentals, color-lighting-materials]
+disciplines: [illustration, motion_design]
+capabilities: [evaluacion, critica, correccion, qa]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [evaluacion, critica, correccion]
 ---
 
 # Evaluacion y correccion artistica

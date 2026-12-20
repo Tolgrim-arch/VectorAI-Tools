@@ -7,6 +7,10 @@ tags: [animacion, motion, keyframes, morphing, rig, pivotes, arcos, ciclos]
 recommended_ops: [group, set_anchors, add_constraint, transform, morph, deform, use]
 recommended_commands: [project apply, project diff, preview]
 related_skills: [character-design, cartoon-chibi, visual-effects]
+disciplines: [illustration, motion_design, rigging]
+capabilities: [animacion, motion, keyframes, morphing]
+request_types: [vector_illustration, motion_graphics, character_animation, advertising]
+activation_conditions: [animacion, motion, keyframes]
 ---
 
 # Animacion vectorial

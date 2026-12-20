@@ -7,6 +7,10 @@ tags: [isometrico, 3d, diorama, arquitectura, proyeccion, ejes, modular]
 recommended_ops: [project_3d, extrude, grid_array, linear_array, align, cast_shadow, ambient_occlusion]
 recommended_commands: [color ramp, preview, inspect]
 related_skills: [architecture, vehicles-machinery, game-assets]
+disciplines: [illustration, motion_design]
+capabilities: [isometrico, 3d, diorama, arquitectura]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [isometrico, 3d, diorama]
 ---
 
 # Ilustracion isometrica

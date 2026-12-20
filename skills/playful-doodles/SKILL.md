@@ -7,6 +7,10 @@ tags: [doodles, sketch, hand-drawn, explainer, playful, line-art]
 recommended_ops: [spline, brush_stroke, taper_stroke, path, organic_shape]
 recommended_commands: [preview, export --profile hyperframes]
 related_skills: [naive-art, geometric-cartoon, motion-vertical-hyperframes]
+disciplines: [illustration, motion_design]
+capabilities: [doodles, sketch, hand-drawn, explainer]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [doodles, sketch, hand-drawn]
 ---
 
 # Playful Doodles

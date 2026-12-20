@@ -6,6 +6,10 @@ tags: [rigging, bones, ik, walk-cycle, silicone-limb, rubber-hose, tail, pointin
 recommended_ops: [silicone_limb, pointing_arm, flexible_tail, set_pivot, squash_stretch]
 recommended_commands: [vectorai create, vectorai render, vectorai export]
 summary: Animate natural walk cycles, circular-bending knees/elbows, silicone-rod pointing arms (e.g. pointing at a chalkboard), and follow-through tails using bones, 2-bone IK, and flexible splines.
+disciplines: [motion_design, creative_direction, marketing, rigging, iconography]
+capabilities: [rigging, bones, ik, walk-cycle]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics, character_animation, advertising]
+activation_conditions: [rigging, bones, ik]
 ---
 
 ## 1. Principios visuales fundamentales

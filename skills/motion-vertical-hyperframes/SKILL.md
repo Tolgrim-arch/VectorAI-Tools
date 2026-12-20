@@ -7,6 +7,10 @@ tags: [motion, vertical, 9:16, hyperframes, explainer, reels, shorts, animation]
 recommended_ops: [layer, group, clip_path, path, export --profile hyperframes]
 recommended_commands: [export --profile hyperframes, preview --eval, critique]
 related_skills: [vector-animation, flat-editorial, geometric-cartoon, character-design]
+disciplines: [illustration, motion_design]
+capabilities: [motion, vertical, 9:16, hyperframes]
+request_types: [vector_illustration, motion_graphics, advertising]
+activation_conditions: [motion, vertical, 9:16]
 ---
 
 # Motion Graphics Vertical (9:16) y Perfil Opcional HyperFrames

@@ -34,7 +34,7 @@ from vectorai.model.nodes import LayerNode
 from vectorai.model.scene import Scene
 from vectorai.svg.exporter import export_svg
 
-# Features with verified JS parity vs Python-only procedural path solvers
+# Features with verified JS parity vs documented tolerances/limitations
 HYPERFRAMES_PARITY_MATRIX: dict[str, str] = {
     "camera_2d_and_shakes": "full",
     "numeric_tracks_and_easings": "full",
@@ -43,10 +43,75 @@ HYPERFRAMES_PARITY_MATRIX: dict[str, str] = {
     "parallax_2_5d_depth": "full",
     "particles_all_6_kinds": "full",
     "transitions_all_4_kinds": "full",
-    "behaviors_breathe_blink_gaze_viseme": "full",
-    "behaviors_walk_cycle_tail_wave": "python_only_procedural_path",
+    "behaviors_breathe_blink_gaze_viseme": "prebaked_deterministic_ir",
+    "behaviors_walk_cycle_tail_wave": "prebaked_deterministic_ir",
     "svg_filters_glow_shadow_chroma": "browser_svg_filter_tolerance",
+    "raster_fx_presets_artisanal_pixelart": "python_raster_pipeline_only",
 }
+
+
+def _bake_shot_behaviors(shot: Shot, *, bake_fps: int = 18) -> dict[str, Any] | None:
+    """Pre-bake procedural behaviors into a compact, deduplicated deterministic IR (single source of truth).
+
+    Avoids divergent Python vs JS implementations for walk_cycle, tail_wave, breathe, blink, gaze,
+    and viseme_script by sampling `apply_behavior_tracks` once at `bake_fps` and storing only
+    changed frames for affected nodes.
+    """
+    if not shot.timeline.behaviors:
+        return None
+    from vectorai.art.rig_tracks import apply_behavior_tracks
+    from vectorai.model.nodes import PathNode
+
+    fps = max(4, min(30, int(bake_fps)))
+    dur = shot.effective_duration
+    n_frames = max(1, int(round(dur * fps)))
+
+    base_paths: dict[str, str] = {}
+    base_transforms: dict[str, tuple[float, float, float, float, float, float]] = {}
+    base_vis: dict[str, bool] = {}
+    for n in shot.scene.iter_nodes():
+        if isinstance(n, PathNode):
+            base_paths[n.id] = n.d
+        t = n.transform
+        base_transforms[n.id] = (round(t.a, 4), round(t.b, 4), round(t.c, 4), round(t.d, 4), round(t.e, 2), round(t.f, 2))
+        base_vis[n.id] = bool(n.visible)
+
+    paths_ir: dict[str, list[list[Any]]] = {}
+    transforms_ir: dict[str, list[list[Any]]] = {}
+    vis_ir: dict[str, list[list[Any]]] = {}
+    last_path: dict[str, str] = {}
+    last_tr: dict[str, tuple[float, float, float, float, float, float]] = {}
+    last_vis: dict[str, bool] = {}
+
+    for f_idx in range(n_frames + 1):
+        t_sec = min(dur, f_idx / fps)
+        cloned = copy.deepcopy(shot.scene)
+        apply_behavior_tracks(cloned, shot.timeline.behaviors, t_sec)
+        for n in cloned.iter_nodes():
+            if isinstance(n, PathNode) and n.d != base_paths.get(n.id):
+                if last_path.get(n.id) != n.d:
+                    paths_ir.setdefault(n.id, []).append([f_idx, n.d])
+                    last_path[n.id] = n.d
+            tr = n.transform
+            cur_tr = (round(tr.a, 4), round(tr.b, 4), round(tr.c, 4), round(tr.d, 4), round(tr.e, 2), round(tr.f, 2))
+            if cur_tr != base_transforms.get(n.id) and last_tr.get(n.id) != cur_tr:
+                transforms_ir.setdefault(n.id, []).append([f_idx, list(cur_tr)])
+                last_tr[n.id] = cur_tr
+            cur_v = bool(n.visible)
+            if cur_v != base_vis.get(n.id) or n.id in vis_ir:
+                if last_vis.get(n.id) != cur_v:
+                    vis_ir.setdefault(n.id, []).append([f_idx, 1 if cur_v else 0])
+                    last_vis[n.id] = cur_v
+
+    if not (paths_ir or transforms_ir or vis_ir):
+        return None
+    return {
+        "fps": fps,
+        "frames": n_frames,
+        "paths": paths_ir,
+        "transforms": transforms_ir,
+        "visibility": vis_ir,
+    }
 
 
 @dataclass
@@ -323,6 +388,7 @@ def compile_storyboard_to_hyperframes_html(
         inline_svg = to_dom_inline_svg(sh.scene, id_prefix=prefix)
         tl_dict = sh.timeline.to_dict()
         tl_dict["morph_compiled"] = [_precompute_morph_payload(m) for m in sh.timeline.morph_tracks]
+        tl_dict["baked_behaviors"] = _bake_shot_behaviors(sh, bake_fps=min(24, max(12, int(storyboard.fps))))
         win = windows[idx]
         compiled_shots.append(
             {
@@ -696,15 +762,32 @@ def compile_storyboard_to_hyperframes_html(
         }});
         el.setAttribute("d", segs.join(" ") + (mt.closed ? " Z" : ""));
       }}
-      // Declarative behaviors (breathe, blink, viseme_script)
-      for (const bh of TL.behaviors || []) {{
-        if (bh.kind === "viseme_script" && bh.shapes) {{
-          let active = bh.default || "closed";
-          for (const item of bh.script || []) {{ if (t >= item.t) active = item.viseme; }}
-          for (const [name, nid] of Object.entries(bh.shapes)) {{
-            const el = document.getElementById(PREFIX + nid);
-            if (el) el.style.display = (name === active) ? "" : "none";
+      // Unified deterministic pre-baked behavior IR (walk_cycle, tail_wave, breathe, blink, gaze, viseme_script)
+      const bb = TL.baked_behaviors;
+      if (bb) {{
+        const fIdx = Math.max(0, Math.min(bb.frames, Math.round(t * bb.fps)));
+        const _lookup = (arr) => {{
+          let val = arr[0][1];
+          for (let i = 0; i < arr.length; i++) {{
+            if (arr[i][0] <= fIdx) val = arr[i][1];
+            else break;
           }}
+          return val;
+        }};
+        for (const [nid, frames] of Object.entries(bb.paths || {{}})) {{
+          const el = document.getElementById(PREFIX + nid);
+          if (el && frames.length) el.setAttribute("d", _lookup(frames));
+        }}
+        for (const [nid, frames] of Object.entries(bb.transforms || {{}})) {{
+          const el = document.getElementById(PREFIX + nid);
+          if (el && frames.length) {{
+            const m = _lookup(frames);
+            el.setAttribute("transform", `matrix(${{m[0]}} ${{m[1]}} ${{m[2]}} ${{m[3]}} ${{m[4]}} ${{m[5]}})`);
+          }}
+        }}
+        for (const [nid, frames] of Object.entries(bb.visibility || {{}})) {{
+          const el = document.getElementById(PREFIX + nid);
+          if (el && frames.length) el.style.display = _lookup(frames) ? "" : "none";
         }}
       }}
       const svgRoot = document.querySelector(`#shot_cam_${{idx}} svg`);

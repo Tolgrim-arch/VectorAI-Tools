@@ -7,6 +7,10 @@ tags: [simplificacion, silueta, masas, lenguaje-de-formas, caricaturizacion, esp
 recommended_ops: [unify_masses, abstract_silhouette, shape_language, exaggerate_proportions, prune_details, boolean, fillet]
 recommended_commands: [preview --view silhouette, preview --eval, critique]
 related_skills: [vector-fundamentals, geometric-cartoon, minimalist-mascot, flat-editorial]
+disciplines: [illustration, graphic_design]
+capabilities: [simplificacion, silueta, masas, lenguaje-de-formas]
+request_types: [vector_illustration, general_artwork]
+activation_conditions: [simplificacion, silueta, masas]
 ---
 
 # Simplificacion Artistica y Lenguaje de Formas

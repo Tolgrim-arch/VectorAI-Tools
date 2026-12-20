@@ -7,6 +7,10 @@ tags: [color, iluminacion, materiales, oklch, contraste, sombras, paletas, gradi
 recommended_ops: [volume_gradient, cel_shade, rim_light, cast_shadow, contact_shadow, ambient_occlusion, specular_highlight, material_finish]
 recommended_commands: [color describe, color harmony, color palette, color ramp, color planes, color contrast, color gamut, preview]
 related_skills: [vector-fundamentals, realistic-semirealistic, artistic-evaluation-correction]
+disciplines: [illustration, motion_design]
+capabilities: [color, iluminacion, materiales, oklch]
+request_types: [vector_illustration, motion_graphics, advertising]
+activation_conditions: [color, iluminacion, materiales]
 ---
 
 # Color, iluminacion y materiales

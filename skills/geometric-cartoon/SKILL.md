@@ -7,6 +7,10 @@ tags: [geometric, cartoon, motion, explainer, shapes, lineless]
 recommended_ops: [rect, circle, ellipse, polygon, fillet, boolean, cel_shade]
 recommended_commands: [preview, critique, export --profile hyperframes]
 related_skills: [minimalist-mascot, flat-editorial, motion-vertical-hyperframes]
+disciplines: [illustration, motion_design]
+capabilities: [geometric, cartoon, motion, explainer]
+request_types: [vector_illustration, motion_graphics, advertising]
+activation_conditions: [geometric, cartoon, motion]
 ---
 
 # Geometric Cartoon

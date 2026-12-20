@@ -7,6 +7,10 @@ tags: [cozy, game, pastel, warm, props, environment, wholesome]
 recommended_ops: [ellipse, spline, fillet, organic_shape, radial_gradient, contact_shadow]
 recommended_commands: [preview, color harmony, export --profile game]
 related_skills: [kawaii-illustration, naive-art, nature-vegetation]
+disciplines: [illustration, motion_design]
+capabilities: [cozy, game, pastel, warm]
+request_types: [vector_illustration, motion_graphics, game_assets]
+activation_conditions: [cozy, game, pastel]
 ---
 
 # Cozy Game Illustration

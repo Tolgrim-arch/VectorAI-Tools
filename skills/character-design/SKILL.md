@@ -7,6 +7,10 @@ tags: [personajes, character-design, silueta, forma, vestuario, narrativa]
 recommended_ops: [skeleton_volume, group, set_anchors, add_constraint, material_finish, cel_shade, rim_light]
 recommended_commands: [color palette, project init, project apply, query, preview, critique]
 related_skills: [human-anatomy, faces-expressions, hands-feet, hair-clothing, color-lighting-materials]
+disciplines: [illustration, motion_design]
+capabilities: [personajes, character-design, silueta, forma]
+request_types: [vector_illustration, motion_graphics]
+activation_conditions: [personajes, character-design, silueta]
 ---
 
 # Diseno de personajes

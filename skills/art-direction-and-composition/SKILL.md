@@ -6,6 +6,10 @@ tags: [art-direction, composition, grid, typography, 60-30-10, hierarchy, anti-p
 recommended_ops: [CompositionGrid, spatial_blueprint, type_scale, allocate_palette_roles, audit_art_direction]
 recommended_commands: [vectorai art-direct grid, vectorai art-direct palette-roles, vectorai art-direct type-scale, vectorai art-direct audit]
 summary: Apply agency-grade art direction, Swiss/golden grids, 60-30-10 OKLCH color discipline, visual tension, and studio self-critique to eliminate generic PowerPoint layouts.
+disciplines: [motion_design, creative_direction, marketing]
+capabilities: [art-direction, composition, grid, typography]
+request_types: [commercial_spot, explainer_video, audiovisual_content, motion_graphics]
+activation_conditions: [art-direction, composition, grid]
 ---
 
 # Studio Art Direction & Composition (Anti-PowerPoint Protocol)

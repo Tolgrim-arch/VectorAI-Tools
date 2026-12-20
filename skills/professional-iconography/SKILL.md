@@ -7,6 +7,10 @@ tags: [iconos, iconografia, ui, grid, minimalista, svg, legibilidad]
 recommended_ops: [rect, circle, regular_polygon, boolean, fillet, align, distribute, fit_to_viewbox, compound_path]
 recommended_commands: [critique, preview, optimize, validate]
 related_skills: [logos-brand-identity, ui-components, geometric-abstract]
+disciplines: [graphic_design, branding, iconography]
+capabilities: [iconos, iconografia, ui, grid]
+request_types: [logo_design, iconography, ui_components, typography, advertising]
+activation_conditions: [iconos, iconografia, ui]
 ---
 
 # Iconografia profesional
