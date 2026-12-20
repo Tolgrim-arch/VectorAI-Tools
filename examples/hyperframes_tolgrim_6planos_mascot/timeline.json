@@ -5,6 +5,46 @@
   "hold_fps": null,
   "tracks": [
     {
+      "target": "mq1",
+      "prop": "tx",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "value": 0.0,
+          "easing": "linear",
+          "stiffness": 180.0,
+          "damping": 14.0
+        },
+        {
+          "t": 7.05,
+          "value": -200.0,
+          "easing": "linear",
+          "stiffness": 180.0,
+          "damping": 14.0
+        }
+      ]
+    },
+    {
+      "target": "mq2",
+      "prop": "tx",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "value": 0.0,
+          "easing": "linear",
+          "stiffness": 180.0,
+          "damping": 14.0
+        },
+        {
+          "t": 7.05,
+          "value": 180.0,
+          "easing": "linear",
+          "stiffness": 180.0,
+          "damping": 14.0
+        }
+      ]
+    },
+    {
       "target": "plano1",
       "prop": "opacity",
       "keyframes": [
@@ -158,35 +198,35 @@
       "keyframes": [
         {
           "t": 0.0,
-          "value": -180.0,
-          "easing": "linear",
+          "value": -170.0,
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
         {
           "t": 1.15,
-          "value": -40.0,
+          "value": -45.0,
           "easing": "ease_in_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
         {
           "t": 2.3,
-          "value": 60.0,
+          "value": 55.0,
           "easing": "ease_in_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
         {
           "t": 3.45,
-          "value": -70.0,
+          "value": -65.0,
           "easing": "ease_in_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
         {
           "t": 4.6,
-          "value": 50.0,
+          "value": 45.0,
           "easing": "ease_in_out",
           "stiffness": 180.0,
           "damping": 14.0
@@ -207,7 +247,7 @@
         {
           "t": 0.0,
           "value": -520.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -227,7 +267,7 @@
         {
           "t": 0.0,
           "value": 520.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -247,7 +287,7 @@
         {
           "t": 0.0,
           "value": 0.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -267,7 +307,7 @@
         {
           "t": 1.15,
           "value": 480.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -402,7 +442,7 @@
         {
           "t": 1.3299999999999998,
           "value": 0.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -429,7 +469,7 @@
         {
           "t": 1.4699999999999998,
           "value": 0.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -456,7 +496,7 @@
         {
           "t": 1.6099999999999999,
           "value": 0.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -483,7 +523,7 @@
         {
           "t": 1.75,
           "value": 0.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -523,7 +563,7 @@
         {
           "t": 2.3,
           "value": -540.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -543,7 +583,7 @@
         {
           "t": 2.3,
           "value": 540.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -779,7 +819,7 @@
         {
           "t": 3.45,
           "value": 140.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -799,7 +839,7 @@
         {
           "t": 3.45,
           "value": -540.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -819,7 +859,7 @@
         {
           "t": 3.45,
           "value": 540.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -1062,7 +1102,7 @@
         {
           "t": 4.699999999999999,
           "value": 0.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -1089,7 +1129,7 @@
         {
           "t": 4.85,
           "value": 0.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -2585,7 +2625,7 @@
         {
           "t": 6.53,
           "value": 0.0,
-          "easing": "linear",
+          "easing": "ease_out",
           "stiffness": 180.0,
           "damping": 14.0
         },
@@ -2684,7 +2724,7 @@
       "kind": "pop_burst",
       "origin": [
         270.0,
-        535.0
+        495.0
       ],
       "start_t": 2.6199999999999997,
       "duration": 0.55,
@@ -2708,8 +2748,8 @@
       "id": "p5_sw",
       "kind": "shockwave_ring",
       "origin": [
-        450.0,
-        500.0
+        440.0,
+        505.0
       ],
       "start_t": 5.25,
       "duration": 0.48,
@@ -2843,8 +2883,6 @@
       "foot_left_id": "m_foot_l",
       "foot_right_id": "m_foot_r",
       "body_id": "m_upper",
-      "foot_length": 30.0,
-      "foot_height": 13.0,
       "facing": 1
     },
     {

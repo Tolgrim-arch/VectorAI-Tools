@@ -8,8 +8,8 @@
     540.0,
     960.0
   ],
-  "background": "#111827",
-  "title": "Tolgrim-arch \u2014 6-Plane Brand Spot + Mascot",
+  "background": "#faf7f0",
+  "title": "Tolgrim-arch \u2014 Art-Directed 6-Plane Commercial",
   "defs": [
     {
       "kind": "filter",
@@ -19,6 +19,59 @@
     }
   ],
   "layers": [
+    {
+      "kind": "layer",
+      "id": "bg_layer",
+      "children": [
+        {
+          "kind": "group",
+          "id": "bg_marquee",
+          "transform": {
+            "matrix": [
+              0.9902680687415704,
+              -0.13917310096006544,
+              0.13917310096006544,
+              0.9902680687415704,
+              -64.1754670210554,
+              42.24806426326393
+            ]
+          },
+          "metadata": {
+            "depth": 0.35
+          },
+          "children": [
+            {
+              "kind": "text",
+              "id": "mq1",
+              "style": {
+                "fill": "#ffffff",
+                "opacity": 0.06,
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 88,
+                "font_weight": "900"
+              },
+              "x": -80.0,
+              "y": 260.0,
+              "text": "BUILD  CODE  PLAY  SHIP  BUILD"
+            },
+            {
+              "kind": "text",
+              "id": "mq2",
+              "style": {
+                "fill": "#ffffff",
+                "opacity": 0.06,
+                "font_family": "DejaVu Sans, sans-serif",
+                "font_size": 88,
+                "font_weight": "900"
+              },
+              "x": -140.0,
+              "y": 620.0,
+              "text": "TOLGRIM-ARCH  OPEN SOURCE"
+            }
+          ]
+        }
+      ]
+    },
     {
       "kind": "layer",
       "id": "planos",
@@ -33,11 +86,11 @@
               "style": {
                 "fill": "#faf7f0",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 96,
+                "font_size": 90.05999999999999,
                 "font_weight": "900"
               },
-              "x": 44.0,
-              "y": 340.0,
+              "x": 32.4,
+              "y": 320.0,
               "text": "MEET"
             },
             {
@@ -46,12 +99,12 @@
               "style": {
                 "fill": "#58cc02"
               },
-              "x": 44.0,
-              "y": 372.0,
-              "width": 452.0,
-              "height": 18.0,
-              "rx": 9.0,
-              "ry": 9.0
+              "x": 32.4,
+              "y": 348.0,
+              "width": 389.664,
+              "height": 16.0,
+              "rx": 8.0,
+              "ry": 8.0
             },
             {
               "kind": "text",
@@ -59,11 +112,11 @@
               "style": {
                 "fill": "#ffc800",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 82,
+                "font_size": 76,
                 "font_weight": "900"
               },
-              "x": 44.0,
-              "y": 480.0,
+              "x": 32.4,
+              "y": 448.0,
               "text": "A BUILDER."
             },
             {
@@ -72,11 +125,11 @@
               "style": {
                 "fill": "#94a3b8",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 22,
+                "font_size": 20.0,
                 "font_weight": "700"
               },
-              "x": 44.0,
-              "y": 545.0,
+              "x": 32.4,
+              "y": 508.0,
               "text": "@TOLGRIM-ARCH  //  GITHUB"
             }
           ]
@@ -91,11 +144,11 @@
               "style": {
                 "fill": "#111827",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 96,
+                "font_size": 90,
                 "font_weight": "900"
               },
-              "x": 44.0,
-              "y": 220.0,
+              "x": 32.4,
+              "y": 215.0,
               "text": "CODE."
             },
             {
@@ -103,18 +156,18 @@
               "id": "p2_code",
               "transform": {
                 "matrix": [
-                  0.9990482215818578,
-                  -0.043619387365336,
-                  0.043619387365336,
-                  0.9990482215818578,
-                  -17.081726304822666,
-                  12.155566509852235
+                  0.9986295347545738,
+                  -0.052335956242943835,
+                  0.052335956242943835,
+                  0.9986295347545738,
+                  -19.927006242328275,
+                  15.01833320327222
                 ]
               },
               "metadata": {
                 "pivot": [
-                  270.0,
-                  397.5
+                  276.8,
+                  388.0
                 ]
               },
               "children": [
@@ -124,10 +177,10 @@
                   "style": {
                     "fill": "#020617"
                   },
-                  "x": 44.0,
-                  "y": 285.0,
-                  "width": 452.0,
-                  "height": 245.0,
+                  "x": 60.4,
+                  "y": 278.0,
+                  "width": 432.8,
+                  "height": 240.0,
                   "rx": 24.0,
                   "ry": 24.0
                 },
@@ -137,10 +190,10 @@
                   "style": {
                     "fill": "#111827"
                   },
-                  "x": 44.0,
-                  "y": 275.0,
-                  "width": 452.0,
-                  "height": 245.0,
+                  "x": 60.4,
+                  "y": 268.0,
+                  "width": 432.8,
+                  "height": 240.0,
                   "rx": 24.0,
                   "ry": 24.0
                 },
@@ -150,8 +203,8 @@
                   "style": {
                     "fill": "#ff4b4b"
                   },
-                  "cx": 76.0,
-                  "cy": 309.0,
+                  "cx": 92.4,
+                  "cy": 300.0,
                   "r": 8.0
                 },
                 {
@@ -160,8 +213,8 @@
                   "style": {
                     "fill": "#ffc800"
                   },
-                  "cx": 102.0,
-                  "cy": 309.0,
+                  "cx": 118.4,
+                  "cy": 300.0,
                   "r": 8.0
                 },
                 {
@@ -170,8 +223,8 @@
                   "style": {
                     "fill": "#58cc02"
                   },
-                  "cx": 128.0,
-                  "cy": 309.0,
+                  "cx": 144.4,
+                  "cy": 300.0,
                   "r": 8.0
                 },
                 {
@@ -183,7 +236,7 @@
                     "stroke_width": 14,
                     "stroke_linecap": "round"
                   },
-                  "d": "M 76 358 L 280 358"
+                  "d": "M 92.4 348 L 282.4 348"
                 },
                 {
                   "kind": "path",
@@ -194,7 +247,7 @@
                     "stroke_width": 14,
                     "stroke_linecap": "round"
                   },
-                  "d": "M 104 396 L 410 396"
+                  "d": "M 120.4 386 L 412.4 386"
                 },
                 {
                   "kind": "path",
@@ -205,7 +258,7 @@
                     "stroke_width": 14,
                     "stroke_linecap": "round"
                   },
-                  "d": "M 104 434 L 340 434"
+                  "d": "M 120.4 424 L 347.4 424"
                 },
                 {
                   "kind": "path",
@@ -216,7 +269,7 @@
                     "stroke_width": 14,
                     "stroke_linecap": "round"
                   },
-                  "d": "M 76 472 L 250 472"
+                  "d": "M 92.4 462 L 257.4 462"
                 }
               ]
             },
@@ -227,9 +280,9 @@
                 "fill": "#111827"
               },
               "x": -40.0,
-              "y": 585.0,
+              "y": 575.0,
               "width": 620.0,
-              "height": 56.0
+              "height": 54.0
             },
             {
               "kind": "text",
@@ -237,11 +290,11 @@
               "style": {
                 "fill": "#58cc02",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 24,
+                "font_size": 23,
                 "font_weight": "900"
               },
               "x": 0.0,
-              "y": 622.0,
+              "y": 611.0,
               "text": "PYTHON  \u2022  SYSTEMS  \u2022  AI  \u2022  CLI  \u2022  PYTHON  \u2022  SYSTEMS"
             }
           ]
@@ -259,7 +312,7 @@
               "x": 0.0,
               "y": 0.0,
               "width": 540.0,
-              "height": 440.0
+              "height": 366.69
             },
             {
               "kind": "rect",
@@ -268,9 +321,9 @@
                 "fill": "#111827"
               },
               "x": 0.0,
-              "y": 440.0,
+              "y": 366.69,
               "width": 540.0,
-              "height": 520.0
+              "height": 593.31
             },
             {
               "kind": "text",
@@ -278,21 +331,30 @@
               "style": {
                 "fill": "#111827",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 96,
-                "font_weight": "900",
-                "text_anchor": "middle"
+                "font_size": 90,
+                "font_weight": "900"
               },
-              "x": 270.0,
-              "y": 240.0,
+              "x": 32.4,
+              "y": 245.0,
               "text": "GAMES."
             },
             {
               "kind": "group",
               "id": "p3_gp",
+              "transform": {
+                "matrix": [
+                  0.9975640502598242,
+                  0.0697564737441253,
+                  -0.0697564737441253,
+                  0.9975640502598242,
+                  35.18716093318949,
+                  -17.62845278952682
+                ]
+              },
               "metadata": {
                 "pivot": [
                   270.0,
-                  535.0
+                  495.0
                 ]
               },
               "children": [
@@ -312,7 +374,7 @@
                       12.0
                     ]
                   },
-                  "d": "M 110 510 Q 110 440 185 440 L 355 440 Q 430 440 430 510 Q 450 605 398 630 Q 355 648 328 594 L 212 594 Q 185 648 142 630 Q 90 605 110 510 Z"
+                  "d": "M 110 470 Q 110 400 185 400 L 355 400 Q 430 400 430 470 Q 450 565 398 590 Q 355 608 328 554 L 212 554 Q 185 608 142 590 Q 90 565 110 470 Z"
                 },
                 {
                   "kind": "path",
@@ -320,7 +382,7 @@
                   "style": {
                     "fill": "#faf7f0"
                   },
-                  "d": "M 110 510 Q 110 440 185 440 L 355 440 Q 430 440 430 510 Q 450 605 398 630 Q 355 648 328 594 L 212 594 Q 185 648 142 630 Q 90 605 110 510 Z"
+                  "d": "M 110 470 Q 110 400 185 400 L 355 400 Q 430 400 430 470 Q 450 565 398 590 Q 355 608 328 554 L 212 554 Q 185 608 142 590 Q 90 565 110 470 Z"
                 },
                 {
                   "kind": "rect",
@@ -329,7 +391,7 @@
                     "fill": "#111827"
                   },
                   "x": 152.0,
-                  "y": 508.0,
+                  "y": 468.0,
                   "width": 58.0,
                   "height": 18.0,
                   "rx": 8.0,
@@ -342,7 +404,7 @@
                     "fill": "#111827"
                   },
                   "x": 172.0,
-                  "y": 488.0,
+                  "y": 448.0,
                   "width": 18.0,
                   "height": 58.0,
                   "rx": 8.0,
@@ -355,7 +417,7 @@
                     "fill": "#58cc02"
                   },
                   "cx": 360.0,
-                  "cy": 542.0,
+                  "cy": 502.0,
                   "r": 13.0
                 },
                 {
@@ -365,7 +427,7 @@
                     "fill": "#ff4b4b"
                   },
                   "cx": 386.0,
-                  "cy": 518.0,
+                  "cy": 478.0,
                   "r": 13.0
                 },
                 {
@@ -375,7 +437,7 @@
                     "fill": "#ffc800"
                   },
                   "cx": 360.0,
-                  "cy": 494.0,
+                  "cy": 454.0,
                   "r": 13.0
                 },
                 {
@@ -385,7 +447,7 @@
                     "fill": "#111827"
                   },
                   "cx": 334.0,
-                  "cy": 518.0,
+                  "cy": 478.0,
                   "r": 13.0
                 }
               ]
@@ -402,10 +464,10 @@
               "style": {
                 "fill": "#faf7f0",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 84,
+                "font_size": 82,
                 "font_weight": "900"
               },
-              "x": 44.0,
+              "x": 32.4,
               "y": 210.0,
               "text": "AI TOOLS."
             },
@@ -414,18 +476,18 @@
               "id": "p4_c1",
               "transform": {
                 "matrix": [
-                  0.9993908270190958,
-                  -0.03489949670250097,
-                  0.03489949670250097,
-                  0.9993908270190958,
-                  -12.137595882787423,
-                  9.637597585444041
+                  0.9990482215818578,
+                  -0.043619387365336,
+                  0.043619387365336,
+                  0.9990482215818578,
+                  -14.821784666155821,
+                  10.727225502155136
                 ]
               },
               "metadata": {
                 "pivot": [
-                  270.0,
-                  352.5
+                  238.4,
+                  345.0
                 ]
               },
               "children": [
@@ -435,10 +497,10 @@
                   "style": {
                     "fill": "#d6d3c9"
                   },
-                  "x": 44.0,
-                  "y": 285.0,
-                  "width": 452.0,
-                  "height": 155.0,
+                  "x": 32.4,
+                  "y": 280.0,
+                  "width": 412.0,
+                  "height": 150.0,
                   "rx": 24.0,
                   "ry": 24.0
                 },
@@ -448,10 +510,10 @@
                   "style": {
                     "fill": "#faf7f0"
                   },
-                  "x": 44.0,
-                  "y": 275.0,
-                  "width": 452.0,
-                  "height": 155.0,
+                  "x": 32.4,
+                  "y": 270.0,
+                  "width": 412.0,
+                  "height": 150.0,
                   "rx": 24.0,
                   "ry": 24.0
                 },
@@ -461,8 +523,8 @@
                   "style": {
                     "fill": "#58cc02"
                   },
-                  "cx": 82.0,
-                  "cy": 320.0,
+                  "cx": 68.4,
+                  "cy": 314.0,
                   "r": 14.0
                 },
                 {
@@ -471,11 +533,11 @@
                   "style": {
                     "fill": "#111827",
                     "font_family": "DejaVu Sans, sans-serif",
-                    "font_size": 30,
+                    "font_size": 28,
                     "font_weight": "900"
                   },
-                  "x": 108.0,
-                  "y": 329.0,
+                  "x": 94.4,
+                  "y": 323.0,
                   "text": "VectorAI-Tools"
                 },
                 {
@@ -484,12 +546,12 @@
                   "style": {
                     "fill": "#475569",
                     "font_family": "DejaVu Sans, sans-serif",
-                    "font_size": 19,
+                    "font_size": 18,
                     "font_weight": "700"
                   },
-                  "x": 72.0,
-                  "y": 378.0,
-                  "text": "SVG + Motion Engine for AI Agents"
+                  "x": 58.4,
+                  "y": 370.0,
+                  "text": "SVG + Motion Engine for AI"
                 }
               ]
             },
@@ -498,18 +560,18 @@
               "id": "p4_c2",
               "transform": {
                 "matrix": [
-                  0.9993908270190958,
-                  0.03489949670250097,
-                  -0.03489949670250097,
-                  0.9993908270190958,
-                  19.202152156058446,
-                  -9.090560248592055
+                  0.9990482215818578,
+                  0.043619387365336,
+                  -0.043619387365336,
+                  0.9990482215818578,
+                  23.696200354141354,
+                  -11.981487530889922
                 ]
               },
               "metadata": {
                 "pivot": [
-                  270.0,
-                  545.5
+                  286.4,
+                  537.0
                 ]
               },
               "children": [
@@ -519,10 +581,10 @@
                   "style": {
                     "fill": "#020617"
                   },
-                  "x": 44.0,
-                  "y": 478.0,
-                  "width": 452.0,
-                  "height": 155.0,
+                  "x": 80.4,
+                  "y": 472.0,
+                  "width": 412.0,
+                  "height": 150.0,
                   "rx": 24.0,
                   "ry": 24.0
                 },
@@ -532,10 +594,10 @@
                   "style": {
                     "fill": "#111827"
                   },
-                  "x": 44.0,
-                  "y": 468.0,
-                  "width": 452.0,
-                  "height": 155.0,
+                  "x": 80.4,
+                  "y": 462.0,
+                  "width": 412.0,
+                  "height": 150.0,
                   "rx": 24.0,
                   "ry": 24.0
                 },
@@ -545,8 +607,8 @@
                   "style": {
                     "fill": "#ffc800"
                   },
-                  "cx": 82.0,
-                  "cy": 513.0,
+                  "cx": 116.4,
+                  "cy": 506.0,
                   "r": 14.0
                 },
                 {
@@ -555,11 +617,11 @@
                   "style": {
                     "fill": "#faf7f0",
                     "font_family": "DejaVu Sans, sans-serif",
-                    "font_size": 30,
+                    "font_size": 28,
                     "font_weight": "900"
                   },
-                  "x": 108.0,
-                  "y": 522.0,
+                  "x": 142.4,
+                  "y": 515.0,
                   "text": "PixelAI-Tools"
                 },
                 {
@@ -568,11 +630,11 @@
                   "style": {
                     "fill": "#94a3b8",
                     "font_family": "DejaVu Sans, sans-serif",
-                    "font_size": 19,
+                    "font_size": 18,
                     "font_weight": "700"
                   },
-                  "x": 72.0,
-                  "y": 571.0,
+                  "x": 106.4,
+                  "y": 562.0,
                   "text": "Deterministic Pixel-Art & Sprites"
                 }
               ]
@@ -589,10 +651,10 @@
               "style": {
                 "fill": "#111827",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 92,
+                "font_size": 88,
                 "font_weight": "900"
               },
-              "x": 44.0,
+              "x": 32.4,
               "y": 220.0,
               "text": "OPEN"
             },
@@ -602,11 +664,11 @@
               "style": {
                 "fill": "#ff4b4b",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 92,
+                "font_size": 88,
                 "font_weight": "900"
               },
-              "x": 44.0,
-              "y": 314.0,
+              "x": 32.4,
+              "y": 312.0,
               "text": "SOURCE."
             },
             {
@@ -618,7 +680,7 @@
                 "stroke_width": 14,
                 "stroke_linecap": "round"
               },
-              "d": "M 90 500 L 450 500"
+              "d": "M 80 505 L 440 505"
             },
             {
               "kind": "path",
@@ -629,7 +691,7 @@
                 "stroke_width": 12,
                 "stroke_linecap": "round"
               },
-              "d": "M 160 500 Q 200 400 270 400 L 370 400 Q 420 400 450 500"
+              "d": "M 150 505 Q 190 405 260 405 L 360 405 Q 410 405 440 505"
             },
             {
               "kind": "circle",
@@ -637,8 +699,8 @@
               "style": {
                 "fill": "#111827"
               },
-              "cx": 90.0,
-              "cy": 500.0,
+              "cx": 80.0,
+              "cy": 505.0,
               "r": 18.0
             },
             {
@@ -647,8 +709,8 @@
               "style": {
                 "fill": "#ff4b4b"
               },
-              "cx": 270.0,
-              "cy": 400.0,
+              "cx": 260.0,
+              "cy": 405.0,
               "r": 18.0
             },
             {
@@ -657,8 +719,8 @@
               "style": {
                 "fill": "#58cc02"
               },
-              "cx": 450.0,
-              "cy": 500.0,
+              "cx": 440.0,
+              "cy": 505.0,
               "r": 22.0
             },
             {
@@ -667,12 +729,11 @@
               "style": {
                 "fill": "#111827",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 22,
-                "font_weight": "900",
-                "text_anchor": "middle"
+                "font_size": 21,
+                "font_weight": "900"
               },
-              "x": 270.0,
-              "y": 600.0,
+              "x": 32.4,
+              "y": 595.0,
               "text": "MIT LICENSED  \u2022  FOR AI & HUMANS"
             }
           ]
@@ -690,7 +751,7 @@
               "metadata": {
                 "pivot": [
                   270.0,
-                  281.44
+                  277.12
                 ]
               },
               "children": [
@@ -703,19 +764,19 @@
                   "style": {
                     "fill": "#faf7f0",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle"
                   },
                   "metadata": {
                     "pivot": [
-                      93.93,
-                      281.44
+                      97.98,
+                      277.12
                     ],
                     "glyph_index": 0
                   },
-                  "x": 93.93,
-                  "y": 310.0,
+                  "x": 97.98,
+                  "y": 305.0,
                   "text": "T"
                 },
                 {
@@ -727,19 +788,19 @@
                   "style": {
                     "fill": "#faf7f0",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle"
                   },
                   "metadata": {
                     "pivot": [
-                      155.59,
-                      281.44
+                      158.22,
+                      277.12
                     ],
                     "glyph_index": 1
                   },
-                  "x": 155.59,
-                  "y": 310.0,
+                  "x": 158.22,
+                  "y": 305.0,
                   "text": "O"
                 },
                 {
@@ -751,19 +812,19 @@
                   "style": {
                     "fill": "#faf7f0",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle"
                   },
                   "metadata": {
                     "pivot": [
-                      214.58,
-                      281.44
+                      215.85,
+                      277.12
                     ],
                     "glyph_index": 2
                   },
-                  "x": 214.58,
-                  "y": 310.0,
+                  "x": 215.85,
+                  "y": 305.0,
                   "text": "L"
                 },
                 {
@@ -775,19 +836,19 @@
                   "style": {
                     "fill": "#faf7f0",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle"
                   },
                   "metadata": {
                     "pivot": [
-                      272.67,
-                      281.44
+                      272.61,
+                      277.12
                     ],
                     "glyph_index": 3
                   },
-                  "x": 272.67,
-                  "y": 310.0,
+                  "x": 272.61,
+                  "y": 305.0,
                   "text": "G"
                 },
                 {
@@ -799,19 +860,19 @@
                   "style": {
                     "fill": "#faf7f0",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle"
                   },
                   "metadata": {
                     "pivot": [
-                      336.11,
-                      281.44
+                      334.58,
+                      277.12
                     ],
                     "glyph_index": 4
                   },
-                  "x": 336.11,
-                  "y": 310.0,
+                  "x": 334.58,
+                  "y": 305.0,
                   "text": "R"
                 },
                 {
@@ -823,19 +884,19 @@
                   "style": {
                     "fill": "#faf7f0",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle"
                   },
                   "metadata": {
                     "pivot": [
-                      380.85,
-                      281.44
+                      378.3,
+                      277.12
                     ],
                     "glyph_index": 5
                   },
-                  "x": 380.85,
-                  "y": 310.0,
+                  "x": 378.3,
+                  "y": 305.0,
                   "text": "I"
                 },
                 {
@@ -847,19 +908,19 @@
                   "style": {
                     "fill": "#faf7f0",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle"
                   },
                   "metadata": {
                     "pivot": [
-                      434.49,
-                      281.44
+                      430.72,
+                      277.12
                     ],
                     "glyph_index": 6
                   },
-                  "x": 434.49,
-                  "y": 310.0,
+                  "x": 430.72,
+                  "y": 305.0,
                   "text": "M"
                 }
               ]
@@ -873,7 +934,7 @@
               "metadata": {
                 "pivot": [
                   270.0,
-                  375.44
+                  370.12
                 ]
               },
               "children": [
@@ -886,20 +947,20 @@
                   "style": {
                     "fill": "#58cc02",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle",
                     "filter": "glow_lime"
                   },
                   "metadata": {
                     "pivot": [
-                      144.91,
-                      375.44
+                      147.79,
+                      370.12
                     ],
                     "glyph_index": 0
                   },
-                  "x": 144.91,
-                  "y": 404.0,
+                  "x": 147.79,
+                  "y": 398.0,
                   "text": "-"
                 },
                 {
@@ -911,20 +972,20 @@
                   "style": {
                     "fill": "#58cc02",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle",
                     "filter": "glow_lime"
                   },
                   "metadata": {
                     "pivot": [
-                      194.1,
-                      375.44
+                      195.86,
+                      370.12
                     ],
                     "glyph_index": 1
                   },
-                  "x": 194.1,
-                  "y": 404.0,
+                  "x": 195.86,
+                  "y": 398.0,
                   "text": "A"
                 },
                 {
@@ -936,20 +997,20 @@
                   "style": {
                     "fill": "#58cc02",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle",
                     "filter": "glow_lime"
                   },
                   "metadata": {
                     "pivot": [
-                      255.75,
-                      375.44
+                      256.09,
+                      370.12
                     ],
                     "glyph_index": 2
                   },
-                  "x": 255.75,
-                  "y": 404.0,
+                  "x": 256.09,
+                  "y": 398.0,
                   "text": "R"
                 },
                 {
@@ -961,20 +1022,20 @@
                   "style": {
                     "fill": "#58cc02",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle",
                     "filter": "glow_lime"
                   },
                   "metadata": {
                     "pivot": [
-                      317.41,
-                      375.44
+                      316.33,
+                      370.12
                     ],
                     "glyph_index": 3
                   },
-                  "x": 317.41,
-                  "y": 404.0,
+                  "x": 316.33,
+                  "y": 398.0,
                   "text": "C"
                 },
                 {
@@ -986,20 +1047,20 @@
                   "style": {
                     "fill": "#58cc02",
                     "font_family": "DejaVu Sans, Inter, sans-serif",
-                    "font_size": 84,
+                    "font_size": 82,
                     "font_weight": "900",
                     "text_anchor": "middle",
                     "filter": "glow_lime"
                   },
                   "metadata": {
                     "pivot": [
-                      380.85,
-                      375.44
+                      378.3,
+                      370.12
                     ],
                     "glyph_index": 4
                   },
-                  "x": 380.85,
-                  "y": 404.0,
+                  "x": 378.3,
+                  "y": 398.0,
                   "text": "H"
                 }
               ]
@@ -1010,7 +1071,7 @@
               "metadata": {
                 "pivot": [
                   270.0,
-                  522.0
+                  518.0
                 ]
               },
               "children": [
@@ -1021,7 +1082,7 @@
                     "fill": "#c28e00"
                   },
                   "x": 58.0,
-                  "y": 492.0,
+                  "y": 488.0,
                   "width": 424.0,
                   "height": 84.0,
                   "rx": 28.0,
@@ -1034,7 +1095,7 @@
                     "fill": "#ffc800"
                   },
                   "x": 58.0,
-                  "y": 480.0,
+                  "y": 476.0,
                   "width": 424.0,
                   "height": 84.0,
                   "rx": 28.0,
@@ -1051,7 +1112,7 @@
                     "text_anchor": "middle"
                   },
                   "x": 270.0,
-                  "y": 532.0,
+                  "y": 528.0,
                   "text": "github.com/Tolgrim-arch"
                 }
               ]
@@ -1062,13 +1123,13 @@
               "style": {
                 "fill": "#94a3b8",
                 "font_family": "DejaVu Sans, sans-serif",
-                "font_size": 22,
+                "font_size": 21,
                 "font_weight": "900",
                 "text_anchor": "middle",
                 "letter_spacing": 3.0
               },
               "x": 270.0,
-              "y": 625.0,
+              "y": 622.0,
               "text": "FOLLOW  \u2022  STAR  \u2022  FORK"
             }
           ]
