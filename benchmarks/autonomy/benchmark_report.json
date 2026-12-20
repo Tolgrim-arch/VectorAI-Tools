@@ -12,7 +12,7 @@
       0.0007,
       0.0013
     ],
-    "gif": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9e56ff73-fccc-4f6f-a313-34bfa4e16c0e/bench_a_tolgrim_v2.gif"
+    "gif": "bench_a_tolgrim_v2.gif"
   },
   "benchmark_b": {
     "elapsed_sec": 9.19,
@@ -27,6 +27,7 @@
       0.0004,
       0.0011
     ],
-    "gif": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9e56ff73-fccc-4f6f-a313-34bfa4e16c0e/bench_b_kuro_roasters.gif"
-  }
+    "gif": "bench_b_kuro_roasters.gif"
+  },
+  "notes": "GIF previews were produced in the original agent workspace and are not committed to this repository; 'gif' holds the original file name only."
 }
