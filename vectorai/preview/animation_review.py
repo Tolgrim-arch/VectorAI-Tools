@@ -97,23 +97,34 @@ def review_animation_frames(
         if median_delta > 0 and d > max(0.08, median_delta * 3.5)
     ]
 
-    # Check if non-background content touches outer canvas edges
-    bg_sample = frames[0].getpixel((0, 0))
-    edge_clipping: list[int] = []
-    for idx, fr in enumerate(frames):
+    # Edge clipping (heuristic). A uniform border means a solid background: any non-background
+    # pixel on the border is content touching the edge. A non-uniform border (gradient or full-bleed
+    # illustration) cannot be judged against one colour, so we flag only partial border changes
+    # between frames (something crossing the edge); whole-border changes are camera motion.
+    def _border(fr: Image.Image) -> list[tuple[int, ...]]:
         px = fr.load()
-        clipped = False
-        for x in range(w):
-            if px[x, 0] != bg_sample or px[x, h - 1] != bg_sample:
-                clipped = True
-                break
-        if not clipped:
-            for y in range(h):
-                if px[0, y] != bg_sample or px[w - 1, y] != bg_sample:
-                    clipped = True
-                    break
-        if clipped:
-            edge_clipping.append(idx)
+        pts = [px[x, 0] for x in range(w)] + [px[x, h - 1] for x in range(w)]
+        pts += [px[0, y] for y in range(h)] + [px[w - 1, y] for y in range(h)]
+        return [p if isinstance(p, tuple) else (p,) for p in pts]
+
+    def _close(a: tuple[int, ...], b: tuple[int, ...], tol: int = 6) -> bool:
+        return all(abs(int(x) - int(y)) <= tol for x, y in zip(a[:3], b[:3], strict=False))
+
+    border0 = _border(frames[0])
+    bg_sample = border0[0]
+    uniform = sum(1 for p in border0 if _close(p, bg_sample)) / len(border0) >= 0.98
+    edge_clipping: list[int] = []
+    prev = border0
+    for idx, fr in enumerate(frames):
+        cur = border0 if idx == 0 else _border(fr)
+        if uniform:
+            if any(not _close(p, bg_sample) for p in cur):
+                edge_clipping.append(idx)
+        elif idx > 0:
+            changed = sum(1 for a, b in zip(prev, cur, strict=False) if not _close(a, b, 10)) / len(cur)
+            if 0.004 < changed < 0.6:
+                edge_clipping.append(idx)
+        prev = cur
 
     sheet_out: str | None = None
     if contact_sheet_path is not None:
@@ -133,5 +144,6 @@ def review_animation_frames(
         "frozen_frame_pairs": frozen_pairs,
         "sudden_jumps": sudden_jumps,
         "edge_clipping_frames": edge_clipping,
+        "edge_clipping_mode": "uniform_background" if uniform else "full_bleed_motion",
         "contact_sheet_path": sheet_out,
     }

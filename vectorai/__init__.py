@@ -120,6 +120,7 @@ from vectorai.inspect.lineless_audit import (
     audit_lineless_coherence,
     audit_storyboard_lineless_coherence,
 )
+from vectorai.inspect.self_review import VISUAL_JUDGEMENT_CHECKLIST, self_review
 from vectorai.model.geometry import (
     BBox,
     Point2D,
@@ -177,6 +178,8 @@ __all__ = [
     "FaceStyle",
     "build_face",
     "Perspective",
+    "self_review",
+    "VISUAL_JUDGEMENT_CHECKLIST",
     "ACTING_BEATS",
     "SHOT_SIZES",
     "acting_beat",

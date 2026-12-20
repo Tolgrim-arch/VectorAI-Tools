@@ -50,6 +50,28 @@ def _collect_drawables(scene: Scene) -> list[tuple[VectorNode, BBox]]:
     return out
 
 
+def _collect_composition_objects(scene: Scene) -> list[tuple[VectorNode, BBox]]:
+    """Top-level objects (children of layers): a group counts once with its union bbox.
+
+    Tangents are a composition concern between objects; measuring every leaf part
+    (pupils, straps) against every other leaf produced hundreds of false positives
+    between parts hidden behind other parts.
+    """
+    out: list[tuple[VectorNode, BBox]] = []
+    identity = Transform2D.identity()
+    for layer in scene.layers:
+        if not layer.visible:
+            continue
+        base = identity.compose(layer.transform)
+        for child in layer.children:
+            if not child.visible:
+                continue
+            bb = child.world_bbox(base)
+            if bb is not None and not bb.is_empty():
+                out.append((child, bb))
+    return out
+
+
 def detect_visual_tangents(
     drawables: list[tuple[VectorNode, BBox]],
     viewport: BBox,
@@ -261,7 +283,8 @@ def critique_scene(
     }
 
     # 5. Accidental Tangents & Legibility
-    tangents = detect_visual_tangents(drawables, vp, tolerance=tangent_tolerance)
+    objects = [(n, b) for n, b in _collect_composition_objects(scene) if b.width * b.height < 0.4 * vp_area]
+    tangents = detect_visual_tangents(objects, vp, tolerance=tangent_tolerance)
     legibility = analyze_legibility(scene, drawables, target_sizes=target_sizes)
     color_report = analyze_palette_contrast(palette_hexes)
 

@@ -1,12 +1,23 @@
 # Development Status
 
-**Current State:** PHASE 07 Complete — **PHASE 08** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
+**Current State:** PHASE 08 Complete — **PHASE 09** in progress under the owner's standing authorization for PHASE 05–10 (see [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md) → Execution Rules).
 
-**Next Phase:** `PHASE 08 — Creative Autonomy, Self-Critique & Skills Consolidation`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
+**Next Phase:** `PHASE 09 — Efficiency & Portability`. Running checkpoint: [`AUTONOMOUS_DEVELOPMENT_LOG.md`](AUTONOMOUS_DEVELOPMENT_LOG.md).
 
 ---
 
 ## Phase Log
+
+### PHASE 08 — Creative Autonomy, Self-Critique & Skills Consolidation (`COMPLETE`)
+
+- **Consolidation, not new systems:** the engine had five independent audits with different report shapes. New [`vectorai/inspect/self_review.py`](../vectorai/inspect/self_review.py) (`va.self_review`, CLI `vectorai self-review <scene|svg> --json`) runs them and returns one report: `objective_errors` vs `heuristic_warnings`, per-area counts, `weakest_area`, skipped audits (failures are reported, never hidden) and a fixed `needs_visual_judgement` checklist. No score is computed.
+- **Self-critique of the critics (evidence-driven):** running `self_review` on the PHASE 06 scenes reported 95–112 "objective errors" per scene, almost all false:
+  - tangents were measured between every leaf part (a pupil "tangent" to the wall behind the head) → now between composition objects (layer children), skipping background planes > 40 % of the frame;
+  - anatomical z-order compared parts of *different* characters (Mina's hair vs Puff's arm) → now only within one figure; and because roles are inferred from names, `self_review` classifies z-order as heuristic.
+  - Result: 1–24 reviewable findings per scene; the remaining ones were judged (rhythm spacing, shoreline contact, Nibs's back arm by design) and the limit is recorded as KI-19.
+- **KI-12 resolved:** `review_animation_frames` no longer flags every frame on gradient/full-bleed backgrounds (`edge_clipping_mode`).
+- **Skills:** no new skills; `artistic-evaluation-correction` now points to the single entry point (PHASE 06/07 pointers were added to `architecture`, `nature-vegetation`, `storyboarding-and-audiovisual-rhythm`, `motion-vertical-hyperframes`).
+- **Verified:** `tests/test_phase08_self_review.py` (6 tests); full `pytest` 264 passed; `ruff check .` clean; CLI run on the PHASE 06 SVGs.
 
 ### PHASE 07 — Motion, Acting & Cinematography (`COMPLETE`)
 

@@ -2,6 +2,12 @@
 
 Compact state for resuming work after a context reset. Newest entry first. Keep it short.
 
+## 2026-12-20 — PHASE 08 closed → PHASE 09
+
+- **Phase:** PHASE 08 complete (`self_review` + CLI `self-review`; tangent/z-order false positives fixed; KI-12 resolved).
+- **Open:** KI-13..19.
+- **Next concrete action:** PHASE 09 — audit portability: grep for CDN/http URLs, web fonts, absolute paths in code/portfolio/benchmarks; check HTML exports are self-contained; check heavy repo artefacts.
+
 ## 2026-12-20 — PHASE 07 closed → PHASE 08
 
 - **Phase:** PHASE 07 complete (cinematography/acting helpers; real HyperFrames CLI lint+render verified; 5 compiler/runtime parity bugs fixed).

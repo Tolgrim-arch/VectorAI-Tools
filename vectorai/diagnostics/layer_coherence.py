@@ -66,6 +66,19 @@ def audit_layer_coherence(
     """Audit a Scene for Z-order inversions, unclipped containment overflows, and disconnected parts."""
     # Collect leaf drawable nodes in exact SVG paint order
     ordered_leaves: list[tuple[int, VectorNode, BBox | None]] = []
+    # Anatomical z-order only makes sense inside one figure: remember each leaf's group ancestors
+    # so parts of two different characters are never compared (they are ordered by staging).
+    groups_of: dict[int, frozenset[int]] = {}
+
+    def _walk_groups(node: VectorNode, chain: tuple[int, ...]) -> None:
+        if isinstance(node, GroupNode) and not isinstance(node, LayerNode):
+            chain = (*chain, id(node))
+        groups_of[id(node)] = frozenset(chain)
+        for ch in getattr(node, "children", []) or []:
+            _walk_groups(ch, chain)
+
+    for layer in scene.layers:
+        _walk_groups(layer, ())
     idx = 0
     for node in scene.iter_nodes():
         if isinstance(node, (GroupNode, LayerNode)):
@@ -84,6 +97,9 @@ def audit_layer_coherence(
             role_b = infer_anatomical_role(node_b)
             if role_b is None or bb_b is None:
                 continue
+            ga, gb = groups_of.get(id(node_a), frozenset()), groups_of.get(id(node_b), frozenset())
+            if (ga or gb) and not (ga & gb):
+                continue  # different figures
             # Violation: node_a has strictly HIGHER priority (should be in front) than node_b,
             # yet node_a is painted BEFORE node_b and their bounding boxes overlap!
             if role_a[1] > role_b[1] and _bboxes_overlap(bb_a, bb_b):
