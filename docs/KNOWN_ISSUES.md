@@ -1,0 +1,23 @@
+# Known Issues & Open Investigations
+
+This register tracks known issues surfaced by independent production tests ([`docs/BENCHMARK_FINDINGS.md`](BENCHMARK_FINDINGS.md)) and maps each issue to its target roadmap phase ([`docs/DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md)).
+
+Issues marked **Needs Investigation** reflect observed symptoms in production artifacts whose internal causes inside `VectorAI-Tools` have not yet been diagnosed.
+
+| ID | Category | Observed Issue | Status | Target Phase |
+|---|---|---|---|---|
+| `KI-01` | Adoption / Ergonomics | Autonomous agent bypassed `Storyboard`, `Shot`, `Timeline`, `Camera2D`, `BehaviorTracks`, procedural rigging, and the HyperFrames compiler in Test B, falling back to manual HTML/CSS/GSAP. | Needs Investigation | PHASE 01 |
+| `KI-02` | API Ergonomics | Multiple API usage errors occurred while authoring SVGs in Test B before succeeding. | Needs Investigation | PHASE 01 |
+| `KI-03` | Boilerplate / Efficiency | ~1,269 lines of bespoke production code were required for a 20-second spot in Test B. | Open | PHASE 01 / PHASE 09 |
+| `KI-04` | Art Direction | Autonomous productions defaulted to gradients and systematic outer outlines instead of professional lineless flat art. | Open | PHASE 02 |
+| `KI-05` | Illustration Craft | Need stronger organic Bézier silhouette construction, shape composition, and flat-color shading workflows. | Open | PHASE 03 |
+| `KI-06` | Composition / Safe Zones | Main composition in Test B was confined to `660 × 960` inside `1080 × 1920` (30.56% area), conflating text/UI safe zones with full-bleed artwork bounds. | Open | PHASE 04 |
+| `KI-07` | Character Acting | Mascot exhibited limited acting range and minimal narrative interaction. | Open | PHASE 05 / PHASE 07 |
+| `KI-08` | Motion Vocabulary | Animations relied primarily on basic scale, translate, opacity, rotation, and bounce rather than rich choreography, rigging, and camera work. | Open | PHASE 07 |
+| `KI-09` | Quality Gap | Passing technical validation did not guarantee professional artistic quality; stronger visual self-critique and artistic diagnostics are needed. | Open | PHASE 08 |
+| `KI-10` | Portability | Production output contained external CDN dependencies, unpackaged fonts, and non-portable absolute paths. | Open | PHASE 09 |
+
+## Maintenance Rule
+
+- Never silently delete an issue; mark it `Resolved (PHASE XX)` with a brief summary of verification when closed.
+- Add newly discovered issues with the next sequential `KI-XX` ID during phase execution.
