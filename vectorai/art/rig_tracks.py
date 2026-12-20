@@ -155,26 +155,16 @@ def apply_behavior_tracks(scene: Scene, behaviors: list[dict[str, Any]], t: floa
                 hip_offset_x=hip_off,
             )
             for side, leg_key, foot_key in (
-                ("left_leg", "leg_left_id", "foot_left_id"),
-                ("right_leg", "leg_right_id", "foot_right_id"),
+                ("back_leg", "leg_left_id", "foot_left_id"),
+                ("front_leg", "leg_right_id", "foot_right_id"),
             ):
-                leg_data = wc.get(side) or wc.get(side.replace("_leg", ""), {})
+                leg_data = wc.get(side, {})
                 leg_node = scene.find_node(str(bh.get(leg_key, "")))
-                if isinstance(leg_node, PathNode) and "hip" in leg_data and "ankle" in leg_data:
-                    leg_d, _ = silicone_limb_d(
-                        leg_data["hip"],
-                        leg_data["ankle"],
-                        bend_dir=int(bh.get("bend_dir", direction)),
-                    )
-                    leg_node.d = leg_d
+                if isinstance(leg_node, PathNode) and "leg_d" in leg_data:
+                    leg_node.d = str(leg_data["leg_d"])
                 foot_node = scene.find_node(str(bh.get(foot_key, "")))
-                if isinstance(foot_node, PathNode) and "ankle" in leg_data:
-                    foot_node.d = build_aligned_foot_d(
-                        leg_data["ankle"],
-                        foot_angle_deg=float(leg_data.get("foot_angle_deg", 0.0)),
-                        limb_thickness=limb_th,
-                        direction=direction,
-                    )
+                if isinstance(foot_node, PathNode) and "foot_d" in leg_data:
+                    foot_node.d = str(leg_data["foot_d"])
             body_id = bh.get("body_id")
             if body_id:
                 body_node = scene.find_node(str(body_id))
